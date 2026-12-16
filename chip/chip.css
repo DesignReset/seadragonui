@@ -1,0 +1,212 @@
+/* Chip component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   A chip is a badge you can act on. That is the whole difference, and it is
+   the one that decides the markup:
+
+     a badge is a <span>   — it says what something IS
+     a chip  is a <button> — it does something, or it can be removed
+
+   So every interactive chip is a real button or a real input. Nothing here
+   makes a <div> clickable.
+
+   Three treatments, matching the badge so the two read as one family:
+     .chip               soft    — the variant tinted into the surface
+     .chip--solid        filled  — the variant colour itself
+     .chip--outline      outline — the surface, with a coloured edge
+
+   Two sizes, and room for a leading icon or avatar and a trailing remove
+   button. The avatar is the avatar component, shrunk by --avatar-size. */
+
+:root {
+  --chip-accent: var(--muted);
+  --chip-height: 32px;
+}
+
+@layer components {
+
+  .chip {
+    /* Declared here, not on :root: a custom property resolves against the
+       element it is read on, so at :root no variant would reach it. */
+    --chip-ink: color-mix(in oklab, var(--chip-accent) 55%, var(--ink));
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    height: var(--chip-height);
+    max-width: 100%;
+    padding-inline: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+    color: var(--chip-ink);
+    background: color-mix(in oklab, var(--chip-accent) 14%, var(--surface));
+    border: 1px solid transparent;
+    border-radius: 10px;
+    transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+  }
+
+  /* The label is what truncates, not the chip, so a long tag keeps its
+     remove button rather than pushing it out of reach. */
+  .chip-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---- Treatments ------------------------------------------------------- */
+  .chip--solid {
+    color: #fff;
+    background: var(--chip-accent);
+    border-color: transparent;
+  }
+  .dark .chip--solid { color: var(--page); }
+
+  .chip--outline {
+    background: transparent;
+    border-color: color-mix(in oklab, var(--chip-accent) 80%, var(--surface));
+  }
+
+  /* ---- Interactive ------------------------------------------------------ */
+  /* Only a chip that IS a button or an <a> gets a pointer and a hover. A
+     plain informational chip is a span and keeps neither. */
+  button.chip,
+  a.chip,
+  .chip--button { cursor: pointer; }
+
+  button.chip:hover:not(:disabled),
+  a.chip:hover {
+    background: color-mix(in oklab, var(--chip-accent) 24%, var(--surface));
+  }
+  button.chip--solid:hover:not(:disabled),
+  a.chip--solid:hover {
+    background: color-mix(in oklab, var(--chip-accent) 82%, var(--ink));
+  }
+  button.chip--outline:hover:not(:disabled),
+  a.chip--outline:hover {
+    background: color-mix(in oklab, var(--chip-accent) 12%, var(--surface));
+  }
+
+  /* ---- Selected --------------------------------------------------------- */
+  /* A filter chip is a toggle, so the state lives in aria-pressed and the
+     CSS follows it. One source of truth, and it is the one a reader uses. */
+  .chip[aria-pressed="true"] {
+    color: #fff;
+    background: var(--chip-accent);
+    border-color: transparent;
+  }
+  .dark .chip[aria-pressed="true"] { color: var(--page); }
+  .chip[aria-pressed="true"]:hover {
+    background: color-mix(in oklab, var(--chip-accent) 82%, var(--ink));
+  }
+
+  /* ---- Disabled --------------------------------------------------------- */
+  .chip:disabled,
+  .chip[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: .5;
+  }
+
+  /* ---- Leading icon and avatar ------------------------------------------ */
+  .chip-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    margin-inline-start: -2px;
+    color: currentColor;
+  }
+  .chip-icon svg { width: 100%; height: 100%; }
+
+  /* Sized from the chip so it fits whichever size is in use, and pulled
+     into the padding so the chip does not grow a bulge on the left. */
+  .chip .avatar {
+    --avatar-size: calc(var(--chip-height) - 8px);
+    margin-inline-start: -6px;
+  }
+
+  /* ---- Remove ----------------------------------------------------------- */
+  /* A button of its own inside the chip, because removing is a different
+     action from whatever clicking the chip does. It is never a bare glyph:
+     it carries an aria-label naming what it removes. */
+  .chip-remove {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin-inline-end: -4px;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: 999px;
+    opacity: .6;
+    cursor: pointer;
+    transition: opacity .12s ease, background-color .12s ease;
+  }
+  .chip-remove:hover { opacity: 1; background: color-mix(in oklab, currentColor 18%, transparent); }
+  .chip-remove svg { width: 11px; height: 11px; }
+
+  /* ---- Sizes ------------------------------------------------------------ */
+  .chip--sm {
+    --chip-height: 24px;
+    padding-inline: 8px;
+    font-size: 12px;
+    border-radius: 8px;
+    gap: 5px;
+  }
+  .chip--sm .chip-icon { width: 13px; height: 13px; }
+  .chip--sm .chip-remove { width: 15px; height: 15px; }
+  .chip--sm .chip-remove svg { width: 10px; height: 10px; }
+
+  /* ---- Leaving ---------------------------------------------------------- */
+  /* chip.js adds this, waits, then takes the chip out — so a row of tags
+     does not snap shut as one is removed. */
+  .chip.is-leaving {
+    opacity: 0;
+    transform: scale(.92);
+    transition: opacity .14s ease, transform .14s ease;
+  }
+
+  /* ---- Set -------------------------------------------------------------- */
+  .chip-set {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ---- Variants --------------------------------------------------------- */
+  /* Neutral's accent is also its text, so it takes --ink rather than a grey
+     mixed into grey. */
+  .chip--neutral { --chip-accent: var(--muted); --chip-ink: var(--ink); }
+  .chip--primary { --chip-accent: var(--primary); }
+  .chip--info { --chip-accent: var(--info); }
+  .chip--success { --chip-accent: var(--success); }
+  .chip--warning { --chip-accent: var(--warning); }
+  .chip--danger { --chip-accent: var(--danger); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chip, .chip.is-leaving { transition: none; }
+  }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  /* The chip's ring takes the variant colour rather than the page default, so a
+     row of filter chips is ringed in the colour it is already wearing. */
+  .chip:focus-visible {
+    outline: 2px solid var(--chip-accent);
+    outline-offset: 2px;
+  }
+  .chip-remove:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; opacity: 1; }
+}

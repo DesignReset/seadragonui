@@ -1,0 +1,159 @@
+/* Form validation — the states, and the summary at the top
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   Needs field.css: .field-error and the controls themselves live there. What
+   is here is WHEN a field looks wrong, and what a form says when several of
+   them are.
+
+   :user-invalid IS THE WHOLE REASON THIS IS SHORT. :invalid matches the
+   moment the page loads — an empty required field is invalid before anyone
+   has touched it — so a form styled with :invalid is red before it has been
+   read. :user-invalid matches only after someone has interacted with the
+   field and left it, which is exactly the rule a person would state: do not
+   tell me I am wrong about a question I have not answered yet. It is in
+   every current engine, so the CSS baseline below needs no script at all.
+
+   WHAT THE SCRIPT ADDS is the words. CSS can colour a border but cannot say
+   why, and the browser's own message is in a bubble that disappears, is not
+   reachable by a screen reader on every engine, and shows one field at a
+   time. validate.js moves that message into .field-error, wires
+   aria-invalid and aria-describedby, and on submit puts a list of what is
+   wrong at the top of the form. See that file.
+
+   THERE IS NO GREEN TICK ON EVERY FIELD. A valid state is available below
+   and is opt-in per field, because a form that turns green as it is filled
+   in is making a claim it cannot support — a well-formed email address is
+   not a correct one — and it spends the strongest colour in the palette on
+   the case that needs no attention. Use it where the check is real, such as
+   a username that was looked up. */
+
+@layer components {
+
+  /* ---- The CSS-only baseline --------------------------------------------- */
+  /* :where() so these stay at zero specificity and a size or style modifier
+     on the same control still wins. The .field--error / .input--error classes
+     from field.css cover the scripted path and anything set by hand. */
+  :where(.input, .textarea, .select):user-invalid {
+    border-color: var(--danger);
+  }
+
+  /* The group controls, which have their own boxes to colour. */
+  :where(.otp) :where(.otp-input):user-invalid { border-color: var(--danger); }
+
+  /* ---- Valid, opt-in ------------------------------------------------------ */
+  .field--valid :where(.input, .textarea, .select),
+  :where(.input, .textarea, .select).input--valid {
+    border-color: var(--success);
+  }
+
+  .field-valid {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--success);
+  }
+  .field-valid:empty { display: none; }
+
+  /* ---- The message under a field ----------------------------------------- */
+  /* .field-error itself is styled in field.css. This adds the mark in front
+     of it, so the message is not carrying its meaning in colour alone —
+     1.4.1, and the reason the icon is not optional. */
+  .field-error::before,
+  .field-valid::before {
+    content: "";
+    flex: 0 0 auto;
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    margin-inline-end: 5px;
+    vertical-align: -2px;
+    background: currentColor;
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+  }
+  .field-error::before {
+    mask-image: var(--validate-icon-error);
+    -webkit-mask-image: var(--validate-icon-error);
+  }
+  .field-valid::before {
+    margin-inline-end: 0;
+    mask-image: var(--validate-icon-ok);
+    -webkit-mask-image: var(--validate-icon-ok);
+  }
+
+  /* ---- The summary -------------------------------------------------------- */
+  /* Put at the top of the form on a failed submit, focused, and read out.
+     It exists because the first invalid field may be three screens down, and
+     because "4 things need fixing" is information no single field has. */
+  .form-summary {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 10px;
+    padding: 12px 14px;
+    border: 1px solid color-mix(in oklab, var(--danger) 40%, var(--line));
+    border-radius: 10px;
+    background: color-mix(in oklab, var(--danger) 8%, var(--surface));
+    color: var(--ink);
+  }
+  .form-summary:empty,
+  .form-summary[hidden] { display: none; }
+
+  .form-summary::before {
+    content: "";
+    grid-row: 1 / 3;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    background: var(--danger);
+    mask-image: var(--validate-icon-error);
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    -webkit-mask-image: var(--validate-icon-error);
+    -webkit-mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+  }
+
+  .form-summary-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--danger);
+  }
+
+  .form-summary-list {
+    margin: 4px 0 0;
+    padding-inline-start: 18px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  /* Underlined, not just coloured: the rows sit in a red box where colour is
+     already carrying "this went wrong", so colour cannot also be what says
+     "this is a link" (WCAG 1.4.1). The underline is the affordance, and the
+     offset below is what keeps it off the descenders. */
+  .form-summary-list :where(a) {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .form-summary-list :where(a):hover { color: var(--danger); }
+
+  .form-summary:focus-visible {
+    outline: 2px solid var(--danger);
+    outline-offset: 2px;
+  }
+}
+
+/* The two marks, outside @layer so they are plain custom properties rather
+   than layered declarations. Opaque black because a mask reads alpha. */
+:root {
+  --validate-icon-error: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5v5.5M12 16.2h.01'/%3E%3C/svg%3E");
+  --validate-icon-ok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12.4 2.6 2.6L16 9.6'/%3E%3C/svg%3E");
+}

@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Badge | Cork Admin Docs</title>
+  <meta name="description" content="The badge component: the soft, solid and outline treatments, five variants, status dots, counts and sizes.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../badge/badge.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/badge.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Badge</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A label that says what something is &mdash; a status, a plan, a count &mdash; and does nothing when it is clicked.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/badge.html and
+             seadragonui/badge/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+        <section>
+          <h2 id="overview">Overview</h2>
+
+          <p>A badge is a label. It says what something <em>is</em> &mdash; a status, a plan, a count, a tag &mdash; and nothing happens when it is clicked. There is no script: it is a span with a class.</p>
+
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A badge is not a button</p>
+              <p>If it says what something <em>does</em>, or if clicking it is meant to change anything, it is a button wearing the wrong clothes. Badges take no focus and have no hover state for exactly this reason.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="basic-usage">Basic usage</h2>
+
+          <p>Link the stylesheet and write a span. That is the whole component.</p>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Page setup</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;seadragonui/seadragonui.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;seadragonui/badge/badge.css&quot;&gt;</code></pre></div>
+        </div>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge badge--success">Ready</span>
+              <span class="badge badge--warning">Draft</span>
+              <span class="badge badge--danger">Failed</span>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+  &lt;span class=&quot;badge badge--success&quot;&gt;Ready&lt;/span&gt;
+  &lt;span class=&quot;badge badge--warning&quot;&gt;Draft&lt;/span&gt;
+  &lt;span class=&quot;badge badge--danger&quot;&gt;Failed&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="treatments">Treatments</h2>
+
+          <p>Three treatments across the same five variants. Soft is the default and the one to reach for; it is quiet enough to sit in a table row without turning the row into a traffic light.</p>
+
+          <h3 id="soft">Soft</h3>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge badge--neutral">Neutral</span>
+              <span class="badge badge--info">Info</span>
+              <span class="badge badge--success">Success</span>
+              <span class="badge badge--warning">Warning</span>
+              <span class="badge badge--danger">Danger</span>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+  &lt;span class=&quot;badge badge--neutral&quot;&gt;Neutral&lt;/span&gt;
+  &lt;span class=&quot;badge badge--info&quot;&gt;Info&lt;/span&gt;
+  &lt;span class=&quot;badge badge--success&quot;&gt;Success&lt;/span&gt;
+  &lt;span class=&quot;badge badge--warning&quot;&gt;Warning&lt;/span&gt;
+  &lt;span class=&quot;badge badge--danger&quot;&gt;Danger&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+          <h3 id="solid">Solid</h3>
+
+          <p>For the one badge on a screen that has to be seen &mdash; an unread count, a hard failure. The variant colour is dark in light mode and light in dark mode, so the text on it flips the opposite way to everything else. That is the same trade <code>.btn-primary</code> already makes.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge badge--neutral badge--solid">Neutral</span>
+              <span class="badge badge--info badge--solid">Info</span>
+              <span class="badge badge--success badge--solid">Success</span>
+              <span class="badge badge--warning badge--solid">Warning</span>
+              <span class="badge badge--danger badge--solid">Danger</span>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+  &lt;span class=&quot;badge badge--neutral badge--solid&quot;&gt;Neutral&lt;/span&gt;
+  &lt;span class=&quot;badge badge--info badge--solid&quot;&gt;Info&lt;/span&gt;
+  &lt;span class=&quot;badge badge--success badge--solid&quot;&gt;Success&lt;/span&gt;
+  &lt;span class=&quot;badge badge--warning badge--solid&quot;&gt;Warning&lt;/span&gt;
+  &lt;span class=&quot;badge badge--danger badge--solid&quot;&gt;Danger&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+          <h3 id="outline">Outline</h3>
+
+          <p>For a page that already carries a lot of fill. Takes no background at all, so it works over a tinted row as well as over the surface.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge badge--neutral badge--outline">Neutral</span>
+              <span class="badge badge--info badge--outline">Info</span>
+              <span class="badge badge--success badge--outline">Success</span>
+              <span class="badge badge--warning badge--outline">Warning</span>
+              <span class="badge badge--danger badge--outline">Danger</span>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+  &lt;span class=&quot;badge badge--neutral badge--outline&quot;&gt;Neutral&lt;/span&gt;
+  &lt;span class=&quot;badge badge--info badge--outline&quot;&gt;Info&lt;/span&gt;
+  &lt;span class=&quot;badge badge--success badge--outline&quot;&gt;Success&lt;/span&gt;
+  &lt;span class=&quot;badge badge--warning badge--outline&quot;&gt;Warning&lt;/span&gt;
+  &lt;span class=&quot;badge badge--danger badge--outline&quot;&gt;Danger&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="dot">Status dots</h2>
+
+          <p><code>badge--dot</code> is for state rather than for a label: the dot carries the variant and the text stays in the page&rsquo;s own ink, so a column of them reads as a column of words rather than a column of colour.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge badge--success badge--dot">Live</span>
+              <span class="badge badge--warning badge--dot">Degraded</span>
+              <span class="badge badge--danger badge--dot">Down</span>
+              <span class="badge badge--neutral badge--dot">Unknown</span>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+  &lt;span class=&quot;badge badge--success badge--dot&quot;&gt;Live&lt;/span&gt;
+  &lt;span class=&quot;badge badge--warning badge--dot&quot;&gt;Degraded&lt;/span&gt;
+  &lt;span class=&quot;badge badge--danger badge--dot&quot;&gt;Down&lt;/span&gt;
+  &lt;span class=&quot;badge badge--neutral badge--dot&quot;&gt;Unknown&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The dot is not the message</p>
+              <p>A green dot on its own says nothing to someone who cannot see it, and nothing to someone who can but does not know the convention. Keep the word next to it &mdash; that is why this treatment leaves room for one.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="counts-and-sizes">Counts and sizes</h2>
+
+          <p><code>badge--count</code> centres the label and gives it a minimum width, so a single digit sits in a circle instead of a narrow oblong, and the numbers line up because they are set in tabular figures.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge badge--danger badge--solid badge--count">3</span>
+              <span class="badge badge--info badge--count">12</span>
+              <span class="badge badge--neutral badge--count">99+</span>
+              <span class="badge badge--success badge--solid badge--count badge--sm">7</span>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+  &lt;span class=&quot;badge badge--danger badge--solid badge--count&quot;&gt;3&lt;/span&gt;
+  &lt;span class=&quot;badge badge--info badge--count&quot;&gt;12&lt;/span&gt;
+  &lt;span class=&quot;badge badge--neutral badge--count&quot;&gt;99+&lt;/span&gt;
+  &lt;span class=&quot;badge badge--success badge--solid badge--count badge--sm&quot;&gt;7&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+          <p><code>badge--sm</code> steps the whole thing down and combines with any treatment.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge badge--info">Default</span>
+              <span class="badge badge--info badge--sm">Small</span>
+              <span class="badge badge--info badge--solid">Default</span>
+              <span class="badge badge--info badge--solid badge--sm">Small</span>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+  &lt;span class=&quot;badge badge--info&quot;&gt;Default&lt;/span&gt;
+  &lt;span class=&quot;badge badge--info badge--sm&quot;&gt;Small&lt;/span&gt;
+  &lt;span class=&quot;badge badge--info badge--solid&quot;&gt;Default&lt;/span&gt;
+  &lt;span class=&quot;badge badge--info badge--solid badge--sm&quot;&gt;Small&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="icons">Icons and running text</h2>
+
+          <p>An <code>svg</code> inside the badge is sized and spaced for it already; no class is needed on the icon.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge badge--success">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                Verified
+              </span>
+              <span class="badge badge--success badge--solid">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                Verified
+              </span>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+  &lt;span class=&quot;badge badge--success&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;&lt;/svg&gt;
+    Verified
+  &lt;/span&gt;
+  &lt;span class=&quot;badge badge--success badge--solid&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;&lt;/svg&gt;
+    Verified
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+          <p>A badge is <code>inline-flex</code> and vertically aligned to the middle, so it sits in a sentence without pushing the line apart.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <p class="text-sm text-ink">
+              Billing plan <span class="badge badge--info badge--sm">Pro</span>
+              &mdash; renews on 4 March.
+            </p>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;p class=&quot;text-sm text-ink&quot;&gt;
+  Billing plan &lt;span class=&quot;badge badge--info badge--sm&quot;&gt;Pro&lt;/span&gt;
+  &amp;mdash; renews on 4 March.
+&lt;/p&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="classes">Classes</h2>
+
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>badge</code></td><td>The badge. Soft by default: the variant tinted into the surface.</td></tr>
+                <tr><td><code>badge--solid</code></td><td>The variant colour itself, with the text flipped to read on it.</td></tr>
+                <tr><td><code>badge--outline</code></td><td>The surface, with a coloured edge.</td></tr>
+                <tr><td><code>badge--dot</code></td><td>A status marker: the dot carries the variant and the text stays in the page&rsquo;s own ink.</td></tr>
+                <tr><td><code>badge--count</code></td><td>Centres the label and gives it a minimum width, so a number sits in a circle rather than an oblong.</td></tr>
+                <tr><td><code>badge--sm</code></td><td>One step down in size. Combines with any treatment.</td></tr>
+                <tr><td><code>badge--neutral</code> &hellip; <code>badge--danger</code></td><td>The five variants, the same set the alert and toast use.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>A variant sets one custom property, and everything else is mixed from it, so a new variant is a single line.</p>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">badge.css</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-css">.badge {
+  color: var(--badge-ink);
+  background: color-mix(in oklab, var(--badge-accent) 14%, var(--surface));
+}
+
+/* The label is pulled part of the way towards --ink, because the tint
+   underneath darkens it. Declared on .badge, not :root — a custom property
+   resolves against the element it is read on, so at :root no variant would
+   ever reach it. */
+--badge-ink: color-mix(in oklab, var(--badge-accent) 55%, var(--ink));
+
+/* A variant sets one thing. */
+.badge--danger { --badge-accent: var(--danger); }</code></pre></div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="accessibility">Accessibility</h2>
+
+          <ul>
+            <li>A badge is <strong>text</strong>, and it is read in its turn like any other text. That is the point: the word is the message and the colour only repeats it, so nothing is lost to a reader who cannot see the colour or to anyone who does not know what green means here.</li>
+            <li>Every treatment clears 4.5:1 against what it sits on, in light and dark alike &mdash; including solid, whose text flips to stay readable on the variant colour.</li>
+            <li>Badges take no focus and have no hover state, because nothing happens when you click one. If something should, use a button.</li>
+            <li>A count badge beside a control needs the control to say what the number means. <code>&lt;button&gt;Inbox &lt;span class="badge badge--danger badge--solid badge--count"&gt;3&lt;/span&gt;&lt;/button&gt;</code> reads as &ldquo;Inbox 3&rdquo;, which is not the same as &ldquo;Inbox, 3 unread&rdquo; &mdash; put the fuller wording in an <code>aria-label</code> when the number alone is ambiguous.</li>
+            <li>Do not use a badge as the only signal for something a reader must act on. It cannot be focused, so a keyboard user will never land on it.</li>
+          </ul>
+
+        </section>
+
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+/*!
+ * Kanban: jKanban, wearing the kit's clothes
+ *
+ * jKanban draws columns of draggable cards and lets you drag the columns
+ * themselves. What it draws them as is a 2014 Trello: #e2e4e6 columns,
+ * #fff cards, `float: left`, and a white circle with three black bars for a
+ * drag handle. This file replaces all of that.
+ *
+ * NO VENDOR STYLESHEET IS LOADED.
+ *
+ * `jkanban.css` is ninety-odd lines and almost all of it is decoration the
+ * kit would have to beat: the greys, the paddings, the `float: left` layout,
+ * the handle. Keeping it would mean loading 2.3 KB in order to override it,
+ * and undoing a float before the columns could be a flex row that scrolls
+ * sideways. So it is not vendored, the same call the kit made on
+ * `MarkerCluster.Default.css`, flatpickr's `monthSelect/style.css` and both
+ * of Dropzone's.
+ *
+ * BUT FOUR OF ITS RULES ARE NOT DECORATION, AND THEY ARE REPRODUCED BELOW.
+ *
+ * jKanban drags with dragula, and dragula does not ship a stylesheet of its
+ * own — it relies on its host supplying four rules. They are the ones under
+ * "dragula's contract" near the bottom of this file. `.gu-mirror` in
+ * particular is load-bearing: dragula writes `left` and `top` on the flying
+ * clone as inline styles and nothing else, so without `position: fixed` the
+ * clone sits in the document flow and the drag appears to do nothing at all.
+ *
+ * Delete those four and dragging breaks in a way that looks like a
+ * JavaScript bug and is not one. They are the reason this file cannot simply
+ * be "the kit's styling for a kanban".
+ *
+ * EVERYTHING IS IN @layer components, AND THAT IS ONLY SAFE BECAUSE OF THE
+ * ABOVE. Tailwind's components layer loses to unlayered CSS, so a component
+ * with a vendored stylesheet — `lightbox.css`, `rangeslider.css` — has to
+ * keep its vendor overrides outside the layer to win. With no vendor
+ * stylesheet loaded there is nothing unlayered to lose to, so the whole file
+ * can sit in the layer where a utility class on the same element still beats
+ * it. Add `jkanban.css` from the package to a page and that stops being true
+ * immediately. (`dropzone.css` is in the same position for the same reason.)
+ *
+ * THE !important ON COLUMN WIDTH AND MARGIN IS NOT A SHORTCUT.
+ *
+ * jKanban writes `style.width`, `style.marginLeft` and `style.marginRight`
+ * onto every column from its `widthBoard` and `gutter` options, and inline
+ * styles beat any stylesheet. Without `!important` the column width could
+ * only be changed by passing a JavaScript option, which is not how anything
+ * else in this kit is themed. These three declarations buy back
+ * `--kanban-column-w` and `--kanban-gap`.
+ *
+ * The visual language is deliberately the same as the board in
+ * `dragdrop.css` — same column width, gap, radius, surfaces and card
+ * padding. They are two routes to a board and they should look like
+ * siblings, because a page may well show one of each.
+ */
+
+:root {
+  /* Matched to --dnd-column-w and the board rules in dragdrop.css. If you
+     change one, look at the other. */
+  --kanban-column-w: 272px;
+  --kanban-gap: 16px;
+
+  --kanban-radius: 12px;
+  --kanban-card-radius: 10px;
+
+  --kanban-column-bg: var(--soft);
+  --kanban-card-bg: var(--surface);
+  --kanban-line: var(--line);
+  --kanban-accent: var(--primary);
+
+  --kanban-card-pad: 12px;
+  --kanban-card-gap: 8px;
+
+  /* Secondary text — the card count and the add button's glyph. Plain
+     var(--muted) is the obvious choice and it does not pass: on the column's
+     --soft background it measures 4.32 for the glyph, and 3.47 for the count
+     once the count's own tinted pill is under it. Both are text and both
+     need 4.5. Leaning the mix 45% towards --ink gives 7.6 and 6.6 in light,
+     8.4 and 6.9 in dark, while still reading as secondary against the
+     column title beside it. */
+  --kanban-dim: color-mix(in oklab, var(--ink) 45%, var(--muted));
+  --kanban-count-bg: color-mix(in oklab, var(--muted) 12%, transparent);
+
+  /* An empty column still has to be a drop target, so its list keeps a
+     floor. The vendor used 200px, which leaves a cliff of dead grey under a
+     column holding one card. */
+  --kanban-list-min: 48px;
+
+  /* How far a column's card list may grow before it scrolls on its own.
+     Tall enough that most boards never hit it. */
+  --kanban-list-max: 60vh;
+}
+
+@layer components {
+
+  /* ---- the source markup -------------------------------------------------
+     The component reads its columns and cards out of the page and then hands
+     them to jKanban, which throws the original markup away and builds its
+     own. These three classes therefore style something that exists only
+     until the script runs. They are here so the board is not a flash of
+     unstyled list on a slow connection, and so the markup still reads as a
+     board with JavaScript off. */
+
+  .kanban {
+    display: flex;
+    gap: var(--kanban-gap);
+    align-items: flex-start;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .kanban-column {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 var(--kanban-column-w);
+    border: 1px solid var(--kanban-line);
+    border-radius: var(--kanban-radius);
+    background: var(--kanban-column-bg);
+    padding: 12px;
+    gap: var(--kanban-card-gap);
+  }
+
+  .kanban-card {
+    padding: var(--kanban-card-pad);
+    border: 1px solid var(--kanban-line);
+    border-radius: var(--kanban-card-radius);
+    background: var(--kanban-card-bg);
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  /* ---- what jKanban builds ----------------------------------------------- */
+
+  .kanban-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;                 /* the gutter is margin on each column */
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 8px;
+    /* jKanban sets width:100% inline on the container; that is fine, but it
+       also means the flex row cannot shrink below its content. */
+    min-width: 0;
+  }
+
+  /* jKanban writes width and margins inline from widthBoard and gutter.
+     See the note at the top of this file for why these three win. */
+  .kanban-board {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    float: none;
+    width: var(--kanban-column-w) !important;
+    margin-left: calc(var(--kanban-gap) / 2) !important;
+    margin-right: calc(var(--kanban-gap) / 2) !important;
+    flex: 0 0 var(--kanban-column-w);
+    border: 1px solid var(--kanban-line);
+    border-radius: var(--kanban-radius);
+    background: var(--kanban-column-bg);
+    transition: opacity .2s ease, box-shadow .2s ease;
+  }
+
+  .kanban-board:first-child { margin-left: 0 !important; }
+  .kanban-board:last-child  { margin-right: 0 !important; }
+
+  /* ---- column header ----------------------------------------------------- */
+
+  .kanban-board-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 12px 8px;
+    font-size: 13px;
+  }
+
+  .kanban-title-board {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+    /* A long column name should not push the add button off the edge. */
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* The count the component writes next to the title. */
+  .kanban-count {
+    flex: none;
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--kanban-count-bg);
+    color: var(--kanban-dim);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kanban-title-button {
+    float: none;
+    margin-left: auto;
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--kanban-dim);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+
+  .kanban-title-button:hover {
+    background: var(--kanban-card-bg);
+    border-color: var(--kanban-line);
+    color: var(--ink);
+  }
+
+  /* ---- the card list ------------------------------------------------------ */
+
+  .kanban-drag {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kanban-card-gap);
+    min-height: var(--kanban-list-min);
+    max-height: var(--kanban-list-max);
+    overflow-y: auto;
+    padding: 0 12px 12px;
+  }
+
+  .kanban-board > footer:empty { display: none; }
+
+  .kanban-board > footer {
+    padding: 0 12px 12px;
+  }
+
+  /* ---- cards --------------------------------------------------------------- */
+
+  .kanban-item {
+    /* The vendor's margin-bottom is replaced by the list's gap, so that an
+       empty column and a full one have the same padding at the bottom. */
+    margin: 0;
+    padding: var(--kanban-card-pad);
+    border: 1px solid var(--kanban-line);
+    border-radius: var(--kanban-card-radius);
+    background: var(--kanban-card-bg);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.45;
+    cursor: grab;
+    transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+
+  .kanban-item:hover {
+    /* The vendor sets cursor: move here. grab is the modern spelling and it
+       matches the drag-and-drop component. */
+    cursor: grab;
+    border-color: color-mix(in oklab, var(--kanban-accent) 45%, var(--kanban-line));
+  }
+
+  .kanban-item:active { cursor: grabbing; }
+
+  .kanban-item.not-draggable,
+  .kanban-item.not-draggable:hover { cursor: default; }
+
+  .kanban-card__title,
+  .kanban-item > .kanban-card__title {
+    font-weight: 500;
+  }
+
+  .kanban-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+
+  /* ---- keyboard -------------------------------------------------------------
+     The component gives every card a tabindex, which the library does not.
+     Focus has to be visible and it has to be visible against the card, not
+     against the column. */
+
+  .kanban-item:focus-visible,
+  .kanban-board:focus-visible {
+    outline: 2px solid var(--kanban-accent);
+    outline-offset: 2px;
+  }
+
+  /* A card picked up with the keyboard. It stays in place and is marked,
+     rather than following a pointer that is not being used. */
+  .kanban-item.kanban-item--held {
+    border-color: var(--kanban-accent);
+    box-shadow: 0 0 0 1px var(--kanban-accent),
+                0 8px 20px -8px color-mix(in oklab, var(--ink) 40%, transparent);
+    transform: scale(1.015);
+  }
+
+  /* The column a held card would land in. */
+  .kanban-board.kanban-board--target {
+    box-shadow: inset 0 0 0 2px var(--kanban-accent);
+  }
+
+  /* ---- states the library sets ---------------------------------------------- */
+
+  /* A column that the card being dragged may not be dropped into, because
+     the source column named a dragTo list that leaves it out. */
+  .kanban-board.disabled-board {
+    opacity: .4;
+  }
+
+  .kanban-board.is-moving.gu-mirror { transform: rotate(2deg); }
+  .kanban-item.is-moving.gu-mirror  { transform: rotate(2deg); }
+
+  /* ---- dragula's contract ----------------------------------------------------
+     THESE FOUR ARE NOT DECORATION. See the note at the top of this file.
+     dragula ships no stylesheet and expects its host to provide them;
+     jkanban.css is where they normally live, and this kit does not load it.
+     `.gu-mirror` is the flying clone, and dragula positions it by writing
+     `left` and `top` inline — so without `position: fixed` it lands in the
+     document flow and the drag looks broken.
+     The !important flags are dragula's own, kept as they are: the mirror is
+     appended to <body> and has to beat whatever it inherits there. */
+
+  .gu-mirror {
+    position: fixed !important;
+    margin: 0 !important;
+    z-index: 60 !important;
+    opacity: .95;
+    pointer-events: none;
+    cursor: grabbing;
+    box-shadow: 0 12px 28px -10px color-mix(in oklab, var(--ink) 55%, transparent);
+  }
+
+  .gu-hide { display: none !important; }
+
+  .gu-unselectable { user-select: none !important; -webkit-user-select: none !important; }
+
+  /* The gap left behind in the list. The card itself stays in the flow and
+     is faded, so there is one element where there would otherwise be two. */
+  .gu-transit {
+    opacity: .25 !important;
+    transform: none !important;
+  }
+
+  /* ---- modifiers -------------------------------------------------------------- */
+
+  .kanban--compact {
+    --kanban-column-w: 232px;
+    --kanban-card-pad: 9px;
+    --kanban-card-gap: 6px;
+  }
+
+  .kanban--wide { --kanban-column-w: 320px; }
+
+  /* A board that should fill its container rather than scroll sideways.
+     Only sensible with a small, fixed number of columns. */
+  .kanban--fill .kanban-container { width: 100% !important; }
+  .kanban--fill .kanban-board {
+    width: auto !important;
+    flex: 1 1 0 !important;
+    min-width: 0;
+  }
+}
+
+@media print {
+  /* A board on paper is columns side by side with every card shown; the
+     scrollers would otherwise clip all but the first few. */
+  .kanban-container { overflow: visible; }
+  .kanban-drag { max-height: none; overflow: visible; }
+  .kanban-title-button { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The card transitions and the mirror's rotation are the only motion here.
+     Nothing is listening for the end of either, so switching them off costs
+     nothing but the movement — unlike lightbox.css, where an animationend
+     carries the component's own bookkeeping and the reduced-motion block has
+     to leave it alone. */
+  .kanban-item,
+  .kanban-board { transition: none; }
+
+  .kanban-board.is-moving.gu-mirror,
+  .kanban-item.is-moving.gu-mirror { transform: none; }
+
+  .kanban-item.kanban-item--held { transform: none; }
+}

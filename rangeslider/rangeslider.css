@@ -1,0 +1,348 @@
+/* Range slider component
+   The kit's own classes sit in Tailwind's `components` layer; the noUiSlider
+   overrides below them do NOT, and must not — see the note before them.
+
+   Markup:
+     <link rel="stylesheet" href="../seadragonui/vendor/nouislider/nouislider.css">
+     <link rel="stylesheet" href="../seadragonui/rangeslider/rangeslider.css">
+
+     <div class="rangeslider" data-rangeslider
+          data-rangeslider-min="0" data-rangeslider-max="100"
+          data-rangeslider-start="20,80" data-rangeslider-connect="true">
+       <div class="rangeslider-head">
+         <span class="rangeslider-label">Price</span>
+         <output class="rangeslider-output" data-rangeslider-output></output>
+       </div>
+       <div class="rangeslider-track" data-rangeslider-track></div>
+     </div>
+
+   THE OTHER SLIDER. `slider/` is the kit's own: a restyled
+   <input type="range">. One handle, no dependency, a real form field, and it
+   works with the script switched off because the browser implements all of
+   it. Reach for that one whenever one value on a straight scale is what is
+   wanted. Reach for this one when a native range input cannot do the job:
+   two or more handles, a bar between them, a non-linear scale, pips, or
+   tooltips that follow the thumb. The two are sized from the same numbers so
+   they sit together in one form without looking like different kits.
+
+   WHY THE VENDOR STYLESHEET IS KEPT, UNLIKE DROPZONE'S. noUiSlider's CSS is
+   not a skin that can be declined. Its first forty rules are headed
+   "Functional styling; These styles are required for noUiSlider to function"
+   and they are: the library writes `transform: translate(…)` onto
+   `.noUi-origin` on every pointer move and leaves the geometry — the
+   absolute positioning, the zeroed origin height, `transform-origin: 0 0`,
+   `touch-action: none` — entirely to the stylesheet. Drop it and the handles
+   pile up in the top-left corner. So the file is vendored whole and the
+   second half of it, headed "Styling;", is what this file overrides.
+
+   WHICH MEANS THESE OVERRIDES MUST STAY UNLAYERED. @layer components loses
+   to unlayered CSS whatever the specificity, and nouislider.css is
+   unlayered. A `.noUi-handle` rule written inside the layer is beaten by the
+   vendor's own, silently. The kit's own `.rangeslider-*` classes are in the
+   layer, because they are the kit's. Same split as lightbox.css. */
+
+:root {
+  /* Deliberately the same four numbers as slider.css. A range slider and a
+     volume slider in the same form must not disagree about how thick a rail
+     is. If you change one, change the other. */
+  --rangeslider-h: 4px;
+  --rangeslider-thumb: 18px;
+  --rangeslider-accent: var(--primary);
+  --rangeslider-rail: color-mix(in oklab, var(--muted) 75%, var(--line));
+
+  --rangeslider-radius: 999px;
+  --rangeslider-gap: 10px;
+
+  --rangeslider-tooltip-bg: var(--ink);
+  --rangeslider-tooltip-ink: var(--page);
+  /* The band kept clear above a horizontal track for tooltips to sit in.
+     A tooltip reaches ~36px above the track and .rangeslider-head already
+     gives 10px of that, so 40 leaves a few pixels of air under the label. */
+  --rangeslider-tooltip-room: 40px;
+  --rangeslider-pip-ink: var(--muted);
+  --rangeslider-pip-mark: color-mix(in oklab, var(--muted) 55%, var(--line));
+
+  /* Vertical sliders have no natural height; the page has to say. */
+  --rangeslider-height: 180px;
+}
+
+@layer components {
+
+  .rangeslider {
+    min-width: 0;
+    color: var(--ink);
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .rangeslider-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: var(--rangeslider-gap);
+  }
+
+  .rangeslider-label {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .rangeslider-output {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* The element noUiSlider is built on. It is given .noUi-target by the
+     library, so everything about its looks is in the unlayered block below;
+     what is here is only the room it needs. */
+  .rangeslider-track {
+    /* Half a thumb of breathing space at each end, so a handle at the
+       minimum is not clipped by whatever the slider sits in. */
+    margin: 0 calc(var(--rangeslider-thumb) / 2);
+  }
+
+  /* Captions under the ends, for a slider with no pips. */
+  .rangeslider-bounds {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: var(--rangeslider-gap);
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Pips are absolutely positioned 80px below the track by the vendor, so
+     the room for them has to be made here or they overlap what follows. */
+  .rangeslider--pips .rangeslider-track { margin-bottom: 42px; }
+  .rangeslider--pips.rangeslider--labels .rangeslider-track { margin-bottom: 52px; }
+
+  /* The same problem above the track, and easier to miss. A horizontal
+     tooltip is absolutely positioned clear of the handle and reaches about
+     36px above the track, which is further than the 10px gap under
+     .rangeslider-head — so on a slider with tooltips the bubble is drawn
+     straight through the label and the readout. It is invisible in a demo
+     where the handles happen to sit far from the label and obvious the
+     moment one is dragged to the minimum, which is the worst way for a
+     layout bug to behave. Reserve the band instead.
+
+     Vertical sliders are exempt: their tooltips go beside the track, not
+     above it, so the headroom would only be a gap. */
+  .rangeslider--tooltips:not(.rangeslider--vertical) .rangeslider-track {
+    margin-top: var(--rangeslider-tooltip-room);
+  }
+
+  .rangeslider--sm { --rangeslider-h: 3px; --rangeslider-thumb: 14px; }
+  .rangeslider--lg { --rangeslider-h: 6px; --rangeslider-thumb: 22px; }
+
+  .rangeslider--sm .rangeslider-label,
+  .rangeslider--sm .rangeslider-output { font-size: 12.5px; }
+  .rangeslider--lg .rangeslider-label,
+  .rangeslider--lg .rangeslider-output { font-size: 14px; }
+
+  /* Vertical. The height cannot come from content, because there is none. */
+  .rangeslider--vertical .rangeslider-track {
+    height: var(--rangeslider-height);
+    margin: calc(var(--rangeslider-thumb) / 2) 0;
+  }
+
+  .rangeslider--vertical.rangeslider--pips .rangeslider-track {
+    margin-right: 56px;
+    margin-bottom: 0;
+  }
+}
+
+/* ========================================================================== *
+   noUiSlider overrides — UNLAYERED, and they must stay that way.
+   See the note at the top of this file.
+   ========================================================================== */
+
+/* ---- The track ------------------------------------------------------------
+   The vendor paints a #FAFAFA box with a #D3D3D3 border and two inset
+   shadows. All of it goes; a rail in this kit is one flat colour at one
+   height, the same as the native slider's. */
+
+.noUi-target {
+  background: var(--rangeslider-rail);
+  border: 0;
+  border-radius: var(--rangeslider-radius);
+  box-shadow: none;
+}
+
+.noUi-horizontal { height: var(--rangeslider-h); }
+.noUi-vertical { width: var(--rangeslider-h); }
+
+.noUi-connects { border-radius: var(--rangeslider-radius); }
+
+.noUi-connect { background: var(--rangeslider-accent); }
+
+/* ---- The handle -----------------------------------------------------------
+   THE ARITHMETIC HERE IS LOAD-BEARING. The vendor centres a 34x28 handle on
+   an 18px track with `right: -17px; top: -6px` — half the handle's width,
+   and half the difference between the two heights. Change the handle size
+   without changing the offsets and every handle sits off its own position,
+   which looks like a bug in the library and is not. Both are derived from
+   the two variables here so they cannot drift:
+
+     right = -thumb / 2
+     top   = (track height - thumb) / 2   ... which is negative */
+
+.noUi-handle {
+  width: var(--rangeslider-thumb);
+  height: var(--rangeslider-thumb);
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--rangeslider-accent);
+  box-shadow: 0 1px 3px rgb(0 0 0 / .28);
+  cursor: grab;
+  transition: scale .12s ease, box-shadow .12s ease;
+}
+
+.noUi-horizontal .noUi-handle {
+  width: var(--rangeslider-thumb);
+  height: var(--rangeslider-thumb);
+  right: calc(var(--rangeslider-thumb) / -2);
+  top: calc((var(--rangeslider-h) - var(--rangeslider-thumb)) / 2);
+}
+
+.noUi-vertical .noUi-handle {
+  width: var(--rangeslider-thumb);
+  height: var(--rangeslider-thumb);
+  right: calc((var(--rangeslider-h) - var(--rangeslider-thumb)) / 2);
+  bottom: calc(var(--rangeslider-thumb) / -2);
+}
+
+/* The three grey stripes down the middle of the vendor's handle. */
+.noUi-handle:before,
+.noUi-handle:after { display: none; }
+
+/* The touch area is what the pointer actually hits. The vendor sizes it to
+   the handle; on an 18px circle that is below the 24px minimum target, so it
+   is grown outwards without moving the handle itself. */
+.noUi-touch-area {
+  width: auto;
+  height: auto;
+  position: absolute;
+  inset: -5px;
+}
+
+.noUi-handle:hover { scale: 1.12; }
+
+.noUi-handle.noUi-active {
+  scale: 1.18;
+  cursor: grabbing;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .28),
+              0 0 0 6px color-mix(in oklab, var(--primary) 22%, transparent);
+}
+
+/* noUiSlider gives each handle tabindex="0" when keyboardSupport is on, so
+   the handle is the focusable thing and this is its ring. */
+.noUi-handle:focus { outline: none; }
+
+.noUi-handle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* ---- Disabled -------------------------------------------------------------
+   noUiSlider puts the `disabled` attribute on the target, not a class. */
+
+[disabled].noUi-target { opacity: .55; }
+[disabled] .noUi-connect { background: var(--muted); }
+[disabled] .noUi-handle { background: var(--muted); cursor: not-allowed; }
+[disabled] .noUi-handle:hover { scale: 1; }
+
+/* ---- Tooltips -------------------------------------------------------------
+   The vendor's is a white box with a grey border, which disappears against
+   a card. This one is the inverse of the page, like the kit's tooltip. */
+
+.noUi-tooltip {
+  border: 0;
+  border-radius: 7px;
+  background: var(--rangeslider-tooltip-bg);
+  color: var(--rangeslider-tooltip-ink);
+  padding: 3px 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 8px -2px rgb(0 0 0 / .35);
+}
+
+.noUi-horizontal .noUi-tooltip { bottom: calc(100% + var(--rangeslider-thumb) / 2); }
+.noUi-vertical .noUi-tooltip { right: calc(100% + var(--rangeslider-thumb) / 2); }
+
+/* ---- Pips ----------------------------------------------------------------- */
+
+.noUi-pips { color: var(--rangeslider-pip-ink); }
+
+.noUi-pips-horizontal {
+  height: auto;
+  padding: 8px 0 0;
+}
+
+.noUi-pips-vertical { padding: 0 0 0 8px; }
+
+.noUi-value {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.noUi-value-sub { color: var(--rangeslider-pip-ink); font-size: 10.5px; }
+
+.noUi-marker { background: var(--rangeslider-pip-mark); }
+.noUi-marker-sub { background: var(--rangeslider-pip-mark); }
+.noUi-marker-large { background: var(--muted); }
+
+.noUi-marker-horizontal.noUi-marker { width: 1px; height: 4px; }
+.noUi-marker-horizontal.noUi-marker-sub { height: 6px; }
+.noUi-marker-horizontal.noUi-marker-large { height: 9px; }
+
+.noUi-value-horizontal { transform: translate(-50%, 6px); }
+
+.noUi-marker-vertical.noUi-marker { height: 1px; width: 4px; }
+.noUi-marker-vertical.noUi-marker-sub { width: 6px; }
+.noUi-marker-vertical.noUi-marker-large { width: 9px; }
+
+.noUi-value-vertical { padding-left: 16px; }
+
+/* ---- Print ----------------------------------------------------------------
+   A slider on paper is a reading, not a control. The handles and the filled
+   bar carry that reading, so they stay; the hover-sized touch areas and the
+   tooltips do not, because a tooltip prints over whatever is above it. */
+
+@media print {
+  .noUi-tooltip { display: none !important; }
+
+  .noUi-target {
+    background: #ddd !important;
+    box-shadow: none !important;
+  }
+
+  .noUi-connect { background: #666 !important; }
+
+  .noUi-handle {
+    background: #333 !important;
+    border-color: #fff !important;
+    box-shadow: 0 0 0 1px #333 !important;
+  }
+}
+
+/* ---- Reduced motion -------------------------------------------------------
+   Two things to switch off, and they are in different files. The handle
+   scale is this stylesheet's. The 0.3s transform transition on
+   .noUi-state-tap is the vendor's, and it is what animates the handle
+   sliding to a tapped position — purely decorative, with nothing hanging off
+   its end, so it is safe to remove. (Unlike the Lightbox, where an animation
+   suppressed in CSS stops the component reporting.) */
+
+@media (prefers-reduced-motion: reduce) {
+  .noUi-handle { transition: none; }
+  .noUi-handle:hover,
+  .noUi-handle.noUi-active { scale: 1; }
+
+  .noUi-state-tap .noUi-connect,
+  .noUi-state-tap .noUi-origin { transition: none; }
+}

@@ -1,0 +1,160 @@
+/* Typography page: specimen rows, sample switcher, code block and copy toast */
+
+/* ---------- Specimen rows ----------
+   A metrics column (utility name + numbers) beside a live sample.
+   Stacks under 640px so the sample keeps its full width. */
+.spec-list {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.spec-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px 18px;
+  padding: 16px 18px;
+  border-top: 1px solid var(--line);
+}
+.spec-row:first-child { border-top: 0; }
+.spec-row:hover { background: color-mix(in oklab, var(--soft) 55%, transparent); }
+
+@media (min-width: 640px) {
+  .spec-row { grid-template-columns: 188px minmax(0, 1fr); align-items: baseline; }
+}
+
+.spec-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.spec-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.spec-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.spec-sample {
+  min-width: 0;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* samples that are meant to wrap (body copy, measure demos) */
+.spec-sample.is-wrap { white-space: normal; overflow: visible; }
+
+/* ---------- Copy affordance on a row ---------- */
+.spec-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .12s ease, border-color .12s ease, background-color .12s ease;
+}
+.spec-copy:hover { color: var(--ink); border-color: var(--line); background: var(--page); }
+.spec-copy svg { width: 12px; height: 12px; }
+
+/* ---------- Sample text switcher ---------- */
+.sample-switch { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; }
+.sample-btn {
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color .12s ease, color .12s ease;
+}
+.sample-btn:hover { color: var(--ink); }
+.sample-btn[aria-pressed="true"] { background: var(--soft); color: var(--ink); }
+
+/* ---------- Typeface cards ---------- */
+.face-card { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 20px; }
+.face-sample { font-size: clamp(38px, 7vw, 60px); line-height: 1.05; color: var(--ink); }
+.face-glyphs {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--muted);
+  word-spacing: 2px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Inline element demo table ---------- */
+.inline-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 460px; }
+.inline-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.inline-table td { padding: 12px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.inline-table tr:last-child td { border-bottom: 0; }
+.inline-table td:first-child {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- Code block ---------- */
+.code-block {
+  background: #1e2228;
+  color: #d7dbe0;
+  border-radius: 12px;
+  padding: 18px 20px;
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.75;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.code-block .tag { color: #7fb3f5; }
+.code-block .attr { color: #c3a6f0; }
+.code-block .val { color: #8fd49a; }
+.code-block .cmt { color: #7d8794; }
+
+/* ---------- Copy toast ---------- */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 80;
+  transform: translate(-50%, 14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 10px 14px;
+  font-size: 13px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / .18);
+  max-width: calc(100vw - 32px);
+}
+#toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+#toast code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

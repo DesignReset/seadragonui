@@ -1,0 +1,48 @@
+/* Components pages: the shell shared by every showcase page — sidebar, drawer and right rail.
+   Widths follow Tailwind's breakpoints (md 48rem/768px, lg 64rem/1024px) so these rules switch
+   at the same points as the md: and lg: utilities in the pages themselves. */
+
+/* Below md (768px): sidebar becomes a slide-in drawer */
+@media (max-width: 767.98px) {
+  #sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 60;
+    width: 280px;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    padding: 20px;
+    overflow-y: auto;
+  }
+  #sidebar.is-open { transform: none; }
+}
+
+/* md (768px) and up: sidebar sticks below the header with its own scroll */
+@media (min-width: 768px) {
+  #sidebar {
+    position: sticky;
+    top: 88px;
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+    padding-right: 6px;
+  }
+}
+
+/* The footer's contact address is one long unbreakable string, and from md the footer columns are
+   only 55% of the page wide — let it wrap instead of pushing the page sideways. */
+footer a[href^="mailto:"] { overflow-wrap: anywhere; }
+
+/* lg (1024px) and up: "On this page" sits in its own right-hand rail.
+   Shared by every page that has a #toc rail, so it lives here rather than in each page's CSS. */
+@media (min-width: 1024px) {
+  #toc {
+    align-self: start;          /* required for position:sticky inside a grid row */
+    position: sticky;
+    top: 88px;
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+    padding-left: 2px;
+  }
+}

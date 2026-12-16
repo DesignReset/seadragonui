@@ -1,0 +1,158 @@
+/* Input group — a control with something welded to its edge
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:flex, ...) on the same elements still win.
+
+   Needs field.css: the group only arranges controls, it does not style them.
+
+   Markup:
+     <div class="input-group">
+       <span class="input-addon">https://</span>
+       <input class="input" type="text" placeholder="example.com">
+       <button class="btn btn-outline" type="button">Check</button>
+     </div>
+
+   WHAT IT IS FOR: a prefix or suffix that is part of the value's meaning —
+   a currency, a protocol, a unit, an @ — or an action that belongs to this
+   one control, like Copy or Search. What it is NOT for is a toolbar. Three
+   buttons in a row beside an input look like a group and behave like a trap:
+   everything in here is in the tab order, so each one is a stop between the
+   field and the next field.
+
+   THE GROUP IS ONE SHAPE MADE OF SEPARATE BOXES. Each child keeps its own
+   border; the inner corners are squared off and the children overlap by
+   exactly the 1px they share, so there is one line between them instead of
+   two stacked. The outer corners come from the group, not from the children,
+   which is what lets any child be first or last without knowing it.
+
+   THE OVERLAP IS WHY FOCUS NEEDS A Z-INDEX. A child that overlaps its
+   neighbour by 1px is painted under or over it by source order alone, so a
+   focus ring on the middle child would be half-covered by the one after it.
+   Raising the focused child is the whole fix, and it has to name .btn and
+   .icon-btn as well as the three controls — a button's ring is drawn by .btn
+   and gets clipped by the same 1px if it is left out.
+
+   IT DOES NOT TOUCH HEIGHT. Every child is already --field-h or .btn's h-9,
+   which are the same 36px on purpose — see the note in field.css. A group
+   whose children disagree about height is a sign one of them is sized by a
+   utility, not a bug here. */
+
+@layer components {
+
+  .input-group {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    /* The shape the children are cut to fit. */
+    border-radius: var(--field-radius, 8px);
+  }
+
+  /* Every child: square by default, its own corners restored at the ends.
+     :where() keeps this at zero specificity so a utility or a size modifier
+     on the child still wins. */
+  .input-group > :where(.input, .textarea, .select, .input-addon, .btn, .icon-btn) {
+    position: relative;
+    border-radius: 0;
+    /* Pull each one onto its neighbour's border so the pair share a line. */
+    margin-inline-start: -1px;
+    flex: 0 0 auto;
+  }
+  .input-group > :where(.input, .textarea, .select) {
+    /* The control is the part that grows; the addons are the part that does
+       not. min-width:0 so a long value cannot push the group wider than its
+       column. */
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .input-group > :first-child {
+    margin-inline-start: 0;
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+  }
+  .input-group > :last-child {
+    border-start-end-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+
+  /* ---- The addon ---------------------------------------------------------- */
+  /* Not a control: it is a label for the box beside it, so it takes the quiet
+     fill and --line rather than the 3:1 control edge. The boundary that has
+     to clear 3:1 is the group's outline as a whole, and the input provides
+     that on the side that matters. */
+  .input-addon {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--field-h, 36px);
+    padding: 0 var(--field-px, 12px);
+    border: 1px solid var(--line);
+    background: var(--soft);
+    font-size: var(--field-size, 14px);
+    line-height: 1;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* An addon holding only an icon should be square, not padded like text. */
+  .input-addon--icon { padding: 0; width: var(--field-h, 36px); justify-content: center; }
+  .input-addon :where(svg) { width: 16px; height: 16px; flex: 0 0 auto; }
+
+  /* ---- Overlap and focus -------------------------------------------------- */
+  /* Hover and focus lift the child clear of the one overlapping it, so the
+     border it is drawing is the one on top. Without this the right-hand
+     neighbour's 1px covers the left child's edge and a focused input looks
+     like it is missing a side. */
+  .input-group > :where(.input, .textarea, .select):hover,
+  .input-group > :where(.btn, .icon-btn):hover { z-index: 1; }
+
+  .input-group > :where(.input, .textarea, .select):focus-visible,
+  .input-group > :where(.btn, .icon-btn):focus-visible {
+    /* Above the ring's own offset, so nothing clips it. */
+    z-index: 2;
+  }
+
+  /* ---- Sizes -------------------------------------------------------------- */
+  /* Set on the group so one word sizes every child, rather than the same
+     modifier being repeated on the input and both addons. */
+  .input-group--sm { --field-h: 30px; --field-px: 10px; --field-size: 13px; }
+  .input-group--lg { --field-h: 44px; --field-px: 14px; --field-size: 15px; }
+
+  /* .btn is sized by Tailwind utilities, not by these custom properties, so
+     a sized group has to bring the button along by hand. */
+  .input-group--sm > :where(.btn, .icon-btn) { height: 30px; padding-inline: 12px; font-size: 13px; }
+  .input-group--lg > :where(.btn, .icon-btn) { height: 44px; padding-inline: 18px; font-size: 15px; }
+  .input-group--sm > .icon-btn,
+  .input-group--lg > .icon-btn { padding-inline: 0; aspect-ratio: 1; }
+
+  /* ---- Error -------------------------------------------------------------- */
+  /* The whole group reads as wrong, not just the box in the middle of it. */
+  .input-group--error > :where(.input, .textarea, .select, .input-addon),
+  .field--error .input-group > :where(.input, .textarea, .select, .input-addon) {
+    border-color: var(--danger);
+  }
+
+  /* ---- Stacking on narrow screens ---------------------------------------- */
+  /* A group with a long addon and a button has no business staying on one
+     line at phone width: the input ends up a few characters wide. This turns
+     the row into a stack and moves the shared corners with it. */
+  @media (max-width: 29.99rem) {
+    .input-group--stack { flex-direction: column; }
+    .input-group--stack > :where(.input, .textarea, .select, .input-addon, .btn, .icon-btn) {
+      width: 100%;
+      margin-inline-start: 0;
+      margin-block-start: -1px;
+      border-radius: 0;
+    }
+    .input-group--stack > :first-child {
+      margin-block-start: 0;
+      border-start-start-radius: inherit;
+      border-start-end-radius: inherit;
+    }
+    .input-group--stack > :last-child {
+      border-end-start-radius: inherit;
+      border-end-end-radius: inherit;
+    }
+    .input-group--stack > .input-addon--icon { width: 100%; }
+  }
+}

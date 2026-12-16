@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wizard | Cork Admin Docs</title>
+  <meta name="description" content="The wizard component: a step indicator that works on its own, plus the panels, the controls and the script that keeps all four of them agreeing.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../wizard/wizard.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/wizard.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Wizard</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A stepper you can use by itself, and the multi-step form it turns into when you add panels.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/wizard.html and
+             seadragonui/wizard/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+        <h2 id="anatomy">Anatomy</h2>
+          <p>Two things live here, and the first works without the second. The <strong>indicator</strong> on its own is a stepper: markup and CSS, no script, for showing where a process has reached when the steps are not panels you can flip between. The <strong>wizard</strong> adds the step panels and a bar of controls, and hands all four of the things that have to agree to one script.</p>
+          <p>It is an <code>&lt;ol&gt;</code>, because the order is the meaning &mdash; which also gets the count and the position announced with no ARIA at all. That is the same reasoning the timeline is built on.</p>
+        <h2 id="indicator">The indicator on its own</h2>
+          <p>Steps are <code>&lt;span&gt;</code>s here: there is nothing to press. <code>aria-current="step"</code> marks where things have reached, and the styling hangs off the attribute rather than a class beside it, so the state a screen reader announces and the state you can see are one fact. Past and future have no ARIA of their own, hence <code>--done</code> and <code>--todo</code>.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ol class="wizard-steps">
+              <li>
+                <span class="wizard-step wizard-step--done">
+                  <span class="wizard-num" aria-hidden="true">1</span>
+                  <span class="wizard-text">
+                    <span class="wizard-title">Order placed</span>
+                    <span class="wizard-note">Completed</span>
+                  </span>
+                </span>
+              </li>
+              <li>
+                <span class="wizard-step wizard-step--done">
+                  <span class="wizard-num" aria-hidden="true">2</span>
+                  <span class="wizard-text">
+                    <span class="wizard-title">Packed</span>
+                    <span class="wizard-note">Completed</span>
+                  </span>
+                </span>
+              </li>
+              <li>
+                <span class="wizard-step" aria-current="step">
+                  <span class="wizard-num" aria-hidden="true">3</span>
+                  <span class="wizard-text">
+                    <span class="wizard-title">In transit</span>
+                    <span class="wizard-note">Out for delivery</span>
+                  </span>
+                </span>
+              </li>
+              <li>
+                <span class="wizard-step wizard-step--todo">
+                  <span class="wizard-num" aria-hidden="true">4</span>
+                  <span class="wizard-text">
+                    <span class="wizard-title">Delivered</span>
+                    <span class="wizard-note">Not yet</span>
+                  </span>
+                </span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ol class=&quot;wizard-steps&quot;&gt;
+  &lt;li&gt;
+    &lt;span class=&quot;wizard-step wizard-step--done&quot;&gt;
+      &lt;span class=&quot;wizard-num&quot; aria-hidden=&quot;true&quot;&gt;1&lt;/span&gt;
+      &lt;span class=&quot;wizard-text&quot;&gt;
+        &lt;span class=&quot;wizard-title&quot;&gt;Order placed&lt;/span&gt;
+        &lt;span class=&quot;wizard-note&quot;&gt;Completed&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;span class=&quot;wizard-step wizard-step--done&quot;&gt;
+      &lt;span class=&quot;wizard-num&quot; aria-hidden=&quot;true&quot;&gt;2&lt;/span&gt;
+      &lt;span class=&quot;wizard-text&quot;&gt;
+        &lt;span class=&quot;wizard-title&quot;&gt;Packed&lt;/span&gt;
+        &lt;span class=&quot;wizard-note&quot;&gt;Completed&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;span class=&quot;wizard-step&quot; aria-current=&quot;step&quot;&gt;
+      &lt;span class=&quot;wizard-num&quot; aria-hidden=&quot;true&quot;&gt;3&lt;/span&gt;
+      &lt;span class=&quot;wizard-text&quot;&gt;
+        &lt;span class=&quot;wizard-title&quot;&gt;In transit&lt;/span&gt;
+        &lt;span class=&quot;wizard-note&quot;&gt;Out for delivery&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;span class=&quot;wizard-step wizard-step--todo&quot;&gt;
+      &lt;span class=&quot;wizard-num&quot; aria-hidden=&quot;true&quot;&gt;4&lt;/span&gt;
+      &lt;span class=&quot;wizard-text&quot;&gt;
+        &lt;span class=&quot;wizard-title&quot;&gt;Delivered&lt;/span&gt;
+        &lt;span class=&quot;wizard-note&quot;&gt;Not yet&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Three shapes, not three colours</p>
+              <p>Still to come is a plain hollow ring, where things have reached is a ring inside a halo, and done is a solid disc with a tick. Each is told apart by its shape before any colour is read, which is what keeps the three distinguishable in print, or to a reader who cannot separate the two hues. Colour agrees with the shape; it never carries the state alone.</p>
+            </div>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The state is never in words by itself</p>
+              <p>&ldquo;Done&rdquo; is a tick and a fill, and a tick is not read out. Where the distinction matters, put it in <code>.wizard-note</code> as the examples do &mdash; &ldquo;Completed&rdquo;, &ldquo;Waiting on Sam Reyes&rdquo; &mdash; which is the one place it is both visible and announced.</p>
+            </div>
+          </div>
+        <h3 id="vertical">Vertical</h3>
+          <p>Ring beside the text rather than above it, and the connector turns to run down the gap. For a long flow, or a narrow column, where four titles side by side would each be one word wide.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ol class="wizard-steps wizard-steps--vertical">
+              <li>
+                <span class="wizard-step wizard-step--done">
+                  <span class="wizard-num" aria-hidden="true">1</span>
+                  <span class="wizard-text">
+                    <span class="wizard-title">Submitted</span>
+                    <span class="wizard-note">12 March, by Dana Okonjo</span>
+                  </span>
+                </span>
+              </li>
+              <li>
+                <span class="wizard-step" aria-current="step">
+                  <span class="wizard-num" aria-hidden="true">2</span>
+                  <span class="wizard-text">
+                    <span class="wizard-title">Manager review</span>
+                    <span class="wizard-note">Waiting on Sam Reyes</span>
+                  </span>
+                </span>
+              </li>
+              <li>
+                <span class="wizard-step wizard-step--todo">
+                  <span class="wizard-num" aria-hidden="true">3</span>
+                  <span class="wizard-text">
+                    <span class="wizard-title">Finance approval</span>
+                    <span class="wizard-note">Not started</span>
+                  </span>
+                </span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ol class=&quot;wizard-steps wizard-steps--vertical&quot;&gt;
+  &lt;li&gt;
+    &lt;span class=&quot;wizard-step wizard-step--done&quot;&gt;
+      &lt;span class=&quot;wizard-num&quot; aria-hidden=&quot;true&quot;&gt;1&lt;/span&gt;
+      &lt;span class=&quot;wizard-text&quot;&gt;
+        &lt;span class=&quot;wizard-title&quot;&gt;Submitted&lt;/span&gt;
+        &lt;span class=&quot;wizard-note&quot;&gt;12 March, by Dana Okonjo&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;span class=&quot;wizard-step&quot; aria-current=&quot;step&quot;&gt;
+      &lt;span class=&quot;wizard-num&quot; aria-hidden=&quot;true&quot;&gt;2&lt;/span&gt;
+      &lt;span class=&quot;wizard-text&quot;&gt;
+        &lt;span class=&quot;wizard-title&quot;&gt;Manager review&lt;/span&gt;
+        &lt;span class=&quot;wizard-note&quot;&gt;Waiting on Sam Reyes&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;span class=&quot;wizard-step wizard-step--todo&quot;&gt;
+      &lt;span class=&quot;wizard-num&quot; aria-hidden=&quot;true&quot;&gt;3&lt;/span&gt;
+      &lt;span class=&quot;wizard-text&quot;&gt;
+        &lt;span class=&quot;wizard-title&quot;&gt;Finance approval&lt;/span&gt;
+        &lt;span class=&quot;wizard-note&quot;&gt;Not started&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          </div>
+        </div>
+        <h3 id="dots">Dots</h3>
+          <p>A smaller ring with nothing written in it, for a flow with more steps than there is room for numbers. The markup leaves <code>.wizard-num</code> empty &mdash; it was only ever decoration, which is why nothing is lost.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ol class="wizard-steps wizard-steps--dots">
+              <li>
+                <span class="wizard-step wizard-step--done">
+                  <span class="wizard-num" aria-hidden="true"></span>
+                  <span class="wizard-text"><span class="wizard-title">Brief</span></span>
+                </span>
+              </li>
+              <li>
+                <span class="wizard-step wizard-step--done">
+                  <span class="wizard-num" aria-hidden="true"></span>
+                  <span class="wizard-text"><span class="wizard-title">Draft</span></span>
+                </span>
+              </li>
+              <li>
+                <span class="wizard-step" aria-current="step">
+                  <span class="wizard-num" aria-hidden="true"></span>
+                  <span class="wizard-text"><span class="wizard-title">Review</span></span>
+                </span>
+              </li>
+              <li>
+                <span class="wizard-step wizard-step--todo">
+                  <span class="wizard-num" aria-hidden="true"></span>
+                  <span class="wizard-text"><span class="wizard-title">Published</span></span>
+                </span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ol class=&quot;wizard-steps wizard-steps--dots&quot;&gt;
+  &lt;li&gt;
+    &lt;span class=&quot;wizard-step wizard-step--done&quot;&gt;
+      &lt;span class=&quot;wizard-num&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;wizard-text&quot;&gt;&lt;span class=&quot;wizard-title&quot;&gt;Brief&lt;/span&gt;&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;span class=&quot;wizard-step wizard-step--done&quot;&gt;
+      &lt;span class=&quot;wizard-num&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;wizard-text&quot;&gt;&lt;span class=&quot;wizard-title&quot;&gt;Draft&lt;/span&gt;&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;span class=&quot;wizard-step&quot; aria-current=&quot;step&quot;&gt;
+      &lt;span class=&quot;wizard-num&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;wizard-text&quot;&gt;&lt;span class=&quot;wizard-title&quot;&gt;Review&lt;/span&gt;&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;span class=&quot;wizard-step wizard-step--todo&quot;&gt;
+      &lt;span class=&quot;wizard-num&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;wizard-text&quot;&gt;&lt;span class=&quot;wizard-title&quot;&gt;Published&lt;/span&gt;&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="driven">The whole wizard</h2>
+          <p>Add <code>data-wizard</code>, the panels and a bar of controls, and <code>wizard.js</code> takes over the four things that have to agree: which panel shows, which step is current, which steps are done, and what the buttons offer. Steps become <code>&lt;button&gt;</code>s, because now there is something to press.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <form class="wizard" data-wizard action="#" method="post">
+              <ol class="wizard-steps">
+                <li>
+                  <button class="wizard-step" type="button">
+                    <span class="wizard-num" aria-hidden="true">1</span>
+                    <span class="wizard-text"><span class="wizard-title">Account</span></span>
+                  </button>
+                </li>
+                <li>
+                  <button class="wizard-step" type="button">
+                    <span class="wizard-num" aria-hidden="true">2</span>
+                    <span class="wizard-text"><span class="wizard-title">Workspace</span></span>
+                  </button>
+                </li>
+                <li>
+                  <button class="wizard-step" type="button">
+                    <span class="wizard-num" aria-hidden="true">3</span>
+                    <span class="wizard-text"><span class="wizard-title">Confirm</span></span>
+                  </button>
+                </li>
+              </ol>
+
+              <div class="wizard-panels">
+                <section class="wizard-panel" tabindex="-1" aria-label="Account">
+                  <label class="block">
+                    <span class="mb-1 block text-[13px] font-semibold">Email</span>
+                    <input class="h-9 w-full rounded-lg border border-line bg-surface px-3 text-sm" type="email" name="email" required>
+                  </label>
+                </section>
+
+                <section class="wizard-panel" tabindex="-1" aria-label="Workspace">
+                  <label class="block">
+                    <span class="mb-1 block text-[13px] font-semibold">Workspace name</span>
+                    <input class="h-9 w-full rounded-lg border border-line bg-surface px-3 text-sm" type="text" name="workspace" required>
+                  </label>
+                </section>
+
+                <section class="wizard-panel" tabindex="-1" aria-label="Confirm">
+                  <p class="text-sm leading-relaxed text-muted">Everything above is ready.</p>
+                </section>
+              </div>
+
+              <div class="wizard-nav">
+                <p class="wizard-count"></p>
+                <button class="btn btn-outline" type="button" data-wizard-back>Back</button>
+                <button class="btn btn-primary" type="button" data-wizard-next>Next</button>
+                <button class="btn btn-primary" type="submit" data-wizard-finish>Create workspace</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;form class=&quot;wizard&quot; data-wizard action=&quot;#&quot; method=&quot;post&quot;&gt;
+  &lt;ol class=&quot;wizard-steps&quot;&gt;
+    &lt;li&gt;
+      &lt;button class=&quot;wizard-step&quot; type=&quot;button&quot;&gt;
+        &lt;span class=&quot;wizard-num&quot; aria-hidden=&quot;true&quot;&gt;1&lt;/span&gt;
+        &lt;span class=&quot;wizard-text&quot;&gt;&lt;span class=&quot;wizard-title&quot;&gt;Account&lt;/span&gt;&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;button class=&quot;wizard-step&quot; type=&quot;button&quot;&gt;
+        &lt;span class=&quot;wizard-num&quot; aria-hidden=&quot;true&quot;&gt;2&lt;/span&gt;
+        &lt;span class=&quot;wizard-text&quot;&gt;&lt;span class=&quot;wizard-title&quot;&gt;Workspace&lt;/span&gt;&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;button class=&quot;wizard-step&quot; type=&quot;button&quot;&gt;
+        &lt;span class=&quot;wizard-num&quot; aria-hidden=&quot;true&quot;&gt;3&lt;/span&gt;
+        &lt;span class=&quot;wizard-text&quot;&gt;&lt;span class=&quot;wizard-title&quot;&gt;Confirm&lt;/span&gt;&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+
+  &lt;div class=&quot;wizard-panels&quot;&gt;
+    &lt;section class=&quot;wizard-panel&quot; tabindex=&quot;-1&quot; aria-label=&quot;Account&quot;&gt;
+      &lt;label class=&quot;block&quot;&gt;
+        &lt;span class=&quot;mb-1 block text-[13px] font-semibold&quot;&gt;Email&lt;/span&gt;
+        &lt;input class=&quot;h-9 w-full rounded-lg border border-line bg-surface px-3 text-sm&quot; type=&quot;email&quot; name=&quot;email&quot; required&gt;
+      &lt;/label&gt;
+    &lt;/section&gt;
+
+    &lt;section class=&quot;wizard-panel&quot; tabindex=&quot;-1&quot; aria-label=&quot;Workspace&quot;&gt;
+      &lt;label class=&quot;block&quot;&gt;
+        &lt;span class=&quot;mb-1 block text-[13px] font-semibold&quot;&gt;Workspace name&lt;/span&gt;
+        &lt;input class=&quot;h-9 w-full rounded-lg border border-line bg-surface px-3 text-sm&quot; type=&quot;text&quot; name=&quot;workspace&quot; required&gt;
+      &lt;/label&gt;
+    &lt;/section&gt;
+
+    &lt;section class=&quot;wizard-panel&quot; tabindex=&quot;-1&quot; aria-label=&quot;Confirm&quot;&gt;
+      &lt;p class=&quot;text-sm leading-relaxed text-muted&quot;&gt;Everything above is ready.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;wizard-nav&quot;&gt;
+    &lt;p class=&quot;wizard-count&quot;&gt;&lt;/p&gt;
+    &lt;button class=&quot;btn btn-outline&quot; type=&quot;button&quot; data-wizard-back&gt;Back&lt;/button&gt;
+    &lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; data-wizard-next&gt;Next&lt;/button&gt;
+    &lt;button class=&quot;btn btn-primary&quot; type=&quot;submit&quot; data-wizard-finish&gt;Create workspace&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+          </div>
+        </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Loading it</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Wizard();&lt;/script&gt;
+
+&lt;!-- With a bundler, in your own JS instead:
+     import { Wizard } from &#x27;seadragonui&#x27;;   // or &#x27;seadragonui/wizard&#x27;
+     Wizard(); --&gt;</code></pre></div>
+        </div>
+        <h3 id="validation">Validation</h3>
+          <p>Going forward, every field in the panel being left is asked <code>checkValidity()</code>, and the first one that says no gets <code>reportValidity()</code> &mdash; which focuses it and shows the browser&rsquo;s own message. So <code>required</code>, <code>type="email"</code>, <code>min</code> and <code>pattern</code> <em>are</em> the validation: there is nothing to configure, and no second set of rules to keep in step.</p>
+          <p>It only runs going forward. Refusing to let someone back out of a half-filled panel would trap them in it.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Free mode checks one panel, not all of them</p>
+              <p>With <code>linear: false</code> a reader can click from step 1 to step 4, and only the panel actually being left is checked &mdash; the two in between are not. That is the trade free mode is. If every panel must be valid before the end, keep linear on, or check the lot on submit, where it has to be checked anyway because none of this reaches the server.</p>
+            </div>
+          </div>
+        <h3 id="finish">The last step is not &ldquo;Next&rdquo;</h3>
+          <p>There is nothing after it, so Next is hidden and <code>[data-wizard-finish]</code> &mdash; the page&rsquo;s own submit button &mdash; is shown in its place. <code>hidden</code> rather than disabled: the button is not unavailable, it is not the button for this step. The script never submits anything, because what submitting means is the page&rsquo;s business.</p>
+        <h2 id="api">Options and events</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>root</code></td><td><code>document</code></td><td>Where to look for <code>[data-wizard]</code>.</td></tr>
+                <tr><td><code>index</code></td><td><code>0</code></td><td>The step to open on.</td></tr>
+                <tr><td><code>linear</code></td><td><code>true</code></td><td>Steps after the current one are disabled. <code>false</code> lets any step be clicked.</td></tr>
+                <tr><td><code>validate</code></td><td><code>true</code></td><td>Check the panel’s fields before going forward.</td></tr>
+                <tr><td><code>focus</code></td><td><code>true</code></td><td>Move focus to the panel after a step change.</td></tr>
+                <tr><td><code>count</code></td><td><code>'Step {n} of {total}'</code></td><td>The text written into <code>.wizard-count</code>.</td></tr>
+                <tr><td><code>onChange</code></td><td><code>null</code></td><td><code>(instance, detail) =&gt; {}</code>, after a change lands.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>data-wizard-index</code>, <code>-linear</code> and <code>-validate</code> win over the options. So does the markup itself: if a step already carries <code>aria-current="step"</code>, that is the step it opens on &mdash; a server that rendered step 3 has already said where things are, and snapping back to step 1 when the script loads would contradict it.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">The instance</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Wizard } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Wizard
+
+Wizard();                      // every [data-wizard] on the page
+Wizard.create(el, options);    // or one
+Wizard.get(el);                // the instance, from it or anything inside it
+
+const w = Wizard.get(document.querySelector(&#x27;.wizard&#x27;));
+w.index();                     // 0-based
+w.count();                     // how many steps
+w.go(2); w.next(); w.back();   // all return true if the move happened
+
+el.addEventListener(&#x27;wizard:change&#x27;, (e) =&gt; {
+  e.detail;                    // { wizard, from, to, cause }
+  e.preventDefault();          // refuse the move
+});</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Cancel the event to take over</p>
+              <p><code>preventDefault()</code> on <code>wizard:change</code> is how a page checks a server, asks a question, or runs its own rule &mdash; then calls <code>go()</code> itself when the answer comes back. <code>cause</code> says what asked: <code>next</code>, <code>back</code>, <code>step</code> or <code>api</code>.</p>
+            </div>
+          </div>
+        <h2 id="classes">Classes</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.wizard</code></td><td>The container. Takes <code>data-wizard</code> to be driven.</td></tr>
+                <tr><td><code>.wizard-steps</code></td><td>The indicator. Goes on an <code>&lt;ol&gt;</code>.</td></tr>
+                <tr><td><code>.wizard-steps--vertical</code></td><td>Rings beside the text, connector running down.</td></tr>
+                <tr><td><code>.wizard-steps--dots</code></td><td>Small empty rings instead of numbers.</td></tr>
+                <tr><td><code>.wizard-step</code></td><td>One step. A <code>&lt;span&gt;</code>, or a <code>&lt;button&gt;</code> if it can be gone to.</td></tr>
+                <tr><td><code>.wizard-step--done</code> <code>.wizard-step--todo</code></td><td>Past and future. The present is <code>aria-current="step"</code>.</td></tr>
+                <tr><td><code>.wizard-num</code></td><td>The ring. <code>aria-hidden</code>: it repeats what the <code>&lt;ol&gt;</code> says.</td></tr>
+                <tr><td><code>.wizard-title</code> <code>.wizard-note</code></td><td>The step’s name, and the line under it.</td></tr>
+                <tr><td><code>.wizard-panels</code> <code>.wizard-panel</code></td><td>The panels. One is shown; the rest carry <code>hidden</code>.</td></tr>
+                <tr><td><code>.wizard-nav</code></td><td>The bar of controls.</td></tr>
+                <tr><td><code>.wizard-count</code></td><td>Written by the script. Pushes the buttons to the trailing edge.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>On the controls: <code>[data-wizard-back]</code>, <code>[data-wizard-next]</code> and <code>[data-wizard-finish]</code> are attributes, not classes, so the buttons keep whatever button classes the page uses.</p>
+        <h2 id="tokens">Tokens</h2>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">seadragonui/wizard/wizard.css</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-css">:root {
+  --wz-num: 28px;        /* the ring; everything else is positioned off it */
+  --wz-w: 2px;           /* ring border and connector thickness */
+  --wz-accent: var(--primary);
+  --wz-line: color-mix(in oklab, var(--muted) 45%, var(--line));  /* connector */
+  --wz-dot:  color-mix(in oklab, var(--muted) 75%, var(--line));  /* ring edge */
+}</code></pre></div>
+        </div>
+          <p>Two line colours, for the same reason the timeline has two. The connector is decoration &mdash; it says these steps are one sequence, which the <code>&lt;ol&gt;</code> has already said &mdash; so it sits at 2.30:1 in light and reads as a hairline. The ring carries state, so it takes the heavier mix and clears 3:1.</p>
+        <h2 id="accessibility">Accessibility</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Point</th><th scope="col">How it is handled</th></tr></thead>
+              <tbody>
+                <tr><td>The list</td><td>An <code>&lt;ol&gt;</code>. The count and the position are announced with no ARIA.</td></tr>
+                <tr><td>Current step</td><td><code>aria-current="step"</code>, read directly by the CSS.</td></tr>
+                <tr><td>Done and to-come</td><td>Classes, because ARIA has nothing for them. Put the words in <code>.wizard-note</code>.</td></tr>
+                <tr><td>Not colour alone</td><td>Three shapes: plain ring, ring in a halo, disc with a tick.</td></tr>
+                <tr><td>Ring edge</td><td>3.46:1 on <code>--surface</code> and 3.26:1 on <code>--page</code> in light; 4.33 and 4.70 in dark.</td></tr>
+                <tr><td>Connector</td><td>2.30:1 in light, 2.69:1 in dark &mdash; decoration, see above.</td></tr>
+                <tr><td>Unreachable steps</td><td><code>disabled</code>, so they say so before being pressed and leave the tab order.</td></tr>
+                <tr><td>Focus after a change</td><td>Moves to the panel, which is why each wants <code>tabindex="-1"</code> and a name.</td></tr>
+                <tr><td>Focus on arrival</td><td>Never moved. Nobody asked for a step change; the page is simply arriving.</td></tr>
+                <tr><td>Reduced motion</td><td>The ring stops animating between states.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">What the script adds, and what it only warns about</p>
+              <p>A missing <code>tabindex="-1"</code> makes the focus call fail silently, which is the worst of the three outcomes, so the script adds it. A missing accessible name cannot be invented, so it is warned about once in the console instead &mdash; as is a step count that does not match the panel count, since the two are matched by position and the extras could never be reached.</p>
+            </div>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { Wizard } from '../../wizard/wizard.js';
+
+  Wizard();
+</script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tooltip | Cork Admin Docs</title>
+  <meta name="description" content="The tooltip component: a description on hover and on focus, dismissible, hoverable and persistent, placed with Floating UI.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../tooltip/tooltip.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/tooltip.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Tooltip</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A description of something already labelled &mdash; and the three things WCAG asks of anything shown on hover.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/tooltip.html and
+             seadragonui/tooltip/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+        <h2 id="what-it-is">What a tooltip is</h2>
+          <p>A description of something that is <strong>already labelled</strong>. That one sentence decides almost everything else about this component.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">A tooltip is not</th><th scope="col">Because</th><th scope="col">Use instead</th></tr></thead>
+              <tbody>
+                <tr><td>A label</td><td>A button whose only text is in its tooltip has no name until you hover it &mdash; which leaves it nameless to anyone who cannot.</td><td>Visible text, or <code>aria-label</code></td></tr>
+                <tr><td>A place for links or buttons</td><td>A tooltip cannot be reached by keyboard or by touch, so a link inside one is a link nobody can follow.</td><td><a href="popover.html">Popover</a></td></tr>
+                <tr><td>A place for anything long</td><td>It cannot be scrolled, and past about 320px it is a paragraph in a box.</td><td><a href="popover.html">Popover</a></td></tr>
+                <tr><td>A place for anything required</td><td>There is no hover on a touchscreen at all.</td><td>Visible text</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="anatomy">Anatomy</h2>
+          <p>A wrapper, the trigger, and a bubble that is a <strong>child</strong> of the wrapper &mdash; that nesting is not cosmetic, and the accessibility section below explains what it is load-bearing for.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <span class="tip" data-tip>
+              <button class="btn btn-outline" type="button">Publish</button>
+              <span class="tip-bubble" role="tooltip">
+                Goes live straight away
+                <span class="tip-arrow" aria-hidden="true"></span>
+              </span>
+            </span>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;span class=&quot;tip&quot; data-tip&gt;
+  &lt;button class=&quot;btn btn-outline&quot; type=&quot;button&quot;&gt;Publish&lt;/button&gt;
+  &lt;span class=&quot;tip-bubble&quot; role=&quot;tooltip&quot;&gt;
+    Goes live straight away
+    &lt;span class=&quot;tip-arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/span&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>.tip</code></td><td>The wrapper. <code>inline-flex</code>, so it is exactly the size of the trigger.</td></tr>
+                <tr><td>&mdash;</td><td>The trigger. Whatever you put in: a <code>.btn</code>, a link, a <code>.tip-hint</code>. It must be focusable.</td></tr>
+                <tr><td><code>.tip-bubble</code></td><td>The description. <code>role="tooltip"</code>; the script gives it an id and ties it to the trigger.</td></tr>
+                <tr><td><code>.tip-arrow</code></td><td>Optional. A rotated square, <code>aria-hidden</code>.</td></tr>
+                <tr><td><code>.tip-hint</code></td><td>A dotted underline, for a word in running text.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="icon-buttons">On an icon button</h2>
+          <p>The common case, and the one most often got wrong. The button needs its own <strong>name</strong> &mdash; an <code>aria-label</code> &mdash; and the tooltip is then a <strong>description</strong> on top of it. They are not the same string and the tooltip is not a substitute for the label.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <span class="tip" data-tip data-tip-placement="right">
+              <button class="btn btn-outline" type="button" aria-label="Refresh data">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-3-6.7"></path>
+                  <path d="M21 3v6h-6"></path>
+                </svg>
+              </button>
+              <span class="tip-bubble" role="tooltip">
+                Last refreshed 4 minutes ago
+                <span class="tip-arrow" aria-hidden="true"></span>
+              </span>
+            </span>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;span class=&quot;tip&quot; data-tip data-tip-placement=&quot;right&quot;&gt;
+  &lt;button class=&quot;btn btn-outline&quot; type=&quot;button&quot; aria-label=&quot;Refresh data&quot;&gt;
+    &lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot;
+         stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;path d=&quot;M21 12a9 9 0 1 1-3-6.7&quot;&gt;&lt;/path&gt;
+      &lt;path d=&quot;M21 3v6h-6&quot;&gt;&lt;/path&gt;
+    &lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;span class=&quot;tip-bubble&quot; role=&quot;tooltip&quot;&gt;
+    Last refreshed 4 minutes ago
+    &lt;span class=&quot;tip-arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/span&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="hinted-text">A word in running text</h2>
+          <p><code>.tip-hint</code> is the trigger for a note on a term. The dotted underline is what says there is something there at all &mdash; a tooltip is invisible until the pointer happens to land on it. It needs <code>tabindex="0"</code>, because a <code>&lt;span&gt;</code> is not focusable and without it the note is pointer-only.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <p class="text-[14px] leading-relaxed">
+              Billing runs on the first of each month against your
+              <span class="tip" data-tip>
+                <span class="tip-hint" tabindex="0">committed spend</span>
+                <span class="tip-bubble tip--wide" role="tooltip">
+                  The amount agreed for the year. Usage above it is billed at the
+                  standard rate at the end of the month.
+                  <span class="tip-arrow" aria-hidden="true"></span>
+                </span>
+              </span>
+              rather than on the metered total.
+            </p>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;p class=&quot;text-[14px] leading-relaxed&quot;&gt;
+  Billing runs on the first of each month against your
+  &lt;span class=&quot;tip&quot; data-tip&gt;
+    &lt;span class=&quot;tip-hint&quot; tabindex=&quot;0&quot;&gt;committed spend&lt;/span&gt;
+    &lt;span class=&quot;tip-bubble tip--wide&quot; role=&quot;tooltip&quot;&gt;
+      The amount agreed for the year. Usage above it is billed at the
+      standard rate at the end of the month.
+      &lt;span class=&quot;tip-arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/span&gt;
+  rather than on the metered total.
+&lt;/p&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="placement">Placement</h2>
+          <p>Four sides, each with an optional <code>-start</code> or <code>-end</code>. What you set is a <em>preference</em>: near a viewport edge the bubble flips to the opposite side and slides along it to stay in view, and the arrow follows the trigger rather than the bubble. Try the buttons near the edge of a narrow window.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap gap-3">
+              <span class="tip" data-tip data-tip-placement="top">
+                <button class="btn btn-outline" type="button">Top</button>
+                <span class="tip-bubble" role="tooltip">Above the trigger<span class="tip-arrow" aria-hidden="true"></span></span>
+              </span>
+              <span class="tip" data-tip data-tip-placement="right">
+                <button class="btn btn-outline" type="button">Right</button>
+                <span class="tip-bubble" role="tooltip">To the trailing side<span class="tip-arrow" aria-hidden="true"></span></span>
+              </span>
+              <span class="tip" data-tip data-tip-placement="bottom">
+                <button class="btn btn-outline" type="button">Bottom</button>
+                <span class="tip-bubble" role="tooltip">Below the trigger<span class="tip-arrow" aria-hidden="true"></span></span>
+              </span>
+              <span class="tip" data-tip data-tip-placement="left">
+                <button class="btn btn-outline" type="button">Left</button>
+                <span class="tip-bubble" role="tooltip">To the leading side<span class="tip-arrow" aria-hidden="true"></span></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap gap-3&quot;&gt;
+  &lt;span class=&quot;tip&quot; data-tip data-tip-placement=&quot;top&quot;&gt;
+    &lt;button class=&quot;btn btn-outline&quot; type=&quot;button&quot;&gt;Top&lt;/button&gt;
+    &lt;span class=&quot;tip-bubble&quot; role=&quot;tooltip&quot;&gt;Above the trigger&lt;span class=&quot;tip-arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class=&quot;tip&quot; data-tip data-tip-placement=&quot;right&quot;&gt;
+    &lt;button class=&quot;btn btn-outline&quot; type=&quot;button&quot;&gt;Right&lt;/button&gt;
+    &lt;span class=&quot;tip-bubble&quot; role=&quot;tooltip&quot;&gt;To the trailing side&lt;span class=&quot;tip-arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class=&quot;tip&quot; data-tip data-tip-placement=&quot;bottom&quot;&gt;
+    &lt;button class=&quot;btn btn-outline&quot; type=&quot;button&quot;&gt;Bottom&lt;/button&gt;
+    &lt;span class=&quot;tip-bubble&quot; role=&quot;tooltip&quot;&gt;Below the trigger&lt;span class=&quot;tip-arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class=&quot;tip&quot; data-tip data-tip-placement=&quot;left&quot;&gt;
+    &lt;button class=&quot;btn btn-outline&quot; type=&quot;button&quot;&gt;Left&lt;/button&gt;
+    &lt;span class=&quot;tip-bubble&quot; role=&quot;tooltip&quot;&gt;To the leading side&lt;span class=&quot;tip-arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="wcag-1413">Dismissible, hoverable, persistent</h2>
+          <p>WCAG 1.4.13 is the whole design of this component, and it is the part tooltips usually get wrong. Content shown on hover has to be all three:</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Requirement</th><th scope="col">What it means</th><th scope="col">Where it lives</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Dismissible</strong></td><td>Escape closes it without moving the focus.</td><td><code>tooltip.js</code> &mdash; CSS cannot hear a key.</td></tr>
+                <tr><td><strong>Hoverable</strong></td><td>The pointer can travel onto the bubble and stay there, so a long description can be read and its text selected.</td><td>The bubble being a <em>child</em> of the wrapper, plus <code>closeDelay</code>.</td></tr>
+                <tr><td><strong>Persistent</strong></td><td>It stays until it is dismissed, the pointer leaves, or the focus moves.</td><td>There is no timeout anywhere in this component.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Do not add an auto-hide</p>
+              <p>A tooltip that disappears after a few seconds fails 1.4.13 outright. It is also the single most requested change to a tooltip component, so it is worth saying plainly: there is no timer in this file, and adding one breaks it. If a bubble is in the way, that is what Escape is for.</p>
+            </div>
+          </div>
+          <p>The hoverable part is why the bubble is nested inside the wrapper. <code>:hover</code> follows the DOM, not the box, so the pointer reaching the bubble &mdash; which is <code>position: fixed</code> and visually detached by then &mdash; still counts as being on the wrapper. The gap between the two belongs to neither, which is what <code>closeDelay</code> covers: leaving the trigger starts a short grace period and arriving on the bubble cancels it.</p>
+        <h2 id="no-script">It works without the script</h2>
+          <p>Hover and <code>:focus-within</code> reveal the bubble in CSS, above the trigger and centred, with a transparent bridge across the gap so the pointer can reach it. What the scripts add is the collision handling, Escape, and the <code>aria-describedby</code> wiring. When they are present they take over the showing too and the CSS-only rules stand down on <code>[data-tip-ready]</code> &mdash; otherwise the grace period and <code>:hover</code> would be reaching for the same element.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">The scripts, in this order</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;script src=&quot;../seadragonui/vendor/floating-ui/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;../seadragonui/vendor/floating-ui/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Tooltip();&lt;/script&gt;
+
+&lt;!-- With a bundler (npm i @floating-ui/dom), in your own JS instead:
+     import * as FloatingUIDOM from &#x27;@floating-ui/dom&#x27;;
+     import { Anchor, Tooltip } from &#x27;seadragonui&#x27;;
+     Anchor.defaults.FloatingUIDOM = FloatingUIDOM;   // once, for every component
+     Tooltip(); --&gt;</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Floating UI, and why it is vendored</p>
+              <p>Floating UI is committed to <code>seadragonui/vendor/floating-ui/</code> rather than loaded from a CDN, because the pages in this kit get copied into real projects and a dashboard opened from disk or from behind a firewall still has to place its floating elements. Load <code>core</code> before <code>dom</code>: the <code>dom</code> bundle reads the global the <code>core</code> bundle defines, and the other way round it throws. Together they are 8.8&nbsp;KB gzipped.</p>
+            </div>
+          </div>
+        <h2 id="accessibility">Accessibility</h2>
+        <h3 id="a11y-described">Described, never labelled</h3>
+          <p>The script sets <code>aria-describedby</code> on the trigger, appending to whatever it already points at rather than replacing it, so a field can carry a hint and a tooltip at once. It is never <code>aria-labelledby</code>: that would make the tooltip the control&rsquo;s name, and a name that only exists on hover is no name.</p>
+        <h3 id="a11y-touch">On touch</h3>
+          <p>There is no hover on a touchscreen, so pointer events whose <code>pointerType</code> is <code>touch</code> are ignored outright rather than opening a bubble with nothing to close it. A tap that focuses the trigger still shows it, which is the other reason the trigger has to be focusable.</p>
+        <h3 id="a11y-disabled">A disabled trigger fires nothing</h3>
+          <p>A <code>disabled</code> button dispatches no pointer events in most browsers, so a tooltip on one never opens &mdash; and &ldquo;why this is disabled&rdquo; is exactly what people reach for a tooltip to explain. Use <code>aria-disabled="true"</code> with the click ignored in your own handler, and the button stays focusable, hoverable and able to say why.</p>
+        <h3 id="a11y-layer">Where it can still be covered</h3>
+          <p>Once placed, the bubble is <code>position: fixed</code> at z-index 110, which lifts it out of every scrolling and clipping ancestor and puts it over the <a href="modal.html">modal</a> at 90. It cannot rise over the browser&rsquo;s top layer, though, so a tooltip whose trigger is inside a native <a href="popover.html">popover</a> can be overlapped by that popover&rsquo;s own panel. If you need one there, give the bubble <code>popover="manual"</code> and show it with <code>showPopover()</code>.</p>
+        <h2 id="custom-properties">Custom properties</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>--tip-bg</code></td><td><code>var(--ink)</code></td><td>The bubble and the arrow. Inverted, and it swaps round on its own in dark mode.</td></tr>
+                <tr><td><code>--tip-fg</code></td><td><code>var(--page)</code></td><td>The text.</td></tr>
+                <tr><td><code>--tip-radius</code></td><td><code>7px</code></td><td>Corner radius.</td></tr>
+                <tr><td><code>--tip-pad</code></td><td><code>6px 9px</code></td><td>Padding.</td></tr>
+                <tr><td><code>--tip-size</code></td><td><code>12px</code></td><td>Font size.</td></tr>
+                <tr><td><code>--tip-max</code></td><td><code>16rem</code></td><td>Maximum width. <code>.tip--wide</code> takes it to 20rem.</td></tr>
+                <tr><td><code>--tip-arrow</code></td><td><code>8px</code></td><td>The arrow&rsquo;s side length.</td></tr>
+                <tr><td><code>--tip-gap</code></td><td><code>8px</code></td><td>The CSS-only gap, and the width of the hover bridge.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="options">Options</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>root</code></td><td>&mdash;</td><td><code>document</code></td><td>Where to look for <code>[data-tip]</code>.</td></tr>
+                <tr><td><code>placement</code></td><td><code>data-tip-placement</code></td><td><code>'top'</code></td><td>The preferred side.</td></tr>
+                <tr><td><code>offset</code></td><td><code>data-tip-offset</code></td><td><code>8</code></td><td>Gap from the trigger, in px.</td></tr>
+                <tr><td><code>openDelay</code></td><td>&mdash;</td><td><code>120</code></td><td>ms before it appears on hover, so a sweep across a toolbar does not flash.</td></tr>
+                <tr><td><code>closeDelay</code></td><td>&mdash;</td><td><code>140</code></td><td>ms of grace to cross to the bubble. This is the hoverable requirement.</td></tr>
+                <tr><td><code>onShow</code></td><td>&mdash;</td><td><code>null</code></td><td><code>(instance) =&gt; {}</code>.</td></tr>
+                <tr><td><code>onHide</code></td><td>&mdash;</td><td><code>null</code></td><td><code>(instance) =&gt; {}</code>.</td></tr>
+                <tr><td><code>FloatingUIDOM</code></td><td>&mdash;</td><td><code>null</code></td><td>The Floating UI library, for a bundler: <code>import * as FloatingUIDOM from '@floating-ui/dom'</code>. Not given, <code>Anchor.defaults</code> is asked, then <code>window</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Initialising</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Tooltip } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Tooltip
+
+Tooltip();                              // every [data-tip] on the page
+
+Tooltip({ placement: &#x27;right&#x27;, openDelay: 0 });
+
+const t = Tooltip.get(document.querySelector(&#x27;#save&#x27;));
+t.show();
+t.hide();
+t.isOpen();
+t.destroy();                            // also removes the aria-describedby it added
+
+Tooltip.hideAll();</code></pre></div>
+        </div>
+        <h2 id="events">Events</h2>
+          <p>Both bubble and both are cancelable, so <code>preventDefault()</code> on <code>tip:show</code> stops it opening.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">detail</th><th scope="col">When</th></tr></thead>
+              <tbody>
+                <tr><td><code>tip:show</code></td><td><code>{ tip }</code></td><td>Before the bubble is shown.</td></tr>
+                <tr><td><code>tip:hide</code></td><td><code>{ tip }</code></td><td>Before it is hidden.</td></tr>
+              </tbody>
+            </table>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script src="../../vendor/floating-ui/floating-ui.core.umd.min.js"></script>
+<script src="../../vendor/floating-ui/floating-ui.dom.umd.min.js"></script>
+<script type="module">
+  import { Tooltip } from '../../tooltip/tooltip.js';
+
+  Tooltip();
+</script>
+</body>
+</html>

@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dropzone | Cork Admin Docs</title>
+  <meta name="description" content="A drop target that uploads - queue, progress, retries and chunks, built on Dropzone, wearing the kit's clothes.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../dropzone/dropzone.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/dropzone.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Dropzone</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A drop target that uploads &mdash; queue, progress, retries and chunks, built on Dropzone, wearing the kit&rsquo;s clothes.</p>
+      </header>
+
+            <article class="docs-prose">
+        <!-- =====================================================================
+             DROPZONE - generated by scratchpad/doc_dropzone.py
+             The chrome comes from _template.html, so the sidebar, topbar and footer
+             scripts cannot drift from the house template. Edit the generator, not
+             this file.
+             ================================================================== -->
+        <h2 id="overview">Overview</h2>
+          <p>A drop target that uploads. Files are queued, sent a few at a time with <code>XMLHttpRequest</code>, reported one progress bar each, and retried, cancelled or split into chunks as needed. It wraps <a href="https://www.dropzone.dev/">Dropzone</a> 6.3.5, vendored under <code>seadragonui/vendor/dropzone/</code> so a page opened from disk still has it.</p>
+          <p>Dropzone owns the request. The component supplies the kit&rsquo;s drop zone and preview markup, namespaced attributes, a toolbar for a manual queue, theme-aware styling with no vendor stylesheet at all, a live API, and a simulated transport so the whole thing can be demonstrated on a static page.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Two things are called Dropzone</p>
+              <p>This is the one thing to get right before writing a line against it. <code>window.Dropzone</code> is the library&rsquo;s own class &mdash; <code>new Dropzone(el, options)</code>, as every page of dropzone.dev shows &mdash; and taking that name would have broken every example on the internet, silently. So the component never sets it: from a script tag it is <code>SeadragonUI.Dropzone</code>, and with a bundler it is the <code>Dropzone</code> export of <code>seadragonui</code>, where the library is best imported under another name. On this page <code>Dropzone</code> means the component, and <code>Dropzone.library</code> is the library.</p>
+            </div>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">There are two file-upload components, and they do not overlap</p>
+              <p><a href="upload.html">Upload</a> is the kit&rsquo;s own, with no dependency: a real <code>&lt;input type="file"&gt;</code> in a <code>&lt;label&gt;</code> that collects files, validates them, lists them and writes the survivors back into the input, so an ordinary form submit sends exactly what is on screen. It never opens a connection. Reach for it when the page posts a form. Reach for Dropzone when files go to an endpoint of their own, with progress, a queue, cancel and retry. They can sit on the same page.</p>
+            </div>
+          </div>
+        <h2 id="setup">Setup</h2>
+          <p>One stylesheet and two scripts.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Head</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/seadragonui.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/dropzone/dropzone.css&quot;&gt;</code></pre></div>
+        </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Before &lt;/body&gt;</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;script src=&quot;../seadragonui/vendor/dropzone/dropzone.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Dropzone();&lt;/script&gt;
+
+&lt;!-- With a bundler (npm i dropzone), in your own JS instead:
+     import DropzoneLibrary from &#x27;dropzone&#x27;;
+     import { Dropzone } from &#x27;seadragonui&#x27;;
+     Dropzone.defaults.Dropzone = DropzoneLibrary;   // once, for every field
+     Dropzone(); --&gt;</code></pre></div>
+        </div>
+          <p>There is no Dropzone stylesheet to link, and that is deliberate &mdash; see <a href="#theming">Theming</a>. <code>Dropzone()</code> finds every <code>[data-dropzone]</code> on the page and builds one field per element. It defers to <code>DOMContentLoaded</code> on its own, so the call can sit anywhere.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The vendored file is the minified one, for once</p>
+              <p>Every other library in this kit is committed unminified, so the source is readable when something misbehaves. Dropzone 6 has no readable browser build to commit: <code>dist/dropzone.js</code> is CommonJS and starts with <code>Object.defineProperties(exports&hellip;)</code>, which throws in a <code>&lt;script&gt;</code> tag, and <code>dropzone.mjs</code> is an ES module, which cannot be loaded from <code>file://</code>. <code>dropzone-min.js</code> is the only build that sets <code>window.Dropzone</code>. 37&nbsp;KB on disk, 11.5&nbsp;KB gzipped.</p>
+            </div>
+          </div>
+        <h2 id="anatomy">Anatomy</h2>
+          <p>A root, a zone and a list. The root carries the options, the zone is the target, and the list is where previews land.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">The whole field</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;dropzone&quot; data-dropzone data-dropzone-url=&quot;/api/upload&quot;&gt;
+  &lt;div class=&quot;dropzone-zone&quot; data-dropzone-zone&gt;
+    &lt;span class=&quot;dropzone-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg&gt;…&lt;/svg&gt;&lt;/span&gt;
+    &lt;span class=&quot;dropzone-copy&quot;&gt;
+      &lt;span class=&quot;dropzone-title&quot;&gt;Drop files here, or &lt;span class=&quot;dropzone-browse&quot;&gt;browse&lt;/span&gt;&lt;/span&gt;
+      &lt;span class=&quot;dropzone-hint&quot;&gt;PNG or JPG, up to 5 MB each&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;ul class=&quot;dropzone-list&quot; data-dropzone-previews&gt;&lt;/ul&gt;
+&lt;/div&gt;</code></pre></div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Part</th><th scope="col">Required</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.dropzone[data-dropzone]</code></td><td>Yes</td><td>The root. Dropzone listens for drops here, so the whole box is the target, not just the zone.</td></tr>
+                <tr><td><code>[data-dropzone-zone]</code></td><td>Strongly</td><td>What is clicked, tabbed to and painted on hover. Leave it out and Dropzone injects its own unstyled English message instead.</td></tr>
+                <tr><td><code>[data-dropzone-previews]</code></td><td>No</td><td>Where previews go. One is created if the markup has none.</td></tr>
+                <tr><td><code>[data-dropzone-actions]</code></td><td>No</td><td>The toolbar. Wired up if present, ignored if not &mdash; see <a href="#queue">Queue control</a>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Two classes the component adds that are not yours</p>
+              <p><code>dz-message</code> goes on the zone. That is not decoration: Dropzone injects a default <q>Drop files here to upload</q> button into any <code>.dropzone</code> that has no <code>.dz-message</code>, and marking the zone is what tells it one is already there. The zone also gets <code>role="button"</code> and <code>tabindex="0"</code>, because a <code>&lt;div&gt;</code> that opens a file picker is a button and nothing in the library makes it one.</p>
+            </div>
+          </div>
+        <h3 id="basic">A field</h3>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="dropzone" data-dropzone data-dropzone-simulate>
+              <div class="dropzone-zone" data-dropzone-zone>
+                <span class="dropzone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+                <span class="dropzone-copy">
+                  <span class="dropzone-title">Drop files here, or <span class="dropzone-browse">browse</span></span>
+                  <span class="dropzone-hint">Anything, up to 256 MB each</span>
+                </span>
+              </div>
+
+              <ul class="dropzone-list" data-dropzone-previews></ul>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;dropzone&quot; data-dropzone data-dropzone-url=&quot;/api/upload&quot;&gt;
+  &lt;div class=&quot;dropzone-zone&quot; data-dropzone-zone&gt;
+    &lt;span class=&quot;dropzone-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg&gt;…&lt;/svg&gt;&lt;/span&gt;
+    &lt;span class=&quot;dropzone-copy&quot;&gt;
+      &lt;span class=&quot;dropzone-title&quot;&gt;Drop files here, or &lt;span class=&quot;dropzone-browse&quot;&gt;browse&lt;/span&gt;&lt;/span&gt;
+      &lt;span class=&quot;dropzone-hint&quot;&gt;Anything, up to 256 MB each&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;ul class=&quot;dropzone-list&quot; data-dropzone-previews&gt;&lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="simulate">The simulated transport</h2>
+          <p>Every field on this page, and on the production page, carries <code>data-dropzone-simulate</code>. It is worth understanding exactly what that does before trusting anything you see here.</p>
+          <p>This kit is static. A page has to work opened from disk, and the dev server answers <code>POST</code> with 501, so a field pointed at a real URL could only ever demonstrate the error state. <code>simulate</code> replaces the transport and nothing else.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Still Dropzone's own code</th><th scope="col">Replaced</th></tr></thead>
+              <tbody>
+                <tr><td>The queue, <code>parallelUploads</code>, <code>autoProcessQueue</code></td><td><code>_uploadData</code> &mdash; the one method that constructs the <code>XMLHttpRequest</code></td></tr>
+                <tr><td><code>acceptedFiles</code>, <code>maxFilesize</code>, <code>maxFiles</code> and their messages</td><td>&mdash;</td></tr>
+                <tr><td>Thumbnail generation, the whole preview lifecycle</td><td>&mdash;</td></tr>
+                <tr><td>Chunking, chunk retries, <code>chunksUploaded</code></td><td>&mdash;</td></tr>
+                <tr><td><code>sending</code>, <code>uploadprogress</code>, <code>success</code>, <code>error</code>, <code>complete</code></td><td>&mdash;</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Progress is fed in as synthetic <code>{ loaded, total }</code> events at <code>simulateSpeed</code> bytes a second, and the stand-in for the <code>XMLHttpRequest</code> answers with 200 and a small JSON body &mdash; or with 500 and a message of your choosing, if <code>simulateFail</code> is set. A simulated failure therefore takes the real failure path, chunk retries included.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Switching it on, and off again</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;!-- the demo --&gt;
+&lt;div class=&quot;dropzone&quot; data-dropzone data-dropzone-simulate&gt;
+
+&lt;!-- the real thing: delete one attribute, add the other --&gt;
+&lt;div class=&quot;dropzone&quot; data-dropzone data-dropzone-url=&quot;/api/upload&quot;&gt;</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">It reports success without sending anything</p>
+              <p>A field left in simulate mode by accident looks like a working uploader and is not one, so <code>dropzone.js</code> says so in the console once per page. It is never the default, and <code>url</code> is ignored while it is on.</p>
+            </div>
+          </div>
+        <h2 id="limits">Validation and limits</h2>
+          <p>Checked by Dropzone before a file is queued, using the same three words the <a href="upload.html">Upload</a> component uses: type, size, count. A rejected file still gets a preview, wearing <code>dz-error</code> with the reason under its name &mdash; which is the useful behaviour, because a file that silently never appeared is a bug report.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="dropzone" data-dropzone data-dropzone-simulate data-dropzone-accept="image/*"
+                 data-dropzone-max-size="2mb"
+                 data-dropzone-max-files="3">
+              <div class="dropzone-zone" data-dropzone-zone>
+                <span class="dropzone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+                <span class="dropzone-copy">
+                  <span class="dropzone-title">Drop images here, or <span class="dropzone-browse">browse</span></span>
+                  <span class="dropzone-hint">Up to 3 images, 2 MB each</span>
+                </span>
+              </div>
+
+              <ul class="dropzone-list" data-dropzone-previews></ul>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;dropzone&quot; data-dropzone data-dropzone-url=&quot;/api/upload&quot;
+     data-dropzone-accept=&quot;image/*&quot;
+     data-dropzone-max-size=&quot;2mb&quot;
+     data-dropzone-max-files=&quot;3&quot;&gt;
+  …
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Value</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-dropzone-accept</code></td><td>as the <code>accept</code> attribute</td><td><code>image/*</code>, <code>.pdf,.docx</code>, or both. Passed to Dropzone as <code>acceptedFiles</code>.</td></tr>
+                <tr><td><code>data-dropzone-max-size</code></td><td><code>5mb</code>, <code>800kb</code>, or bytes</td><td>Per file. 0 is no limit.</td></tr>
+                <tr><td><code>data-dropzone-max-files</code></td><td>a number</td><td>Across the field. When it is reached the root gets <code>dropzone--full</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">max-size is in bytes here and MiB in Dropzone</p>
+              <p>Dropzone&rsquo;s own <code>maxFilesize</code> counts MiB. The kit counts bytes and accepts <code>5mb</code>, because the Upload component already did and two components that both read a <code>max-size</code> attribute must agree on what <code>5mb</code> means. The conversion happens once, on the way in. If you set <code>maxFilesize</code> yourself through the escape hatch, you are back in MiB.</p>
+            </div>
+          </div>
+        <h2 id="previews">Previews and thumbnails</h2>
+          <p>Dropzone&rsquo;s own preview markup is replaced wholesale. What survives is the set of hooks the library writes into &mdash; it fills <code>[data-dz-name]</code> and <code>[data-dz-size]</code>, points <code>[data-dz-thumbnail]</code> at a data URI it generated in the browser, sets the width of <code>[data-dz-uploadprogress]</code>, puts the message in <code>[data-dz-errormessage]</code> and binds removal to <code>[data-dz-remove]</code>. Everything around them is the kit&rsquo;s.</p>
+          <p>Images get a thumbnail; everything else gets its extension in the same square. Dropzone swaps <code>dz-file-preview</code> for <code>dz-image-preview</code> once a thumbnail actually exists, which is what the stylesheet keys on &mdash; so a corrupt image falls back to the extension rather than showing a broken picture.</p>
+        <h3 id="grid">Rows, or tiles</h3>
+          <p><code>data-dropzone-layout="grid"</code> turns the list into tiles. The name is still the first thing in each preview and still the first thing a screen reader reaches; only the arrangement changes.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="dropzone" data-dropzone data-dropzone-simulate data-dropzone-layout="grid"
+                 data-dropzone-accept="image/*">
+              <div class="dropzone-zone" data-dropzone-zone>
+                <span class="dropzone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+                <span class="dropzone-copy">
+                  <span class="dropzone-title">Drop a gallery here, or <span class="dropzone-browse">browse</span></span>
+                  <span class="dropzone-hint">Thumbnails are generated in the browser</span>
+                </span>
+              </div>
+
+              <ul class="dropzone-list" data-dropzone-previews></ul>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;dropzone&quot; data-dropzone data-dropzone-url=&quot;/api/upload&quot;
+     data-dropzone-layout=&quot;grid&quot;
+     data-dropzone-accept=&quot;image/*&quot;&gt;
+  …
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-dropzone-layout</code></td><td>rows</td><td><code>grid</code> for tiles.</td></tr>
+                <tr><td><code>data-dropzone-thumbnails</code></td><td><code>true</code></td><td><code>false</code> skips generation entirely.</td></tr>
+                <tr><td><code>data-dropzone-thumb-size</code></td><td><code>120</code></td><td>Pixels, square. The generated image, not the box it sits in.</td></tr>
+                <tr><td><code>data-dropzone-previews</code></td><td>&mdash;</td><td>A selector, to put the list somewhere else on the page.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>.dropzone--compact</code> on the root shrinks the zone and drops the hint, for a field inside a card or a narrow column.</p>
+        <h2 id="queue">Queue control and progress</h2>
+          <p>By default a file is sent the moment it lands. <code>data-dropzone-auto="false"</code> holds the queue until something asks for it, which is what you want when the upload is part of a form the reader has not finished.</p>
+          <p>The toolbar is the page&rsquo;s markup, not the component&rsquo;s. It is found by its data attributes and wired up if it is there; leave it out and nothing breaks.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="dropzone" data-dropzone data-dropzone-simulate data-dropzone-auto="false"
+                 data-dropzone-parallel="2">
+              <div class="dropzone-zone" data-dropzone-zone>
+                <span class="dropzone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+                <span class="dropzone-copy">
+                  <span class="dropzone-title">Drop files here, or <span class="dropzone-browse">browse</span></span>
+                  <span class="dropzone-hint">Nothing is sent until you press Upload</span>
+                </span>
+              </div>
+
+              <ul class="dropzone-list" data-dropzone-previews></ul>
+
+              <div class="dropzone-actions" data-dropzone-actions hidden>
+                <button type="button" class="btn btn-primary btn-sm" data-dropzone-send>Upload</button>
+                <button type="button" class="btn btn-outline btn-sm" data-dropzone-cancel>Clear</button>
+                <span class="dropzone-total"><span class="dropzone-total__bar" data-dropzone-total></span></span>
+                <span class="dropzone-count" data-dropzone-count></span>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;dropzone&quot; data-dropzone data-dropzone-url=&quot;/api/upload&quot;
+     data-dropzone-auto=&quot;false&quot; data-dropzone-parallel=&quot;2&quot;&gt;
+  …
+  &lt;ul class=&quot;dropzone-list&quot; data-dropzone-previews&gt;&lt;/ul&gt;
+
+  &lt;div class=&quot;dropzone-actions&quot; data-dropzone-actions hidden&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot; data-dropzone-send&gt;Upload&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn btn-outline btn-sm&quot; data-dropzone-cancel&gt;Clear&lt;/button&gt;
+    &lt;span class=&quot;dropzone-total&quot;&gt;&lt;span class=&quot;dropzone-total__bar&quot; data-dropzone-total&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;dropzone-count&quot; data-dropzone-count&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Hook</th><th scope="col">Becomes</th></tr></thead>
+              <tbody>
+                <tr><td><code>[data-dropzone-actions]</code></td><td>Shown while anything is queued or in flight, hidden otherwise.</td></tr>
+                <tr><td><code>[data-dropzone-send]</code></td><td>Processes the queue. Disabled when there is nothing waiting.</td></tr>
+                <tr><td><code>[data-dropzone-cancel]</code></td><td>Cancels what is in flight and empties the list.</td></tr>
+                <tr><td><code>[data-dropzone-total]</code></td><td>Its width tracks the total across every file in flight.</td></tr>
+                <tr><td><code>[data-dropzone-count]</code></td><td><q>2 uploading, 1 waiting</q>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A manual queue sends one batch per press</p>
+              <p><code>parallelUploads</code> is a limit on what is in flight, not a batch size &mdash; but with <code>auto: false</code> Dropzone does not call <code>processQueue()</code> again when a file finishes, so three files at <code>parallel="2"</code> send two, then wait for the next press. That is the library's behaviour and it is the right one for a manual queue: the toolbar simply redraws to say <q>1 file ready</q>.</p>
+            </div>
+          </div>
+          <p>The per-file bar appears when a file starts and stays afterwards, green on success and red where it stopped. Before anything is sent there is no bar at all &mdash; a row of bars sitting at zero under an unsent queue reads as a stalled upload, which is the one thing it must not say.</p>
+        <h2 id="chunking">Chunked uploads</h2>
+          <p>A file larger than <code>chunkSize</code> is cut up and sent a piece at a time, each piece retried on its own. That is how a 4 GB file gets through a proxy with a request limit, and how a dropped connection costs one chunk rather than the whole upload.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Chunking is a contract with the server, not a display option</p>
+              <p>Every request carries <code>dzuuid</code>, <code>dzchunkindex</code>, <code>dzchunksize</code>, <code>dztotalchunkcount</code> and <code>dztotalfilesize</code>, and something at the other end has to hold the pieces and stitch them back together in order. Turning it on against a server that does not expect it produces a pile of truncated files and no error. It is off by default for that reason.</p>
+            </div>
+          </div>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="dropzone" data-dropzone data-dropzone-simulate data-dropzone-chunking
+                 data-dropzone-force-chunking
+                 data-dropzone-chunk-size="256kb"
+                 data-dropzone-retry-chunks
+                 data-dropzone-speed="400000">
+              <div class="dropzone-zone" data-dropzone-zone>
+                <span class="dropzone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+                <span class="dropzone-copy">
+                  <span class="dropzone-title">Drop a large file here, or <span class="dropzone-browse">browse</span></span>
+                  <span class="dropzone-hint">Sent in 256 KB chunks, three retries each</span>
+                </span>
+              </div>
+
+              <ul class="dropzone-list" data-dropzone-previews></ul>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;dropzone&quot; data-dropzone data-dropzone-url=&quot;/api/upload&quot;
+     data-dropzone-chunking
+     data-dropzone-chunk-size=&quot;8mb&quot;
+     data-dropzone-retry-chunks&gt;
+  …
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p><code>force-chunking</code> is on in that example only so the behaviour is visible on a small file; in production it is for servers that want every upload to arrive the same way.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-dropzone-chunking</code></td><td>off</td><td>Chunk files larger than the chunk size.</td></tr>
+                <tr><td><code>data-dropzone-chunk-size</code></td><td><code>2mb</code></td><td>Accepts <code>8mb</code> or a byte count.</td></tr>
+                <tr><td><code>data-dropzone-force-chunking</code></td><td>off</td><td>Chunk even a file smaller than one chunk.</td></tr>
+                <tr><td><code>data-dropzone-parallel-chunks</code></td><td>off</td><td>Send chunks of one file concurrently.</td></tr>
+                <tr><td><code>data-dropzone-retry-chunks</code></td><td>off</td><td>Retry a failed chunk rather than failing the file.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The per-file progress bar is the average across the file&rsquo;s chunks, so it moves in steps rather than smoothly. That is Dropzone doing the arithmetic, not the component.</p>
+        <h2 id="attributes">Data attributes</h2>
+          <p>Everything the component reads off the root, in one place. Each has a matching option; the attribute wins, because it is the more specific of the two.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Value</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-dropzone</code></td><td>&mdash;</td><td>Marks the field. Required.</td></tr>
+                <tr><td><code>data-dropzone-url</code></td><td>URL</td><td>Where files go. Required unless simulating.</td></tr>
+                <tr><td><code>data-dropzone-method</code></td><td><code>post</code></td><td>The HTTP method.</td></tr>
+                <tr><td><code>data-dropzone-param</code></td><td><code>file</code></td><td>The form field name.</td></tr>
+                <tr><td><code>data-dropzone-timeout</code></td><td>ms</td><td>Per request.</td></tr>
+                <tr><td><code>data-dropzone-accept</code></td><td>mime or extensions</td><td>What may be dropped.</td></tr>
+                <tr><td><code>data-dropzone-max-size</code></td><td><code>5mb</code> or bytes</td><td>Per file.</td></tr>
+                <tr><td><code>data-dropzone-max-files</code></td><td>number</td><td>Across the field.</td></tr>
+                <tr><td><code>data-dropzone-auto</code></td><td><code>false</code></td><td>Hold the queue.</td></tr>
+                <tr><td><code>data-dropzone-queue</code></td><td><code>false</code></td><td>Accept files but never queue them.</td></tr>
+                <tr><td><code>data-dropzone-parallel</code></td><td><code>2</code></td><td>Uploads in flight at once.</td></tr>
+                <tr><td><code>data-dropzone-layout</code></td><td><code>grid</code></td><td>Tiles instead of rows.</td></tr>
+                <tr><td><code>data-dropzone-previews</code></td><td>selector</td><td>Put the list elsewhere.</td></tr>
+                <tr><td><code>data-dropzone-thumbnails</code></td><td><code>false</code></td><td>Skip thumbnail generation.</td></tr>
+                <tr><td><code>data-dropzone-thumb-size</code></td><td><code>120</code></td><td>Generated thumbnail, in pixels.</td></tr>
+                <tr><td><code>data-dropzone-clickable</code></td><td><code>false</code></td><td>Drop only; no file picker.</td></tr>
+                <tr><td><code>data-dropzone-chunking</code> and friends</td><td>off</td><td>See <a href="#chunking">Chunked uploads</a>.</td></tr>
+                <tr><td><code>data-dropzone-simulate</code></td><td>&mdash;</td><td>The fake transport.</td></tr>
+                <tr><td><code>data-dropzone-fail</code></td><td>message</td><td>Make every simulated request answer 500.</td></tr>
+                <tr><td><code>data-dropzone-speed</code></td><td><code>600000</code></td><td>Simulated bytes per second.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="options">Options</h2>
+          <p>Pass them to <code>Dropzone()</code> for every field on the page, or to <code>Dropzone.create()</code> for one. <code>Dropzone.defaults</code> is the live object, so editing it in a shared script changes the page&rsquo;s baseline.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">The ones with no attribute</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Dropzone } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Dropzone
+
+Dropzone({
+  headers: { &#x27;X-CSRF-Token&#x27;: token },   // sent with every request
+  params:  { folder: &#x27;invoices&#x27; },      // extra form fields; may be a function
+  withCredentials: true,                // cookies cross-origin
+  binaryBody: false,                    // send the file as the body, not form-data
+  simulateFail: (file) =&gt; {       // a message, or falsy to succeed
+    return file.size &gt; 5e6 ? &#x27;Too big for this endpoint.&#x27; : null;
+  },
+  dict: { dictInvalidFileType: &#x27;Images only, please.&#x27; },
+  onSuccess: (field, file, response) =&gt; {},
+  onError:   (field, file, message) =&gt; {},
+  onComplete: (field) =&gt; {}       // the queue ran dry
+});</code></pre></div>
+        </div>
+          <p><code>dict</code> is merged straight over Dropzone&rsquo;s <code>dict*</code> strings, which is where every piece of user-facing English in the library lives: <code>dictFileTooBig</code>, <code>dictInvalidFileType</code>, <code>dictMaxFilesExceeded</code>, <code>dictResponseError</code>, <code>dictRemoveFile</code> and the rest. Translating the component means setting those.</p>
+        <h2 id="api">JavaScript API</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Call</th><th scope="col">Returns</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>Dropzone(options)</code></td><td>array of fields</td><td>Build every <code>[data-dropzone]</code> on the page.</td></tr>
+                <tr><td><code>Dropzone.create(el, options)</code></td><td>field</td><td>One field, from an element or a selector.</td></tr>
+                <tr><td><code>Dropzone.get(what)</code></td><td>field | <code>null</code></td><td>By element, selector, or anything inside a field.</td></tr>
+                <tr><td><code>Dropzone.all()</code></td><td>array</td><td>Every field on the page.</td></tr>
+                <tr><td><code>Dropzone.defaults</code></td><td>object</td><td>The live defaults.</td></tr>
+                <tr><td><code>Dropzone.library</code></td><td>Dropzone</td><td>The library itself &mdash; <code>Dropzone.defaults.Dropzone</code> when set, otherwise <code>window.Dropzone</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>On a field:</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Call</th><th scope="col">Returns</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.send()</code></td><td>the field</td><td>Process the queue now.</td></tr>
+                <tr><td><code>.cancel(file)</code></td><td>the field</td><td>That file, or everything in flight if called with nothing.</td></tr>
+                <tr><td><code>.retry(file)</code></td><td>the field</td><td>Clear the error state and re-queue.</td></tr>
+                <tr><td><code>.remove(file)</code> / <code>.clear()</code></td><td>the field</td><td></td></tr>
+                <tr><td><code>.files()</code></td><td>array</td><td>Every file, in any state.</td></tr>
+                <tr><td><code>.queued()</code></td><td>array</td><td>Waiting to be sent.</td></tr>
+                <tr><td><code>.count()</code></td><td>number</td><td>How many in the list.</td></tr>
+                <tr><td><code>.enable()</code> / <code>.disable()</code></td><td>the field</td><td>Also sets <code>dropzone--disabled</code>.</td></tr>
+                <tr><td><code>.destroy()</code></td><td><code>null</code></td><td>Unbind, restore the markup, forget the field.</td></tr>
+                <tr><td><code>.dropzone</code></td><td>Dropzone</td><td>The instance underneath, for anything not covered here.</td></tr>
+                <tr><td><code>.el</code> / <code>.zone</code> / <code>.list</code></td><td>elements</td><td>The three parts.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="dropzone" id="docs-dz-api" data-dropzone data-dropzone-simulate
+                 data-dropzone-auto="false" data-dropzone-speed="250000">
+              <div class="dropzone-zone" data-dropzone-zone>
+                <span class="dropzone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+                <span class="dropzone-copy">
+                  <span class="dropzone-title">Drop files here, or <span class="dropzone-browse">browse</span></span>
+                  <span class="dropzone-hint">Driven from the buttons below</span>
+                </span>
+              </div>
+
+              <ul class="dropzone-list" data-dropzone-previews></ul>
+            </div>
+
+            <div class="flex flex-wrap gap-2" style="margin-top:12px">
+              <button type="button" class="btn btn-primary btn-sm" id="docs-dz-send">Send the queue</button>
+              <button type="button" class="btn btn-outline btn-sm" id="docs-dz-cancel">Cancel in flight</button>
+              <button type="button" class="btn btn-outline btn-sm" id="docs-dz-clear">Clear</button>
+            </div>
+            <p class="text-sm text-muted" style="margin-top:10px" id="docs-dz-log">No events yet.</p>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">const field = Dropzone.get(&#x27;#uploads&#x27;);
+
+field.send();
+field.cancel();
+field.files().forEach((f) =&gt; {
+  if (f.status === Dropzone.library.ERROR) field.retry(f);
+});
+
+document.addEventListener(&#x27;dropzone:success&#x27;, (e) =&gt; {
+  if (e.detail.field !== field) return;
+  console.log(e.detail.file.name, e.detail.response);
+});</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Call Dropzone.get() after the fields exist</p>
+              <p><code>Dropzone()</code> defers its work to <code>DOMContentLoaded</code>, so a script tag in the body runs <em>before</em> any field has been built and <code>Dropzone.get()</code> returns <code>null</code>. Register your own <code>DOMContentLoaded</code> listener after the <code>Dropzone()</code> call and it runs second, which is what the example pages do.</p>
+            </div>
+          </div>
+        <h2 id="events">Events</h2>
+          <p>All bubble from the field, and all carry the field in <code>detail.field</code>, so one listener on <code>document</code> can serve a page full of them.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Fires</th><th scope="col"><code>detail</code></th></tr></thead>
+              <tbody>
+                <tr><td><code>dropzone:add</code></td><td>A file has been accepted into the list</td><td><code>field</code>, <code>file</code></td></tr>
+                <tr><td><code>dropzone:progress</code></td><td>A file&rsquo;s progress changed</td><td><code>field</code>, <code>file</code>, <code>percent</code></td></tr>
+                <tr><td><code>dropzone:total</code></td><td>The total across everything in flight changed</td><td><code>field</code>, <code>percent</code>, <code>bytes</code>, <code>sent</code></td></tr>
+                <tr><td><code>dropzone:success</code></td><td>The server answered 2xx</td><td><code>field</code>, <code>file</code>, <code>response</code></td></tr>
+                <tr><td><code>dropzone:error</code></td><td>Rejected, or the server said no</td><td><code>field</code>, <code>file</code>, <code>message</code></td></tr>
+                <tr><td><code>dropzone:remove</code></td><td>A file left the list</td><td><code>field</code>, <code>file</code></td></tr>
+                <tr><td><code>dropzone:queue</code></td><td>The queue ran dry</td><td><code>field</code>, <code>files</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">dropzone:error covers two different things</p>
+              <p>A file rejected by <code>accept</code>, <code>max-size</code> or <code>max-files</code> never left the browser; a file the server refused did. Both arrive as <code>dropzone:error</code>, because that is how Dropzone emits them. <code>file.status</code> and <code>file.xhr</code> are what tell them apart: a file rejected before queueing has no <code>xhr</code>.</p>
+            </div>
+          </div>
+          <p>For anything beyond these seven, <code>field.dropzone.on(&hellip;)</code> reaches the library&rsquo;s own thirty: <code>sending</code>, <code>canceled</code>, <code>thumbnail</code>, <code>maxfilesexceeded</code>, <code>queuecomplete</code> and the rest.</p>
+        <h2 id="theming">Theming</h2>
+          <p>Dropzone ships two stylesheets and the kit vendors neither. The 4.6 KB <code>dropzone.css</code> paints a look of its own &mdash; 20px radii, black pill progress bars, a blur-on-hover thumbnail, a <code>#b10606</code> error bubble &mdash; every rule of which would have to be beaten. The 769-byte <code>basic.css</code> is bare structure, and smaller than the comment explaining why it is there. The same call the kit made on <code>MarkerCluster.Default.css</code> and <code>monthSelect/style.css</code>.</p>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Which is why this is the one third-party component fully inside the layer</p>
+              <p><code>@layer components</code> loses to unlayered CSS whatever the specificity, so <code>lightbox.css</code> and <code>maps.css</code> have to keep their vendor overrides outside it. With no vendor stylesheet loaded there is nothing unlayered to lose to, so every rule in <code>dropzone.css</code> &mdash; the <code>.dz-</code> ones included &mdash; is an ordinary kit rule, and a Tailwind utility on the same element still beats it. Add <code>dropzone.css</code> from the package to a page and that stops being true.</p>
+            </div>
+          </div>
+          <p>Change a variable rather than a rule.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>--dropzone-radius</code></td><td><code>12px</code></td><td>The zone.</td></tr>
+                <tr><td><code>--dropzone-accent</code></td><td><code>var(--primary)</code></td><td>Hover, the browse link, the progress bar.</td></tr>
+                <tr><td><code>--dropzone-line</code></td><td>80% <code>--muted</code> in <code>--line</code></td><td>The dashed edge. See below.</td></tr>
+                <tr><td><code>--dropzone-zone-pad</code></td><td><code>26px 20px</code></td><td>How tall the target is.</td></tr>
+                <tr><td><code>--dropzone-gap</code></td><td><code>8px</code></td><td>Between previews.</td></tr>
+                <tr><td><code>--dropzone-thumb</code></td><td><code>40px</code></td><td>The preview square, in rows.</td></tr>
+                <tr><td><code>--dropzone-thumb-radius</code></td><td><code>8px</code></td><td></td></tr>
+                <tr><td><code>--dropzone-bar-height</code></td><td><code>4px</code></td><td>Per-file and total.</td></tr>
+                <tr><td><code>--dropzone-grid-min</code></td><td><code>112px</code></td><td>Tile width in grid layout.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The dashed edge is the whole affordance &mdash; it is what says <q>put something here</q> before anything is dropped &mdash; so it has to clear 3:1 against the surface, and <code>--line</code> does not: at <code>#e4dfd5</code> on white it is 1.33:1, right for dividing a card from a page and far too quiet for a target. Mixed to 80% <code>--muted</code> it measures 3.74:1 in light and 4.69:1 in dark. It is the same value the Upload component uses, deliberately: the two are the same affordance and must not drift apart.</p>
+        <h2 id="accessibility">Keyboard and screen readers</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Key</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>Tab</kbd></td><td>Reaches the zone, then each preview&rsquo;s remove button</td></tr>
+                <tr><td><kbd>Enter</kbd> / <kbd>Space</kbd></td><td>Opens the file picker from the zone</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Dropzone&rsquo;s hidden <code>&lt;input type="file"&gt;</code> is <code>tabindex="-1"</code> and <code>visibility: hidden</code>, so it is not what takes focus and not what a screen reader meets. The zone is, which is why the component makes it a real button and binds <kbd>Space</kbd> and <kbd>Enter</kbd> itself &mdash; the library only binds <code>click</code>, which a <code>&lt;div&gt;</code> does not fire from the keyboard.</p>
+          <p>Each preview&rsquo;s remove button carries an <code>aria-label</code> from <code>dictRemoveFile</code>, so a list of ten does not read as ten identical buttons. The state mark &mdash; tick or cross &mdash; is <code>aria-hidden</code>, because the error message beside it already says what it would say.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Progress is not announced, and that is a choice</p>
+              <p>A live region on a progress bar announces a number several times a second, which is unusable. What is announced instead is the end: the error message under a failed file is ordinary text that appears, and a screen reader reaches it on the next pass. If a page needs more than that, listen for <code>dropzone:queue</code> and write one sentence into a live region of your own.</p>
+            </div>
+          </div>
+        <h2 id="motion">Reduced motion and printing</h2>
+          <p>Under <code>prefers-reduced-motion: reduce</code> the zone, icon and bar transitions are switched off, and the simulated transport skips straight to the result rather than animating a bar across. Nothing depends on a transition finishing, so switching them off is safe here &mdash; unlike the Lightbox, where suppressing an animation from CSS stops the component reporting.</p>
+          <p>A drop target is an instruction to do something and paper cannot take a file, so the zone and the toolbar are hidden on paper. The list is not: what was attached, and how each one ended, is the part worth printing.</p>
+        <h2 id="escape">The escape hatch</h2>
+          <p>The library is never bundled with the component. A script tag puts it on <code>window</code>; with a bundler, hand it over once as <code>Dropzone.defaults.Dropzone</code>, or per call as the <code>Dropzone</code> option. When it is in neither place, <code>Dropzone()</code> and <code>Dropzone.create()</code> throw an error naming the package to install.</p>
+          <p>Dropzone has far more options than this component exposes. <code>options</code> is merged over everything the component builds, so anything it does not cover is still reachable &mdash; and <code>field.dropzone</code> is the instance itself.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Raw Dropzone options</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">Dropzone.create(&#x27;#uploads&#x27;, {
+  url: &#x27;/api/upload&#x27;,
+  options: {
+    resizeWidth: 1600,            // downscale before sending
+    resizeQuality: 0.8,
+    renameFile: (file) =&gt; Date.now() + &#x27;-&#x27; + file.name,
+    uploadMultiple: true,         // one request, several files
+    ignoreHiddenFiles: false,
+    chunksUploaded: (file, done) =&gt; { /* tell the server to stitch */ done(); }
+  }
+});</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Three options will fight the component if you set them</p>
+              <p><code>previewTemplate</code> is the kit&rsquo;s markup and the stylesheet is written against it. <code>previewsContainer</code> is resolved from the markup already; use <code>data-dropzone-previews</code>. <code>clickable</code> is pointed at the zone so that a click on a preview does not reopen the file picker; use <code>data-dropzone-clickable</code> to turn it off instead. Everything else in <code>options</code> simply wins.</p>
+            </div>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script src="../../vendor/dropzone/dropzone.js"></script>
+<script type="module">
+import { Dropzone } from '../../dropzone/dropzone.js';
+
+Dropzone();
+document.addEventListener('DOMContentLoaded', function () {
+  var field = Dropzone.get('#docs-dz-api');
+  if (!field) return;
+  document.getElementById('docs-dz-send').addEventListener('click', function () { field.send(); });
+  document.getElementById('docs-dz-cancel').addEventListener('click', function () { field.cancel(); });
+  document.getElementById('docs-dz-clear').addEventListener('click', function () { field.clear(); });
+  var out = document.getElementById('docs-dz-log');
+  ['dropzone:add', 'dropzone:success', 'dropzone:error', 'dropzone:remove', 'dropzone:queue']
+    .forEach(function (name) {
+      document.addEventListener(name, function (e) {
+        if (e.detail.field !== field) return;
+        out.textContent = name + '  \u2014  ' +
+          (e.detail.file ? e.detail.file.name + '  \u2014  ' : '') +
+          field.count() + ' in the list, ' + field.queued().length + ' queued';
+      });
+    });
+});
+</script>
+</body>
+</html>

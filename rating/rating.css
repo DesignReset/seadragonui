@@ -1,0 +1,304 @@
+/* Rating component — stars read, and stars chosen
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:flex, ...) on the same elements still win.
+
+   TWO CONTROLS, and the difference is not decoration. A rating someone READS
+   is an image of a number; a rating someone GIVES is a form field. They are
+   built from different elements and neither can stand in for the other.
+
+   Markup — reading a rating:
+     <span class="rating">
+       <span class="rating-stars" style="--rating: 4.3" aria-hidden="true"></span>
+       <span class="rating-value">4.3</span>
+       <span class="rating-count">128 reviews</span>
+     </span>
+
+   Markup — giving one:
+     <fieldset class="rating-input">
+       <legend class="rating-legend">Rate this article</legend>
+       <div class="rating-group">
+         <label class="rating-option">
+           <input class="rating-radio" type="radio" name="rate" value="1" aria-label="1 star">
+           <span class="rating-item"></span>
+         </label>
+         ...four more, value 2 to 5
+       </div>
+     </fieldset>
+
+   THE STARS ARE A MASK, not five glyphs and not an icon font. The row is one
+   box with two layers in its own pseudo-elements, each masked into star
+   shapes by a repeating inline SVG: ::before is the empty row across the full
+   width, ::after is the filled row clipped to the width the value asks for,
+   and because ::after paints last it sits on top. That buys three things at
+   once — a fraction renders exactly, so 4.3 stars is 4.3 stars and not "round
+   it to a half"; the markup is one empty element instead of ten nested ones;
+   and the shape is a drawn path, so it cannot arrive as a missing-glyph box
+   the way a font star can.
+
+   EMPTY IS AN OUTLINE AND FILLED IS SOLID, which is the one thing here worth
+   reading twice. Both have to clear 3:1 against the page, so both sit at a
+   similar lightness — and measured against each other they are 1.17:1. That
+   is no luminance difference at all: a colour-only rating row, which anyone
+   who does not separate amber from grey reads as five identical stars. So the
+   two states are different SHAPES and the colour only agrees with them. The
+   same call the wizard makes with its three step shapes.
+
+   THE FILL ORDER IS DONE WITH :has(), not with a reversed row. An option is
+   filled when it is the chosen one, or when a chosen one comes after it:
+   `:has(~ .rating-option .rating-radio:checked)`. So the markup stays in the
+   order the values are in, 1 to 5, and the tab and arrow-key order the radio
+   group gives is the order on screen. Reversing the row with flex direction
+   would have put value 5 on the left.
+
+   WHAT ANNOUNCES THE NUMBER depends on whether the number is written down.
+   Where .rating-value is present the stars are aria-hidden and the text says
+   it, because a role="img" row plus a visible "4.3" says it twice. Stars on
+   their own instead take role="img" with an aria-label — see rating.js, which
+   takes both cases off the author by deriving them from one data-rating. */
+
+:root {
+  --rating-size: 18px;
+  --rating-max: 5;
+  /* Amber, from the kit's own warning scale rather than a hex of its own.
+     600 is the first step that clears 3:1 on all three light backgrounds —
+     4.06:1 on --surface, 3.83 on --page, 3.48 on --soft (measured in the
+     browser, not computed). The steps above it
+     are the ones a star is usually drawn in and they reach 2.33:1 at best,
+     which is why this one looks darker than a gold star elsewhere: it is the
+     lightest amber that is actually visible. */
+  --rating-accent: var(--color-warning-600);
+  /* The empty stars are the control's extent — they say how many there are
+     to give — so they are a boundary and take the kit's control grey rather
+     than --line. 3.47:1 on --surface in light, 4.34 in dark. */
+  --rating-empty: color-mix(in oklab, var(--muted) 75%, var(--line));
+
+  /* One five-pointed star, 24x24, tiled across the row. Solid for the filled
+     state, stroked for the empty one. The paint is opaque black in both
+     because a mask reads alpha, not colour: the shape is all that is taken
+     from the SVG and the colour comes from the element underneath. */
+  --rating-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M12 2.1l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.9l-6.2 3.3L7 14.3l-5-4.9 6.9-1z'/%3E%3C/svg%3E");
+  --rating-star-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round' d='M12 2.1l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.9l-6.2 3.3L7 14.3l-5-4.9 6.9-1z'/%3E%3C/svg%3E");
+}
+
+.dark {
+  /* In dark mode a 600 amber is darker than the surface it sits on. 300 is
+     the mirror step, at 9.09:1 on --surface and 8.36 on --soft. */
+  --rating-accent: var(--color-warning-300);
+}
+
+@layer components {
+
+  /* ---- Reading a rating ------------------------------------------------- */
+  .rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  /* The container paints nothing itself. Both layers are its own pseudo-
+     elements, because each needs a mask of its own and one element can only
+     carry one. */
+  .rating-stars {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+    /* --rating-max tiles wide, so the row is exactly as long as the scale. */
+    width: calc(var(--rating-size) * var(--rating-max));
+    height: var(--rating-size);
+  }
+
+  /* Both layers share everything but their mask, their colour and their
+     width. Mask longhands rather than the `mask` shorthand, which resets
+     mask-mode and would leave the SVG read as luminance in some engines. The
+     -webkit- pair is for Safari before 15.4, where an unprefixed mask is
+     ignored — and an ignored mask is not a subtle fault, it is a solid
+     rectangle where the stars should be. */
+  .rating-stars::before,
+  .rating-stars::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    -webkit-mask-size: var(--rating-size) var(--rating-size);
+    -webkit-mask-repeat: repeat-x;
+    -webkit-mask-position: left center;
+    mask-size: var(--rating-size) var(--rating-size);
+    mask-repeat: repeat-x;
+    mask-position: left center;
+  }
+
+  /* The empty row: outlines, all the way across. */
+  .rating-stars::before {
+    width: 100%;
+    background: var(--rating-empty);
+    -webkit-mask-image: var(--rating-star-line);
+    mask-image: var(--rating-star-line);
+  }
+
+  /* The filled row: solid stars, clipped to the value. A partial star is cut
+     vertically through the shape itself, with the outline still showing
+     underneath for the part that is not filled. */
+  .rating-stars::after {
+    width: calc(var(--rating, 0) / var(--rating-max) * 100%);
+    background: var(--rating-accent);
+    -webkit-mask-image: var(--rating-star);
+    mask-image: var(--rating-star);
+  }
+
+  /* In RTL the row is read from the right, so the tiles start there — and
+     inset-inline-start already puts the growing edge on that side. */
+  [dir="rtl"] .rating-stars::before,
+  [dir="rtl"] .rating-stars::after {
+    -webkit-mask-position: right center;
+    mask-position: right center;
+  }
+
+  .rating-value {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .rating-count,
+  .rating-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--muted);
+  }
+
+  /* ---- Giving a rating -------------------------------------------------- */
+  /* A <fieldset> in the markup; this only lays it out. The question goes in
+     the <legend>, which is why there is no title class — the same call the
+     checkbox and radio groups make. */
+  .rating-input {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .rating-legend {
+    padding: 0;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .rating-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  /* Each star is a <label> around its radio, so the star is part of the
+     target and no for/id pair has to be kept in step. The 24px floor is the
+     target size WCAG 2.2 asks for; the star drawn inside it can be smaller,
+     the way the slider's thumb is smaller than its track. */
+  .rating-option {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    min-height: 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Transparent and laid over its star rather than hidden: a control that is
+     display:none is not focusable and is skipped by some assistive
+     technology. The same thing .checkbox-input does. */
+  .rating-radio {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  /* One element, two shapes: the mask swaps with the state, so an unchosen
+     star is an outline and a chosen one is solid. */
+  .rating-item {
+    display: block;
+    width: var(--rating-size);
+    height: var(--rating-size);
+    background: var(--rating-empty);
+    transition: background-color .1s ease, scale .1s ease;
+    -webkit-mask-image: var(--rating-star-line);
+    -webkit-mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-image: var(--rating-star-line);
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+  }
+
+  /* The chosen star, and every star before it. */
+  .rating-option:has(.rating-radio:checked) .rating-item,
+  .rating-option:has(~ .rating-option .rating-radio:checked) .rating-item {
+    background: var(--rating-accent);
+    -webkit-mask-image: var(--rating-star);
+    mask-image: var(--rating-star);
+  }
+
+  /* While the pointer is over the row it shows what WOULD be chosen, so the
+     current choice is cleared first and then the hovered run is filled. These
+     rules have to stay in this order: the reset undoes the pair above, and
+     the fill undoes the reset. */
+  .rating-group:hover .rating-option .rating-item {
+    background: var(--rating-empty);
+    -webkit-mask-image: var(--rating-star-line);
+    mask-image: var(--rating-star-line);
+  }
+
+  .rating-option:hover .rating-item,
+  .rating-option:has(~ .rating-option:hover) .rating-item {
+    background: var(--rating-accent);
+    -webkit-mask-image: var(--rating-star);
+    mask-image: var(--rating-star);
+  }
+  .rating-option:hover .rating-item { scale: 1.12; }
+
+  /* ---- Disabled --------------------------------------------------------- */
+  .rating-input:disabled,
+  .rating-option:has(.rating-radio:disabled) { cursor: not-allowed; opacity: .55; }
+  /* A disabled group must not preview a choice it cannot take. */
+  .rating-group:has(.rating-radio:disabled):hover .rating-option .rating-item { scale: 1; }
+
+  /* ---- Error ------------------------------------------------------------ */
+  /* :user-invalid, so a required group is not already red before anyone has
+     been near it. The shape is left alone — only the outline takes the
+     colour, because a red solid star would read as a rating of five. */
+  .rating-input--error .rating-item,
+  .rating-group:has(.rating-radio:user-invalid) .rating-item {
+    background: var(--danger);
+  }
+
+  /* ---- Sizes ------------------------------------------------------------ */
+  .rating--sm { --rating-size: 14px; font-size: 12.5px; }
+  .rating--lg { --rating-size: 24px; font-size: 14px; }
+
+  .rating-input--sm { --rating-size: 18px; }
+  .rating-input--lg { --rating-size: 30px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rating-item { transition: none; }
+    .rating-option:hover .rating-item { scale: 1; }
+  }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  /* :focus-visible on the radio, drawn on the option rather than on the star
+     — a ring on the star would be masked away along with it. */
+  .rating-radio:focus-visible { outline: none; }
+  .rating-option:has(.rating-radio:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+}

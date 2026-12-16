@@ -1,0 +1,227 @@
+/* Tree view — nested items that open and close
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   Markup:
+     <ul class="tree" data-tree aria-label="Project files">
+       <li class="tree-node" data-tree-open>
+         <span class="tree-row">
+           <span class="tree-twisty" aria-hidden="true"></span>
+           <span class="tree-icon" aria-hidden="true"><svg .../></span>
+           <span class="tree-label">src</span>
+           <span class="tree-meta">12</span>
+         </span>
+         <ul class="tree-group">
+           <li class="tree-node"><span class="tree-row">...</span></li>
+         </ul>
+       </li>
+     </ul>
+
+   The roles, aria-expanded, aria-selected, the ids and the single tab stop
+   are all written by tree.js — see the note at the top of that file for why
+   a tree is one of the few components that genuinely needs script to be
+   correct rather than merely nicer.
+
+   THE ROW IS A SPAN, NOT A BUTTON OR A LINK. A tree item is reached with the
+   arrow keys and activated with Enter, which is the tree's own keyboard
+   contract; a button inside it would put a second, conflicting one on the
+   same element, and nesting a <ul> inside a <button> is not allowed anyway.
+   Where a node has to navigate somewhere, put an <a> inside .tree-label and
+   let it be the thing that is clicked.
+
+   THE TWISTY IS NOT A BUTTON EITHER, and that is the part people get wrong.
+   It is decorative: aria-hidden, no tabindex, no role. Clicking it toggles,
+   because clicking it obviously should, but it is never the only way — Right
+   and Left do it from the keyboard, and a separate focusable twisty would
+   double the number of tab stops in a tree for no gain.
+
+   THE INDENT IS PADDING ON THE GROUP, not a margin per depth, so nesting
+   works to any depth with no class per level and no number written anywhere
+   except --tree-indent. The guide line in .tree--lines is a border on the
+   same element, which is why it lands exactly on the indent.
+
+   NOTHING HERE IS display:none WHEN COLLAPSED BY CHOICE — it is `hidden` on
+   the group, set by the plugin. A collapsed subtree has to be out of the
+   accessibility tree, not merely invisible, or a screen reader walks items
+   that are not on screen. */
+
+:root {
+  --tree-indent: 18px;
+  --tree-row-h: 30px;
+  --tree-gap: 6px;
+  --tree-radius: 6px;
+  --tree-size: 13.5px;
+  --tree-twisty: 16px;
+}
+
+@layer components {
+
+  .tree,
+  .tree-group {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tree {
+    min-width: 0;
+    font-size: var(--tree-size);
+    color: var(--ink);
+  }
+
+  /* The indent, and the guide line's anchor. */
+  .tree-group {
+    padding-inline-start: var(--tree-indent);
+  }
+
+  .tree-node { min-width: 0; }
+
+  /* ---- The row ------------------------------------------------------------ */
+  .tree-row {
+    display: flex;
+    align-items: center;
+    gap: var(--tree-gap);
+    min-width: 0;
+    min-height: var(--tree-row-h);
+    padding: 0 8px 0 4px;
+    border-radius: var(--tree-radius);
+    line-height: 1.3;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .12s ease, color .12s ease;
+  }
+
+  .tree-row:hover {
+    background: var(--soft);
+    color: var(--ink);
+  }
+
+  /* ---- The twisty --------------------------------------------------------- */
+  /* A chevron drawn with a border, rotated. No SVG, because at 16px the two
+     strokes of a chevron are exactly two borders of a square, and this one
+     inherits the row's colour for free. */
+  .tree-twisty {
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    width: var(--tree-twisty);
+    height: var(--tree-twisty);
+    color: var(--muted);
+  }
+  .tree-twisty::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border: solid currentColor;
+    border-width: 1.5px 1.5px 0 0;
+    /* Pointing right when closed; the 1px nudge centres the glyph, which a
+       rotated square is not on its own. */
+    translate: -1px 0;
+    rotate: 45deg;
+    transition: rotate .14s ease, translate .14s ease;
+  }
+  .tree-node[aria-expanded="true"] > .tree-row > .tree-twisty::before {
+    translate: 0 -1px;
+    rotate: 135deg;
+  }
+
+  /* A leaf keeps the box so its label lines up with its siblings' labels,
+     and loses the glyph. An empty gap of the same width would do the same
+     thing with one more element in the markup. */
+  .tree-node:not([aria-expanded]) > .tree-row > .tree-twisty::before {
+    content: none;
+  }
+
+  /* ---- Icon, label, meta -------------------------------------------------- */
+  .tree-icon {
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+  }
+  .tree-icon :where(svg) { width: 16px; height: 16px; }
+
+  .tree-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* A link inside a label is the node's destination; it must not look like a
+     second thing to click. */
+  .tree-label :where(a) { color: inherit; text-decoration: none; }
+
+  .tree-meta {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    padding-inline-start: 8px;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  /* ---- Selected ----------------------------------------------------------- */
+  /* aria-selected is the plugin's, and the styling hangs off it rather than
+     off a class, so the thing that is announced and the thing that is painted
+     cannot drift apart. */
+  .tree-node[aria-selected="true"] > .tree-row {
+    background: color-mix(in oklab, var(--primary) 12%, transparent);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .tree-node[aria-selected="true"] > .tree-row > :where(.tree-icon, .tree-twisty) {
+    color: var(--primary);
+  }
+
+  .tree-node[aria-disabled="true"] > .tree-row {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+  .tree-node[aria-disabled="true"] > .tree-row:hover { background: none; }
+
+  /* ---- Checkboxes --------------------------------------------------------- */
+  /* Opt-in, for a tree that chooses several things rather than navigating to
+     one. The box is a real <input type="checkbox"> so the indeterminate state
+     is the browser's, not a painted approximation of it. */
+  .tree-check {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: inherit;
+  }
+
+  /* ---- Guide lines -------------------------------------------------------- */
+  /* On the group, so the line sits on the indent it belongs to. --line, not
+     the control edge: it is a decoration that traces structure, not the
+     boundary of anything. */
+  .tree--lines .tree-group {
+    margin-inline-start: 11px;
+    padding-inline-start: calc(var(--tree-indent) - 11px);
+    border-inline-start: 1px solid var(--line);
+  }
+
+  /* ---- Sizes -------------------------------------------------------------- */
+  .tree--sm { --tree-row-h: 26px; --tree-size: 12.5px; --tree-indent: 15px; }
+  .tree--lg { --tree-row-h: 36px; --tree-size: 15px; --tree-indent: 22px; }
+
+  /* ---- Focus rings -------------------------------------------------------- */
+  /* On the node, drawn on its row. The tree has one tab stop and focus moves
+     between items with the arrow keys, so this ring is the only thing saying
+     which item the keyboard is on — it is never decorative here. */
+  .tree-node:focus { outline: none; }
+  .tree-node:focus-visible > .tree-row {
+    outline: 2px solid var(--primary);
+    outline-offset: -1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tree-row { transition: none; }
+    .tree-twisty::before { transition: none; }
+  }
+}

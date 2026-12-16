@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>List | Cork Admin Docs</title>
+  <meta name="description" content="The list component: rows with leading media, supporting text and trailing actions, subheaders, inset dividers, link rows and a selectable listbox.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../list/list.css">
+  <link rel="stylesheet" href="../../avatar/avatar.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/list.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>List</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A list of things with the same shape &mdash; a person, a file, a notification &mdash; and three different ways a row can be worth pressing.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/list.html and
+             seadragonui/list/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+        <h2 id="basic">Basic usage</h2>
+          <p>A list of things with the same shape: a person, a file, a notification. It is a real <code>&lt;ul&gt;</code> of real <code>&lt;li&gt;</code>, so the number of items is announced before the reading starts.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ul class="list list--card list--divided">
+              <li class="list-row">
+                <span class="list-text">
+                  <span class="list-title">Quarterly report</span>
+                  <span class="list-desc">Updated by Ada Okafor</span>
+                </span>
+                <span class="list-meta">2h</span>
+              </li>
+              <li class="list-row">
+                <span class="list-text">
+                  <span class="list-title">Payment run &mdash; February</span>
+                  <span class="list-desc">Approved by Rosa Kent</span>
+                </span>
+                <span class="list-meta">5h</span>
+              </li>
+              <li class="list-row">
+                <span class="list-text">
+                  <span class="list-title">Client list</span>
+                  <span class="list-desc">Updated by Tomas Marek</span>
+                </span>
+                <span class="list-meta">1d</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ul class=&quot;list list--card list--divided&quot;&gt;
+  &lt;li class=&quot;list-row&quot;&gt;
+    &lt;span class=&quot;list-text&quot;&gt;
+      &lt;span class=&quot;list-title&quot;&gt;Quarterly report&lt;/span&gt;
+      &lt;span class=&quot;list-desc&quot;&gt;Updated by Ada Okafor&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;list-meta&quot;&gt;2h&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;list-row&quot;&gt;
+    &lt;span class=&quot;list-text&quot;&gt;
+      &lt;span class=&quot;list-title&quot;&gt;Payment run &amp;mdash; February&lt;/span&gt;
+      &lt;span class=&quot;list-desc&quot;&gt;Approved by Rosa Kent&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;list-meta&quot;&gt;5h&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;list-row&quot;&gt;
+    &lt;span class=&quot;list-text&quot;&gt;
+      &lt;span class=&quot;list-title&quot;&gt;Client list&lt;/span&gt;
+      &lt;span class=&quot;list-desc&quot;&gt;Updated by Tomas Marek&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;list-meta&quot;&gt;1d&lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="anatomy">Anatomy</h2>
+          <p>The row is three parts &mdash; leading, text, trailing &mdash; and every one of them is optional. The text is the part that gives, so a long title truncates while an avatar and a timestamp keep their size.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">On</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>.list</code></td><td>ul / ol</td><td>The list. Clears the markers and the padding.</td></tr>
+                <tr><td><code>.list-row</code></td><td>li</td><td>One item. The positioning context for a row-wide link.</td></tr>
+                <tr><td><code>.list-media</code></td><td>span in the row</td><td>Leading avatar or icon.</td></tr>
+                <tr><td><code>.list-text</code></td><td>span in the row</td><td>The middle column. Takes the space the others do not.</td></tr>
+                <tr><td><code>.list-title</code></td><td>span in the text</td><td>One line, truncated.</td></tr>
+                <tr><td><code>.list-desc</code></td><td>span in the text</td><td>Supporting line, truncated. <code>.list-desc--wrap</code> gives it two lines.</td></tr>
+                <tr><td><code>.list-meta</code></td><td>span in the row</td><td>Trailing value: a time, a count, a size.</td></tr>
+                <tr><td><code>.list-actions</code></td><td>span in the row</td><td>Trailing buttons. Raised above a row-wide link so they stay clickable.</td></tr>
+                <tr><td><code>.list-subhead</code></td><td>li</td><td>A heading inside the list. Not a row, not selectable, not a target.</td></tr>
+                <tr><td><code>.list-empty</code></td><td>li or div</td><td>The empty state.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="leading">Leading and trailing</h2>
+          <p>Anything can sit in <code>.list-media</code> &mdash; an avatar, an icon, a checkbox. The kit&rsquo;s avatar component drops straight in.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ul class="list list--card list--divided">
+              <li class="list-row">
+                <span class="list-media">
+              <span class="avatar avatar--sm">
+                <span class="avatar-initials" aria-hidden="true">AO</span>
+                <span class="sr-only">Ada Okafor</span>
+              </span>
+            </span>
+                <span class="list-text">
+                  <span class="list-title">Ada Okafor</span>
+                  <span class="list-desc">ada@northwind.example</span>
+                </span>
+                <span class="list-actions">
+                  <button type="button" class="btn">Message<span class="sr-only"> Ada Okafor</span></button>
+                </span>
+              </li>
+              <li class="list-row">
+                <span class="list-media">
+              <span class="avatar avatar--sm">
+                <span class="avatar-initials" aria-hidden="true">RK</span>
+                <span class="sr-only">Rosa Kent</span>
+              </span>
+            </span>
+                <span class="list-text">
+                  <span class="list-title">Rosa Kent</span>
+                  <span class="list-desc">rosa@harbourbooks.example</span>
+                </span>
+                <span class="list-actions">
+                  <button type="button" class="btn">Message<span class="sr-only"> Rosa Kent</span></button>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ul class=&quot;list list--card list--divided&quot;&gt;
+  &lt;li class=&quot;list-row&quot;&gt;
+    &lt;span class=&quot;list-media&quot;&gt;
+  &lt;span class=&quot;avatar avatar--sm&quot;&gt;
+    &lt;span class=&quot;avatar-initials&quot; aria-hidden=&quot;true&quot;&gt;AO&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Ada Okafor&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/span&gt;
+    &lt;span class=&quot;list-text&quot;&gt;
+      &lt;span class=&quot;list-title&quot;&gt;Ada Okafor&lt;/span&gt;
+      &lt;span class=&quot;list-desc&quot;&gt;ada@northwind.example&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;list-actions&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn&quot;&gt;Message&lt;span class=&quot;sr-only&quot;&gt; Ada Okafor&lt;/span&gt;&lt;/button&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;list-row&quot;&gt;
+    &lt;span class=&quot;list-media&quot;&gt;
+  &lt;span class=&quot;avatar avatar--sm&quot;&gt;
+    &lt;span class=&quot;avatar-initials&quot; aria-hidden=&quot;true&quot;&gt;RK&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Rosa Kent&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/span&gt;
+    &lt;span class=&quot;list-text&quot;&gt;
+      &lt;span class=&quot;list-title&quot;&gt;Rosa Kent&lt;/span&gt;
+      &lt;span class=&quot;list-desc&quot;&gt;rosa@harbourbooks.example&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;list-actions&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn&quot;&gt;Message&lt;span class=&quot;sr-only&quot;&gt; Rosa Kent&lt;/span&gt;&lt;/button&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="groups">Subheaders and dividers</h2>
+          <p><code>.list--divided</code> rules between rows, never under the last one and never under a subheader &mdash; a rule above a heading reads as the end of what came before, which is exactly what it is. <code>.list--inset</code> starts those rules where the text starts, for a list whose rows all carry the same size of avatar.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ul class="list list--card list--divided list--inset">
+              <li class="list-subhead">Today</li>
+              <li class="list-row">
+                <span class="list-media">
+              <span class="avatar avatar--sm">
+                <span class="avatar-initials" aria-hidden="true">AO</span>
+                <span class="sr-only">Ada Okafor</span>
+              </span>
+            </span>
+                <span class="list-text">
+                  <span class="list-title">Ada Okafor</span>
+                  <span class="list-desc">Moved three invoices to review.</span>
+                </span>
+                <span class="list-meta">2h</span>
+              </li>
+              <li class="list-row">
+                <span class="list-media">
+              <span class="avatar avatar--sm">
+                <span class="avatar-initials" aria-hidden="true">RK</span>
+                <span class="sr-only">Rosa Kent</span>
+              </span>
+            </span>
+                <span class="list-text">
+                  <span class="list-title">Rosa Kent</span>
+                  <span class="list-desc">Approved the February payment run.</span>
+                </span>
+                <span class="list-meta">5h</span>
+              </li>
+              <li class="list-subhead">Yesterday</li>
+              <li class="list-row">
+                <span class="list-media">
+              <span class="avatar avatar--sm">
+                <span class="avatar-initials" aria-hidden="true">TM</span>
+                <span class="sr-only">Tomas Marek</span>
+              </span>
+            </span>
+                <span class="list-text">
+                  <span class="list-title">Tomas Marek</span>
+                  <span class="list-desc">Added Harbour Books to the client list.</span>
+                </span>
+                <span class="list-meta">1d</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ul class=&quot;list list--card list--divided list--inset&quot;&gt;
+  &lt;li class=&quot;list-subhead&quot;&gt;Today&lt;/li&gt;
+  &lt;li class=&quot;list-row&quot;&gt;
+    &lt;span class=&quot;list-media&quot;&gt;
+  &lt;span class=&quot;avatar avatar--sm&quot;&gt;
+    &lt;span class=&quot;avatar-initials&quot; aria-hidden=&quot;true&quot;&gt;AO&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Ada Okafor&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/span&gt;
+    &lt;span class=&quot;list-text&quot;&gt;
+      &lt;span class=&quot;list-title&quot;&gt;Ada Okafor&lt;/span&gt;
+      &lt;span class=&quot;list-desc&quot;&gt;Moved three invoices to review.&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;list-meta&quot;&gt;2h&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;list-row&quot;&gt;
+    &lt;span class=&quot;list-media&quot;&gt;
+  &lt;span class=&quot;avatar avatar--sm&quot;&gt;
+    &lt;span class=&quot;avatar-initials&quot; aria-hidden=&quot;true&quot;&gt;RK&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Rosa Kent&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/span&gt;
+    &lt;span class=&quot;list-text&quot;&gt;
+      &lt;span class=&quot;list-title&quot;&gt;Rosa Kent&lt;/span&gt;
+      &lt;span class=&quot;list-desc&quot;&gt;Approved the February payment run.&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;list-meta&quot;&gt;5h&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;list-subhead&quot;&gt;Yesterday&lt;/li&gt;
+  &lt;li class=&quot;list-row&quot;&gt;
+    &lt;span class=&quot;list-media&quot;&gt;
+  &lt;span class=&quot;avatar avatar--sm&quot;&gt;
+    &lt;span class=&quot;avatar-initials&quot; aria-hidden=&quot;true&quot;&gt;TM&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Tomas Marek&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/span&gt;
+    &lt;span class=&quot;list-text&quot;&gt;
+      &lt;span class=&quot;list-title&quot;&gt;Tomas Marek&lt;/span&gt;
+      &lt;span class=&quot;list-desc&quot;&gt;Added Harbour Books to the client list.&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;list-meta&quot;&gt;1d&lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </div>
+        </div>
+          <p>The inset is one value, <code>--list-inset</code>, set on the list &mdash; change it there and every rule moves together.</p>
+        <h2 id="density">Density and treatment</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Modifier</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.list--card</code></td><td>Boxes the list: border, radius, and rows clipped to the corners.</td></tr>
+                <tr><td><code>.list--divided</code></td><td>A rule between rows.</td></tr>
+                <tr><td><code>.list--inset</code></td><td>Starts those rules at <code>--list-inset</code> (44px by default).</td></tr>
+                <tr><td><code>.list--dense</code></td><td>Tighter rows.</td></tr>
+                <tr><td><code>.list--roomy</code></td><td>Looser rows.</td></tr>
+                <tr><td><code>.list--hover</code></td><td>Tints the row under the pointer, for a list that is read rather than used.</td></tr>
+                <tr><td><code>.list--selectable</code></td><td>Makes the list a listbox. See below.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ul class="list list--card list--dense list--divided">
+              <li class="list-row">
+                <span class="list-media">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>
+                </span>
+                <span class="list-text"><span class="list-title">contract-v4.pdf</span></span>
+                <span class="list-meta">2.1 MB</span>
+              </li>
+              <li class="list-row">
+                <span class="list-media">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>
+                </span>
+                <span class="list-text"><span class="list-title">schedule.xlsx</span></span>
+                <span class="list-meta">480 KB</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ul class=&quot;list list--card list--dense list--divided&quot;&gt;
+  &lt;li class=&quot;list-row&quot;&gt;
+    &lt;span class=&quot;list-media&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z&quot;/&gt;&lt;path d=&quot;M14 3v5h5&quot;/&gt;&lt;/svg&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;list-text&quot;&gt;&lt;span class=&quot;list-title&quot;&gt;contract-v4.pdf&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;list-meta&quot;&gt;2.1 MB&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;list-row&quot;&gt;
+    &lt;span class=&quot;list-media&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z&quot;/&gt;&lt;path d=&quot;M14 3v5h5&quot;/&gt;&lt;/svg&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;list-text&quot;&gt;&lt;span class=&quot;list-title&quot;&gt;schedule.xlsx&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;list-meta&quot;&gt;480 KB&lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="interactive">Rows that do something</h2>
+          <p>Three ways, and they are not interchangeable.</p>
+        <h3 id="row-link">A row that goes somewhere</h3>
+          <p><code>.list-row--link</code> with an <code>a.list-cover</code> inside it. The anchor&rsquo;s own box is the title, and a stretched <code>::after</code> makes the rest of the row clickable &mdash; so the whole row is the target while the link is still announced as its title rather than as every word in the row.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ul class="list list--card list--divided">
+              <li class="list-row list-row--link">
+                <span class="list-text">
+                  <a class="list-cover" href="#basic"><span class="list-title">Quarterly report</span></a>
+                  <span class="list-desc">Updated 2 hours ago</span>
+                </span>
+                <span class="list-meta" aria-hidden="true">&rsaquo;</span>
+              </li>
+              <li class="list-row list-row--link">
+                <span class="list-text">
+                  <a class="list-cover" href="#anatomy"><span class="list-title">Payment run &mdash; February</span></a>
+                  <span class="list-desc">Updated 5 hours ago</span>
+                </span>
+                <span class="list-meta" aria-hidden="true">&rsaquo;</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ul class=&quot;list list--card list--divided&quot;&gt;
+  &lt;li class=&quot;list-row list-row--link&quot;&gt;
+    &lt;span class=&quot;list-text&quot;&gt;
+      &lt;a class=&quot;list-cover&quot; href=&quot;#basic&quot;&gt;&lt;span class=&quot;list-title&quot;&gt;Quarterly report&lt;/span&gt;&lt;/a&gt;
+      &lt;span class=&quot;list-desc&quot;&gt;Updated 2 hours ago&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;list-meta&quot; aria-hidden=&quot;true&quot;&gt;&amp;rsaquo;&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;list-row list-row--link&quot;&gt;
+    &lt;span class=&quot;list-text&quot;&gt;
+      &lt;a class=&quot;list-cover&quot; href=&quot;#anatomy&quot;&gt;&lt;span class=&quot;list-title&quot;&gt;Payment run &amp;mdash; February&lt;/span&gt;&lt;/a&gt;
+      &lt;span class=&quot;list-desc&quot;&gt;Updated 5 hours ago&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;list-meta&quot; aria-hidden=&quot;true&quot;&gt;&amp;rsaquo;&lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A link row cannot also hold buttons</p>
+              <p>Nothing may be nested inside a link or a button, and the cover stretches over the whole row &mdash; so a button in a <code>.list-row--link</code> is both invalid and unreachable. Either make the row inert and put the actions in <code>.list-actions</code>, or keep the cover and move the actions out of the row. <code>.list-actions</code> is raised above the cover for the case where the row is not itself a link.</p>
+            </div>
+          </div>
+        <h3 id="row-select">A list you pick from</h3>
+          <p><code>.list--selectable</code> turns the list into a listbox: <code>role="listbox"</code> on the <code>&lt;ul&gt;</code>, <code>role="option"</code> and <code>aria-selected</code> on the rows, and <code>list.js</code> for one tab stop and arrow keys. Single mode selects as the arrows move, which is what a listbox does; multi mode only moves, and Enter or Space chooses.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ul class="list list--card list--divided list--selectable" data-list data-list-mode="single"
+                role="listbox" aria-label="Workspace">
+              <li class="list-row" role="option" aria-selected="true" data-value="design">
+                <span class="list-text">
+                  <span class="list-title">Design</span>
+                  <span class="list-desc">12 members</span>
+                </span>
+              </li>
+              <li class="list-row" role="option" aria-selected="false" data-value="engineering">
+                <span class="list-text">
+                  <span class="list-title">Engineering</span>
+                  <span class="list-desc">31 members</span>
+                </span>
+              </li>
+              <li class="list-row" role="option" aria-selected="false" data-value="operations" aria-disabled="true">
+                <span class="list-text">
+                  <span class="list-title">Operations</span>
+                  <span class="list-desc">Archived</span>
+                </span>
+              </li>
+              <li class="list-row" role="option" aria-selected="false" data-value="finance">
+                <span class="list-text">
+                  <span class="list-title">Finance</span>
+                  <span class="list-desc">6 members</span>
+                </span>
+              </li>
+            </ul>
+
+            <p class="mt-3 text-[13px] text-muted" data-demo-readout="list">Design</p>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ul class=&quot;list list--card list--divided list--selectable&quot; data-list data-list-mode=&quot;single&quot;
+    role=&quot;listbox&quot; aria-label=&quot;Workspace&quot;&gt;
+  &lt;li class=&quot;list-row&quot; role=&quot;option&quot; aria-selected=&quot;true&quot; data-value=&quot;design&quot;&gt;
+    &lt;span class=&quot;list-text&quot;&gt;
+      &lt;span class=&quot;list-title&quot;&gt;Design&lt;/span&gt;
+      &lt;span class=&quot;list-desc&quot;&gt;12 members&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;list-row&quot; role=&quot;option&quot; aria-selected=&quot;false&quot; data-value=&quot;engineering&quot;&gt;
+    &lt;span class=&quot;list-text&quot;&gt;
+      &lt;span class=&quot;list-title&quot;&gt;Engineering&lt;/span&gt;
+      &lt;span class=&quot;list-desc&quot;&gt;31 members&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;list-row&quot; role=&quot;option&quot; aria-selected=&quot;false&quot; data-value=&quot;operations&quot; aria-disabled=&quot;true&quot;&gt;
+    &lt;span class=&quot;list-text&quot;&gt;
+      &lt;span class=&quot;list-title&quot;&gt;Operations&lt;/span&gt;
+      &lt;span class=&quot;list-desc&quot;&gt;Archived&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;list-row&quot; role=&quot;option&quot; aria-selected=&quot;false&quot; data-value=&quot;finance&quot;&gt;
+    &lt;span class=&quot;list-text&quot;&gt;
+      &lt;span class=&quot;list-title&quot;&gt;Finance&lt;/span&gt;
+      &lt;span class=&quot;list-desc&quot;&gt;6 members&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p class=&quot;mt-3 text-[13px] text-muted&quot; data-demo-readout=&quot;list&quot;&gt;Design&lt;/p&gt;</code></pre>
+          </div>
+        </div>
+          <p>Operations is <code>aria-disabled="true"</code>: the arrows step over it and it cannot be chosen by key or by pointer.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The selected row is marked twice over</p>
+              <p>A tint and a bar down the leading edge. A 10% tint is not a 3:1 boundary and colour alone is not a signal, so the bar is there to carry the state where the tint cannot.</p>
+            </div>
+          </div>
+        <h3 id="row-multi">Choosing several</h3>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ul class="list list--card list--divided list--selectable" data-list data-list-mode="multi"
+                role="listbox" aria-multiselectable="true" aria-label="Columns to export">
+              <li class="list-row" role="option" aria-selected="true" data-value="invoice">
+                <span class="list-text"><span class="list-title">Invoice number</span></span>
+              </li>
+              <li class="list-row" role="option" aria-selected="true" data-value="client">
+                <span class="list-text"><span class="list-title">Client</span></span>
+              </li>
+              <li class="list-row" role="option" aria-selected="false" data-value="issued">
+                <span class="list-text"><span class="list-title">Date issued</span></span>
+              </li>
+              <li class="list-row" role="option" aria-selected="false" data-value="amount">
+                <span class="list-text"><span class="list-title">Amount</span></span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ul class=&quot;list list--card list--divided list--selectable&quot; data-list data-list-mode=&quot;multi&quot;
+    role=&quot;listbox&quot; aria-multiselectable=&quot;true&quot; aria-label=&quot;Columns to export&quot;&gt;
+  &lt;li class=&quot;list-row&quot; role=&quot;option&quot; aria-selected=&quot;true&quot; data-value=&quot;invoice&quot;&gt;
+    &lt;span class=&quot;list-text&quot;&gt;&lt;span class=&quot;list-title&quot;&gt;Invoice number&lt;/span&gt;&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;list-row&quot; role=&quot;option&quot; aria-selected=&quot;true&quot; data-value=&quot;client&quot;&gt;
+    &lt;span class=&quot;list-text&quot;&gt;&lt;span class=&quot;list-title&quot;&gt;Client&lt;/span&gt;&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;list-row&quot; role=&quot;option&quot; aria-selected=&quot;false&quot; data-value=&quot;issued&quot;&gt;
+    &lt;span class=&quot;list-text&quot;&gt;&lt;span class=&quot;list-title&quot;&gt;Date issued&lt;/span&gt;&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;list-row&quot; role=&quot;option&quot; aria-selected=&quot;false&quot; data-value=&quot;amount&quot;&gt;
+    &lt;span class=&quot;list-text&quot;&gt;&lt;span class=&quot;list-title&quot;&gt;Amount&lt;/span&gt;&lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="empty">Nothing to show</h2>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ul class="list list--card">
+              <li class="list-empty">
+                <span class="list-empty__title">No activity today</span>
+                Anything your team does will show up here.
+              </li>
+            </ul>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ul class=&quot;list list--card&quot;&gt;
+  &lt;li class=&quot;list-empty&quot;&gt;
+    &lt;span class=&quot;list-empty__title&quot;&gt;No activity today&lt;/span&gt;
+    Anything your team does will show up here.
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="js">JavaScript</h2>
+          <p>Only a list you pick from needs it. A list you read needs none.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Loading it</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+  const { List } = SeadragonUI;     // with a bundler: import { List } from &#x27;seadragonui&#x27;;
+
+  List();                      // every [data-list] on the page
+
+  List({ mode: &#x27;multi&#x27; });     // or with options
+  List.create(el, options);    // or one list
+  List.get(el);                // the instance on a list, or inside one
+&lt;/script&gt;</code></pre></div>
+        </div>
+        <h3 id="js-options">Options</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>root</code></td><td><code>document</code></td><td>Where to look for <code>[data-list]</code>.</td></tr>
+                <tr><td><code>mode</code></td><td><code>'single'</code></td><td><code>'single'</code> or <code>'multi'</code>. <code>data-list-mode</code> on the element wins.</td></tr>
+                <tr><td><code>onChange</code></td><td><code>null</code></td><td><code>(instance, detail) =&gt; {}</code>, alongside the event.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h3 id="js-instance">The instance</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Member</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>value()</code></td><td>The first selected value, or <code>null</code>. The one to read in single mode.</td></tr>
+                <tr><td><code>values()</code></td><td>Every selected value.</td></tr>
+                <tr><td><code>select(v)</code></td><td>Selects by value. In single mode this deselects the rest.</td></tr>
+                <tr><td><code>deselect(v)</code></td><td>Deselects by value.</td></tr>
+                <tr><td><code>toggle(v)</code></td><td>Flips one row.</td></tr>
+                <tr><td><code>clear()</code></td><td>Deselects everything.</td></tr>
+                <tr><td><code>rows</code></td><td>The row elements, in order.</td></tr>
+                <tr><td><code>refresh()</code></td><td>After the page adds or removes rows.</td></tr>
+                <tr><td><code>destroy()</code></td><td>Removes the listeners and the roving <code>tabindex</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A row&rsquo;s value is its <code>data-value</code>, or the text of its <code>.list-title</code> when it has none.</p>
+        <h3 id="js-events">Events</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">detail</th></tr></thead>
+              <tbody>
+                <tr><td><code>list:change</code></td><td><code>{ list, value, values, rows }</code>. <code>value</code> is the first selected value or <code>null</code>; <code>values</code> is always the full array.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Reacting to a choice</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">document.querySelector(&#x27;[data-list]&#x27;).addEventListener(&#x27;list:change&#x27;, (e) =&gt; {
+  readout.textContent = e.detail.values.join(&#x27;, &#x27;) || &#x27;Nothing chosen&#x27;;
+});</code></pre></div>
+        </div>
+        <h2 id="a11y">Accessibility</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col"></th><th scope="col">What the component does</th></tr></thead>
+              <tbody>
+                <tr><td>Structure</td><td>A real <code>&lt;ul&gt;</code> of <code>&lt;li&gt;</code>, so the item count is announced before the reading starts.</td></tr>
+                <tr><td>Selection state</td><td><code>aria-selected</code> is the only state. The tint and the edge bar are drawn from it.</td></tr>
+                <tr><td>One tab stop</td><td>A selectable list is one stop with arrow keys inside it, not one stop per row. Home and End jump to the ends.</td></tr>
+                <tr><td>Returning</td><td>The tabbable row is the selected one, so coming back to the list lands where the reader left it.</td></tr>
+                <tr><td>Disabled rows</td><td><code>aria-disabled="true"</code> is skipped by the arrows and cannot be chosen by key or pointer.</td></tr>
+                <tr><td>Link rows</td><td>The focus ring is drawn on the row, not on the anchor, so it frames the thing that is actually the target.</td></tr>
+                <tr><td>Actions</td><td>A click inside <code>.list-actions</code> does not also choose the row.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Give a selectable list a name</p>
+              <p>A listbox with no <code>aria-label</code> or <code>aria-labelledby</code> is announced as &ldquo;listbox&rdquo; and nothing else. Name it after the thing being chosen.</p>
+            </div>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { List } from '../../list/list.js';
+
+  List();
+  (function () {
+    var out = document.querySelector('[data-demo-readout="list"]');
+    var box = document.querySelector('[data-list-mode="single"]');
+    if (!out || !box) return;
+    box.addEventListener('list:change', function (e) {
+      out.textContent = e.detail.value || 'Nothing chosen';
+    });
+  })();
+</script>
+</body>
+</html>

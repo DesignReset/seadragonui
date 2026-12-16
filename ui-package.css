@@ -1,0 +1,81 @@
+/* The published stylesheet: ui-main.css plus every component, in one file.
+   One import per component, added with the component, like index.js.
+
+     npm run build:css   ->  dist/seadragonui.css        seadragonui/style.css
+     used as it stands   ->  this file               seadragonui/tailwind.css
+
+   Separate from ui-main.css because that one also builds seadragonui.css, and
+   the html/ and documentation/ pages link each component's CSS themselves:
+   imported there, every rule would reach those pages twice.
+
+   With Tailwind, name your own files too. ui-main.css switches automatic
+   discovery off, so nothing else is scanned for class names:
+
+     @import "seadragonui/tailwind.css";
+     @source "./src";
+
+   A library's own stylesheet (leaflet.css, flatpickr.css ...) goes BEFORE this
+   one: the overrides here win by coming later. */
+@import "./ui-main.css";
+
+/* The colour themes ThemeSwitch() picks between. */
+@import "./_base/_theme-switch/theme-switch.css";
+
+/* These first: other components put a class of their own on top of them
+   (a combo's search box is an .input, a palette is a .modal-dialog) and win
+   by coming later. */
+@import "./field/field.css";
+@import "./table/table.css";
+@import "./pagination/pagination.css";
+@import "./dropdown/dropdown.css";
+@import "./loader/loader.css";
+@import "./modal/modal.css";
+
+/* The rest, in any order. */
+@import "./accordion/accordion.css";
+@import "./alert/alert.css";
+@import "./avatar/avatar.css";
+@import "./badge/badge.css";
+@import "./breadcrumb/breadcrumb.css";
+@import "./calendar/calendar.css";
+@import "./card/card.css";
+@import "./carousel/carousel.css";
+@import "./charts/charts.css";
+@import "./checkbox/checkbox.css";
+@import "./chip/chip.css";
+@import "./clipboard/clipboard.css";
+@import "./combo/combo.css";
+@import "./datatable/datatable.css";
+@import "./datepicker/datepicker.css";
+@import "./dragdrop/dragdrop.css";
+@import "./dropzone/dropzone.css";
+@import "./editor/editor.css";
+@import "./highlight/highlight.css";
+@import "./image/image.css";
+@import "./input-group/input-group.css";
+@import "./kanban/kanban.css";
+@import "./kbd/kbd.css";
+@import "./lightbox/lightbox.css";
+@import "./list/list.css";
+@import "./maps/maps.css";
+@import "./otp/otp.css";
+@import "./pop/pop.css";
+@import "./progress/progress.css";
+@import "./radio/radio.css";
+@import "./rangeslider/rangeslider.css";
+@import "./rating/rating.css";
+@import "./search/search.css";
+@import "./skeleton/skeleton.css";
+@import "./slider/slider.css";
+@import "./spin/spin.css";
+@import "./swatch/swatch.css";
+@import "./switch/switch.css";
+@import "./tabs/tabs.css";
+@import "./timeline/timeline.css";
+@import "./toast/toast.css";
+@import "./tooltip/tooltip.css";
+@import "./transfer/transfer.css";
+@import "./tree/tree.css";
+@import "./upload/upload.css";
+@import "./validate/validate.css";
+@import "./wizard/wizard.css";

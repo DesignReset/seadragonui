@@ -1,0 +1,307 @@
+/* Touchspin component — a number field with its own step buttons
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:flex, ...) on the same elements still win.
+
+   Markup:
+     <div class="spin" data-spin>
+       <button class="spin-btn" type="button" data-spin-step="-1" aria-label="Decrease">&minus;</button>
+       <input class="spin-input" type="number" value="1" min="0" max="99" step="1" aria-label="Quantity">
+       <button class="spin-btn" type="button" data-spin-step="1" aria-label="Increase">+</button>
+     </div>
+
+   It is a REAL <input type="number">, with buttons beside it rather than
+   instead of it. That is what keeps the up and down arrow keys stepping, the
+   numeric keypad coming up on a phone, `min`, `max`, `step`, `required` and
+   validation, form submission and autofill all working — and it is what
+   makes the field announce itself as a spin button with its current value,
+   which a text input dressed up with two buttons never does.
+
+   THE NATIVE ARROWS ARE HIDDEN, and they have to be: left in, the field
+   carries two sets of controls that do the same thing, one of them three
+   pixels tall. Hiding them takes nothing away, because everything they did
+   is still reachable — the arrow keys, and the buttons.
+
+   THE BUTTONS ARE NOT THE FIELD. The field is the control; the buttons are a
+   second way to reach it, which is why each needs its own aria-label and why
+   the field keeps a label of its own. Two buttons labelled only "+" and
+   "&minus;" are read as "plus button", "minus button", with nothing to say
+   what they step.
+
+   A button at a bound is `disabled`. Pressing it could do nothing, and a
+   disabled button says so before it is pressed rather than after; it also
+   leaves the tab order, which is right here because the field next to it is
+   still there and still takes the arrow keys. (The pagination component
+   makes the opposite call for a disabled Previous, using a <span> with no
+   href — because there the link IS the only way, so leaving a dead one in
+   the tab order would be the trap.) The plugin sets it; without the plugin
+   nothing is disabled and the field clamps the value itself.
+
+   The script is optional. Without it the markup is a styled field with two
+   buttons that do nothing — the browser's own arrow keys still step it. With
+   it the buttons step, hold to repeat, and the value is clamped. See
+   spin.js. */
+
+:root {
+  --spin-h: 36px;
+  --spin-w: 4ch;
+  --spin-radius: 9px;
+  --spin-accent: var(--primary);
+  /* The edge of the control itself, so it has to clear 3:1 against whatever
+     is behind it. --line does not: at #e4dfd5 on white it is 1.33:1, which
+     is right for dividing a card from a page and far too quiet for the
+     boundary that says a field is a field. The fill cannot stand in for it
+     either, because --surface on --page is about 1.03:1.
+
+     Three quarters of the way to --muted: the same mix the checkbox, the
+     radio and the switch use for their own edges, measured at 3.46:1 on
+     --surface and 3.26:1 on --page in light, 4.33 and 4.70 in dark. A form
+     holding a checkbox, a switch and a field now draws all three in one
+     grey, which is the point of taking it from the same place.
+
+     The clipboard component takes the same mix in --clip-line; move the two
+     together or a touchspin and a copy field in one form stop matching. */
+  --spin-line: color-mix(in oklab, var(--muted) 75%, var(--line));
+}
+
+@layer components {
+
+  /* ---- The group -------------------------------------------------------- */
+  /* One border around the lot, with the buttons flush inside it, so the
+     three parts read as one control. overflow:hidden is what lets the
+     buttons sit against the rounded corners without poking out of them. */
+  .spin {
+    display: inline-flex;
+    align-items: stretch;
+    min-width: 0;
+    border: 1px solid var(--spin-line);
+    border-radius: var(--spin-radius);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  /* ---- The buttons ------------------------------------------------------ */
+  .spin-btn {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: var(--spin-h);
+    min-height: var(--spin-h);
+    padding: 0;
+    appearance: none;
+    border: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;                    /* a held button must not select */
+    /* No double-tap-to-zoom delay, and no gesture waiting to be recognised
+       on a button whose whole job is to be held down. */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .12s ease, color .12s ease;
+  }
+
+  .spin-btn:hover:not(:disabled) {
+    background: var(--soft);
+    color: var(--spin-accent);
+  }
+
+  /* Held down, the button is repeating. Keeping it visibly pressed for as
+     long as it repeats is the only feedback that the repeat is running. */
+  .spin-btn:active:not(:disabled) {
+    background: color-mix(in oklab, var(--soft) 70%, var(--ink));
+  }
+
+  .spin-btn:disabled {
+    color: var(--muted);
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  /* ---- The field -------------------------------------------------------- */
+  .spin-input {
+    flex: 1 1 auto;
+    width: var(--spin-w);
+    min-width: 0;
+    box-sizing: content-box;
+    padding: 0 6px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;   /* so the width does not jitter */
+    text-align: center;
+  }
+
+  .spin-input:focus { outline: none; }    /* the ring goes on the group */
+
+  /* The native stepper, removed. -moz-appearance is still needed for older
+     Firefox, which did not honour the unprefixed property until 120. */
+  .spin-input {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  .spin-input::-webkit-outer-spin-button,
+  .spin-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* ---- A unit ----------------------------------------------------------- */
+  /* "kg", "%", "px" — part of the field, not of the value, so it sits
+     outside the input and is aria-hidden where the field's own label
+     already says the unit. */
+  .spin-unit {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    padding-inline-end: 8px;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    user-select: none;
+  }
+
+  /* ---- Disabled --------------------------------------------------------- */
+  /* The whole group dims when the field itself is disabled, not just the
+     parts: a bright number between two grey buttons reads as a number you
+     can still type over. */
+  .spin:has(.spin-input:disabled) {
+    background: var(--soft);
+    opacity: .6;
+  }
+  .spin:has(.spin-input:disabled) .spin-btn { cursor: not-allowed; }
+
+  /* ---- Error ------------------------------------------------------------ */
+  /* On the group, because the value is what failed and the value belongs to
+     the group. :user-invalid rather than :invalid, so a field with min="1"
+     is not already red before it has been touched. */
+  .spin--error,
+  .spin:has(.spin-input:user-invalid) {
+    border-color: var(--danger);
+    --spin-accent: var(--danger);
+  }
+
+  /* ---- Split ------------------------------------------------------------ */
+  /* Buttons detached either side of the field: for a quantity in a table
+     row, where one joined pill of 110px reads as heavier than the number
+     inside it. */
+  .spin--split {
+    border: 0;
+    background: none;
+    overflow: visible;
+    gap: 6px;
+  }
+  .spin--split .spin-btn {
+    border: 1px solid var(--spin-line);
+    border-radius: var(--spin-radius);
+    background: var(--surface);
+  }
+  .spin--split .spin-input {
+    width: calc(var(--spin-w) + 12px);
+    border: 1px solid var(--spin-line);
+    border-radius: var(--spin-radius);
+    background: var(--surface);
+  }
+
+  /* ---- Stacked ---------------------------------------------------------- */
+  /* Both buttons at the trailing end, one above the other — the shape a
+     native number field has, drawn at a size that can be hit.
+
+     That size is why this variant has a floor of its own. Two buttons
+     sharing the height of a 36px field are 18px each, which is smaller than
+     the 24px square WCAG 2.2 asks of a target, and smaller than a thumb
+     wants whatever the guideline says. So the group is at least 48px tall
+     and the buttons are at least 24, even at --sm: a stacked spinner is
+     simply taller than a joined one, and shrinking it is not a size, it is
+     a pair of buttons you miss.
+
+     A grid rather than flexbox, because two buttons in a column beside a
+     full-height field is a two-row layout, and flexbox would need a wrapper
+     element around them to say so. The grid places all three children
+     directly, so no wrapper is needed and no element is added.
+
+     This variant DOES want its markup in a different order, though: write
+     the field first, then up, then down. Each child is placed by its own
+     rule, so any order draws correctly — but only that order puts the tab
+     stops in the order the three parts appear on screen, which is field,
+     then the button above, then the button below. */
+  .spin--stacked {
+    display: inline-grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 1fr 1fr;
+    min-height: max(var(--spin-h), 48px);
+  }
+
+  .spin--stacked .spin-input {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .spin--stacked .spin-btn {
+    grid-column: 2;
+    width: max(calc(var(--spin-h) * .78), 24px);
+    min-height: 24px;
+    font-size: 11px;
+    border-inline-start: 1px solid var(--spin-line);
+  }
+
+  /* Up is written first in the markup, so it reads first and sits on top.
+     The rule between the two is drawn once, on the lower of them. */
+  .spin--stacked .spin-btn:not([data-spin-step^="-"]) { grid-row: 1; }
+  .spin--stacked .spin-btn[data-spin-step^="-"] {
+    grid-row: 2;
+    border-top: 1px solid var(--spin-line);
+  }
+
+  .spin--stacked.spin--block { display: grid; }
+
+  /* ---- Sizes ------------------------------------------------------------ */
+  .spin--sm {
+    --spin-h: 30px;
+    --spin-radius: 8px;
+  }
+  .spin--sm .spin-input { font-size: 13px; }
+  .spin--sm .spin-btn { font-size: 14px; }
+
+  .spin--lg {
+    --spin-h: 44px;
+    --spin-radius: 11px;
+  }
+  .spin--lg .spin-input { font-size: 16px; }
+  .spin--lg .spin-btn { font-size: 17px; }
+
+  /* ---- Full width ------------------------------------------------------- */
+  /* The buttons keep their size and the field takes the rest, which is what
+     makes this usable in a narrow form column. */
+  .spin--block {
+    display: flex;
+    width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spin-btn { transition: none; }
+  }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  /* Around the whole group when the field is focused, because the field has
+     no visible edge of its own inside the group — the same thing
+     .clip-field does. The buttons keep their own rings: they are separate
+     tab stops, and a ring around the group would not say which one has
+     focus. */
+  .spin:has(.spin-input:focus-visible) {
+    outline: 2px solid var(--spin-accent);
+    outline-offset: 2px;
+  }
+
+  .spin-btn:focus-visible {
+    outline: 2px solid var(--spin-accent);
+    outline-offset: -3px;
+  }
+  .spin--split .spin-btn:focus-visible { outline-offset: 2px; }
+}

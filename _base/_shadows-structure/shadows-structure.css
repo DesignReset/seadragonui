@@ -1,0 +1,171 @@
+/* Shadows page: elevation rows, sample stage, stage switcher, code block and copy toast */
+
+/* ---------- Elevation rows ----------
+   A metrics column (utility name + raw value) beside a live sample tile.
+   Stacks under 640px so the tile keeps its full width. */
+.shade-list {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.shade-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px 18px;
+  padding: 16px 18px;
+  border-top: 1px solid var(--line);
+}
+.shade-row:first-child { border-top: 0; }
+
+@media (min-width: 640px) {
+  .shade-row { grid-template-columns: 210px minmax(0, 1fr); align-items: center; }
+}
+
+.shade-meta { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.shade-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.shade-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Copy affordance on a row ---------- */
+.shade-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  padding: 1px 5px;
+  margin-left: -5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: color .12s ease, border-color .12s ease, background-color .12s ease;
+}
+.shade-copy:hover { border-color: var(--line); background: var(--page); }
+.shade-copy svg { width: 12px; height: 12px; color: var(--muted); }
+
+/* ---------- Sample stage ----------
+   The backdrop a shadow is read against. [data-stage] is switched by the
+   stage buttons, so the same tiles can be judged on page / surface / soft. */
+.shade-stage {
+  display: grid;
+  place-items: center;
+  min-height: 92px;
+  padding: 18px;
+  border-radius: 10px;
+  transition: background-color .18s ease;
+}
+[data-stage="page"] .shade-stage { background: var(--page); }
+[data-stage="surface"] .shade-stage { background: var(--surface); }
+[data-stage="soft"] .shade-stage { background: var(--soft); }
+
+/* The object casting the shadow */
+.shade-tile {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 220px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+/* on the surface stage the tile needs a hairline, or it disappears into the backdrop */
+[data-stage="surface"] .shade-tile { outline: 1px solid var(--line); outline-offset: -1px; }
+
+/* ---------- Stage switcher ---------- */
+.stage-switch { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; }
+.stage-btn {
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color .12s ease, color .12s ease;
+}
+.stage-btn:hover { color: var(--ink); }
+.stage-btn[aria-pressed="true"] { background: var(--soft); color: var(--ink); }
+
+/* ---------- Layer diagram (what a box-shadow is made of) ---------- */
+.layer-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 460px; }
+.layer-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.layer-table td { padding: 12px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.layer-table tr:last-child td { border-bottom: 0; }
+.layer-table td:first-child {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- Code block ---------- */
+.code-block {
+  background: #1e2228;
+  color: #d7dbe0;
+  border-radius: 12px;
+  padding: 18px 20px;
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.75;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.code-block .tag { color: #7fb3f5; }
+.code-block .attr { color: #c3a6f0; }
+.code-block .val { color: #8fd49a; }
+.code-block .cmt { color: #7d8794; }
+
+/* ---------- Copy toast ---------- */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 80;
+  transform: translate(-50%, 14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 10px 14px;
+  font-size: 13px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / .18);
+  max-width: calc(100vw - 32px);
+}
+#toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+#toast code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

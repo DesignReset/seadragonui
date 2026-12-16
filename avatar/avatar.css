@@ -1,0 +1,206 @@
+/* Avatar component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   Markup:
+     <span class="avatar avatar--md" style="--avatar-image: url('jane.jpg')">
+       <span class="avatar-initials" aria-hidden="true">JD</span>
+     </span>
+
+   The photo is a BACKGROUND, not an <img>, and that is the whole design.
+   A background-image that fails to load paints nothing at all — no broken
+   icon, no alt text, no empty box — so the initials underneath simply stay
+   visible. An <img> cannot do this: give it the width and height it needs
+   to fill the circle and a failed load paints the browser's broken-image
+   glyph over the initials, and no combination of font-size, color,
+   text-indent or overflow hides it.
+
+   So the fallback here is not a trick and needs no script: there is one
+   element, the initials are always in it, and the photo covers them only
+   once it has actually arrived. Missing photo, wrong path, dead CDN and
+   malformed URL all land in the same place.
+
+   The cost is that the photo is decoration as far as the document is
+   concerned — which it was anyway. An avatar is a picture of a person whose
+   name is already on screen beside it; where it is not, the name goes in an
+   .sr-only span inside the avatar.
+
+   Size is one custom property, and the initials and the status dot are both
+   sized from it, so one value drives the whole thing:
+     <span class="avatar" style="--avatar-size: 52px">
+
+   A row of overlapping faces is .avatar-group around the same avatars, and
+   .avatar-more is the "+3" that closes it. The group sets the size once and
+   every avatar in it inherits:
+     <div class="avatar-group" style="--avatar-size: 32px"> */
+
+:root {
+  --avatar-size: 40px;
+  /* What the status dot is ringed with: the colour BEHIND the avatar, not
+     the avatar's own. On a card that is --surface; on the page it is --page. */
+  --avatar-ring: var(--surface);
+}
+
+@layer components {
+
+  .avatar {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    border-radius: 999px;
+    background: var(--soft);
+    user-select: none;
+    vertical-align: middle;
+  }
+
+  /* ---- Initials --------------------------------------------------------- */
+  /* Sized from the avatar rather than fixed, so one scale drives both. */
+  .avatar-initials {
+    font-size: calc(var(--avatar-size) * .38);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .01em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+
+  /* ---- Photo ------------------------------------------------------------ */
+  /* Paints over the initials when --avatar-image is set AND loads. Both
+     halves of that matter: `none` is the default, and a URL that fails
+     resolves to nothing painted rather than to an error state. */
+  .avatar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: var(--avatar-image, none);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* ---- Sizes ------------------------------------------------------------ */
+  .avatar--xs { --avatar-size: 24px; }
+  .avatar--sm { --avatar-size: 32px; }
+  .avatar--md { --avatar-size: 40px; }
+  .avatar--lg { --avatar-size: 56px; }
+  .avatar--xl { --avatar-size: 80px; }
+
+  /* ---- Status ----------------------------------------------------------- */
+  /* A child of the avatar, so it reads the same --avatar-size and scales
+     with it. The ring is the colour behind the avatar, which is what keeps
+     the dot legible over a photograph of any colour.
+
+     z-index because ::after is generated last and would otherwise paint
+     over the dot once a photo is set. */
+  .avatar-status {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: 0;
+    box-sizing: content-box;
+    width: max(7px, calc(var(--avatar-size) * .24));
+    height: max(7px, calc(var(--avatar-size) * .24));
+    border: 2px solid var(--avatar-ring);
+    border-radius: 999px;
+    background: var(--muted);
+  }
+
+  .avatar-status--online { background: var(--success); }
+  .avatar-status--away { background: var(--warning); }
+  .avatar-status--busy { background: var(--danger); }
+  .avatar-status--offline { background: var(--muted); }
+
+  /* At the smallest sizes the dot is most of the circle, so it is tucked in
+     rather than left hanging off the edge. */
+  .avatar--xs .avatar-status,
+  .avatar--sm .avatar-status { right: -1px; bottom: -1px; border-width: 1.5px; }
+
+  /* ---- Group ------------------------------------------------------------ */
+  /* A row of overlapping faces: who is on a document, who is in a channel.
+
+     THE RING IS A box-shadow, NOT A BORDER, and that is the point. .avatar
+     is border-box with its width fixed to --avatar-size, so a border would
+     eat into the circle and a grouped avatar would come out smaller than the
+     same avatar standing on its own. A shadow is drawn outside the box and
+     costs no layout at all.
+
+     It reuses --avatar-ring, the property the status dot already has: the
+     colour BEHIND the avatar. The overlap only reads as separate faces if
+     that colour is right, so a group on the bare page wants
+     --avatar-ring: var(--page) exactly as a status dot does.
+
+     SIZE IS INHERITED, not re-declared. --avatar-size set on the group
+     reaches every .avatar inside it, so one value sizes the row. A size
+     class on a child still wins, which is how you make one face bigger.
+
+     Both the overlap and the ring scale with the size rather than sitting at
+     fixed pixels, so a row of 24px avatars is not ringed like a row of 80px
+     ones. max() keeps the ring from thinning to nothing at --xs.
+
+     WHY 22% AND NOT THE USUAL THIRD. Most avatar stacks overlap by about a
+     third, and they can, because they stack PHOTOGRAPHS: losing the edge of
+     a face costs nothing. This one falls back to two initials, and a clipped
+     letter does not read as a clipped letter — it reads as a different one.
+     At 30% "SO" came out as "SC" and "JD" as "JC", which is worse than
+     showing no initials at all. Stacking photos and want it tighter?
+     --avatar-overlap is the knob. */
+  .avatar-group {
+    --avatar-overlap: calc(var(--avatar-size) * .22);
+    --avatar-ring-w: max(1.5px, calc(var(--avatar-size) * .05));
+
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+  }
+
+  .avatar-group > .avatar {
+    margin-inline-start: calc(var(--avatar-overlap) * -1);
+    box-shadow: 0 0 0 var(--avatar-ring-w) var(--avatar-ring);
+  }
+  .avatar-group > .avatar:first-child { margin-inline-start: 0; }
+
+  /* Pulling the overlap back was not enough on its own. Every face except
+     the last is covered on its right, so the part you can read is a crescent
+     — but the initials are centred in the whole circle, which spends half
+     their room on ground nobody can see. A wide pair like AM or MW still
+     lost its second letter at 22%.
+
+     The initials are a flex child of a centred box, so an end margin of one
+     whole overlap moves them back by half of it, which is exactly the offset
+     that re-centres them in the crescent. It is set once and never animates,
+     so raising a face on hover does not make its letters jump. The last face
+     is not covered and keeps its true centre. A photo covers the initials
+     anyway, so this costs a photographed group nothing. */
+  .avatar-group > .avatar:not(:last-child) .avatar-initials {
+    margin-inline-end: var(--avatar-overlap);
+  }
+
+  /* Later faces paint over earlier ones, because that is what the DOM order
+     already does and nothing here reorders it. Pointing at one lifts it
+     clear so it can be read whole; :focus-within covers the case where the
+     avatar wraps a link or a button. Only the stacking changes, never the
+     size, so a pointer crossing the row does not reflow it. */
+  .avatar-group > .avatar:hover,
+  .avatar-group > .avatar:focus-visible,
+  .avatar-group > .avatar:focus-within { z-index: 2; }
+
+  /* The overflow count that closes a group. It is an .avatar like the rest —
+     same circle, same ring, same overlap — wearing a flat tint instead of a
+     face, and it borrows .avatar-initials for its type.
+
+     Its text is a shade smaller than a pair of initials, because "+12" is
+     three characters in a circle built for two, and it is not uppercased:
+     there is nothing to uppercase and the letter-spacing reads as a gap. */
+  .avatar-more { background: color-mix(in oklab, var(--muted) 20%, var(--surface)); }
+  .avatar-more .avatar-initials {
+    font-size: calc(var(--avatar-size) * .32);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+}

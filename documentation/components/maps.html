@@ -1,0 +1,1901 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maps | Cork Admin Docs</title>
+  <meta name="description" content="Markers, routes, regions and clusters, drawn by Leaflet and coloured by the kit. No basemap unless you ask for one, no colour in the script, and a list of the same places under every map.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../loader/loader.css">
+  <link rel="stylesheet" href="../../vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="../../vendor/leaflet/MarkerCluster.css">
+  <link rel="stylesheet" href="../../maps/maps.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/maps.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Maps</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">Markers, routes, regions and clusters, drawn by Leaflet and coloured by the kit. No basemap unless you ask for one, no colour in the script, and a list of the same places under every map.</p>
+      </header>
+
+            <article class="docs-prose">
+        <!-- =====================================================================
+             MAPS - documentation page
+             
+             Generated by scratchpad/doc_maps.py. Every live map on this page is the
+             real component with the real scripts, not a picture of one.
+             
+             Most examples ask for OpenStreetMap tiles, because an example of a map
+             has to look like a map: pins and shapes on a blank field cannot be read
+             at all. The two left bare are bare on purpose - the no-basemap
+             section itself and the empty state.
+             ================================================================== -->
+        <h2 id="anatomy">Anatomy</h2>
+          <p>A header, an optional toolbar, and a frame with a map in it. The frame is the only part that is not optional: Leaflet sizes itself to its parent, and a parent sized by its own contents grows a little on every frame until the page is a mile long.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">What you write</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;maps&quot; data-maps data-maps-tiles=&quot;osm&quot;&gt;
+  &lt;div class=&quot;maps-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;maps-title&quot;&gt;Distribution centres&lt;/p&gt;
+      &lt;p class=&quot;maps-sub&quot;&gt;Six sites, open this quarter&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;maps-frame&quot;&gt;
+    &lt;div class=&quot;maps-canvas&quot; data-maps-canvas&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;script type=&quot;application/json&quot; data-maps-data&gt;
+    { &quot;markers&quot;: [ { &quot;lat&quot;: 51.5074, &quot;lng&quot;: -0.1278, &quot;title&quot;: &quot;London&quot; } ] }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre></div>
+        </div>
+          <p><code>data-maps</code> is what <code>Maps()</code> looks for. Everything else is optional, and every option has an attribute, so a map can be built without writing any JavaScript at all.</p>
+        <h2 id="made-of">What it is made of</h2>
+          <p>Leaflet is a wrapper, and so is this. Leaflet 1.9.4 does the hard part &mdash; projecting coordinates, moving tiles around, keeping a pane of SVG in step with a pane of images while you drag. It is vendored under <code>seadragonui/vendor/leaflet/</code> with its licence, so a page opened from disk still has it.</p>
+          <p>What <code>maps.js</code> adds is everything between Leaflet and a dashboard: plain JSON instead of layer constructors, kit-coloured pins and clusters instead of a blue PNG, the frame, the states, the control bar, a live-update API, and a visually hidden list of the same places under every map. About 1,340 lines, and it names no colour anywhere.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">File</th><th scope="col">Size</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>vendor/leaflet/leaflet.js</code></td><td>144.1 KB / 41.6 KB gz</td><td>Leaflet 1.9.4, verbatim. BSD-2-Clause.</td></tr>
+                <tr><td><code>vendor/leaflet/leaflet.css</code></td><td>14.5 KB / 3.4 KB gz</td><td>Leaflet's own stylesheet, verbatim. Must load before <code>maps.css</code>.</td></tr>
+                <tr><td><code>vendor/leaflet/leaflet.markercluster.js</code></td><td>33.3 KB / 8.5 KB gz</td><td>Optional. Only <code>data-maps-cluster</code> needs it. MIT.</td></tr>
+                <tr><td><code>vendor/leaflet/MarkerCluster.css</code></td><td>0.9 KB</td><td>The cluster transitions. Its colour skin is deliberately not vendored.</td></tr>
+                <tr><td><code>maps/maps.css</code></td><td>21.3 KB</td><td>The frame, the palette, and Leaflet's chrome restyled.</td></tr>
+                <tr><td><code>maps/maps.js</code></td><td>48.8 KB</td><td>This component.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Load order is not a suggestion</p>
+              <p><code>leaflet.js</code> before the cluster plugin, because the plugin extends <code>window.L</code> as it runs. And <code>maps.css</code> after <code>leaflet.css</code>, because it overrides Leaflet&#8217;s own rules and both files are unlayered, so the later one wins.</p>
+              <p><code>seadragonui.global.js</code> itself can come in any order after those: it looks for Leaflet when it builds a map, not when it loads. With a bundler, Leaflet is handed over once as <code>Maps.defaults.L</code>, or per call as the <code>L</code> option. When it is in neither place, the frame says so and an error names the package to install.</p>
+            </div>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">The tags, in order</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/vendor/leaflet/leaflet.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/vendor/leaflet/MarkerCluster.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/maps/maps.css&quot;&gt;
+
+&lt;script src=&quot;../seadragonui/vendor/leaflet/leaflet.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;../seadragonui/vendor/leaflet/leaflet.markercluster.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Maps();&lt;/script&gt;
+
+&lt;!-- With a bundler (npm i leaflet leaflet.markercluster), in your own JS instead:
+     import L from &#x27;leaflet&#x27;;
+     import &#x27;leaflet.markercluster&#x27;;   // only for data-maps-cluster, after leaflet
+     import { Maps } from &#x27;seadragonui&#x27;;
+     Maps.defaults.L = L;              // once, for every map
+     Maps(); --&gt;</code></pre></div>
+        </div>
+        <h2 id="basemap">The basemap</h2>
+          <p>This is the one decision that makes a map different from every other component in the kit, so it is worth a section rather than a row in a table.</p>
+          <p>Leaflet draws no map by itself. What looks like a map is a grid of 256px images fetched from a tile server while you watch. The kit vendors its dependencies precisely so that a dashboard behind a company firewall, or a page opened from disk, still works &mdash; and tiles cannot be vendored, because there are hundreds of thousands of them per zoom level.</p>
+          <p>So the default is no basemap: a themed surface with a faint graticule, and your markers, routes and regions on it. The graticule is drawn rather than wallpapered &mdash; real meridians and parallels on whole degrees, redrawn as the view settles, so it travels with the data instead of staying nailed to the frame, and the step changes with the zoom rather than the spacing. It needs no network, and for a great many dashboards it is the better picture anyway &mdash; the question is usually &#8220;where are our sites relative to each other&#8221;, not &#8220;which road is that&#8221;.</p>
+        <h3 id="basemap-none">No basemap, the default</h3>
+          <p>Add <code>data-maps-labels</code> when you turn the basemap off. With no coastline and no streets behind them, unnamed dots carry no information at all — the names are what make the relative positions mean something.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="maps" data-maps data-maps-labels data-maps-height="320" data-maps-controls="zoom,reset">
+              <div class="maps-head">
+                <div>
+                  <p class="maps-title">Where the sites are</p>
+                  <p class="maps-sub">No tiles, no network</p>
+                </div>
+              </div>
+              <div class="maps-frame">
+                <div class="maps-canvas" data-maps-canvas></div>
+              </div>
+              <script type="application/json" data-maps-data>
+              {
+                "markers": [
+                  {
+                    "id": "ldn",
+                    "lat": 51.5074,
+                    "lng": -0.1278,
+                    "tone": 1,
+                    "title": "London",
+                    "text": "Hub · 142 staff"
+                  },
+                  {
+                    "id": "bhm",
+                    "lat": 52.4862,
+                    "lng": -1.8904,
+                    "tone": 1,
+                    "title": "Birmingham",
+                    "text": "Hub · 98 staff"
+                  },
+                  {
+                    "id": "man",
+                    "lat": 53.4808,
+                    "lng": -2.2426,
+                    "tone": 2,
+                    "title": "Manchester",
+                    "text": "Spoke · 61 staff"
+                  },
+                  {
+                    "id": "gla",
+                    "lat": 55.8642,
+                    "lng": -4.2518,
+                    "tone": 3,
+                    "title": "Glasgow",
+                    "text": "Spoke · 37 staff"
+                  }
+                ],
+                "shapes": [
+                  {
+                    "type": "line",
+                    "tone": 2,
+                    "title": "Trunk route",
+                    "points": [
+                      [
+                        51.5074,
+                        -0.1278
+                      ],
+                      [
+                        52.4862,
+                        -1.8904
+                      ],
+                      [
+                        53.4808,
+                        -2.2426
+                      ],
+                      [
+                        55.8642,
+                        -4.2518
+                      ]
+                    ]
+                  }
+                ]
+              }
+              </script>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;maps&quot; data-maps data-maps-labels data-maps-height=&quot;320&quot; data-maps-controls=&quot;zoom,reset&quot;&gt;
+  &lt;div class=&quot;maps-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;maps-title&quot;&gt;Where the sites are&lt;/p&gt;
+      &lt;p class=&quot;maps-sub&quot;&gt;No tiles, no network&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;maps-frame&quot;&gt;
+    &lt;div class=&quot;maps-canvas&quot; data-maps-canvas&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-maps-data&gt;
+  {
+    &quot;markers&quot;: [
+      {
+        &quot;id&quot;: &quot;ldn&quot;,
+        &quot;lat&quot;: 51.5074,
+        &quot;lng&quot;: -0.1278,
+        &quot;tone&quot;: 1,
+        &quot;title&quot;: &quot;London&quot;,
+        &quot;text&quot;: &quot;Hub · 142 staff&quot;
+      },
+      {
+        &quot;id&quot;: &quot;bhm&quot;,
+        &quot;lat&quot;: 52.4862,
+        &quot;lng&quot;: -1.8904,
+        &quot;tone&quot;: 1,
+        &quot;title&quot;: &quot;Birmingham&quot;,
+        &quot;text&quot;: &quot;Hub · 98 staff&quot;
+      },
+      {
+        &quot;id&quot;: &quot;man&quot;,
+        &quot;lat&quot;: 53.4808,
+        &quot;lng&quot;: -2.2426,
+        &quot;tone&quot;: 2,
+        &quot;title&quot;: &quot;Manchester&quot;,
+        &quot;text&quot;: &quot;Spoke · 61 staff&quot;
+      },
+      {
+        &quot;id&quot;: &quot;gla&quot;,
+        &quot;lat&quot;: 55.8642,
+        &quot;lng&quot;: -4.2518,
+        &quot;tone&quot;: 3,
+        &quot;title&quot;: &quot;Glasgow&quot;,
+        &quot;text&quot;: &quot;Spoke · 37 staff&quot;
+      }
+    ],
+    &quot;shapes&quot;: [
+      {
+        &quot;type&quot;: &quot;line&quot;,
+        &quot;tone&quot;: 2,
+        &quot;title&quot;: &quot;Trunk route&quot;,
+        &quot;points&quot;: [
+          [
+            51.5074,
+            -0.1278
+          ],
+          [
+            52.4862,
+            -1.8904
+          ],
+          [
+            53.4808,
+            -2.2426
+          ],
+          [
+            55.8642,
+            -4.2518
+          ]
+        ]
+      }
+    ]
+  }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h3 id="basemap-osm">OpenStreetMap</h3>
+          <p><code>data-maps-tiles="osm"</code> is the one provider the component knows by name. The attribution OpenStreetMap&#8217;s licence requires is attached for you and cannot be forgotten.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="maps" data-maps data-maps-tiles="osm" data-maps-pin="drop" data-maps-height="320" data-maps-controls="zoom,reset">
+              <div class="maps-head">
+                <div>
+                  <p class="maps-title">The same sites, with streets</p>
+                  <p class="maps-sub">data-maps-tiles="osm"</p>
+                </div>
+              </div>
+              <div class="maps-frame">
+                <div class="maps-canvas" data-maps-canvas></div>
+              </div>
+              <script type="application/json" data-maps-data>
+              {
+                "markers": [
+                  {
+                    "id": "ldn",
+                    "lat": 51.5074,
+                    "lng": -0.1278,
+                    "tone": 1,
+                    "title": "London",
+                    "text": "Hub · 142 staff"
+                  },
+                  {
+                    "id": "bhm",
+                    "lat": 52.4862,
+                    "lng": -1.8904,
+                    "tone": 1,
+                    "title": "Birmingham",
+                    "text": "Hub · 98 staff"
+                  },
+                  {
+                    "id": "man",
+                    "lat": 53.4808,
+                    "lng": -2.2426,
+                    "tone": 2,
+                    "title": "Manchester",
+                    "text": "Spoke · 61 staff"
+                  },
+                  {
+                    "id": "gla",
+                    "lat": 55.8642,
+                    "lng": -4.2518,
+                    "tone": 3,
+                    "title": "Glasgow",
+                    "text": "Spoke · 37 staff"
+                  }
+                ]
+              }
+              </script>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;maps&quot; data-maps data-maps-tiles=&quot;osm&quot; data-maps-pin=&quot;drop&quot; data-maps-height=&quot;320&quot; data-maps-controls=&quot;zoom,reset&quot;&gt;
+  &lt;div class=&quot;maps-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;maps-title&quot;&gt;The same sites, with streets&lt;/p&gt;
+      &lt;p class=&quot;maps-sub&quot;&gt;data-maps-tiles=&quot;osm&quot;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;maps-frame&quot;&gt;
+    &lt;div class=&quot;maps-canvas&quot; data-maps-canvas&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-maps-data&gt;
+  {
+    &quot;markers&quot;: [
+      {
+        &quot;id&quot;: &quot;ldn&quot;,
+        &quot;lat&quot;: 51.5074,
+        &quot;lng&quot;: -0.1278,
+        &quot;tone&quot;: 1,
+        &quot;title&quot;: &quot;London&quot;,
+        &quot;text&quot;: &quot;Hub · 142 staff&quot;
+      },
+      {
+        &quot;id&quot;: &quot;bhm&quot;,
+        &quot;lat&quot;: 52.4862,
+        &quot;lng&quot;: -1.8904,
+        &quot;tone&quot;: 1,
+        &quot;title&quot;: &quot;Birmingham&quot;,
+        &quot;text&quot;: &quot;Hub · 98 staff&quot;
+      },
+      {
+        &quot;id&quot;: &quot;man&quot;,
+        &quot;lat&quot;: 53.4808,
+        &quot;lng&quot;: -2.2426,
+        &quot;tone&quot;: 2,
+        &quot;title&quot;: &quot;Manchester&quot;,
+        &quot;text&quot;: &quot;Spoke · 61 staff&quot;
+      },
+      {
+        &quot;id&quot;: &quot;gla&quot;,
+        &quot;lat&quot;: 55.8642,
+        &quot;lng&quot;: -4.2518,
+        &quot;tone&quot;: 3,
+        &quot;title&quot;: &quot;Glasgow&quot;,
+        &quot;text&quot;: &quot;Spoke · 37 staff&quot;
+      }
+    ]
+  }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Read OpenStreetMap&#8217;s tile usage policy before you ship this</p>
+              <p><code>tile.openstreetmap.org</code> is run on donated hardware for the benefit of the OpenStreetMap project. Its <a href="https://operations.osmfoundation.org/policies/tiles/" target="_blank" rel="noopener">usage policy</a> rules out heavy or commercial use, and asks that you not build a product on it. A dashboard with a handful of users is fine; a product you sell is not, and will eventually be blocked.</p>
+              <p>For anything real, point <code>data-maps-tiles</code> at a provider you have an account with, or at your own tile server. That is one attribute, and nothing else about the component changes.</p>
+            </div>
+          </div>
+        <h3 id="basemap-custom">Any other provider</h3>
+          <p>Anything containing <code>{z}</code> is treated as a URL template and passed to Leaflet as-is. Supply the credit the provider asks for with <code>data-maps-attribution</code>.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Your own tiles</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;maps&quot; data-maps
+  data-maps-tiles=&quot;https://tiles.example.com/{z}/{x}/{y}.png?key=...&quot;
+  data-maps-attribution=&quot;&amp;copy; Example Maps&quot;&gt;</code></pre></div>
+        </div>
+          <p>A value that is neither <code>osm</code> nor a template is a mistake worth hearing about, so it draws the blank surface and writes one <code>console.warn</code> saying which map and why.</p>
+        <h2 id="markers">Markers</h2>
+          <p>A marker is <code>{ lat, lng }</code> plus whatever else you want to carry. <code>[lat, lng]</code> works too, as do <code>lon</code> and <code>latitude</code>/<code>longitude</code>, because real data arrives in all of those shapes.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>lat</code>, <code>lng</code></td><td>number</td><td>Required. The only required fields.</td></tr>
+                <tr><td><code>id</code></td><td>string</td><td>Your handle for <code>.move()</code>, <code>.remove()</code> and <code>.open()</code>. One is generated if you leave it out.</td></tr>
+                <tr><td><code>title</code></td><td>string</td><td>The popup heading and the tooltip.</td></tr>
+                <tr><td><code>text</code></td><td>string</td><td>The line under it.</td></tr>
+                <tr><td><code>tone</code></td><td>1&ndash;8</td><td>Which <code>--maps-series-*</code> colours it. Cycles if omitted.</td></tr>
+                <tr><td><code>value</code></td><td>any</td><td>Carried through to <code>maps:select</code> untouched. Nothing is done with it.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h3 id="pins">Pin shapes</h3>
+          <p>Two, and neither is an image. <code>dot</code> is a ringed circle, good for dense data because it is centred on its point and stays readable at 9px. <code>drop</code> is the classic teardrop, whose tip is the point. <code>none</code> draws no markers at all, which is what you want on a map that is only regions.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="maps" data-maps data-maps-tiles="osm" data-maps-pin="dot" data-maps-height="240" data-maps-controls="">
+              <div class="maps-head">
+                <div>
+                  <p class="maps-title">dot</p>
+                </div>
+              </div>
+              <div class="maps-frame">
+                <div class="maps-canvas" data-maps-canvas></div>
+              </div>
+              <script type="application/json" data-maps-data>
+              {
+                "markers": [
+                  {
+                    "id": "ldn",
+                    "lat": 51.5074,
+                    "lng": -0.1278,
+                    "tone": 1,
+                    "title": "London",
+                    "text": "Hub · 142 staff"
+                  },
+                  {
+                    "id": "bhm",
+                    "lat": 52.4862,
+                    "lng": -1.8904,
+                    "tone": 1,
+                    "title": "Birmingham",
+                    "text": "Hub · 98 staff"
+                  },
+                  {
+                    "id": "man",
+                    "lat": 53.4808,
+                    "lng": -2.2426,
+                    "tone": 2,
+                    "title": "Manchester",
+                    "text": "Spoke · 61 staff"
+                  },
+                  {
+                    "id": "gla",
+                    "lat": 55.8642,
+                    "lng": -4.2518,
+                    "tone": 3,
+                    "title": "Glasgow",
+                    "text": "Spoke · 37 staff"
+                  }
+                ]
+              }
+              </script>
+            </div>
+            <div class="maps" data-maps data-maps-tiles="osm" data-maps-pin="drop" data-maps-height="240" data-maps-controls="">
+              <div class="maps-head">
+                <div>
+                  <p class="maps-title">drop</p>
+                </div>
+              </div>
+              <div class="maps-frame">
+                <div class="maps-canvas" data-maps-canvas></div>
+              </div>
+              <script type="application/json" data-maps-data>
+              {
+                "markers": [
+                  {
+                    "id": "ldn",
+                    "lat": 51.5074,
+                    "lng": -0.1278,
+                    "tone": 1,
+                    "title": "London",
+                    "text": "Hub · 142 staff"
+                  },
+                  {
+                    "id": "bhm",
+                    "lat": 52.4862,
+                    "lng": -1.8904,
+                    "tone": 1,
+                    "title": "Birmingham",
+                    "text": "Hub · 98 staff"
+                  },
+                  {
+                    "id": "man",
+                    "lat": 53.4808,
+                    "lng": -2.2426,
+                    "tone": 2,
+                    "title": "Manchester",
+                    "text": "Spoke · 61 staff"
+                  },
+                  {
+                    "id": "gla",
+                    "lat": 55.8642,
+                    "lng": -4.2518,
+                    "tone": 3,
+                    "title": "Glasgow",
+                    "text": "Spoke · 37 staff"
+                  }
+                ]
+              }
+              </script>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;maps&quot; data-maps data-maps-tiles=&quot;osm&quot; data-maps-pin=&quot;dot&quot; data-maps-height=&quot;240&quot; data-maps-controls=&quot;&quot;&gt;
+  &lt;div class=&quot;maps-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;maps-title&quot;&gt;dot&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;maps-frame&quot;&gt;
+    &lt;div class=&quot;maps-canvas&quot; data-maps-canvas&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-maps-data&gt;
+  {
+    &quot;markers&quot;: [
+      {
+        &quot;id&quot;: &quot;ldn&quot;,
+        &quot;lat&quot;: 51.5074,
+        &quot;lng&quot;: -0.1278,
+        &quot;tone&quot;: 1,
+        &quot;title&quot;: &quot;London&quot;,
+        &quot;text&quot;: &quot;Hub · 142 staff&quot;
+      },
+      {
+        &quot;id&quot;: &quot;bhm&quot;,
+        &quot;lat&quot;: 52.4862,
+        &quot;lng&quot;: -1.8904,
+        &quot;tone&quot;: 1,
+        &quot;title&quot;: &quot;Birmingham&quot;,
+        &quot;text&quot;: &quot;Hub · 98 staff&quot;
+      },
+      {
+        &quot;id&quot;: &quot;man&quot;,
+        &quot;lat&quot;: 53.4808,
+        &quot;lng&quot;: -2.2426,
+        &quot;tone&quot;: 2,
+        &quot;title&quot;: &quot;Manchester&quot;,
+        &quot;text&quot;: &quot;Spoke · 61 staff&quot;
+      },
+      {
+        &quot;id&quot;: &quot;gla&quot;,
+        &quot;lat&quot;: 55.8642,
+        &quot;lng&quot;: -4.2518,
+        &quot;tone&quot;: 3,
+        &quot;title&quot;: &quot;Glasgow&quot;,
+        &quot;text&quot;: &quot;Spoke · 37 staff&quot;
+      }
+    ]
+  }
+  &lt;/script&gt;
+&lt;/div&gt;
+&lt;div class=&quot;maps&quot; data-maps data-maps-tiles=&quot;osm&quot; data-maps-pin=&quot;drop&quot; data-maps-height=&quot;240&quot; data-maps-controls=&quot;&quot;&gt;
+  &lt;div class=&quot;maps-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;maps-title&quot;&gt;drop&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;maps-frame&quot;&gt;
+    &lt;div class=&quot;maps-canvas&quot; data-maps-canvas&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-maps-data&gt;
+  {
+    &quot;markers&quot;: [
+      {
+        &quot;id&quot;: &quot;ldn&quot;,
+        &quot;lat&quot;: 51.5074,
+        &quot;lng&quot;: -0.1278,
+        &quot;tone&quot;: 1,
+        &quot;title&quot;: &quot;London&quot;,
+        &quot;text&quot;: &quot;Hub · 142 staff&quot;
+      },
+      {
+        &quot;id&quot;: &quot;bhm&quot;,
+        &quot;lat&quot;: 52.4862,
+        &quot;lng&quot;: -1.8904,
+        &quot;tone&quot;: 1,
+        &quot;title&quot;: &quot;Birmingham&quot;,
+        &quot;text&quot;: &quot;Hub · 98 staff&quot;
+      },
+      {
+        &quot;id&quot;: &quot;man&quot;,
+        &quot;lat&quot;: 53.4808,
+        &quot;lng&quot;: -2.2426,
+        &quot;tone&quot;: 2,
+        &quot;title&quot;: &quot;Manchester&quot;,
+        &quot;text&quot;: &quot;Spoke · 61 staff&quot;
+      },
+      {
+        &quot;id&quot;: &quot;gla&quot;,
+        &quot;lat&quot;: 55.8642,
+        &quot;lng&quot;: -4.2518,
+        &quot;tone&quot;: 3,
+        &quot;title&quot;: &quot;Glasgow&quot;,
+        &quot;text&quot;: &quot;Spoke · 37 staff&quot;
+      }
+    ]
+  }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why the pins are not images</p>
+              <p>Leaflet&#8217;s default marker is <code>marker-icon.png</code>, and this kit ships no binary assets. More to the point, a raster pin stays exactly the same blue when <code>.dark</code> goes on.</p>
+              <p>Every marker here is an <code>L.divIcon</code> holding one <code>&lt;span&gt;</code> that <code>maps.css</code> colours. Nothing ever requests an image, and the pins follow the theme like everything else.</p>
+            </div>
+          </div>
+        <h3 id="popups">Popups and tooltips</h3>
+          <p>A marker with a <code>title</code> or <code>text</code> gets a popup on click, restyled to the kit. Set <code>data-maps-popup="false"</code> and the title becomes a hover tooltip instead &mdash; lighter, and better when the map is a picture rather than a thing to interrogate.</p>
+          <p>Both are built with <code>textContent</code>-grade escaping. There is deliberately no <code>html</code> field on a marker: marker data usually comes from a fetch, and a popup that renders arbitrary HTML from a feed is an XSS hole with a nice border.</p>
+        <h2 id="shapes">Lines, circles and polygons</h2>
+          <p>A shape is <code>{ type, points, tone }</code>. <code>line</code> is a polyline, <code>polygon</code> closes it, and <code>circle</code> takes a <code>centre</code> and a <code>radius</code> in metres &mdash; a real radius on the ground, not a number of pixels, so it grows as you zoom.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="maps" data-maps data-maps-tiles="osm" data-maps-height="340" data-maps-pin="dot" data-maps-controls="zoom,reset">
+              <div class="maps-head">
+                <div>
+                  <p class="maps-title">Routes and radii</p>
+                  <p class="maps-sub">Lines, a polygon and two circles</p>
+                </div>
+              </div>
+              <div class="maps-frame">
+                <div class="maps-canvas" data-maps-canvas></div>
+              </div>
+              <script type="application/json" data-maps-data>
+              {
+                "markers": [
+                  {
+                    "id": "ldn",
+                    "lat": 51.5074,
+                    "lng": -0.1278,
+                    "tone": 1,
+                    "title": "London",
+                    "text": "Hub · 142 staff"
+                  },
+                  {
+                    "id": "man",
+                    "lat": 53.4808,
+                    "lng": -2.2426,
+                    "tone": 2,
+                    "title": "Manchester",
+                    "text": "Spoke · 61 staff"
+                  }
+                ],
+                "shapes": [
+                  {
+                    "type": "line",
+                    "tone": 1,
+                    "title": "Day one",
+                    "points": [
+                      [
+                        51.5074,
+                        -0.1278
+                      ],
+                      [
+                        52.4862,
+                        -1.8904
+                      ],
+                      [
+                        53.4808,
+                        -2.2426
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "circle",
+                    "centre": [
+                      51.5074,
+                      -0.1278
+                    ],
+                    "radius": 60000,
+                    "tone": 2,
+                    "title": "London",
+                    "text": "60 km service radius"
+                  },
+                  {
+                    "type": "circle",
+                    "centre": [
+                      53.4808,
+                      -2.2426
+                    ],
+                    "radius": 60000,
+                    "tone": 2,
+                    "title": "Manchester",
+                    "text": "60 km service radius"
+                  },
+                  {
+                    "type": "polygon",
+                    "tone": 5,
+                    "title": "Pilot area",
+                    "points": [
+                      [
+                        52.9,
+                        -2.6
+                      ],
+                      [
+                        53.3,
+                        -1.2
+                      ],
+                      [
+                        52.6,
+                        -0.9
+                      ],
+                      [
+                        52.3,
+                        -2.1
+                      ]
+                    ]
+                  }
+                ]
+              }
+              </script>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;maps&quot; data-maps data-maps-tiles=&quot;osm&quot; data-maps-height=&quot;340&quot; data-maps-pin=&quot;dot&quot; data-maps-controls=&quot;zoom,reset&quot;&gt;
+  &lt;div class=&quot;maps-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;maps-title&quot;&gt;Routes and radii&lt;/p&gt;
+      &lt;p class=&quot;maps-sub&quot;&gt;Lines, a polygon and two circles&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;maps-frame&quot;&gt;
+    &lt;div class=&quot;maps-canvas&quot; data-maps-canvas&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-maps-data&gt;
+  {
+    &quot;markers&quot;: [
+      {
+        &quot;id&quot;: &quot;ldn&quot;,
+        &quot;lat&quot;: 51.5074,
+        &quot;lng&quot;: -0.1278,
+        &quot;tone&quot;: 1,
+        &quot;title&quot;: &quot;London&quot;,
+        &quot;text&quot;: &quot;Hub · 142 staff&quot;
+      },
+      {
+        &quot;id&quot;: &quot;man&quot;,
+        &quot;lat&quot;: 53.4808,
+        &quot;lng&quot;: -2.2426,
+        &quot;tone&quot;: 2,
+        &quot;title&quot;: &quot;Manchester&quot;,
+        &quot;text&quot;: &quot;Spoke · 61 staff&quot;
+      }
+    ],
+    &quot;shapes&quot;: [
+      {
+        &quot;type&quot;: &quot;line&quot;,
+        &quot;tone&quot;: 1,
+        &quot;title&quot;: &quot;Day one&quot;,
+        &quot;points&quot;: [
+          [
+            51.5074,
+            -0.1278
+          ],
+          [
+            52.4862,
+            -1.8904
+          ],
+          [
+            53.4808,
+            -2.2426
+          ]
+        ]
+      },
+      {
+        &quot;type&quot;: &quot;circle&quot;,
+        &quot;centre&quot;: [
+          51.5074,
+          -0.1278
+        ],
+        &quot;radius&quot;: 60000,
+        &quot;tone&quot;: 2,
+        &quot;title&quot;: &quot;London&quot;,
+        &quot;text&quot;: &quot;60 km service radius&quot;
+      },
+      {
+        &quot;type&quot;: &quot;circle&quot;,
+        &quot;centre&quot;: [
+          53.4808,
+          -2.2426
+        ],
+        &quot;radius&quot;: 60000,
+        &quot;tone&quot;: 2,
+        &quot;title&quot;: &quot;Manchester&quot;,
+        &quot;text&quot;: &quot;60 km service radius&quot;
+      },
+      {
+        &quot;type&quot;: &quot;polygon&quot;,
+        &quot;tone&quot;: 5,
+        &quot;title&quot;: &quot;Pilot area&quot;,
+        &quot;points&quot;: [
+          [
+            52.9,
+            -2.6
+          ],
+          [
+            53.3,
+            -1.2
+          ],
+          [
+            52.6,
+            -0.9
+          ],
+          [
+            52.3,
+            -2.1
+          ]
+        ]
+      }
+    ]
+  }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Shapes are SVG, so CSS reaches them</p>
+              <p>Leaflet writes <code>stroke="#3388ff"</code> onto each path as a presentation attribute. Any stylesheet rule beats an attribute, so <code>.maps-tone-3 { stroke: var(--maps-series-3) }</code> wins without <code>!important</code> and without the script naming a colour.</p>
+              <p>That is the whole mechanism. It is also why this component needs no theme listener, which the next section is about.</p>
+            </div>
+          </div>
+        <h2 id="clusters">Clusters</h2>
+          <p>Two hundred pins in one city is a blob. <code>data-maps-cluster</code> groups them into counted bubbles that split apart as you zoom in, and spiderfy into a ring when they cannot be separated any further.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="maps" data-maps data-maps-tiles="osm" data-maps-cluster data-maps-height="340" data-maps-controls="zoom,reset">
+              <div class="maps-head">
+                <div>
+                  <p class="maps-title">Deliveries today</p>
+                  <p class="maps-sub">Zoom in to break the groups apart</p>
+                </div>
+              </div>
+              <div class="maps-frame">
+                <div class="maps-canvas" data-maps-canvas></div>
+              </div>
+              <script type="application/json" data-maps-data>
+              {
+                "markers": [
+                  {
+                    "lat": 51.5074,
+                    "lng": -0.1278
+                  },
+                  {
+                    "lat": 51.5155,
+                    "lng": -0.141
+                  },
+                  {
+                    "lat": 51.5033,
+                    "lng": -0.1195
+                  },
+                  {
+                    "lat": 51.5194,
+                    "lng": -0.127
+                  },
+                  {
+                    "lat": 51.4975,
+                    "lng": -0.1357
+                  },
+                  {
+                    "lat": 51.5081,
+                    "lng": -0.0759
+                  },
+                  {
+                    "lat": 51.5246,
+                    "lng": -0.0869
+                  },
+                  {
+                    "lat": 51.4839,
+                    "lng": -0.1096
+                  },
+                  {
+                    "lat": 53.4808,
+                    "lng": -2.2426
+                  },
+                  {
+                    "lat": 53.4723,
+                    "lng": -2.2935
+                  },
+                  {
+                    "lat": 53.4839,
+                    "lng": -2.2446
+                  },
+                  {
+                    "lat": 53.4631,
+                    "lng": -2.2913
+                  },
+                  {
+                    "lat": 52.4862,
+                    "lng": -1.8904
+                  },
+                  {
+                    "lat": 52.4751,
+                    "lng": -1.9026
+                  },
+                  {
+                    "lat": 52.4814,
+                    "lng": -1.8998
+                  },
+                  {
+                    "lat": 55.8642,
+                    "lng": -4.2518
+                  },
+                  {
+                    "lat": 55.8609,
+                    "lng": -4.2514
+                  },
+                  {
+                    "lat": 55.9533,
+                    "lng": -3.1883
+                  },
+                  {
+                    "lat": 54.9783,
+                    "lng": -1.6178
+                  },
+                  {
+                    "lat": 53.8008,
+                    "lng": -1.5491
+                  },
+                  {
+                    "lat": 53.4084,
+                    "lng": -2.9916
+                  },
+                  {
+                    "lat": 51.4545,
+                    "lng": -2.5879
+                  }
+                ]
+              }
+              </script>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;maps&quot; data-maps data-maps-tiles=&quot;osm&quot; data-maps-cluster data-maps-height=&quot;340&quot; data-maps-controls=&quot;zoom,reset&quot;&gt;
+  &lt;div class=&quot;maps-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;maps-title&quot;&gt;Deliveries today&lt;/p&gt;
+      &lt;p class=&quot;maps-sub&quot;&gt;Zoom in to break the groups apart&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;maps-frame&quot;&gt;
+    &lt;div class=&quot;maps-canvas&quot; data-maps-canvas&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-maps-data&gt;
+  {
+    &quot;markers&quot;: [
+      {
+        &quot;lat&quot;: 51.5074,
+        &quot;lng&quot;: -0.1278
+      },
+      {
+        &quot;lat&quot;: 51.5155,
+        &quot;lng&quot;: -0.141
+      },
+      {
+        &quot;lat&quot;: 51.5033,
+        &quot;lng&quot;: -0.1195
+      },
+      {
+        &quot;lat&quot;: 51.5194,
+        &quot;lng&quot;: -0.127
+      },
+      {
+        &quot;lat&quot;: 51.4975,
+        &quot;lng&quot;: -0.1357
+      },
+      {
+        &quot;lat&quot;: 51.5081,
+        &quot;lng&quot;: -0.0759
+      },
+      {
+        &quot;lat&quot;: 51.5246,
+        &quot;lng&quot;: -0.0869
+      },
+      {
+        &quot;lat&quot;: 51.4839,
+        &quot;lng&quot;: -0.1096
+      },
+      {
+        &quot;lat&quot;: 53.4808,
+        &quot;lng&quot;: -2.2426
+      },
+      {
+        &quot;lat&quot;: 53.4723,
+        &quot;lng&quot;: -2.2935
+      },
+      {
+        &quot;lat&quot;: 53.4839,
+        &quot;lng&quot;: -2.2446
+      },
+      {
+        &quot;lat&quot;: 53.4631,
+        &quot;lng&quot;: -2.2913
+      },
+      {
+        &quot;lat&quot;: 52.4862,
+        &quot;lng&quot;: -1.8904
+      },
+      {
+        &quot;lat&quot;: 52.4751,
+        &quot;lng&quot;: -1.9026
+      },
+      {
+        &quot;lat&quot;: 52.4814,
+        &quot;lng&quot;: -1.8998
+      },
+      {
+        &quot;lat&quot;: 55.8642,
+        &quot;lng&quot;: -4.2518
+      },
+      {
+        &quot;lat&quot;: 55.8609,
+        &quot;lng&quot;: -4.2514
+      },
+      {
+        &quot;lat&quot;: 55.9533,
+        &quot;lng&quot;: -3.1883
+      },
+      {
+        &quot;lat&quot;: 54.9783,
+        &quot;lng&quot;: -1.6178
+      },
+      {
+        &quot;lat&quot;: 53.8008,
+        &quot;lng&quot;: -1.5491
+      },
+      {
+        &quot;lat&quot;: 53.4084,
+        &quot;lng&quot;: -2.9916
+      },
+      {
+        &quot;lat&quot;: 51.4545,
+        &quot;lng&quot;: -2.5879
+      }
+    ]
+  }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>The bubble takes one of three sizes at ten and a hundred, and it is coloured from <code>--maps-series-1</code> like everything else. <code>MarkerCluster.Default.css</code>, the plugin&#8217;s own skin, is the one file in the vendor folder that was left out on purpose: it is six hard-coded green, yellow and orange backgrounds, and they are the only thing here that could not follow a theme.</p>
+          <p>Forget the plugin&#8217;s script tag and nothing breaks &mdash; the markers simply draw one by one, with a single <code>console.warn</code> naming the file.</p>
+        <h2 id="geojson">GeoJSON</h2>
+          <p>Pass a <code>geojson</code> key and it is handed to <code>L.geoJSON</code>. Polygons and lines become shapes, points become markers, and <code>properties.title</code>, <code>properties.text</code> and <code>properties.tone</code> are read the same way a marker&#8217;s are.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">A feature the component understands</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-json">{
+  &quot;geojson&quot;: {
+    &quot;type&quot;: &quot;FeatureCollection&quot;,
+    &quot;features&quot;: [
+      { &quot;type&quot;: &quot;Feature&quot;,
+        &quot;properties&quot;: { &quot;name&quot;: &quot;Midlands&quot;, &quot;share&quot;: 52, &quot;tone&quot;: 3 },
+        &quot;geometry&quot;: { &quot;type&quot;: &quot;Polygon&quot;, &quot;coordinates&quot;: [[ ... ]] } }
+    ]
+  }
+}</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">GeoJSON is lng, lat &mdash; the other way round</p>
+              <p>Every marker in this component is <code>lat</code> then <code>lng</code>, because that is how people say and write coordinates. GeoJSON is the opposite: its <code>coordinates</code> arrays are <code>[longitude, latitude]</code>, by specification.</p>
+              <p>Nothing is reordered for you inside a <code>geometry</code> &mdash; it is passed to Leaflet as the standard says. If a region lands in the sea off Somalia, the pair is the wrong way round.</p>
+            </div>
+          </div>
+        <h2 id="choropleth">Choropleth</h2>
+          <p>Regions shaded by a number. <code>data-maps-choropleth</code> is the property to read, a pipe, then the bin edges.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="maps" data-maps data-maps-tiles="osm" data-maps-height="400" data-maps-pin="none" data-maps-choropleth="share | 20, 40, 60, 80" data-maps-choropleth-title="Share of orders" data-maps-legend="scale" data-maps-controls="zoom,reset">
+              <div class="maps-head">
+                <div>
+                  <p class="maps-title">Share of orders by region</p>
+                  <p class="maps-sub">Hover a region for its number</p>
+                </div>
+              </div>
+              <div class="maps-frame">
+                <div class="maps-canvas" data-maps-canvas></div>
+              </div>
+              <ul class="maps-legend" data-maps-legend-list></ul>
+              <script type="application/json" data-maps-data>
+              {
+                "geojson": {
+                  "type": "FeatureCollection",
+                  "features": [
+                    { "type": "Feature",
+                      "properties": { "name": "Scotland", "share": 11 },
+                      "geometry": { "type": "Polygon", "coordinates": [[
+                        [-4.98, 58.61], [-4.4, 58.55], [-3.75, 58.58], [-3.37, 58.67], [-3.02, 58.64], [-3.08, 58.44],
+                        [-3.8, 57.95], [-4.1, 57.62], [-3.5, 57.69], [-2.52, 57.67], [-2, 57.69], [-1.78, 57.5],
+                        [-2.08, 57.14], [-2.21, 56.96], [-2.47, 56.71], [-2.59, 56.56], [-2.59, 56.28], [-3.1, 56.03],
+                        [-2.9, 55.97], [-2.52, 56], [-2.14, 55.9], [-2.01, 55.77], [-2.25, 55.6], [-2.45, 55.37],
+                        [-2.68, 55.23], [-3, 55.07], [-3.06, 54.99], [-3.6, 54.95], [-4.05, 54.8], [-4.86, 54.63],
+                        [-5.03, 54.9], [-4.86, 55.24], [-4.7, 55.47], [-4.9, 55.9], [-5.2, 56], [-5.55, 56.1],
+                        [-5.47, 56.41], [-6, 56.73], [-5.83, 57.01], [-5.72, 57.28], [-5.8, 57.45], [-5.16, 57.9],
+                        [-5.25, 58.15], [-5.05, 58.45], [-4.98, 58.61]
+                      ]] } },
+                    { "type": "Feature",
+                      "properties": { "name": "North", "share": 34 },
+                      "geometry": { "type": "Polygon", "coordinates": [[
+                        [-2.01, 55.77], [-1.7, 55.6], [-1.5, 55.13], [-1.42, 55.02], [-1.37, 54.9], [-1.18, 54.69],
+                        [-1.07, 54.62], [-0.61, 54.49], [-0.39, 54.28], [-0.08, 54.12], [-0.19, 54.08], [-0.17, 53.91],
+                        [0.11, 53.58], [-0.3, 53.65], [-0.75, 53.7], [-1.25, 53.6], [-1.8, 53.45], [-2.3, 53.35],
+                        [-2.7, 53.28], [-3.01, 53.21], [-3.19, 53.39], [-3.02, 53.45], [-3.09, 53.57], [-2.98, 53.73],
+                        [-3.06, 53.82], [-3.01, 53.93], [-2.87, 54.07], [-3.23, 54.08], [-3.41, 54.35], [-3.61, 54.51],
+                        [-3.56, 54.64], [-3.39, 54.87], [-3.06, 54.99], [-3, 55.07], [-2.68, 55.23], [-2.45, 55.37],
+                        [-2.25, 55.6], [-2.01, 55.77]
+                      ]] } },
+                    { "type": "Feature",
+                      "properties": { "name": "Midlands", "share": 52 },
+                      "geometry": { "type": "Polygon", "coordinates": [[
+                        [0.11, 53.58], [-0.02, 53.56], [0.26, 53.34], [0.34, 53.14], [0.07, 52.86], [0.49, 52.94],
+                        [1.3, 52.93], [1.73, 52.6], [1.75, 52.48], [1.68, 52.33], [1.53, 52.09], [1.33, 51.96],
+                        [0.8, 51.95], [0.3, 51.92], [-0.3, 51.93], [-0.8, 51.9], [-1.45, 51.88], [-1.95, 51.72],
+                        [-2.35, 51.42], [-2.63, 51.6], [-2.49, 51.73], [-2.4, 51.85], [-2.58, 51.71], [-2.67, 51.64],
+                        [-2.7, 51.72], [-2.8, 51.82], [-2.98, 51.95], [-3.1, 52.1], [-3, 52.33], [-3.12, 52.5],
+                        [-3.15, 52.7], [-3.05, 52.88], [-2.94, 53.05], [-3.01, 53.21], [-2.7, 53.28], [-2.3, 53.35],
+                        [-1.8, 53.45], [-1.25, 53.6], [-0.75, 53.7], [-0.3, 53.65], [0.11, 53.58]
+                      ]] } },
+                    { "type": "Feature",
+                      "properties": { "name": "Wales and the South West", "share": 68 },
+                      "geometry": { "type": "MultiPolygon", "coordinates": [
+                        [[
+                          [-2.76, 50.71], [-2.94, 50.72], [-3.24, 50.68], [-3.41, 50.61], [-3.5, 50.43], [-3.65, 50.22],
+                          [-3.78, 50.22], [-4.14, 50.34], [-4.45, 50.35], [-5.07, 50.14], [-5.2, 49.96], [-5.54, 50.1],
+                          [-5.72, 50.07], [-5.48, 50.22], [-5.08, 50.42], [-4.94, 50.55], [-4.55, 50.83], [-4.53, 51.02],
+                          [-4.12, 51.21], [-3.48, 51.21], [-3.08, 51.21], [-2.98, 51.35], [-2.86, 51.44], [-2.7, 51.5],
+                          [-2.63, 51.6], [-2.35, 51.42], [-2.3, 51.15], [-2.45, 50.95], [-2.65, 50.8], [-2.76, 50.71]
+                        ]],
+                        [[
+                          [-2.67, 51.64], [-3, 51.55], [-3.17, 51.46], [-3.28, 51.39], [-3.7, 51.48], [-3.95, 51.61],
+                          [-4.33, 51.56], [-4.15, 51.68], [-4.7, 51.67], [-5.05, 51.7], [-5.31, 51.89], [-4.98, 52.01],
+                          [-4.66, 52.08], [-4.26, 52.24], [-4.08, 52.41], [-4.05, 52.55], [-4.06, 52.72], [-4.13, 52.92],
+                          [-4.76, 52.79], [-4.27, 53.14], [-4.13, 53.23], [-3.83, 53.29], [-3.49, 53.32], [-3.33, 53.35],
+                          [-3.13, 53.25], [-3.01, 53.21], [-2.94, 53.05], [-3.05, 52.88], [-3.15, 52.7], [-3.12, 52.5],
+                          [-3, 52.33], [-3.1, 52.1], [-2.98, 51.95], [-2.8, 51.82], [-2.7, 51.72], [-2.67, 51.64]
+                        ]]
+                      ] } },
+                    { "type": "Feature",
+                      "properties": { "name": "South East", "share": 91 },
+                      "geometry": { "type": "Polygon", "coordinates": [[
+                        [1.33, 51.96], [1.15, 51.79], [0.71, 51.53], [0.45, 51.46], [0.76, 51.44], [1.38, 51.38],
+                        [1.32, 51.13], [0.98, 50.91], [0.58, 50.85], [0.25, 50.74], [-0.14, 50.82], [-0.79, 50.72],
+                        [-1.09, 50.79], [-1.4, 50.76], [-1.87, 50.72], [-1.95, 50.6], [-2.45, 50.61], [-2.46, 50.51],
+                        [-2.76, 50.71], [-2.65, 50.8], [-2.45, 50.95], [-2.3, 51.15], [-2.35, 51.42], [-1.95, 51.72],
+                        [-1.45, 51.88], [-0.8, 51.9], [-0.3, 51.93], [0.3, 51.92], [0.8, 51.95], [1.33, 51.96]
+                      ]] } }
+                  ]
+                }
+              }
+              </script>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;maps&quot; data-maps data-maps-tiles=&quot;osm&quot; data-maps-height=&quot;400&quot; data-maps-pin=&quot;none&quot; data-maps-choropleth=&quot;share | 20, 40, 60, 80&quot; data-maps-choropleth-title=&quot;Share of orders&quot; data-maps-legend=&quot;scale&quot; data-maps-controls=&quot;zoom,reset&quot;&gt;
+  &lt;div class=&quot;maps-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;maps-title&quot;&gt;Share of orders by region&lt;/p&gt;
+      &lt;p class=&quot;maps-sub&quot;&gt;Hover a region for its number&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;maps-frame&quot;&gt;
+    &lt;div class=&quot;maps-canvas&quot; data-maps-canvas&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;ul class=&quot;maps-legend&quot; data-maps-legend-list&gt;&lt;/ul&gt;
+  &lt;script type=&quot;application/json&quot; data-maps-data&gt;
+  {
+    &quot;geojson&quot;: {
+      &quot;type&quot;: &quot;FeatureCollection&quot;,
+      &quot;features&quot;: [
+        { &quot;type&quot;: &quot;Feature&quot;,
+          &quot;properties&quot;: { &quot;name&quot;: &quot;Scotland&quot;, &quot;share&quot;: 11 },
+          &quot;geometry&quot;: { &quot;type&quot;: &quot;Polygon&quot;, &quot;coordinates&quot;: [[
+            [-4.98, 58.61], [-4.4, 58.55], [-3.75, 58.58], [-3.37, 58.67], [-3.02, 58.64], [-3.08, 58.44],
+            [-3.8, 57.95], [-4.1, 57.62], [-3.5, 57.69], [-2.52, 57.67], [-2, 57.69], [-1.78, 57.5],
+            [-2.08, 57.14], [-2.21, 56.96], [-2.47, 56.71], [-2.59, 56.56], [-2.59, 56.28], [-3.1, 56.03],
+            [-2.9, 55.97], [-2.52, 56], [-2.14, 55.9], [-2.01, 55.77], [-2.25, 55.6], [-2.45, 55.37],
+            [-2.68, 55.23], [-3, 55.07], [-3.06, 54.99], [-3.6, 54.95], [-4.05, 54.8], [-4.86, 54.63],
+            [-5.03, 54.9], [-4.86, 55.24], [-4.7, 55.47], [-4.9, 55.9], [-5.2, 56], [-5.55, 56.1],
+            [-5.47, 56.41], [-6, 56.73], [-5.83, 57.01], [-5.72, 57.28], [-5.8, 57.45], [-5.16, 57.9],
+            [-5.25, 58.15], [-5.05, 58.45], [-4.98, 58.61]
+          ]] } },
+        { &quot;type&quot;: &quot;Feature&quot;,
+          &quot;properties&quot;: { &quot;name&quot;: &quot;North&quot;, &quot;share&quot;: 34 },
+          &quot;geometry&quot;: { &quot;type&quot;: &quot;Polygon&quot;, &quot;coordinates&quot;: [[
+            [-2.01, 55.77], [-1.7, 55.6], [-1.5, 55.13], [-1.42, 55.02], [-1.37, 54.9], [-1.18, 54.69],
+            [-1.07, 54.62], [-0.61, 54.49], [-0.39, 54.28], [-0.08, 54.12], [-0.19, 54.08], [-0.17, 53.91],
+            [0.11, 53.58], [-0.3, 53.65], [-0.75, 53.7], [-1.25, 53.6], [-1.8, 53.45], [-2.3, 53.35],
+            [-2.7, 53.28], [-3.01, 53.21], [-3.19, 53.39], [-3.02, 53.45], [-3.09, 53.57], [-2.98, 53.73],
+            [-3.06, 53.82], [-3.01, 53.93], [-2.87, 54.07], [-3.23, 54.08], [-3.41, 54.35], [-3.61, 54.51],
+            [-3.56, 54.64], [-3.39, 54.87], [-3.06, 54.99], [-3, 55.07], [-2.68, 55.23], [-2.45, 55.37],
+            [-2.25, 55.6], [-2.01, 55.77]
+          ]] } },
+        { &quot;type&quot;: &quot;Feature&quot;,
+          &quot;properties&quot;: { &quot;name&quot;: &quot;Midlands&quot;, &quot;share&quot;: 52 },
+          &quot;geometry&quot;: { &quot;type&quot;: &quot;Polygon&quot;, &quot;coordinates&quot;: [[
+            [0.11, 53.58], [-0.02, 53.56], [0.26, 53.34], [0.34, 53.14], [0.07, 52.86], [0.49, 52.94],
+            [1.3, 52.93], [1.73, 52.6], [1.75, 52.48], [1.68, 52.33], [1.53, 52.09], [1.33, 51.96],
+            [0.8, 51.95], [0.3, 51.92], [-0.3, 51.93], [-0.8, 51.9], [-1.45, 51.88], [-1.95, 51.72],
+            [-2.35, 51.42], [-2.63, 51.6], [-2.49, 51.73], [-2.4, 51.85], [-2.58, 51.71], [-2.67, 51.64],
+            [-2.7, 51.72], [-2.8, 51.82], [-2.98, 51.95], [-3.1, 52.1], [-3, 52.33], [-3.12, 52.5],
+            [-3.15, 52.7], [-3.05, 52.88], [-2.94, 53.05], [-3.01, 53.21], [-2.7, 53.28], [-2.3, 53.35],
+            [-1.8, 53.45], [-1.25, 53.6], [-0.75, 53.7], [-0.3, 53.65], [0.11, 53.58]
+          ]] } },
+        { &quot;type&quot;: &quot;Feature&quot;,
+          &quot;properties&quot;: { &quot;name&quot;: &quot;Wales and the South West&quot;, &quot;share&quot;: 68 },
+          &quot;geometry&quot;: { &quot;type&quot;: &quot;MultiPolygon&quot;, &quot;coordinates&quot;: [
+            [[
+              [-2.76, 50.71], [-2.94, 50.72], [-3.24, 50.68], [-3.41, 50.61], [-3.5, 50.43], [-3.65, 50.22],
+              [-3.78, 50.22], [-4.14, 50.34], [-4.45, 50.35], [-5.07, 50.14], [-5.2, 49.96], [-5.54, 50.1],
+              [-5.72, 50.07], [-5.48, 50.22], [-5.08, 50.42], [-4.94, 50.55], [-4.55, 50.83], [-4.53, 51.02],
+              [-4.12, 51.21], [-3.48, 51.21], [-3.08, 51.21], [-2.98, 51.35], [-2.86, 51.44], [-2.7, 51.5],
+              [-2.63, 51.6], [-2.35, 51.42], [-2.3, 51.15], [-2.45, 50.95], [-2.65, 50.8], [-2.76, 50.71]
+            ]],
+            [[
+              [-2.67, 51.64], [-3, 51.55], [-3.17, 51.46], [-3.28, 51.39], [-3.7, 51.48], [-3.95, 51.61],
+              [-4.33, 51.56], [-4.15, 51.68], [-4.7, 51.67], [-5.05, 51.7], [-5.31, 51.89], [-4.98, 52.01],
+              [-4.66, 52.08], [-4.26, 52.24], [-4.08, 52.41], [-4.05, 52.55], [-4.06, 52.72], [-4.13, 52.92],
+              [-4.76, 52.79], [-4.27, 53.14], [-4.13, 53.23], [-3.83, 53.29], [-3.49, 53.32], [-3.33, 53.35],
+              [-3.13, 53.25], [-3.01, 53.21], [-2.94, 53.05], [-3.05, 52.88], [-3.15, 52.7], [-3.12, 52.5],
+              [-3, 52.33], [-3.1, 52.1], [-2.98, 51.95], [-2.8, 51.82], [-2.7, 51.72], [-2.67, 51.64]
+            ]]
+          ] } },
+        { &quot;type&quot;: &quot;Feature&quot;,
+          &quot;properties&quot;: { &quot;name&quot;: &quot;South East&quot;, &quot;share&quot;: 91 },
+          &quot;geometry&quot;: { &quot;type&quot;: &quot;Polygon&quot;, &quot;coordinates&quot;: [[
+            [1.33, 51.96], [1.15, 51.79], [0.71, 51.53], [0.45, 51.46], [0.76, 51.44], [1.38, 51.38],
+            [1.32, 51.13], [0.98, 50.91], [0.58, 50.85], [0.25, 50.74], [-0.14, 50.82], [-0.79, 50.72],
+            [-1.09, 50.79], [-1.4, 50.76], [-1.87, 50.72], [-1.95, 50.6], [-2.45, 50.61], [-2.46, 50.51],
+            [-2.76, 50.71], [-2.65, 50.8], [-2.45, 50.95], [-2.3, 51.15], [-2.35, 51.42], [-1.95, 51.72],
+            [-1.45, 51.88], [-0.8, 51.9], [-0.3, 51.93], [0.3, 51.92], [0.8, 51.95], [1.33, 51.96]
+          ]] } }
+      ]
+    }
+  }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>Five bins, not a gradient. A continuous ramp looks sophisticated and cannot be read: nobody tells 62% from 68% by eye, and a legend for it is a coloured bar with two numbers on the ends. Bins are what the legend can list and what a reader can actually look up.</p>
+          <p>Anything below the first edge is step 1; anything at or above the last is step 5; a missing or non-numeric value gets <code>--maps-choro-empty</code>, which is deliberately grey so &#8220;no data&#8221; never reads as &#8220;zero&#8221;.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Example</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-maps-choropleth</code></td><td><code>share | 20, 40, 60, 80</code></td><td>The property name, then the four bin edges.</td></tr>
+                <tr><td><code>data-maps-choropleth-title</code></td><td><code>Share of orders</code></td><td>Names the quantity in the popup and the legend.</td></tr>
+                <tr><td><code>data-maps-legend</code></td><td><code>scale</code></td><td>Draws the ramp into the <code>[data-maps-legend-list]</code> element.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="palette">The palette</h2>
+          <p>Eight series tokens and five choropleth steps, all on the <code>.maps</code> element. They are the same eight the Charts component uses, so a chart and a map describing the same series describe them in the same colour.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Token</th><th scope="col">Default</th><th scope="col">Used by</th></tr></thead>
+              <tbody>
+                <tr><td><code>--maps-series-1</code> &hellip; <code>-8</code></td><td>primary, info, warning, secondary, success, danger, +2 steps</td><td><code>tone</code> on markers, shapes and GeoJSON features</td></tr>
+                <tr><td><code>--maps-choro-1</code> &hellip; <code>-5</code></td><td>primary 100 &rarr; 900, reversed in dark</td><td>Choropleth bins</td></tr>
+                <tr><td><code>--maps-choro-empty</code></td><td>muted at 20%</td><td>Regions with no value</td></tr>
+                <tr><td><code>--maps-choro-edge</code></td><td><code>--muted</code></td><td>The outline round every region. It carries more weight than it looks: a sequential ramp starts near the page colour, so the lowest bin is always close to the surface and the edge is what keeps it a shape.</td></tr>
+                <tr><td><code>--maps-canvas-bg</code></td><td><code>--soft</code></td><td>The surface when there is no basemap</td></tr>
+                <tr><td><code>--maps-graticule</code></td><td><code>--line</code> at 70%</td><td>The grid ruled over it</td></tr>
+                <tr><td><code>--maps-tile-filter</code></td><td><code>none</code>; a filter in dark</td><td>What is done to somebody else&#8217;s tiles</td></tr>
+                <tr><td><code>--maps-height</code></td><td><code>360px</code></td><td>The frame. <code>data-maps-height</code> sets it per map.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">One map in another colour</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;maps&quot; data-maps
+  style=&quot;--maps-series-1: var(--danger); --maps-height: 260px&quot;&gt;</code></pre></div>
+        </div>
+        <h2 id="dark">Dark mode</h2>
+          <p>There is no dark-mode code in <code>maps.js</code>. Not a <code>MutationObserver</code>, not a listener, nothing &mdash; and that is worth saying out loud, because the Charts component needs a hundred lines for the same job.</p>
+          <p>The difference is the canvas. Chart.js paints pixels, so its palette has to be read out of CSS, converted into something it can parse, and rebuilt by hand every time the theme flips. A Leaflet map is DOM: tiles are <code>&lt;img&gt;</code>, markers are <code>&lt;div&gt;</code>, shapes are <code>&lt;path&gt;</code>. A selector reaches all three, so toggling <code>.dark</code> repaints the map the way it repaints a button.</p>
+          <p>Tiles are the exception, because they are somebody else&#8217;s pixels and cannot be themed, only filtered. <code>--maps-tile-filter</code> inverts them back through the hue wheel in dark mode, which is the one treatment that leaves land looking like land and water like water. If you serve a basemap that is already dark, set it to <code>none</code>.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">A dark basemap of your own</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-css">.dark .maps { --maps-tile-filter: none; }</code></pre></div>
+        </div>
+        <h2 id="controls">The control bar</h2>
+          <p>Leaflet&#8217;s own zoom control is replaced with kit buttons. <code>data-maps-controls</code> lists which, in the order you write them; the default is <code>zoom</code> alone, and an empty value gives a map with no chrome at all.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Value</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>zoom</code></td><td>In and out, one whole level each.</td></tr>
+                <tr><td><code>locate</code></td><td>Browser geolocation. Asks permission, shows a busy state, and lands in the error state if it is declined or times out.</td></tr>
+                <tr><td><code>fullscreen</code></td><td>The Fullscreen API where there is one, a fixed overlay where there is not &mdash; iPhone Safari still has no element fullscreen.</td></tr>
+                <tr><td><code>reset</code></td><td>Back to the view the map opened with.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="maps" data-maps data-maps-tiles="osm" data-maps-pin="drop" data-maps-height="320" data-maps-controls="zoom,locate,fullscreen,reset">
+              <div class="maps-head">
+                <div>
+                  <p class="maps-title">All four</p>
+                  <p class="maps-sub">Try fullscreen, then reset</p>
+                </div>
+              </div>
+              <div class="maps-frame">
+                <div class="maps-canvas" data-maps-canvas></div>
+              </div>
+              <script type="application/json" data-maps-data>
+              {
+                "markers": [
+                  {
+                    "id": "ldn",
+                    "lat": 51.5074,
+                    "lng": -0.1278,
+                    "tone": 1,
+                    "title": "London",
+                    "text": "Hub · 142 staff"
+                  },
+                  {
+                    "id": "bhm",
+                    "lat": 52.4862,
+                    "lng": -1.8904,
+                    "tone": 1,
+                    "title": "Birmingham",
+                    "text": "Hub · 98 staff"
+                  },
+                  {
+                    "id": "man",
+                    "lat": 53.4808,
+                    "lng": -2.2426,
+                    "tone": 2,
+                    "title": "Manchester",
+                    "text": "Spoke · 61 staff"
+                  },
+                  {
+                    "id": "gla",
+                    "lat": 55.8642,
+                    "lng": -4.2518,
+                    "tone": 3,
+                    "title": "Glasgow",
+                    "text": "Spoke · 37 staff"
+                  }
+                ]
+              }
+              </script>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;maps&quot; data-maps data-maps-tiles=&quot;osm&quot; data-maps-pin=&quot;drop&quot; data-maps-height=&quot;320&quot; data-maps-controls=&quot;zoom,locate,fullscreen,reset&quot;&gt;
+  &lt;div class=&quot;maps-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;maps-title&quot;&gt;All four&lt;/p&gt;
+      &lt;p class=&quot;maps-sub&quot;&gt;Try fullscreen, then reset&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;maps-frame&quot;&gt;
+    &lt;div class=&quot;maps-canvas&quot; data-maps-canvas&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-maps-data&gt;
+  {
+    &quot;markers&quot;: [
+      {
+        &quot;id&quot;: &quot;ldn&quot;,
+        &quot;lat&quot;: 51.5074,
+        &quot;lng&quot;: -0.1278,
+        &quot;tone&quot;: 1,
+        &quot;title&quot;: &quot;London&quot;,
+        &quot;text&quot;: &quot;Hub · 142 staff&quot;
+      },
+      {
+        &quot;id&quot;: &quot;bhm&quot;,
+        &quot;lat&quot;: 52.4862,
+        &quot;lng&quot;: -1.8904,
+        &quot;tone&quot;: 1,
+        &quot;title&quot;: &quot;Birmingham&quot;,
+        &quot;text&quot;: &quot;Hub · 98 staff&quot;
+      },
+      {
+        &quot;id&quot;: &quot;man&quot;,
+        &quot;lat&quot;: 53.4808,
+        &quot;lng&quot;: -2.2426,
+        &quot;tone&quot;: 2,
+        &quot;title&quot;: &quot;Manchester&quot;,
+        &quot;text&quot;: &quot;Spoke · 61 staff&quot;
+      },
+      {
+        &quot;id&quot;: &quot;gla&quot;,
+        &quot;lat&quot;: 55.8642,
+        &quot;lng&quot;: -4.2518,
+        &quot;tone&quot;: 3,
+        &quot;title&quot;: &quot;Glasgow&quot;,
+        &quot;text&quot;: &quot;Spoke · 37 staff&quot;
+      }
+    ]
+  }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="gestures">Scrolling past a map</h2>
+          <p>A full-width map that swallows the wheel traps the reader halfway down the page, and they have to find a way around it with the scrollbar. So the default is <code>data-maps-scroll="ctrl"</code>: the wheel scrolls the page, ctrl (or cmd) and the wheel zooms the map, and a one-line note fades in over the map the first time somebody scrolls across it.</p>
+          <p>On a touch device the same guard asks for two fingers to move the map, so a one-finger swipe scrolls the page past it. That half only engages on a coarse pointer &mdash; <code>dragging</code> covers mouse and finger alike in Leaflet, and taking the mouse drag away from a laptop would be worse than the problem.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Value</th><th scope="col">Behaviour</th></tr></thead>
+              <tbody>
+                <tr><td><code>ctrl</code></td><td>The default. Described above.</td></tr>
+                <tr><td><code>on</code></td><td>The wheel always zooms. Right for a map that fills the screen and has no page behind it.</td></tr>
+                <tr><td><code>off</code></td><td>The wheel never zooms. Right for a small map in a card, where the buttons are enough.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="data">Where the data comes from</h2>
+          <p>Three ways in, and they are checked in this order.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Source</th><th scope="col">When</th></tr></thead>
+              <tbody>
+                <tr><td><code>Maps.create(el, { markers: [&hellip;] })</code></td><td>Options beat everything else.</td></tr>
+                <tr><td><code>data-maps-url</code></td><td>Fetched as JSON on init. The veil is up while the request is out.</td></tr>
+                <tr><td><code>&lt;script type="application/json" data-maps-data&gt;</code></td><td>An inline island, parsed with <code>JSON.parse</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The inline island is not executed</p>
+              <p>A <code>&lt;script&gt;</code> with a type the browser does not recognise is inert &mdash; it is not run, and the component reads it with <code>JSON.parse</code>, never <code>eval</code>. Bad JSON leaves that map empty and writes one console warning with the parse error in it.</p>
+            </div>
+          </div>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="maps" data-maps data-maps-url="../../../html/components/maps-data.json" data-maps-tiles="osm" data-maps-pin="drop" data-maps-height="320" data-maps-controls="zoom,reset">
+              <div class="maps-head">
+                <div>
+                  <p class="maps-title">Loaded from a URL</p>
+                  <p class="maps-sub">The veil is up while the request is out</p>
+                </div>
+              </div>
+              <div class="maps-frame">
+                <div class="maps-canvas" data-maps-canvas></div>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;maps&quot; data-maps data-maps-url=&quot;../../../html/components/maps-data.json&quot; data-maps-tiles=&quot;osm&quot; data-maps-pin=&quot;drop&quot; data-maps-height=&quot;320&quot; data-maps-controls=&quot;zoom,reset&quot;&gt;
+  &lt;div class=&quot;maps-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;maps-title&quot;&gt;Loaded from a URL&lt;/p&gt;
+      &lt;p class=&quot;maps-sub&quot;&gt;The veil is up while the request is out&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;maps-frame&quot;&gt;
+    &lt;div class=&quot;maps-canvas&quot; data-maps-canvas&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="states">Loading, empty and error</h2>
+          <p>The same three the Charts component has, and the same veil.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">State</th><th scope="col">When</th><th scope="col">Change it with</th></tr></thead>
+              <tbody>
+                <tr><td>Busy</td><td>A <code>data-maps-url</code> request is out, or <code>.busy(true)</code></td><td>&mdash;</td></tr>
+                <tr><td>Empty</td><td>Nothing was given to plot</td><td><code>data-maps-empty</code>, <code>data-maps-hint</code></td></tr>
+                <tr><td>Error</td><td>The fetch failed, or geolocation was declined</td><td><code>errorText</code> in options; the reason is put underneath</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The error state keeps the reason &mdash; <code>HTTP 404</code>, <code>Location permission was declined</code> &mdash; under the message, where a person can see it, rather than only in the console where nobody is looking.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="maps" data-maps data-maps-height="220" data-maps-controls="">
+              <div class="maps-head">
+                <div>
+                  <p class="maps-title">Nothing to plot</p>
+                  <p class="maps-sub">The empty state, with its default wording</p>
+                </div>
+              </div>
+              <div class="maps-frame">
+                <div class="maps-canvas" data-maps-canvas></div>
+              </div>
+              <script type="application/json" data-maps-data>
+              {
+                "markers": []
+              }
+              </script>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;maps&quot; data-maps data-maps-height=&quot;220&quot; data-maps-controls=&quot;&quot;&gt;
+  &lt;div class=&quot;maps-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;maps-title&quot;&gt;Nothing to plot&lt;/p&gt;
+      &lt;p class=&quot;maps-sub&quot;&gt;The empty state, with its default wording&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;maps-frame&quot;&gt;
+    &lt;div class=&quot;maps-canvas&quot; data-maps-canvas&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-maps-data&gt;
+  {
+    &quot;markers&quot;: []
+  }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="api">The live API</h2>
+          <p><code>Maps.get(el)</code> hands back the instance. Markers can be added, moved and removed one at a time, which is the difference between a map that shows a fleet and a map that shows a fleet moving.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">A vehicle that moves</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Maps } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Maps
+
+const map = Maps.get(document.querySelector(&#x27;#fleet&#x27;));
+
+const id = map.add({ lat: 51.5074, lng: -0.1278, title: &#x27;Van 12&#x27;, tone: 2 });
+
+setInterval(() =&gt; {
+  const next = nextPosition();
+  map.move(id, next.lat, next.lng);
+}, 5000);
+
+map.fitTo(&#x27;all&#x27;);              // or map.fitTo([&#x27;van12&#x27;, &#x27;van19&#x27;])
+map.flyTo(53.4808, -2.2426, 11);
+map.open(id);                  // its popup</code></pre></div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Method</th><th scope="col">Returns</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.map</code></td><td>L.Map</td><td>Leaflet itself, for anything this does not cover.</td></tr>
+                <tr><td><code>.setData(data)</code></td><td>self</td><td>Replace everything.</td></tr>
+                <tr><td><code>.add(marker)</code></td><td>string</td><td>One more. Returns its id.</td></tr>
+                <tr><td><code>.move(id, lat, lng)</code></td><td>self</td><td>Moves one. Without clustering this is a transform, not a rebuild.</td></tr>
+                <tr><td><code>.remove(id)</code></td><td>self</td><td>Drops one.</td></tr>
+                <tr><td><code>.find(id)</code></td><td>object</td><td>The marker record, or null.</td></tr>
+                <tr><td><code>.data()</code></td><td>object</td><td>Everything currently plotted.</td></tr>
+                <tr><td><code>.fitTo(what)</code></td><td>self</td><td><code>'all'</code>, an id, a list of ids, or bounds.</td></tr>
+                <tr><td><code>.flyTo(lat, lng, zoom)</code></td><td>self</td><td>An animated move.</td></tr>
+                <tr><td><code>.open(id)</code> / <code>.close()</code></td><td>self</td><td>The popup.</td></tr>
+                <tr><td><code>.toggle(i, on)</code></td><td>self</td><td>Show or hide one layer group.</td></tr>
+                <tr><td><code>.load(url)</code></td><td>self</td><td>Fetch and draw.</td></tr>
+                <tr><td><code>.busy(on)</code></td><td>self</td><td>The veil.</td></tr>
+                <tr><td><code>.empty(on, title, hint)</code></td><td>self</td><td>The empty state.</td></tr>
+                <tr><td><code>.locate()</code></td><td>self</td><td>Browser geolocation.</td></tr>
+                <tr><td><code>.fullscreen(on)</code></td><td>self</td><td>Undefined toggles.</td></tr>
+                <tr><td><code>.reset()</code></td><td>self</td><td>Back to the opening view.</td></tr>
+                <tr><td><code>.invalidate()</code></td><td>self</td><td>Re-measure. Rarely needed &mdash; see below.</td></tr>
+                <tr><td><code>.refresh()</code></td><td>self</td><td>Rebuild every layer.</td></tr>
+                <tr><td><code>.destroy()</code></td><td>null</td><td>Unbinds everything.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="events">Events</h2>
+          <p>All four bubble from the <code>.maps</code> element, so one listener on a container can serve a page of maps.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col"><code>detail</code></th><th scope="col">When</th></tr></thead>
+              <tbody>
+                <tr><td><code>maps:ready</code></td><td><code>{ maps, map }</code></td><td>The first draw is done.</td></tr>
+                <tr><td><code>maps:update</code></td><td><code>{ maps, from, item }</code></td><td>Data changed, or a group was toggled.</td></tr>
+                <tr><td><code>maps:select</code></td><td><code>{ maps, kind, item, latlng }</code></td><td>A marker, shape or region was clicked.</td></tr>
+                <tr><td><code>maps:move</code></td><td><code>{ maps, lat, lng, zoom }</code></td><td>The view settled after a pan or a zoom.</td></tr>
+                <tr><td><code>maps:error</code></td><td><code>{ maps, hint }</code></td><td>A fetch or a geolocation call failed.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Driving a table from the map</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">document.addEventListener(&#x27;maps:select&#x27;, (e) =&gt; {
+  if (e.detail.kind !== &#x27;marker&#x27;) return;
+  showDetailsFor(e.detail.item.id);
+});</code></pre></div>
+        </div>
+          <p><code>maps:select</code> is cancellable. Call <code>preventDefault()</code> on it and the <code>onSelect</code> option is skipped.</p>
+        <h2 id="hidden">Maps inside tabs, accordions and modals</h2>
+          <p>A map built inside something hidden is built at zero size, and the classic result is a grey box with one tile in the corner. This is the oldest complaint about Leaflet and the component handles it, so there is usually nothing for you to do.</p>
+          <p>A <code>ResizeObserver</code> on the frame calls <code>invalidateSize</code> whenever the box changes, which covers tabs, accordions, modals, window resizes and fullscreen in one go. On the transition from zero width to a real one &mdash; and only then &mdash; a map that was fitted to its data is re-fitted, because the first fit had nothing to fit against.</p>
+          <p><code>.invalidate()</code> is still there for the case nothing observes: a frame that is moved rather than resized, for instance.</p>
+        <h2 id="accessibility">Accessibility</h2>
+          <p>A map is one picture to a screen reader, however many ARIA labels it is given, and &#8220;map of six warehouses&#8221; is not the six warehouses. So every map carries a real list of its places, <code>.sr-only</code>, immediately after the frame.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">What a screen reader gets</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;sr-only&quot;&gt;
+  &lt;p&gt;Distribution centres: 6 places on this map.&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;London — Hub · 142 staff (51.5074, -0.1278)&lt;/li&gt;
+    &lt;li&gt;Birmingham — Hub · 98 staff (52.4862, -1.8904)&lt;/li&gt;
+    ...
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre></div>
+        </div>
+          <ul><li>Every marker is reachable by keyboard, and the focus ring Leaflet turns off is turned back on.</li><li>The frame is a labelled <code>role="region"</code>, named from the <code>.maps-title</code> when you do not name it yourself.</li><li>The legend is real buttons with <code>aria-pressed</code>, and toggling one does not move focus.</li><li><code>aria-busy</code> goes on the frame while a request is out.</li><li><code>data-maps-list="false"</code> turns the list off, for a map whose places are already listed next to it.</li></ul>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Pan and zoom are not enough on their own</p>
+              <p>A keyboard can pan and zoom a Leaflet map, but a person who cannot see it gains nothing from that. The hidden list is the accessible version of the map, not a supplement to it &mdash; if you turn it off, put the same information somewhere else on the page.</p>
+            </div>
+          </div>
+        <h2 id="attributes">Attributes</h2>
+          <p>Everything below has an options equivalent of the same name, in camelCase. Options beat attributes.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-maps</code></td><td>&mdash;</td><td>Required. Marks the element.</td></tr>
+                <tr><td><code>data-maps-tiles</code></td><td>none</td><td><code>osm</code>, or a <code>{z}/{x}/{y}</code> template.</td></tr>
+                <tr><td><code>data-maps-attribution</code></td><td>the provider&#8217;s</td><td>Overrides the credit line.</td></tr>
+                <tr><td><code>data-maps-prefix</code></td><td>a Leaflet link</td><td>The left-hand side of the attribution bar.</td></tr>
+                <tr><td><code>data-maps-centre</code> / <code>-center</code></td><td>fits the data</td><td><code>"51.5074, -0.1278"</code>. Both spellings work.</td></tr>
+                <tr><td><code>data-maps-zoom</code></td><td>fits the data</td><td>Starting zoom.</td></tr>
+                <tr><td><code>data-maps-min-zoom</code> / <code>-max-zoom</code></td><td>2 / 19</td><td>Limits.</td></tr>
+                <tr><td><code>data-maps-height</code></td><td><code>360</code></td><td>Pixels, or any CSS length.</td></tr>
+                <tr><td><code>data-maps-url</code></td><td>&mdash;</td><td>Fetch the data from here.</td></tr>
+                <tr><td><code>data-maps-pin</code></td><td><code>dot</code></td><td><code>dot</code>, <code>drop</code> or <code>none</code>.</td></tr>
+                <tr><td><code>data-maps-popup</code></td><td><code>true</code></td><td>Popups on click.</td></tr>
+                <tr><td><code>data-maps-tooltip</code></td><td><code>true</code></td><td>Hover tooltips, when popups are off.</td></tr>
+                <tr><td><code>data-maps-labels</code></td><td><code>false</code></td><td>Marker names pinned to the map and always visible. Worth turning on whenever there is no basemap.</td></tr>
+                <tr><td><code>data-maps-cluster</code></td><td><code>false</code></td><td>Group dense pins.</td></tr>
+                <tr><td><code>data-maps-cluster-radius</code></td><td><code>48</code></td><td>How close is one group, in pixels.</td></tr>
+                <tr><td><code>data-maps-choropleth</code></td><td>&mdash;</td><td><code>property | edges</code>.</td></tr>
+                <tr><td><code>data-maps-choropleth-title</code></td><td>the property name</td><td>Names the quantity.</td></tr>
+                <tr><td><code>data-maps-controls</code></td><td><code>zoom</code></td><td><code>zoom, locate, fullscreen, reset</code>.</td></tr>
+                <tr><td><code>data-maps-scale</code></td><td><code>false</code></td><td>A scale bar.</td></tr>
+                <tr><td><code>data-maps-legend</code></td><td><code>false</code></td><td><code>true</code> for toggles, <code>scale</code> for a ramp.</td></tr>
+                <tr><td><code>data-maps-scroll</code></td><td><code>ctrl</code></td><td><code>on</code>, <code>off</code> or <code>ctrl</code>.</td></tr>
+                <tr><td><code>data-maps-drag</code></td><td><code>true</code></td><td>Panning at all.</td></tr>
+                <tr><td><code>data-maps-padding</code></td><td><code>28</code></td><td>Breathing room when fitting, in pixels.</td></tr>
+                <tr><td><code>data-maps-list</code></td><td><code>true</code></td><td>The hidden list of places.</td></tr>
+                <tr><td><code>data-maps-empty</code> / <code>-hint</code></td><td>see above</td><td>The empty state&#8217;s wording.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Child hook</th><th scope="col">Goes on</th><th scope="col">What it is for</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-maps-canvas</code></td><td>a div inside <code>.maps-frame</code></td><td>Required. Where the map is built.</td></tr>
+                <tr><td><code>data-maps-frame</code></td><td>the frame</td><td>Optional. <code>.maps-frame</code> is found without it.</td></tr>
+                <tr><td><code>data-maps-data</code></td><td>a JSON script tag</td><td>The inline data.</td></tr>
+                <tr><td><code>data-maps-legend-list</code></td><td>a <code>&lt;ul&gt;</code></td><td>Where the legend is written.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="printing">Printing</h2>
+          <p>The toolbar, the veil, the gesture note and Leaflet&#8217;s controls are hidden, and the frame is told not to break across pages. Tiles usually will not print at all, since most browsers skip background requests in print &mdash; one more reason the markers and shapes are vectors and the default has no basemap.</p>
+        <h2 id="motion">Reduced motion</h2>
+          <p>Under <code>prefers-reduced-motion</code>, <code>maps.css</code> sets <code>--maps-animate: 0</code>, <code>maps.js</code> reads the property, and Leaflet is built with its zoom, fade and marker animations off. <code>flyTo</code> becomes <code>setView</code>. The preference is expressed in one place, and the script asks the stylesheet rather than the media query.</p>
+        <h2 id="not">What this does not do</h2>
+          <ul><li><strong>Geocoding.</strong> No address-to-coordinate lookup. That is a paid API with terms attached, and the choice of which one belongs to the project, not the kit.</li><li><strong>Routing.</strong> A <code>line</code> is the points you give it. Drawing a route that follows roads needs a routing service.</li><li><strong>Drawing and editing.</strong> No handles for a user to draw a polygon. <code>Leaflet.draw</code> does it and attaches to <code>.map</code>.</li><li><strong>Heatmaps.</strong> <code>leaflet.heat</code> is small and good; it is not vendored because nothing here needed it.</li><li><strong>Time-based animation.</strong> Move markers yourself with <code>.move()</code> on whatever clock you like.</li><li><strong>Vector tiles.</strong> Leaflet 1.x is a raster library. A vector basemap means MapLibre, which is a different and much larger dependency.</li></ul>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Leaflet 2.0</p>
+              <p>Leaflet 2.0 is in development: ES modules, no IE, and some renamed API. The kit vendors 1.9.4, the current stable line. It is not a drop-in upgrade and <code>maps.js</code> would need revisiting, so the bump will be a deliberate change rather than a <code>npm update</code>.</p>
+            </div>
+          </div>
+        <h2 id="related">Related</h2>
+          <p><a href="charts.html">Charts</a> shares this component&#8217;s palette tokens and its approach to states, and is the other half of the argument about canvas versus DOM. <a href="datatable.html">DataTable</a> is the usual companion to a map of sites. <a href="loader.html">Loader</a> is what the veil spins, and <a href="card.html">Card</a> is where a small map usually lives.</p>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script src="../../vendor/leaflet/leaflet.js"></script>
+<script src="../../vendor/leaflet/leaflet.markercluster.js"></script>
+<script type="module">
+  import { Maps } from '../../maps/maps.js';
+
+  Maps();
+</script>
+</body>
+</html>

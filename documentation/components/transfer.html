@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transfer list | Cork Admin Docs</title>
+  <meta name="description" content="Two listboxes and the controls that move rows between them - with filtering, groups, ordering and a form value, and the keyboard of a real multi-select list.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../field/field.css">
+  <link rel="stylesheet" href="../../transfer/transfer.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/transfer.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Transfer list</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">Two listboxes and the controls that move rows between them &mdash; with filtering, groups, ordering and a form value, and the keyboard of a real multi-select list.</p>
+      </header>
+
+            <article class="docs-prose">
+        <!-- =====================================================================
+             TRANSFER LIST — the page that explains the component.
+             The production markup lives in html/components/transfer.html; this page is
+             the reference for it. Every example here is live: the same transfer.css and
+             transfer.js the production page loads.
+             ================================================================== -->
+        <h2 id="anatomy">Anatomy</h2>
+          <p>A transfer list is two listboxes and a column of buttons. Everything on the page is markup you write &mdash; there is no item template and no data array &mdash; and the script adds the roles, the selection, the counts, the filtering and, if you ask for it, the hidden inputs.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Part</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>.transfer</code></td><td>The root, carrying <code>data-transfer</code>. A three-column grid on a wide screen, one column below 40rem.</td></tr>
+                <tr><td><code>.transfer-panel</code></td><td>One side. <code>data-transfer-panel="source"</code> is the left list, <code>"target"</code> the right one. Those two names are how the script knows which way the arrows point.</td></tr>
+                <tr><td><code>.transfer-head</code></td><td>The panel heading. Holds <code>.transfer-title</code> and, optionally, <code>[data-transfer-count]</code>.</td></tr>
+                <tr><td><code>.transfer-tools</code></td><td>The filter row. Leave it out and the panel has no filter box.</td></tr>
+                <tr><td><code>.transfer-list</code></td><td>The scrolling list, carrying <code>data-transfer-list</code>. The script makes it a <code>role="listbox"</code>.</td></tr>
+                <tr><td><code>.transfer-item</code></td><td>One row, with a <code>data-value</code>. The script makes it a <code>role="option"</code>.</td></tr>
+                <tr><td><code>.transfer-controls</code></td><td>The button column. Sits in the list row of the grid, so the arrows line up with the rows rather than with the panels.</td></tr>
+                <tr><td><code>.transfer-foot</code></td><td>Optional, and only worth having on the chosen panel: the up and down buttons.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="basic">A transfer list</h2>
+          <p>Click a row to select it, ctrl-click to add one, shift-click for a range. The arrows move what is selected; the double arrows move everything. Double-clicking a row sends it across on its own.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="transfer" data-transfer>
+              <div class="transfer-panel" data-transfer-panel="source">
+                <div class="transfer-head">
+                  <span class="transfer-title">Available</span>
+                  <span class="transfer-count" data-transfer-count></span>
+                </div>
+                <div class="transfer-tools">
+                  <input type="search" class="input transfer-filter" data-transfer-filter
+                         placeholder="Filter" aria-label="Filter available">
+                </div>
+                <ul class="transfer-list" data-transfer-list>
+                  <li class="transfer-item" data-value="ada"><span class="transfer-item__label">Ada Lovelace</span></li>
+                  <li class="transfer-item" data-value="alan"><span class="transfer-item__label">Alan Turing</span></li>
+                  <li class="transfer-item" data-value="edsger"><span class="transfer-item__label">Edsger W. Dijkstra</span></li>
+                  <li class="transfer-item" data-value="frances"><span class="transfer-item__label">Frances Allen</span></li>
+                  <li class="transfer-item" data-value="ken"><span class="transfer-item__label">Ken Thompson</span></li>
+                </ul>
+              </div>
+              <div class="transfer-controls">
+                <button type="button" class="transfer-btn" data-transfer-move="right" aria-label="Move the selected rows to Chosen">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="all-right" aria-label="Move every row to Chosen">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 5-5 5"/><path d="m13 7 5 5-5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="left" aria-label="Move the selected rows back to Available">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="all-left" aria-label="Move every row back to Available">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 7-5 5 5 5"/><path d="m11 7-5 5 5 5"/></svg>
+                </button>
+              </div>
+              <div class="transfer-panel" data-transfer-panel="target">
+                <div class="transfer-head">
+                  <span class="transfer-title">Chosen</span>
+                  <span class="transfer-count" data-transfer-count></span>
+                </div>
+                <div class="transfer-tools">
+                  <input type="search" class="input transfer-filter" data-transfer-filter
+                         placeholder="Filter" aria-label="Filter chosen">
+                </div>
+                <ul class="transfer-list" data-transfer-list>
+                  <li class="transfer-item" data-value="grace"><span class="transfer-item__label">Grace Hopper</span></li>
+                </ul>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;transfer&quot; data-transfer&gt;
+  &lt;div class=&quot;transfer-panel&quot; data-transfer-panel=&quot;source&quot;&gt;
+    &lt;div class=&quot;transfer-head&quot;&gt;
+      &lt;span class=&quot;transfer-title&quot;&gt;Available&lt;/span&gt;
+      &lt;span class=&quot;transfer-count&quot; data-transfer-count&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;transfer-tools&quot;&gt;
+      &lt;input type=&quot;search&quot; class=&quot;input transfer-filter&quot; data-transfer-filter
+             placeholder=&quot;Filter&quot; aria-label=&quot;Filter available&quot;&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;transfer-list&quot; data-transfer-list&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;ada&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Ada Lovelace&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;alan&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Alan Turing&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;edsger&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Edsger W. Dijkstra&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;frances&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Frances Allen&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;ken&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Ken Thompson&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;transfer-controls&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;right&quot; aria-label=&quot;Move the selected rows to Chosen&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;all-right&quot; aria-label=&quot;Move every row to Chosen&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m7 7 5 5-5 5&quot;/&gt;&lt;path d=&quot;m13 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;left&quot; aria-label=&quot;Move the selected rows back to Available&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;all-left&quot; aria-label=&quot;Move every row back to Available&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m17 7-5 5 5 5&quot;/&gt;&lt;path d=&quot;m11 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;transfer-panel&quot; data-transfer-panel=&quot;target&quot;&gt;
+    &lt;div class=&quot;transfer-head&quot;&gt;
+      &lt;span class=&quot;transfer-title&quot;&gt;Chosen&lt;/span&gt;
+      &lt;span class=&quot;transfer-count&quot; data-transfer-count&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;transfer-tools&quot;&gt;
+      &lt;input type=&quot;search&quot; class=&quot;input transfer-filter&quot; data-transfer-filter
+             placeholder=&quot;Filter&quot; aria-label=&quot;Filter chosen&quot;&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;transfer-list&quot; data-transfer-list&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;grace&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Grace Hopper&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The panel names are load-bearing</p>
+              <p>A panel is the source or the target because of its <code>data-transfer-panel</code> value, not because of where it sits. Swap the two panels in the markup and the arrows will point the wrong way; swap the attribute values as well and everything works, with the chosen list on the left.</p>
+            </div>
+          </div>
+        <h2 id="selecting">Selecting</h2>
+          <p>The rows are options in a multi-select listbox, which is what buys every one of these gestures without a checkbox anywhere.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Gesture</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td>Click</td><td>Selects that row and nothing else.</td></tr>
+                <tr><td>Ctrl-click <span class="docs-muted">(Cmd on a Mac)</span></td><td>Adds the row to the selection, or takes it out.</td></tr>
+                <tr><td>Shift-click</td><td>Selects everything between the last anchor and this row.</td></tr>
+                <tr><td>Double-click</td><td>Sends that one row to the other list, whatever else is selected.</td></tr>
+                <tr><td><kbd>&darr;</kbd> <kbd>&uarr;</kbd></td><td>Moves the selection one row.</td></tr>
+                <tr><td><kbd>Shift</kbd> + <kbd>&darr;</kbd><kbd>&uarr;</kbd></td><td>Extends the selection.</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>&darr;</kbd><kbd>&uarr;</kbd></td><td>Moves the focus and leaves the selection alone.</td></tr>
+                <tr><td><kbd>Space</kbd></td><td>Adds the focused row to the selection, or takes it out.</td></tr>
+                <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>First row, last row.</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>A</kbd></td><td>Selects every visible, enabled row in that list.</td></tr>
+                <tr><td><kbd>Enter</kbd></td><td>Moves the selection to the other list.</td></tr>
+                <tr><td><kbd>Esc</kbd></td><td>Clears the selection.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">One tab stop per list, not one per row</p>
+              <p>A list has a single tab stop wherever the selection is, and the arrows move inside it. That is the whole reason this is a listbox rather than a column of checkboxes: forty rows add forty tab stops between the filter box and the buttons, and a keyboard user pays for every one of them.</p>
+            </div>
+          </div>
+        <h2 id="filtering">Filtering</h2>
+          <p>Give a panel a <code>.transfer-tools</code> row with a <code>[data-transfer-filter]</code> input and it filters as you type. The count in the header switches to &ldquo;4 of 27&rdquo; while a filter is on, and <kbd>Esc</kbd> in the box empties it.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="transfer" data-transfer data-transfer-height="170">
+              <div class="transfer-panel" data-transfer-panel="source">
+                <div class="transfer-head">
+                  <span class="transfer-title">Available</span>
+                  <span class="transfer-count" data-transfer-count></span>
+                </div>
+                <div class="transfer-tools">
+                  <input type="search" class="input transfer-filter" data-transfer-filter
+                         placeholder="Filter" aria-label="Filter available">
+                </div>
+                <ul class="transfer-list" data-transfer-list>
+                  <li class="transfer-item" data-value="ada"><span class="transfer-item__label">Ada Lovelace</span></li>
+                  <li class="transfer-item" data-value="alan"><span class="transfer-item__label">Alan Turing</span></li>
+                  <li class="transfer-item" data-value="barbara"><span class="transfer-item__label">Barbara Liskov</span></li>
+                  <li class="transfer-item" data-value="edsger"><span class="transfer-item__label">Edsger W. Dijkstra</span></li>
+                  <li class="transfer-item" data-value="frances"><span class="transfer-item__label">Frances Allen</span></li>
+                  <li class="transfer-item" data-value="grace"><span class="transfer-item__label">Grace Hopper</span></li>
+                  <li class="transfer-item" data-value="ken"><span class="transfer-item__label">Ken Thompson</span></li>
+                  <li class="transfer-item" data-value="margaret"><span class="transfer-item__label">Margaret Hamilton</span></li>
+                </ul>
+              </div>
+              <div class="transfer-controls">
+                <button type="button" class="transfer-btn" data-transfer-move="right" aria-label="Move the selected rows to Chosen">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="all-right" aria-label="Move every row to Chosen">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 5-5 5"/><path d="m13 7 5 5-5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="left" aria-label="Move the selected rows back to Available">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="all-left" aria-label="Move every row back to Available">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 7-5 5 5 5"/><path d="m11 7-5 5 5 5"/></svg>
+                </button>
+              </div>
+              <div class="transfer-panel" data-transfer-panel="target">
+                <div class="transfer-head">
+                  <span class="transfer-title">Chosen</span>
+                  <span class="transfer-count" data-transfer-count></span>
+                </div>
+                <div class="transfer-tools">
+                  <input type="search" class="input transfer-filter" data-transfer-filter
+                         placeholder="Filter" aria-label="Filter chosen">
+                </div>
+                <ul class="transfer-list" data-transfer-list>
+                </ul>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;transfer&quot; data-transfer data-transfer-height=&quot;170&quot;&gt;
+  &lt;div class=&quot;transfer-panel&quot; data-transfer-panel=&quot;source&quot;&gt;
+    &lt;div class=&quot;transfer-head&quot;&gt;
+      &lt;span class=&quot;transfer-title&quot;&gt;Available&lt;/span&gt;
+      &lt;span class=&quot;transfer-count&quot; data-transfer-count&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;transfer-tools&quot;&gt;
+      &lt;input type=&quot;search&quot; class=&quot;input transfer-filter&quot; data-transfer-filter
+             placeholder=&quot;Filter&quot; aria-label=&quot;Filter available&quot;&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;transfer-list&quot; data-transfer-list&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;ada&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Ada Lovelace&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;alan&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Alan Turing&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;barbara&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Barbara Liskov&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;edsger&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Edsger W. Dijkstra&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;frances&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Frances Allen&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;grace&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Grace Hopper&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;ken&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Ken Thompson&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;margaret&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Margaret Hamilton&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;transfer-controls&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;right&quot; aria-label=&quot;Move the selected rows to Chosen&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;all-right&quot; aria-label=&quot;Move every row to Chosen&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m7 7 5 5-5 5&quot;/&gt;&lt;path d=&quot;m13 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;left&quot; aria-label=&quot;Move the selected rows back to Available&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;all-left&quot; aria-label=&quot;Move every row back to Available&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m17 7-5 5 5 5&quot;/&gt;&lt;path d=&quot;m11 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;transfer-panel&quot; data-transfer-panel=&quot;target&quot;&gt;
+    &lt;div class=&quot;transfer-head&quot;&gt;
+      &lt;span class=&quot;transfer-title&quot;&gt;Chosen&lt;/span&gt;
+      &lt;span class=&quot;transfer-count&quot; data-transfer-count&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;transfer-tools&quot;&gt;
+      &lt;input type=&quot;search&quot; class=&quot;input transfer-filter&quot; data-transfer-filter
+             placeholder=&quot;Filter&quot; aria-label=&quot;Filter chosen&quot;&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;transfer-list&quot; data-transfer-list&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A filter is a view, and every action respects it</p>
+              <p>Rows that do not match are <code>hidden</code>, so they leave the accessibility tree and the arrow keys stop walking them &mdash; but they keep their selection. Filter, select, filter again, select again, then move the lot.</p>
+              <p>The other half of that bargain is that <em>every</em> action is about visible rows only. &ldquo;Move all&rdquo; never takes a row you cannot see, <kbd>Ctrl</kbd>+<kbd>A</kbd> never selects one, and the reorder buttons never step over one.</p>
+            </div>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Matching</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">// &#x27;contains&#x27; (the default) or &#x27;starts&#x27;
+Transfer({ filter: &#x27;starts&#x27; });
+
+// or your own, per list:
+//   haystack is the row&#x27;s text, lowercased
+//   needle   is the query, lowercased and trimmed
+Transfer({
+  filter: (haystack, needle, row) =&gt; {
+    return haystack.split(&#x27; &#x27;).some((word) =&gt; {
+      return word.indexOf(needle) === 0;
+    });
+  }
+});</code></pre></div>
+        </div>
+          <p>The text a row is matched against is its own text content, lowercased. Put <code>data-filter</code> on a row to match against something else &mdash; an email address that is not on screen, say, or a name without its accents.</p>
+        <h2 id="no-filter">Without a filter</h2>
+          <p>Leave the <code>.transfer-tools</code> row out. Nothing else changes, and the count goes back to a plain number.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="transfer" data-transfer data-transfer-height="150">
+              <div class="transfer-panel" data-transfer-panel="source">
+                <div class="transfer-head">
+                  <span class="transfer-title">All</span>
+                  <span class="transfer-count" data-transfer-count></span>
+                </div>
+                <ul class="transfer-list" data-transfer-list>
+                  <li class="transfer-item" data-value="read"><span class="transfer-item__label">Read</span></li>
+                  <li class="transfer-item" data-value="write"><span class="transfer-item__label">Write</span></li>
+                  <li class="transfer-item" data-value="delete"><span class="transfer-item__label">Delete</span></li>
+                </ul>
+              </div>
+              <div class="transfer-controls">
+                <button type="button" class="transfer-btn" data-transfer-move="right" aria-label="Move the selected rows to Granted">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="all-right" aria-label="Move every row to Granted">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 5-5 5"/><path d="m13 7 5 5-5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="left" aria-label="Move the selected rows back to All">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="all-left" aria-label="Move every row back to All">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 7-5 5 5 5"/><path d="m11 7-5 5 5 5"/></svg>
+                </button>
+              </div>
+              <div class="transfer-panel" data-transfer-panel="target">
+                <div class="transfer-head">
+                  <span class="transfer-title">Granted</span>
+                  <span class="transfer-count" data-transfer-count></span>
+                </div>
+                <ul class="transfer-list" data-transfer-list>
+                  <li class="transfer-item" data-value="comment"><span class="transfer-item__label">Comment</span></li>
+                </ul>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;transfer&quot; data-transfer data-transfer-height=&quot;150&quot;&gt;
+  &lt;div class=&quot;transfer-panel&quot; data-transfer-panel=&quot;source&quot;&gt;
+    &lt;div class=&quot;transfer-head&quot;&gt;
+      &lt;span class=&quot;transfer-title&quot;&gt;All&lt;/span&gt;
+      &lt;span class=&quot;transfer-count&quot; data-transfer-count&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;transfer-list&quot; data-transfer-list&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;read&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Read&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;write&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Write&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;delete&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Delete&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;transfer-controls&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;right&quot; aria-label=&quot;Move the selected rows to Granted&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;all-right&quot; aria-label=&quot;Move every row to Granted&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m7 7 5 5-5 5&quot;/&gt;&lt;path d=&quot;m13 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;left&quot; aria-label=&quot;Move the selected rows back to All&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;all-left&quot; aria-label=&quot;Move every row back to All&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m17 7-5 5 5 5&quot;/&gt;&lt;path d=&quot;m11 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;transfer-panel&quot; data-transfer-panel=&quot;target&quot;&gt;
+    &lt;div class=&quot;transfer-head&quot;&gt;
+      &lt;span class=&quot;transfer-title&quot;&gt;Granted&lt;/span&gt;
+      &lt;span class=&quot;transfer-count&quot; data-transfer-count&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;transfer-list&quot; data-transfer-list&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;comment&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Comment&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="groups">Groups</h2>
+          <p>Wrap rows in a <code>.transfer-group</code> and both panels keep the heading. The group carries the name for assistive technology and the visible line is hidden from it, because a bare line of text between options is read out as part of an option&rsquo;s name.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="transfer" data-transfer data-transfer-height="190">
+              <div class="transfer-panel" data-transfer-panel="source">
+                <div class="transfer-head">
+                  <span class="transfer-title">All permissions</span>
+                  <span class="transfer-count" data-transfer-count></span>
+                </div>
+                <ul class="transfer-list" data-transfer-list>
+                  <li class="transfer-group" data-group="Content">
+                    <span class="transfer-group__head">Content</span>
+                    <ul class="transfer-group__list">
+                      <li class="transfer-item" data-value="posts.read"><span class="transfer-item__label">Read posts</span></li>
+                      <li class="transfer-item" data-value="posts.write"><span class="transfer-item__label">Write posts</span></li>
+                    </ul>
+                  </li>
+                  <li class="transfer-group" data-group="Billing">
+                    <span class="transfer-group__head">Billing</span>
+                    <ul class="transfer-group__list">
+                      <li class="transfer-item" data-value="billing.read"><span class="transfer-item__label">View invoices</span></li>
+                      <li class="transfer-item" data-value="billing.refund"><span class="transfer-item__label">Issue refunds</span></li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+              <div class="transfer-controls">
+                <button type="button" class="transfer-btn" data-transfer-move="right" aria-label="Move the selected rows to Granted">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="all-right" aria-label="Move every row to Granted">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 5-5 5"/><path d="m13 7 5 5-5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="left" aria-label="Move the selected rows back to All permissions">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="all-left" aria-label="Move every row back to All permissions">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 7-5 5 5 5"/><path d="m11 7-5 5 5 5"/></svg>
+                </button>
+              </div>
+              <div class="transfer-panel" data-transfer-panel="target">
+                <div class="transfer-head">
+                  <span class="transfer-title">Granted</span>
+                  <span class="transfer-count" data-transfer-count></span>
+                </div>
+                <ul class="transfer-list" data-transfer-list>
+                  <li class="transfer-group" data-group="Content">
+                    <span class="transfer-group__head">Content</span>
+                    <ul class="transfer-group__list">
+                      <li class="transfer-item" data-value="posts.comment"><span class="transfer-item__label">Moderate comments</span></li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;transfer&quot; data-transfer data-transfer-height=&quot;190&quot;&gt;
+  &lt;div class=&quot;transfer-panel&quot; data-transfer-panel=&quot;source&quot;&gt;
+    &lt;div class=&quot;transfer-head&quot;&gt;
+      &lt;span class=&quot;transfer-title&quot;&gt;All permissions&lt;/span&gt;
+      &lt;span class=&quot;transfer-count&quot; data-transfer-count&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;transfer-list&quot; data-transfer-list&gt;
+      &lt;li class=&quot;transfer-group&quot; data-group=&quot;Content&quot;&gt;
+        &lt;span class=&quot;transfer-group__head&quot;&gt;Content&lt;/span&gt;
+        &lt;ul class=&quot;transfer-group__list&quot;&gt;
+          &lt;li class=&quot;transfer-item&quot; data-value=&quot;posts.read&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Read posts&lt;/span&gt;&lt;/li&gt;
+          &lt;li class=&quot;transfer-item&quot; data-value=&quot;posts.write&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Write posts&lt;/span&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;transfer-group&quot; data-group=&quot;Billing&quot;&gt;
+        &lt;span class=&quot;transfer-group__head&quot;&gt;Billing&lt;/span&gt;
+        &lt;ul class=&quot;transfer-group__list&quot;&gt;
+          &lt;li class=&quot;transfer-item&quot; data-value=&quot;billing.read&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;View invoices&lt;/span&gt;&lt;/li&gt;
+          &lt;li class=&quot;transfer-item&quot; data-value=&quot;billing.refund&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Issue refunds&lt;/span&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;transfer-controls&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;right&quot; aria-label=&quot;Move the selected rows to Granted&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;all-right&quot; aria-label=&quot;Move every row to Granted&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m7 7 5 5-5 5&quot;/&gt;&lt;path d=&quot;m13 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;left&quot; aria-label=&quot;Move the selected rows back to All permissions&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;all-left&quot; aria-label=&quot;Move every row back to All permissions&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m17 7-5 5 5 5&quot;/&gt;&lt;path d=&quot;m11 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;transfer-panel&quot; data-transfer-panel=&quot;target&quot;&gt;
+    &lt;div class=&quot;transfer-head&quot;&gt;
+      &lt;span class=&quot;transfer-title&quot;&gt;Granted&lt;/span&gt;
+      &lt;span class=&quot;transfer-count&quot; data-transfer-count&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;transfer-list&quot; data-transfer-list&gt;
+      &lt;li class=&quot;transfer-group&quot; data-group=&quot;Content&quot;&gt;
+        &lt;span class=&quot;transfer-group__head&quot;&gt;Content&lt;/span&gt;
+        &lt;ul class=&quot;transfer-group__list&quot;&gt;
+          &lt;li class=&quot;transfer-item&quot; data-value=&quot;posts.comment&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Moderate comments&lt;/span&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">A group</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;li class=&quot;transfer-group&quot; data-group=&quot;Billing&quot;&gt;
+  &lt;span class=&quot;transfer-group__head&quot;&gt;Billing&lt;/span&gt;
+  &lt;ul class=&quot;transfer-group__list&quot;&gt;
+    &lt;li class=&quot;transfer-item&quot; data-value=&quot;billing.read&quot;&gt;View invoices&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/li&gt;</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Groups are made and hidden, never removed</p>
+              <p>The first time a row from a group arrives in a panel that has never seen it, the script clones the group&rsquo;s shell &mdash; heading and all, without its rows &mdash; and slots it into the right place. When the last row leaves a group the shell is hidden rather than deleted, because rows come back.</p>
+              <p>Group order is taken from the first panel that declares a group, so both sides agree on it. Inside a group, the chosen panel is still in arrival order.</p>
+            </div>
+          </div>
+        <h2 id="order">Order</h2>
+          <p>A row sent to the chosen list lands at the end of it. A row sent back lands where it was written in the markup. That asymmetry is deliberate: the chosen list is in the order things were chosen, and the available list has no order of its own, so shuffling it would hide the row you just sent back.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">data-order overrides the authored position</p>
+              <p>An item&rsquo;s home is its position in the source, counted over both panels in document order &mdash; which means a row that <em>starts</em> in the chosen list has no home of its own and goes to the end of the available list the first time it is sent back. Give it a <code>data-order</code> number to say where it belongs instead. Numbers are compared, not ranked, so <code>data-order="2.5"</code> puts a row between 2 and 3.</p>
+            </div>
+          </div>
+        <h2 id="reordering">Reordering the chosen list</h2>
+          <p>Where the order is part of the answer &mdash; a column picker, a report, a playlist &mdash; add a <code>.transfer-foot</code> to the chosen panel with up and down buttons. They move the selected rows one place at a time, and a row never leaves its group.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="transfer transfer--sm" data-transfer data-transfer-height="150">
+              <div class="transfer-panel" data-transfer-panel="source">
+                <div class="transfer-head">
+                  <span class="transfer-title">Hidden columns</span>
+                  <span class="transfer-count" data-transfer-count></span>
+                </div>
+                <ul class="transfer-list" data-transfer-list>
+                  <li class="transfer-item" data-value="status"><span class="transfer-item__label">Status</span></li>
+                  <li class="transfer-item" data-value="owner"><span class="transfer-item__label">Owner</span></li>
+                  <li class="transfer-item" data-value="tags"><span class="transfer-item__label">Tags</span></li>
+                </ul>
+              </div>
+              <div class="transfer-controls">
+                <button type="button" class="transfer-btn" data-transfer-move="right" aria-label="Move the selected rows to Shown">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="all-right" aria-label="Move every row to Shown">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 5-5 5"/><path d="m13 7 5 5-5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="left" aria-label="Move the selected rows back to Hidden columns">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="all-left" aria-label="Move every row back to Hidden columns">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 7-5 5 5 5"/><path d="m11 7-5 5 5 5"/></svg>
+                </button>
+              </div>
+              <div class="transfer-panel" data-transfer-panel="target">
+                <div class="transfer-head">
+                  <span class="transfer-title">Shown</span>
+                  <span class="transfer-count" data-transfer-count></span>
+                </div>
+                <ul class="transfer-list" data-transfer-list>
+                  <li class="transfer-item" data-value="name"><span class="transfer-item__label">Name</span></li>
+                  <li class="transfer-item" data-value="created"><span class="transfer-item__label">Created</span></li>
+                  <li class="transfer-item" data-value="value"><span class="transfer-item__label">Value</span></li>
+                </ul>
+                <div class="transfer-foot">
+                  <button type="button" class="transfer-btn" data-transfer-reorder="up" aria-label="Move the selected rows up">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 14 5-5 5 5"/></svg>
+                  </button>
+                  <button type="button" class="transfer-btn" data-transfer-reorder="down" aria-label="Move the selected rows down">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+                  </button>
+                  <span class="transfer-foot__hint">Top to bottom is left to right.</span>
+                </div>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;transfer transfer--sm&quot; data-transfer data-transfer-height=&quot;150&quot;&gt;
+  &lt;div class=&quot;transfer-panel&quot; data-transfer-panel=&quot;source&quot;&gt;
+    &lt;div class=&quot;transfer-head&quot;&gt;
+      &lt;span class=&quot;transfer-title&quot;&gt;Hidden columns&lt;/span&gt;
+      &lt;span class=&quot;transfer-count&quot; data-transfer-count&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;transfer-list&quot; data-transfer-list&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;status&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Status&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;owner&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Owner&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;tags&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Tags&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;transfer-controls&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;right&quot; aria-label=&quot;Move the selected rows to Shown&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;all-right&quot; aria-label=&quot;Move every row to Shown&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m7 7 5 5-5 5&quot;/&gt;&lt;path d=&quot;m13 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;left&quot; aria-label=&quot;Move the selected rows back to Hidden columns&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;all-left&quot; aria-label=&quot;Move every row back to Hidden columns&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m17 7-5 5 5 5&quot;/&gt;&lt;path d=&quot;m11 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;transfer-panel&quot; data-transfer-panel=&quot;target&quot;&gt;
+    &lt;div class=&quot;transfer-head&quot;&gt;
+      &lt;span class=&quot;transfer-title&quot;&gt;Shown&lt;/span&gt;
+      &lt;span class=&quot;transfer-count&quot; data-transfer-count&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;transfer-list&quot; data-transfer-list&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;name&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Name&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;created&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Created&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;value&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Value&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;div class=&quot;transfer-foot&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-reorder=&quot;up&quot; aria-label=&quot;Move the selected rows up&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m7 14 5-5 5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-reorder=&quot;down&quot; aria-label=&quot;Move the selected rows down&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+      &lt;span class=&quot;transfer-foot__hint&quot;&gt;Top to bottom is left to right.&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">The footer</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;transfer-foot&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-reorder=&quot;up&quot;
+          aria-label=&quot;Move the selected rows up&quot;&gt;...&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-reorder=&quot;down&quot;
+          aria-label=&quot;Move the selected rows down&quot;&gt;...&lt;/button&gt;
+  &lt;span class=&quot;transfer-foot__hint&quot;&gt;Top to bottom is left to right.&lt;/span&gt;
+&lt;/div&gt;</code></pre></div>
+        </div>
+        <h2 id="forms">In a form</h2>
+          <p>Give the root a <code>data-transfer-name</code> and it keeps one hidden input per chosen row, in chosen order, inside the component. A plain form post then carries the selection with no JavaScript of your own.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <form action="#" method="post">
+              <div class="transfer" data-transfer data-transfer-name="lists" data-transfer-height="130">
+                <div class="transfer-panel" data-transfer-panel="source">
+                  <div class="transfer-head">
+                    <span class="transfer-title">Available lists</span>
+                    <span class="transfer-count" data-transfer-count></span>
+                  </div>
+                  <ul class="transfer-list" data-transfer-list>
+                      <li class="transfer-item" data-value="product"><span class="transfer-item__label">Product news</span></li>
+                      <li class="transfer-item" data-value="release"><span class="transfer-item__label">Release notes</span></li>
+                  </ul>
+                </div>
+                <div class="transfer-controls">
+                  <button type="button" class="transfer-btn" data-transfer-move="right" aria-label="Move the selected rows to Subscribed">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg>
+                  </button>
+                  <button type="button" class="transfer-btn" data-transfer-move="all-right" aria-label="Move every row to Subscribed">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 5-5 5"/><path d="m13 7 5 5-5 5"/></svg>
+                  </button>
+                  <button type="button" class="transfer-btn" data-transfer-move="left" aria-label="Move the selected rows back to Available lists">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
+                  </button>
+                  <button type="button" class="transfer-btn" data-transfer-move="all-left" aria-label="Move every row back to Available lists">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 7-5 5 5 5"/><path d="m11 7-5 5 5 5"/></svg>
+                  </button>
+                </div>
+                <div class="transfer-panel" data-transfer-panel="target">
+                  <div class="transfer-head">
+                    <span class="transfer-title">Subscribed</span>
+                    <span class="transfer-count" data-transfer-count></span>
+                  </div>
+                  <ul class="transfer-list" data-transfer-list>
+                      <li class="transfer-item" data-value="security"><span class="transfer-item__label">Security advisories</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <p class="mt-3"><button type="submit" class="btn btn-primary">Save</button></p>
+            </form>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;form action=&quot;#&quot; method=&quot;post&quot;&gt;
+  &lt;div class=&quot;transfer&quot; data-transfer data-transfer-name=&quot;lists&quot; data-transfer-height=&quot;130&quot;&gt;
+    &lt;div class=&quot;transfer-panel&quot; data-transfer-panel=&quot;source&quot;&gt;
+      &lt;div class=&quot;transfer-head&quot;&gt;
+        &lt;span class=&quot;transfer-title&quot;&gt;Available lists&lt;/span&gt;
+        &lt;span class=&quot;transfer-count&quot; data-transfer-count&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;transfer-list&quot; data-transfer-list&gt;
+          &lt;li class=&quot;transfer-item&quot; data-value=&quot;product&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Product news&lt;/span&gt;&lt;/li&gt;
+          &lt;li class=&quot;transfer-item&quot; data-value=&quot;release&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Release notes&lt;/span&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;transfer-controls&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;right&quot; aria-label=&quot;Move the selected rows to Subscribed&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;all-right&quot; aria-label=&quot;Move every row to Subscribed&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m7 7 5 5-5 5&quot;/&gt;&lt;path d=&quot;m13 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;left&quot; aria-label=&quot;Move the selected rows back to Available lists&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;all-left&quot; aria-label=&quot;Move every row back to Available lists&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m17 7-5 5 5 5&quot;/&gt;&lt;path d=&quot;m11 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;transfer-panel&quot; data-transfer-panel=&quot;target&quot;&gt;
+      &lt;div class=&quot;transfer-head&quot;&gt;
+        &lt;span class=&quot;transfer-title&quot;&gt;Subscribed&lt;/span&gt;
+        &lt;span class=&quot;transfer-count&quot; data-transfer-count&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;transfer-list&quot; data-transfer-list&gt;
+          &lt;li class=&quot;transfer-item&quot; data-value=&quot;security&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Security advisories&lt;/span&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;p class=&quot;mt-3&quot;&gt;&lt;button type=&quot;submit&quot; class=&quot;btn btn-primary&quot;&gt;Save&lt;/button&gt;&lt;/p&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+        </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">What it posts</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">&lt;div class=&quot;transfer&quot; data-transfer data-transfer-name=&quot;lists&quot;&gt; ... &lt;/div&gt;
+
+// chosen() === [&#x27;security&#x27;, &#x27;release&#x27;]   -&gt;
+// &lt;input type=&quot;hidden&quot; name=&quot;lists&quot; value=&quot;security&quot;&gt;
+// &lt;input type=&quot;hidden&quot; name=&quot;lists&quot; value=&quot;release&quot;&gt;
+//
+// new FormData(form).getAll(&#x27;lists&#x27;)  -&gt;  [&#x27;security&#x27;, &#x27;release&#x27;]</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">It posts what is chosen, not what is on screen</p>
+              <p>The hidden inputs list every chosen row, filter or no filter. A filter is a view of the list and must never decide what a form submits &mdash; a half-typed query in a search box should not silently drop half of somebody&rsquo;s selection.</p>
+              <p>An empty chosen list posts nothing at all, which is how a set of checkboxes behaves too. If the server needs to tell &ldquo;none chosen&rdquo; from &ldquo;the field was never there&rdquo;, add your own empty hidden input beside the component.</p>
+            </div>
+          </div>
+        <h2 id="disabled">Rows that cannot move</h2>
+          <p>Put <code>aria-disabled="true"</code> on a row and it can be read and filtered but never selected, never moved by the buttons, and never caught by <kbd>Ctrl</kbd>+<kbd>A</kbd>. The arrow keys step over it.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="transfer" data-transfer data-transfer-height="150">
+              <div class="transfer-panel" data-transfer-panel="source">
+                <div class="transfer-head">
+                  <span class="transfer-title">Available</span>
+                  <span class="transfer-count" data-transfer-count></span>
+                </div>
+                <ul class="transfer-list" data-transfer-list>
+                  <li class="transfer-item" data-value="ada"><span class="transfer-item__label">Ada Lovelace</span></li>
+                  <li class="transfer-item" data-value="barbara" aria-disabled="true"><span class="transfer-item__label">Barbara Liskov</span><span class="transfer-item__meta">On leave</span></li>
+                  <li class="transfer-item" data-value="ken"><span class="transfer-item__label">Ken Thompson</span></li>
+                </ul>
+              </div>
+              <div class="transfer-controls">
+                <button type="button" class="transfer-btn" data-transfer-move="right" aria-label="Move the selected rows to Chosen">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="all-right" aria-label="Move every row to Chosen">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 5-5 5"/><path d="m13 7 5 5-5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="left" aria-label="Move the selected rows back to Available">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
+                </button>
+                <button type="button" class="transfer-btn" data-transfer-move="all-left" aria-label="Move every row back to Available">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 7-5 5 5 5"/><path d="m11 7-5 5 5 5"/></svg>
+                </button>
+              </div>
+              <div class="transfer-panel" data-transfer-panel="target">
+                <div class="transfer-head">
+                  <span class="transfer-title">Chosen</span>
+                  <span class="transfer-count" data-transfer-count></span>
+                </div>
+                <ul class="transfer-list" data-transfer-list>
+                  <li class="transfer-item" data-value="grace"><span class="transfer-item__label">Grace Hopper</span></li>
+                </ul>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;transfer&quot; data-transfer data-transfer-height=&quot;150&quot;&gt;
+  &lt;div class=&quot;transfer-panel&quot; data-transfer-panel=&quot;source&quot;&gt;
+    &lt;div class=&quot;transfer-head&quot;&gt;
+      &lt;span class=&quot;transfer-title&quot;&gt;Available&lt;/span&gt;
+      &lt;span class=&quot;transfer-count&quot; data-transfer-count&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;transfer-list&quot; data-transfer-list&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;ada&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Ada Lovelace&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;barbara&quot; aria-disabled=&quot;true&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Barbara Liskov&lt;/span&gt;&lt;span class=&quot;transfer-item__meta&quot;&gt;On leave&lt;/span&gt;&lt;/li&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;ken&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Ken Thompson&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;transfer-controls&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;right&quot; aria-label=&quot;Move the selected rows to Chosen&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;all-right&quot; aria-label=&quot;Move every row to Chosen&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m7 7 5 5-5 5&quot;/&gt;&lt;path d=&quot;m13 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;left&quot; aria-label=&quot;Move the selected rows back to Available&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;transfer-btn&quot; data-transfer-move=&quot;all-left&quot; aria-label=&quot;Move every row back to Available&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m17 7-5 5 5 5&quot;/&gt;&lt;path d=&quot;m11 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;transfer-panel&quot; data-transfer-panel=&quot;target&quot;&gt;
+    &lt;div class=&quot;transfer-head&quot;&gt;
+      &lt;span class=&quot;transfer-title&quot;&gt;Chosen&lt;/span&gt;
+      &lt;span class=&quot;transfer-count&quot; data-transfer-count&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;transfer-list&quot; data-transfer-list&gt;
+      &lt;li class=&quot;transfer-item&quot; data-value=&quot;grace&quot;&gt;&lt;span class=&quot;transfer-item__label&quot;&gt;Grace Hopper&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--danger">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">aria-disabled, not the disabled attribute</p>
+              <p>A <code>&lt;li&gt;</code> has no <code>disabled</code> attribute, and on an element that did have one it would take the row out of the accessibility tree altogether &mdash; so a screen reader user would not be told the row exists, let alone why it cannot move. <code>aria-disabled</code> leaves it readable and announced as unavailable, which is the whole point of showing it.</p>
+            </div>
+          </div>
+        <h2 id="empty">An empty list</h2>
+          <p>A panel with nothing in it shows a message in place of its rows. Write your own <code>.transfer-empty</code> inside the list, or set <code>data-transfer-empty</code> on the root and let the script make one.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Either way</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;transfer&quot; data-transfer data-transfer-empty=&quot;No one left to add&quot;&gt;
+
+&lt;!-- or, written out, anywhere inside the list: --&gt;
+&lt;ul class=&quot;transfer-list&quot; data-transfer-list&gt;
+  &lt;li class=&quot;transfer-empty&quot; role=&quot;presentation&quot;&gt;Drag people here&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+        </div>
+        <h2 id="sizes">Size and height</h2>
+          <p>Two size modifiers, and a height that can be set per instance.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col"></th><th scope="col">Rows</th><th scope="col">Height</th></tr></thead>
+              <tbody>
+                <tr><td><code>.transfer--sm</code></td><td>28px</td><td>200px</td></tr>
+                <tr><td><span class="docs-muted">default</span></td><td>32px</td><td>280px</td></tr>
+                <tr><td><code>.transfer--lg</code></td><td>36px</td><td>360px</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>data-transfer-height="180"</code> on the root overrides the height on its own, by setting <code>--transfer-h</code>. Both lists always share it: two panels of different heights would mean the layout jumped on every move.</p>
+        <h2 id="options">Options</h2>
+          <p>Every option can be passed to <code>Transfer()</code> for the whole page, or to <code>Transfer.create()</code> for one list. Most have a data attribute that wins over both.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>root</code></td><td>&mdash;</td><td><code>document</code></td><td>Where to look for <code>[data-transfer]</code>.</td></tr>
+                <tr><td><code>name</code></td><td><code>data-transfer-name</code></td><td><code>null</code></td><td>Keeps one hidden input per chosen row under this name. Nothing is written without it.</td></tr>
+                <tr><td><code>filter</code></td><td><code>data-transfer-filter</code></td><td><code>'contains'</code></td><td><code>'contains'</code>, <code>'starts'</code>, or a function.</td></tr>
+                <tr><td><code>empty</code></td><td><code>data-transfer-empty</code></td><td><code>'Nothing here'</code></td><td>The message an empty list shows, when you have not written one.</td></tr>
+                <tr><td>&mdash;</td><td><code>data-transfer-height</code></td><td><code>280</code></td><td>The list height in pixels. Sets <code>--transfer-h</code> on the root.</td></tr>
+                <tr><td><code>onChange</code></td><td>&mdash;</td><td><code>null</code></td><td><code>(detail, instance) =&gt; {}</code>, on every move, reorder and reset.</td></tr>
+                <tr><td><code>onSelect</code></td><td>&mdash;</td><td><code>null</code></td><td><code>(detail, instance) =&gt; {}</code>, whenever the selection changes.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="item-attributes">Attributes on a row</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-value</code></td><td>What the row is called in <code>chosen()</code>, in the hidden inputs and in every method that takes values. Derived from the row&rsquo;s text if you leave it out.</td></tr>
+                <tr><td><code>data-filter</code></td><td>The text the filter matches against, instead of the row&rsquo;s own.</td></tr>
+                <tr><td><code>data-order</code></td><td>Where the row goes when it is sent back to the available list. A number; the authored position otherwise.</td></tr>
+                <tr><td><code>aria-disabled="true"</code></td><td>Readable, filterable, not movable.</td></tr>
+                <tr><td><code>aria-selected</code></td><td>Written by the script. Set it in the markup to start with a row selected.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="methods">Methods</h2>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Getting an instance</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Transfer } from 'seadragonui';   // from a script tag: SeadragonUI.Transfer
+
+const lists = Transfer();                       // every [data-transfer]
+const one   = Transfer.create(el, options);     // just this one
+const same  = Transfer.get(el);                 // or any element inside it</code></pre></div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Method</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>chosen()</code></td><td>The target list&rsquo;s values, in order.</td></tr>
+                <tr><td><code>available()</code></td><td>The source list&rsquo;s values, in order.</td></tr>
+                <tr><td><code>selected(side)</code></td><td>The selected values on one side. <code>side</code> is <code>'source'</code> or <code>'target'</code> (<code>'chosen'</code> also works); the source by default.</td></tr>
+                <tr><td><code>move(values, dir)</code></td><td>Moves those rows. <code>dir</code> is <code>'right'</code> or <code>'left'</code>. Rows already on that side are left alone. Returns what moved.</td></tr>
+                <tr><td><code>moveAll(dir)</code></td><td>Moves every visible, enabled row that way. Returns what moved.</td></tr>
+                <tr><td><code>reorder(dir)</code></td><td>Moves the chosen list&rsquo;s selection one place, <code>'up'</code> or <code>'down'</code>. Returns what moved.</td></tr>
+                <tr><td><code>select(values, side)</code></td><td>Replaces the selection on one side.</td></tr>
+                <tr><td><code>clear(side)</code></td><td>Clears the selection on one side, or on both when you pass nothing.</td></tr>
+                <tr><td><code>search(query, side)</code></td><td>Filters one side, or both. Writes the query into the filter box if there is one.</td></tr>
+                <tr><td><code>reset()</code></td><td>Puts every row back where the markup had it, in one <code>transfer:change</code>.</td></tr>
+                <tr><td><code>refresh()</code></td><td>Re-reads the rows. Call it after adding or removing rows yourself; new rows sort after the authored ones unless they carry <code>data-order</code>.</td></tr>
+                <tr><td><code>destroy()</code></td><td>Unbinds everything, removes what the script added and puts the roles back.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="events">Events</h2>
+          <p>All three bubble from the <code>[data-transfer]</code> element and carry a <code>detail</code>.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">detail</th><th scope="col">When</th></tr></thead>
+              <tbody>
+                <tr><td><code>transfer:change</code></td><td><code>{ chosen, available, moved, direction }</code></td><td>After a move, a reorder or a reset. <code>direction</code> is <code>'right'</code>, <code>'left'</code>, <code>'up'</code>, <code>'down'</code> or <code>'reset'</code>.</td></tr>
+                <tr><td><code>transfer:select</code></td><td><code>{ side, selected }</code></td><td>Whenever the selection changes on either side.</td></tr>
+                <tr><td><code>transfer:reorder</code></td><td><code>{ chosen, moved, direction }</code></td><td>After the up or down buttons. <code>transfer:change</code> fires as well.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Listening</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">document.addEventListener(&#x27;transfer:change&#x27;, (e) =&gt; {
+  console.log(e.detail.chosen);      // [&#x27;security&#x27;, &#x27;release&#x27;]
+  console.log(e.detail.moved);       // [&#x27;release&#x27;]
+  console.log(e.detail.direction);   // &#x27;right&#x27;
+});
+
+// or per instance, without a listener
+Transfer({ onChange: (detail, instance) =&gt; { save(detail.chosen); } });</code></pre></div>
+        </div>
+        <h2 id="accessibility">Accessibility</h2>
+          <ul><li>Each list is a <code>role="listbox"</code> with <code>aria-multiselectable="true"</code>, and each row a <code>role="option"</code> carrying <code>aria-selected</code>.</li><li>A list with no name of its own is pointed at its <code>.transfer-title</code> with <code>aria-labelledby</code>, so it is announced as &ldquo;Available, list box&rdquo; rather than just &ldquo;list box&rdquo;.</li><li>A group is a <code>role="group"</code> named by its heading, and the visible heading line is <code>aria-hidden</code> so the words are not said twice.</li><li>Exactly one row per list is in the tab order; the arrows move within the list. An empty list keeps a tab stop of its own, so moving everything out of it does not put it beyond the keyboard.</li><li>The move buttons each carry an <code>aria-label</code> saying where the rows will go, because a chevron on its own says nothing.</li><li>Filtered-out rows are <code>hidden</code>, which takes them out of the accessibility tree rather than merely off the screen.</li></ul>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Every move is announced</p>
+              <p>The component keeps one <code>role="status"</code> line of its own and writes &ldquo;3 rows moved to Chosen&rdquo; into it. Without that, pressing a button that does not itself change tells a screen reader user nothing at all happened &mdash; the rows moved somewhere they are not looking.</p>
+            </div>
+          </div>
+        <h2 id="reduced-motion">Reduced motion</h2>
+          <p>There is almost nothing to turn off: rows and buttons have a short colour transition and nothing moves under its own power. Both transitions are dropped under <code>prefers-reduced-motion: reduce</code>.</p>
+        <h2 id="custom-properties">Custom properties</h2>
+          <p>Set them on <code>.transfer</code>, on an ancestor, or on <code>:root</code> for the whole page.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">What it drives</th></tr></thead>
+              <tbody>
+                <tr><td><code>--transfer-h</code></td><td><code>280px</code></td><td>The height of both lists.</td></tr>
+                <tr><td><code>--transfer-gap</code></td><td><code>12px</code></td><td>Between the panels and the button column.</td></tr>
+                <tr><td><code>--transfer-radius</code></td><td><code>10px</code></td><td>The panel corners.</td></tr>
+                <tr><td><code>--transfer-row-h</code></td><td><code>32px</code></td><td>The minimum height of a row.</td></tr>
+                <tr><td><code>--transfer-size</code></td><td><code>13.5px</code></td><td>The row type size.</td></tr>
+                <tr><td><code>--transfer-btn</code></td><td><code>32px</code></td><td>The move buttons.</td></tr>
+                <tr><td><code>--transfer-accent</code></td><td><code>var(--primary)</code></td><td>The wash behind a selected row.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="classes">Classes</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">On</th></tr></thead>
+              <tbody>
+                <tr><td><code>.transfer</code></td><td>The root.</td></tr>
+                <tr><td><code>.transfer--sm</code> <code>.transfer--lg</code></td><td>The root, for the two other sizes.</td></tr>
+                <tr><td><code>.transfer-panel</code></td><td>Each side.</td></tr>
+                <tr><td><code>.transfer-head</code> <code>.transfer-title</code> <code>.transfer-count</code></td><td>The panel heading.</td></tr>
+                <tr><td><code>.transfer-tools</code> <code>.transfer-filter</code></td><td>The filter row. The input also takes <code>.input</code>.</td></tr>
+                <tr><td><code>.transfer-list</code></td><td>The scroller.</td></tr>
+                <tr><td><code>.transfer-item</code></td><td>A row.</td></tr>
+                <tr><td><code>.transfer-item__label</code> <code>.transfer-item__meta</code></td><td>Inside a row: the name, and the right-aligned extra.</td></tr>
+                <tr><td><code>.transfer-group</code> <code>.transfer-group__head</code> <code>.transfer-group__list</code></td><td>A group, its heading, its rows.</td></tr>
+                <tr><td><code>.transfer-empty</code></td><td>The message an empty list shows.</td></tr>
+                <tr><td><code>.transfer-controls</code> <code>.transfer-btn</code></td><td>The button column and its buttons.</td></tr>
+                <tr><td><code>.transfer-foot</code> <code>.transfer-foot__hint</code></td><td>The reorder row and its note.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="assets">What to load</h2>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">On the page</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/seadragonui.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/field/field.css&quot;&gt;   &lt;!-- the filter boxes --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/transfer/transfer.css&quot;&gt;
+
+&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Transfer();&lt;/script&gt;
+
+&lt;!-- With a bundler, in your own JS instead:
+     import { Transfer } from &#x27;seadragonui&#x27;;   // or &#x27;seadragonui/transfer&#x27;
+     Transfer(); --&gt;</code></pre></div>
+        </div>
+          <p><code>field.css</code> is only needed where a panel has a filter box &mdash; the input wears the kit&rsquo;s <code>.input</code> class rather than growing one of its own.</p>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { Transfer } from '../../transfer/transfer.js';
+
+  Transfer();
+</script>
+</body>
+</html>

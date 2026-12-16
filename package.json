@@ -1,0 +1,132 @@
+{
+  "name": "seadragonui",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DesignReset/seadragonui.git"
+  },
+  "homepage": "https://github.com/DesignReset/seadragonui#readme",
+  "bugs": {
+    "url": "https://github.com/DesignReset/seadragonui/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/seadragonui.global.js",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./style.css": "./dist/seadragonui.css",
+    "./base.css": "./dist/seadragonui.base.css",
+    "./tailwind.css": "./ui-package.css",
+    "./tailwind-base.css": "./ui-main.css",
+    "./theme-switch.css": "./_base/_theme-switch/theme-switch.css",
+    "./*.css": "./*/*.css",
+    "./*": {
+      "import": {
+        "types": "./dist/*/index.d.ts",
+        "default": "./dist/*/index.js"
+      },
+      "require": {
+        "types": "./dist/*/index.d.cts",
+        "default": "./dist/*/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "ui-main.css",
+    "ui-package.css",
+    "_base/**/*.css",
+    "*/*.css",
+    "!documentation",
+    "!vendor"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "ui:dev": "npx @tailwindcss/cli -i ./ui-main.css -o ./seadragonui.css --watch",
+    "ui:build": "npx @tailwindcss/cli -i ./ui-main.css -o ./seadragonui.css --minify",
+    "ui:vendor": "node -e \"var f=require('fs');[['@floating-ui/core/dist/floating-ui.core.umd.min.js','floating-ui/floating-ui.core.umd.min.js'],['@floating-ui/dom/dist/floating-ui.dom.umd.min.js','floating-ui/floating-ui.dom.umd.min.js'],['chart.js/dist/chart.umd.js','chartjs/chart.umd.js'],['chartjs-plugin-zoom/dist/chartjs-plugin-zoom.min.js','chartjs/chartjs-plugin-zoom.min.js'],['leaflet/dist/leaflet.js','leaflet/leaflet.js'],['leaflet/dist/leaflet.css','leaflet/leaflet.css'],['leaflet.markercluster/dist/leaflet.markercluster.js','leaflet/leaflet.markercluster.js'],['leaflet.markercluster/dist/MarkerCluster.css','leaflet/MarkerCluster.css'],['flatpickr/dist/flatpickr.js','flatpickr/flatpickr.js'],['flatpickr/dist/flatpickr.css','flatpickr/flatpickr.css'],['flatpickr/dist/plugins/monthSelect/index.js','flatpickr/monthSelect.js'],['flatpickr/dist/plugins/weekSelect/weekSelect.js','flatpickr/weekSelect.js'],['flatpickr/dist/plugins/rangePlugin.js','flatpickr/rangePlugin.js'],['fullcalendar/all/global.js','fullcalendar/fullcalendar.js'],['fullcalendar/skeleton.css','fullcalendar/skeleton.css'],['fullcalendar/themes/classic/theme.css','fullcalendar/theme.css'],['fullcalendar/themes/classic/global.js','fullcalendar/theme.js'],['glightbox/dist/js/glightbox.js','glightbox/glightbox.js'],['glightbox/dist/css/glightbox.css','glightbox/glightbox.css'],['dropzone/dist/dropzone-min.js','dropzone/dropzone.js'],['nouislider/dist/nouislider.js','nouislider/nouislider.js'],['nouislider/dist/nouislider.css','nouislider/nouislider.css'],['jkanban/dist/jkanban.js','jkanban/jkanban.js']].forEach(function(p){var s=f.readFileSync('node_modules/'+p[0],'utf8').split('//# sourceMappingURL')[0].trimEnd()+'\\n';f.writeFileSync('vendor/'+p[1],s);console.log('vendored '+p[1]+' ('+s.length+' b)')})\"",
+    "build:js": "tsup && node build-types.mjs",
+    "build:css": "tailwindcss -i ui-package.css -o dist/seadragonui.css --minify && tailwindcss -i ui-main.css -o dist/seadragonui.base.css --minify",
+    "build": "npm run build:js && npm run build:css",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@floating-ui/dom": "^1.8.0",
+    "chart.js": "^4.6.2",
+    "chartjs-plugin-zoom": "^3.0.2",
+    "dropzone": "^6.3.5",
+    "flatpickr": "^4.6.13",
+    "fullcalendar": "^7.1.5",
+    "glightbox": "^3.3.1",
+    "jkanban": "^1.3.1",
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^1.5.3",
+    "nouislider": "^15.8.1"
+  },
+  "peerDependenciesMeta": {
+    "@floating-ui/dom": {
+      "optional": true
+    },
+    "chart.js": {
+      "optional": true
+    },
+    "chartjs-plugin-zoom": {
+      "optional": true
+    },
+    "dropzone": {
+      "optional": true
+    },
+    "flatpickr": {
+      "optional": true
+    },
+    "fullcalendar": {
+      "optional": true
+    },
+    "glightbox": {
+      "optional": true
+    },
+    "jkanban": {
+      "optional": true
+    },
+    "leaflet": {
+      "optional": true
+    },
+    "leaflet.markercluster": {
+      "optional": true
+    },
+    "nouislider": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@floating-ui/dom": "^1.8.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "chart.js": "^4.6.2",
+    "chartjs-plugin-zoom": "^3.0.2",
+    "dropzone": "^6.3.5",
+    "flatpickr": "^4.6.13",
+    "fullcalendar": "^7.1.5",
+    "glightbox": "^3.3.1",
+    "jkanban": "^1.3.1",
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^1.5.3",
+    "nouislider": "^15.8.1",
+    "tailwindcss": "^4.3.5",
+    "tsup": "^8.0.0",
+    "typescript": "^5.9.3"
+  }
+}

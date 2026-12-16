@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colors | Cork Admin Docs</title>
+  <meta name="description" content="The colour system: theme tokens, the semantic palette, every scale from 50 to 950, and how to retheme the kit.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../_base/_colors-structure/colors-structure.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="foundations/colors.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Colors</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">Theme tokens, the full tonal palette, and how to apply them.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             Ported from the original html/components/foundation/colors.html,
+             since removed: the content and its structure CSS / JS are unchanged,
+             only the page shell is the documentation one. The stylesheet and
+             script still live in seadragonui/_base/_colors-structure/.
+             ================================================================== -->
+      <p class="max-w-[68ch] text-[15px] leading-relaxed text-muted">
+        The kit ships two layers of color. <strong class="font-semibold text-ink">Theme tokens</strong> are the
+        semantic names components actually use &mdash; they swap automatically between light and dark. The
+        <strong class="font-semibold text-ink">default palette</strong> underneath is a 26-family tonal scale you can
+        reach for directly when a component needs a specific shade.
+      </p>
+
+      <!-- ===================== THEME TOKENS ===================== -->
+      <section id="theme-tokens" class="mt-14 mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="theme-tokens-title">
+        <h2 id="theme-tokens-title" class="font-display text-3xl font-bold leading-tight">Theme tokens</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Every token is a CSS variable with a matching Tailwind utility. Build with these rather than raw palette
+          values and dark mode comes for free &mdash; toggle the theme in the header to see each chip change.
+        </p>
+
+        <!-- Surfaces -->
+        <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Surfaces</h3>
+        <div class="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-xl border border-line bg-surface p-3">
+            <div class="token-chip" style="--tk: var(--page)"></div>
+            <div class="mt-3 flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-sm font-semibold">page</p>
+                <p class="mt-0.5 text-xs text-muted">App background</p>
+              </div>
+              <button class="icon-btn shrink-0" data-copy="bg-page" data-copy-label="bg-page" aria-label="Copy bg-page">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+            </div>
+            <dl class="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-3 text-xs">
+              <dt class="text-muted">Light</dt><dd class="text-right font-mono">#faf8f4</dd>
+              <dt class="text-muted">Dark</dt><dd class="text-right font-mono">#15171b</dd>
+            </dl>
+          </div>
+
+          <div class="rounded-xl border border-line bg-surface p-3">
+            <div class="token-chip" style="--tk: var(--surface)"></div>
+            <div class="mt-3 flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-sm font-semibold">surface</p>
+                <p class="mt-0.5 text-xs text-muted">Cards, menus, inputs</p>
+              </div>
+              <button class="icon-btn shrink-0" data-copy="bg-surface" data-copy-label="bg-surface" aria-label="Copy bg-surface">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+            </div>
+            <dl class="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-3 text-xs">
+              <dt class="text-muted">Light</dt><dd class="text-right font-mono">#ffffff</dd>
+              <dt class="text-muted">Dark</dt><dd class="text-right font-mono">#1c1f25</dd>
+            </dl>
+          </div>
+
+          <div class="rounded-xl border border-line bg-surface p-3">
+            <div class="token-chip" style="--tk: var(--soft)"></div>
+            <div class="mt-3 flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-sm font-semibold">soft</p>
+                <p class="mt-0.5 text-xs text-muted">Hover fills, hero bands</p>
+              </div>
+              <button class="icon-btn shrink-0" data-copy="bg-soft" data-copy-label="bg-soft" aria-label="Copy bg-soft">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+            </div>
+            <dl class="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-3 text-xs">
+              <dt class="text-muted">Light</dt><dd class="text-right font-mono">#f1ede5</dd>
+              <dt class="text-muted">Dark</dt><dd class="text-right font-mono">#22262d</dd>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Content &amp; lines</h3>
+        <div class="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-xl border border-line bg-surface p-3">
+            <div class="token-chip" style="--tk: var(--ink)"></div>
+            <div class="mt-3 flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-sm font-semibold">ink</p>
+                <p class="mt-0.5 text-xs text-muted">Primary text</p>
+              </div>
+              <button class="icon-btn shrink-0" data-copy="text-ink" data-copy-label="text-ink" aria-label="Copy text-ink">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+            </div>
+            <dl class="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-3 text-xs">
+              <dt class="text-muted">Light</dt><dd class="text-right font-mono">#1d2128</dd>
+              <dt class="text-muted">Dark</dt><dd class="text-right font-mono">#eceae5</dd>
+            </dl>
+          </div>
+
+          <div class="rounded-xl border border-line bg-surface p-3">
+            <div class="token-chip" style="--tk: var(--muted)"></div>
+            <div class="mt-3 flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-sm font-semibold">muted</p>
+                <p class="mt-0.5 text-xs text-muted">Secondary text, icons</p>
+              </div>
+              <button class="icon-btn shrink-0" data-copy="text-muted" data-copy-label="text-muted" aria-label="Copy text-muted">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+            </div>
+            <dl class="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-3 text-xs">
+              <dt class="text-muted">Light</dt><dd class="text-right font-mono">#6a6f7a</dd>
+              <dt class="text-muted">Dark</dt><dd class="text-right font-mono">#9aa0aa</dd>
+            </dl>
+          </div>
+
+          <div class="rounded-xl border border-line bg-surface p-3">
+            <div class="token-chip" style="--tk: var(--line)"></div>
+            <div class="mt-3 flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-sm font-semibold">line</p>
+                <p class="mt-0.5 text-xs text-muted">Borders, dividers</p>
+              </div>
+              <button class="icon-btn shrink-0" data-copy="border-line" data-copy-label="border-line" aria-label="Copy border-line">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+            </div>
+            <dl class="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-3 text-xs">
+              <dt class="text-muted">Light</dt><dd class="text-right font-mono">#e4dfd5</dd>
+              <dt class="text-muted">Dark</dt><dd class="text-right font-mono">#2f343c</dd>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Brand & status -->
+        <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Brand &amp; status</h3>
+        <p class="mb-5 max-w-[68ch] text-sm text-muted">
+          Six semantic families, each a full <strong class="font-semibold text-ink">50&ndash;950</strong> scale on every
+          color utility: <code class="rounded bg-soft px-1.5 py-0.5 text-xs">bg-primary-700</code>,
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">text-danger-600</code>,
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">border-success-300</code>, and so on. A numbered step is
+          <strong class="font-semibold text-ink">fixed</strong>: it is the same color in both themes.
+        </p>
+        <p class="mb-5 max-w-[68ch] text-sm text-muted">
+          Each family also has a bare, <strong class="font-semibold text-ink">theme-aware</strong> form with no number
+          &mdash; <code class="rounded bg-soft px-1.5 py-0.5 text-xs">bg-primary</code>,
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">text-danger</code>,
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">hover:border-primary</code>. It resolves to
+          <strong class="font-semibold text-ink">700</strong> in light and
+          <strong class="font-semibold text-ink">300</strong> in dark, so one class covers both themes. Reach for the
+          bare form for anything brand-colored, and for a numbered step when you want one exact color.
+        </p>
+
+        <div class="semantic-list" id="semanticScales"></div>
+
+        <div class="mt-5 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">The pairing this kit uses.</strong> Solid elements take
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">700</code> in light and
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">300</code> in dark &mdash; which is exactly what the
+          bare <code class="rounded bg-surface px-1.5 py-0.5 text-xs">bg-primary</code> does for you. Tinted fills are
+          the one pair still written out, because they are a deliberate step choice:
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">bg-primary-50 dark:bg-primary-900</code>.
+        </div>
+
+        <!-- Live example -->
+        <div class="mt-8 rounded-2xl border border-line bg-surface p-5">
+          <p class="mb-4 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Tokens in context</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button class="btn btn-primary">Primary action</button>
+            <button class="btn btn-outline">Secondary</button>
+            <span class="inline-flex items-center rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary dark:bg-primary-900">Primary</span>
+            <span class="inline-flex items-center rounded-full bg-secondary-50 px-3 py-1 text-xs font-semibold text-secondary dark:bg-secondary-900">Secondary</span>
+            <span class="inline-flex items-center rounded-full bg-info-50 px-3 py-1 text-xs font-semibold text-info dark:bg-info-900">Info</span>
+            <span class="inline-flex items-center rounded-full bg-success-50 px-3 py-1 text-xs font-semibold text-success dark:bg-success-900">Success</span>
+            <span class="inline-flex items-center rounded-full bg-warning-50 px-3 py-1 text-xs font-semibold text-warning dark:bg-warning-900">Warning</span>
+            <span class="inline-flex items-center rounded-full bg-danger-50 px-3 py-1 text-xs font-semibold text-danger dark:bg-danger-900">Danger</span>
+          </div>
+          <p class="mt-4 text-sm text-ink">Primary text sits on <code class="rounded bg-soft px-1.5 py-0.5 text-xs">surface</code>,</p>
+          <p class="mt-1 text-sm text-muted">with supporting copy in <code class="rounded bg-soft px-1.5 py-0.5 text-xs">muted</code>.</p>
+        </div>
+      </section>
+
+      <!-- ===================== DEFAULT PALETTE ===================== -->
+      <section id="default-palette" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="default-palette-title">
+        <h2 id="default-palette-title" class="font-display text-3xl font-bold leading-tight">Default palette</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Twenty-six families, eleven steps each &mdash; 286 shades available on every color utility out of the box.
+          Values are authored in OKLCH, so lightness steps stay perceptually even across hues.
+        </p>
+
+        <div class="rounded-2xl border border-line bg-surface p-4 sm:p-6">
+          <div class="palette-scroll">
+            <div class="palette" id="palette"></div>
+          </div>
+        </div>
+
+        <p class="mt-4 text-center text-xs italic text-muted">
+          Click a swatch to copy its OKLCH value, or shift+click to copy the nearest hex.
+        </p>
+      </section>
+
+      <!-- ===================== COLOR SCALE ===================== -->
+      <section id="color-scale" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="color-scale-title">
+        <h2 id="color-scale-title" class="font-display text-3xl font-bold leading-tight">Color scale</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Every family runs from <strong class="font-semibold text-ink">50</strong> (lightest) to
+          <strong class="font-semibold text-ink">950</strong> (darkest). As a rule of thumb: 50&ndash;200 for fills,
+          300&ndash;400 for borders, 500&ndash;700 for solid elements, and 800&ndash;950 for text on light backgrounds.
+        </p>
+
+        <div class="rounded-2xl border border-line bg-surface p-4 sm:p-6">
+          <div class="palette-scroll">
+            <div class="scale-strip" id="scaleStrip" data-family="sky"></div>
+          </div>
+        </div>
+
+        <div class="code-block mt-4">
+<pre><code>&lt;div&gt;
+  &lt;div class="bg-sky-50"&gt;&lt;/div&gt;
+  &lt;div class="bg-sky-100"&gt;&lt;/div&gt;
+  &lt;div class="bg-sky-200"&gt;&lt;/div&gt;
+  &lt;div class="bg-sky-300"&gt;&lt;/div&gt;
+  &lt;div class="bg-sky-400"&gt;&lt;/div&gt;
+  &lt;div class="bg-sky-500"&gt;&lt;/div&gt;
+  &lt;div class="bg-sky-600"&gt;&lt;/div&gt;
+  &lt;div class="bg-sky-700"&gt;&lt;/div&gt;
+  &lt;div class="bg-sky-800"&gt;&lt;/div&gt;
+  &lt;div class="bg-sky-900"&gt;&lt;/div&gt;
+  &lt;div class="bg-sky-950"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ===================== USING COLORS ===================== -->
+      <section id="using-colors" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="using-colors-title">
+        <h2 id="using-colors-title" class="font-display text-3xl font-bold leading-tight">Using colors</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Theme tokens and palette shades work on the same utilities. Anywhere you can write
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">bg-sky-500</code> you can write
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">bg-primary</code>.
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-line bg-surface">
+          <table class="w-full min-w-[520px] text-left text-sm">
+            <thead>
+              <tr class="border-b border-line text-[11px] uppercase tracking-[.1em] text-muted">
+                <th scope="col" class="px-5 py-3 font-bold">Utility</th>
+                <th scope="col" class="px-5 py-3 font-bold">Applies to</th>
+                <th scope="col" class="px-5 py-3 font-bold">Example</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+              <tr>
+                <td class="px-5 py-3 font-mono text-xs">bg-*</td>
+                <td class="px-5 py-3 text-muted">Background color</td>
+                <td class="px-5 py-3"><span class="inline-flex items-center rounded-md bg-primary px-2.5 py-1 text-xs font-semibold text-white dark:text-primary-950">bg-primary</span></td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-mono text-xs">text-*</td>
+                <td class="px-5 py-3 text-muted">Text color</td>
+                <td class="px-5 py-3"><span class="text-xs font-semibold text-primary">text-primary-700</span></td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-mono text-xs">border-*</td>
+                <td class="px-5 py-3 text-muted">Border color</td>
+                <td class="px-5 py-3"><span class="inline-flex items-center rounded-md border-2 border-primary px-2.5 py-1 text-xs font-semibold">border-primary-700</span></td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-mono text-xs">ring-*</td>
+                <td class="px-5 py-3 text-muted">Focus and outline rings</td>
+                <td class="px-5 py-3"><span class="inline-flex items-center rounded-md bg-surface px-2.5 py-1 text-xs font-semibold ring-2 ring-primary">ring-primary-700</span></td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-mono text-xs">fill-* / stroke-*</td>
+                <td class="px-5 py-3 text-muted">SVG fill and stroke</td>
+                <td class="px-5 py-3"><svg class="size-5 fill-primary" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg></td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-mono text-xs">divide-* / caret-*</td>
+                <td class="px-5 py-3 text-muted">Dividers and text caret</td>
+                <td class="px-5 py-3"><input type="text" value="caret-primary-700" class="h-8 w-36 rounded-md border border-line bg-page px-2 text-xs caret-primary focus:border-primary focus:outline-none"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="mt-8 mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Opacity modifiers</h3>
+        <p class="mb-4 max-w-[68ch] text-sm text-muted">
+          Append <code class="rounded bg-soft px-1.5 py-0.5 text-xs">/&lt;number&gt;</code> to any color utility to set its alpha.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <div class="grid h-16 w-24 place-items-center rounded-lg bg-primary/10 text-xs font-semibold text-primary">10%</div>
+          <div class="grid h-16 w-24 place-items-center rounded-lg bg-primary/25 text-xs font-semibold text-primary">25%</div>
+          <div class="grid h-16 w-24 place-items-center rounded-lg bg-primary/50 text-xs font-semibold text-white dark:text-primary-950">50%</div>
+          <div class="grid h-16 w-24 place-items-center rounded-lg bg-primary/75 text-xs font-semibold text-white dark:text-primary-950">75%</div>
+          <div class="grid h-16 w-24 place-items-center rounded-lg bg-primary text-xs font-semibold text-white dark:text-primary-950">100%</div>
+        </div>
+      </section>
+
+      <!-- ===================== CUSTOMIZING ===================== -->
+      <section id="customizing" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="customizing-title">
+        <h2 id="customizing-title" class="font-display text-3xl font-bold leading-tight">Customizing</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Everything lives in <code class="rounded bg-soft px-1.5 py-0.5 text-xs">seadragonui/ui-main.css</code>. The two
+          layers are declared differently: surface and content tokens are a
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">:root</code> /
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">.dark</code> pair exposed through
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">@theme inline</code>, while the six semantic scales are
+          plain fixed values in <code class="rounded bg-soft px-1.5 py-0.5 text-xs">@theme</code>. Rebuild after editing
+          with <code class="rounded bg-soft px-1.5 py-0.5 text-xs">npm run ui:dev</code> inside <code class="rounded bg-soft px-1.5 py-0.5 text-xs">seadragonui</code>.
+        </p>
+
+        <div class="code-block">
+<pre><code>/* A semantic scale is 11 fixed steps in @theme — no :root / .dark pair. */
+@theme {
+  --color-primary-50:  oklch(94.072% 0.016 166.714);
+  /* ... */
+  --color-primary-700: oklch(48.079% 0.072 170.611);  /* solid, light theme */
+  --color-primary-300: oklch(75.177% 0.094 170.541);  /* solid, dark theme  */
+  --color-primary-950: oklch(23.402% 0.027 170.557);
+}
+
+/* The bare alias picks the step for the current theme. */
+@theme inline { --color-primary: var(--primary); }
+:root  { --primary: var(--color-primary-700); }
+.dark  { --primary: var(--color-primary-300); }
+
+/* So one class covers both themes: */
+&lt;button class="bg-primary text-white dark:text-primary-950"&gt;
+
+/* Re-brand the kit by editing one scale — every component follows. */</code></pre>
+        </div>
+
+        <div class="mt-6 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">Overriding a built-in family.</strong> Setting
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">--color-sky-500</code> inside
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">@theme</code> replaces that one shade everywhere; setting
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">--color-sky-*: initial</code> removes the family entirely.
+        </div>
+      </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <section id="accessibility" class="scroll-mt-24" aria-labelledby="accessibility-title">
+        <h2 id="accessibility-title" class="font-display text-3xl font-bold leading-tight">Accessibility</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Color alone should never carry meaning &mdash; pair it with a label, an icon or a shape. For contrast, the
+          safe default is a gap of at least 500 between a text shade and its background shade.
+        </p>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4 10-10"/></svg>
+              Readable pairings
+            </p>
+            <ul class="space-y-2 text-sm">
+              <li class="rounded-lg bg-sky-50 px-3 py-2 text-sky-900">sky-900 text on sky-50</li>
+              <li class="rounded-lg bg-sky-600 px-3 py-2 text-white">white text on sky-600</li>
+              <li class="rounded-lg bg-slate-900 px-3 py-2 text-slate-100">slate-100 text on slate-900</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-warning">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>
+              Too close to call
+            </p>
+            <ul class="space-y-2 text-sm">
+              <li class="rounded-lg bg-sky-400 px-3 py-2 text-sky-200">sky-200 text on sky-400</li>
+              <li class="rounded-lg bg-slate-500 px-3 py-2 text-slate-300">slate-300 text on slate-500</li>
+              <li class="rounded-lg bg-amber-300 px-3 py-2 text-white">white text on amber-300</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">Targets.</strong> WCAG AA asks for 4.5:1 on body text, 3:1 on text
+          18px and larger, and 3:1 on the borders of interactive controls. The
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">primary-700</code> on white, and
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">primary-300</code> on
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">primary-950</code>, both clear AA.
+        </div>
+      </section>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+  <!-- Copy feedback -->
+  <div id="toast" role="status" aria-live="polite">
+    <svg class="size-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4 10-10"/></svg>
+    <span id="toastLabel" class="font-semibold"></span>
+    <code id="toastValue"></code>
+  </div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { ColorsStructure } from '../../_base/_colors-structure/colors-structure.js';
+
+  ColorsStructure();
+</script>
+</body>
+</html>

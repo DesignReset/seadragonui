@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colour themes | Cork Admin Docs</title>
+  <meta name="description" content="The five colour themes: what a theme changes, how the scales are built, and how to add one of your own.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="foundations/colour-themes.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Colour themes</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">Five accents on one lightness ladder, and how to add a sixth.</p>
+      </header>
+
+      <article class="docs-prose">
+
+        <section>
+          <h2 id="overview">Overview</h2>
+
+          <p>A theme swaps the primary colour scale and nothing else. Pick one and
+          <code>data-theme</code> goes on <code>&lt;html&gt;</code>, which redefines the eleven
+          <code>--color-primary-*</code> steps; everything drawn from <code>--primary</code> follows.</p>
+
+          <p>Themes sit alongside the light and dark modes rather than replacing them. Every theme has a
+          light form and a dark form, so the two controls in the sidebar are independent: five themes times
+          three modes, and the swatches below pick one axis while the icons pick the other.</p>
+
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Status colours do not move</p>
+              <p>Success stays green, danger stays red, and warning stays amber in every theme. Only the
+              primary family changes. A theme that recoloured danger would be a theme that could make a
+              delete button look safe.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="the-five-themes">The five themes</h2>
+
+          <p>Each is one hue. The swatches are live &mdash; they are the same control as the one in the
+          sidebar, so picking here changes the page and the sidebar agrees.</p>
+
+          <div class="docs-example">
+            <div class="docs-example__bar">
+              <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+                <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+                <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+              </div>
+              <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+            </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+              <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+                <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+                <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+                <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+                <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+                <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+              </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code>&lt;div role=&quot;radiogroup&quot; aria-label=&quot;Colour theme&quot;&gt;
+  &lt;button type=&quot;button&quot; role=&quot;radio&quot; data-theme-value=&quot;pine&quot; aria-checked=&quot;true&quot;&gt;
+    &lt;span class=&quot;theme-dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;!-- ocean, grape, sunset, slate --&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Theme</th><th scope="col">Hue</th><th scope="col">Chroma at step 600</th><th scope="col">Character</th></tr></thead>
+              <tbody>
+                <tr><td><code>pine</code> <em>(default)</em></td><td>166&ndash;173, drifting</td><td><code>0.078</code></td><td>The house green. Muted, low chroma, stays out of the way.</td></tr>
+                <tr><td><code>ocean</code></td><td><code>240</code></td><td><code>0.113</code></td><td>A clear blue. The most conventional choice for an admin panel.</td></tr>
+                <tr><td><code>grape</code></td><td><code>298</code></td><td><code>0.125</code></td><td>The loudest of the five. Strong violet.</td></tr>
+                <tr><td><code>sunset</code></td><td><code>50</code></td><td><code>0.121</code></td><td>Warm orange. Sits close to the warning family, so check the two together.</td></tr>
+                <tr><td><code>slate</code></td><td><code>257</code></td><td><code>0.035</code></td><td>Nearly neutral. For interfaces where the data should carry the colour.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Pine is the odd one out in two ways: it is defined in the <code>@theme</code> block of
+          <code>ui-main.css</code> rather than in the theme stylesheet, and its hue drifts across the scale
+          instead of holding one value. It was tuned by hand; the other four were generated.</p>
+        </section>
+
+        <section>
+          <h2 id="how-a-theme-is-built">How a theme is built</h2>
+
+          <p>All five themes share one lightness ladder, step for step:</p>
+
+          <div class="docs-code">
+            <div class="docs-code__bar docs-code__bar--plain">
+              <span class="docs-code__label">The same eleven lightness values in every theme</span>
+              <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+            </div>
+            <div class="docs-code__body"><pre><code class="language-css">50   94.072%      400  68.403%      800  40.239%
+100  87.774%      500  61.628%      900  32.399%
+200  81.476%      600  54.854%      950  23.402%
+300  75.177%      700  48.079%
+</code></pre></div>
+          </div>
+
+          <p>That is what makes the themes interchangeable. A component that reaches for step 100 as a
+          background and step 700 as text gets the same contrast relationship whichever theme is on, because
+          only the hue and the chroma moved. It is also why a new theme is a short job: keep the ladder,
+          choose a hue, and scale the chroma so the middle of the scale is as saturated as you want the
+          brand to look.</p>
+
+          <p>Only two steps are on screen most of the time. <code>--primary</code> resolves to step
+          <strong>700</strong> in light mode and step <strong>300</strong> in dark, as the
+          <a href="colour-mode.html">Colour mode</a> page describes. The rest of the ladder is there for
+          tints, borders and hover states.</p>
+        </section>
+
+        <section>
+          <h2 id="turning-it-on">Turning it on</h2>
+
+          <p>Two files: the stylesheet that defines the themes, and the plugin that picks one. Both go in the
+          <code>&lt;head&gt;</code>, so the theme is set before the page paints.</p>
+
+          <div class="docs-code">
+            <div class="docs-code__bar docs-code__bar--plain">
+              <span class="docs-code__label">In every page's head</span>
+              <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+            </div>
+            <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/_base/_theme-switch/theme-switch.css&quot;&gt;
+&lt;script src=&quot;../seadragonui/dist/seadragonui.head.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.ThemeSwitch();&lt;/script&gt;</code></pre></div>
+          </div>
+
+          <p><code>seadragonui.head.global.js</code> is <code>ModeToggle</code>, <code>Direction</code> and
+          <code>ThemeSwitch</code> and nothing else, so it is small enough to block on. Load it once, however
+          many of the three the page calls. With a bundler, <code>import { ThemeSwitch } from 'seadragonui'</code> works
+          too, but your own JS runs after the first paint, so keep this file in the <code>&lt;head&gt;</code>
+          where a flash of the default would show.</p>
+
+          <p>The stylesheet has to come after <code>seadragonui.css</code>, since it overrides the scale defined
+          there. A page that loads the script without the stylesheet will set the attribute and change
+          nothing.</p>
+        </section>
+
+        <section>
+          <h2 id="adding-a-control">Adding a control</h2>
+
+          <p>Anything with <code>data-theme-value="&lt;name&gt;"</code> becomes an option; the plugin binds
+          them all and keeps <code>aria-checked</code> in step. A <code>.theme-dot</code> inside it picks up
+          that theme's colour automatically, so the markup carries no colour of its own.</p>
+
+          <p>For a menu rather than a row, pair the same options with the Dropdown plugin &mdash; which is
+          what the main shell does, with a palette button that opens a list of named themes. The sidebar here
+          uses the bare row because it has five options and no room for a menu.</p>
+
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Two similar attributes</p>
+              <p><code>data-theme-value</code> is the colour theme, this plugin.
+              <code>data-theme-mode</code> is light and dark, and belongs to <code>ModeToggle</code>. They
+              look alike and do unrelated things.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="options-and-api">Options and API</h2>
+
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>themes</code></td><td><code>['pine', 'ocean', 'grape', 'sunset', 'slate']</code></td><td>The names the plugin will accept. Add yours here.</td></tr>
+                <tr><td><code>defaultTheme</code></td><td><code>'pine'</code></td><td>Used when nothing is saved.</td></tr>
+                <tr><td><code>option</code></td><td><code>'[data-theme-value]'</code></td><td>Selector for option elements.</td></tr>
+                <tr><td><code>target</code></td><td><code>document.documentElement</code></td><td>The element the attribute is written to.</td></tr>
+                <tr><td><code>attribute</code></td><td><code>'data-theme'</code></td><td>The attribute to write.</td></tr>
+                <tr><td><code>storageKey</code></td><td><code>'brand-theme-color'</code></td><td>Sits alongside <code>brand-theme-mode</code> and <code>brand-direction</code>.</td></tr>
+                <tr><td><code>storageType</code></td><td><code>'localStorage'</code></td><td><code>'sessionStorage'</code> keeps the choice to the one tab instead of across the browser. Anything else falls back to local.</td></tr>
+                <tr><td><code>onChange</code></td><td><code>null</code></td><td>Called with the theme name whenever it changes.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Member</th><th scope="col">Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>get()</code></td><td>The theme in force.</td></tr>
+                <tr><td><code>set(name)</code></td><td>Applies and saves a theme. An unknown name is ignored.</td></tr>
+                <tr><td><code>reset()</code></td><td>Forgets the saved theme and returns to <code>defaultTheme</code>.</td></tr>
+                <tr><td><code>themes</code></td><td>A copy of the accepted names.</td></tr>
+                <tr><td><code>storageType</code></td><td>Which store it resolved to, after the fallback.</td></tr>
+                <tr><td><code>destroy()</code></td><td>Unbinds every option and the cross-tab listener.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="adding-a-theme">Adding a theme</h2>
+
+          <p>Three steps, and the first is most of the work.</p>
+
+          <p><strong>1. Add the scale</strong> to <code>theme-switch.css</code>. Copy an existing block, keep
+          every lightness value, and change the hue. Chroma should rise towards the middle of the scale and
+          fall at both ends, the way the others do &mdash; the extremes are nearly white and nearly black, and
+          neither holds much colour.</p>
+
+          <div class="docs-code">
+            <div class="docs-code__bar docs-code__bar--plain">
+              <span class="docs-code__label">A sixth theme, abridged</span>
+              <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+            </div>
+            <div class="docs-code__body"><pre><code class="language-css">/* Rose */
+:root[data-theme=&quot;rose&quot;] {
+  --color-primary-50: oklch(94.072% 0.024 12);
+  --color-primary-100: oklch(87.774% 0.063 12);
+  /* … 200 through 600 … */
+  --color-primary-700: oklch(48.079% 0.108 12);
+  --color-primary-800: oklch(40.239% 0.081 12);
+  --color-primary-900: oklch(32.399% 0.054 12);
+  --color-primary-950: oklch(23.402% 0.04 12);
+}
+
+/* the dot for the picker, always step 600 */
+[data-theme-value=&quot;rose&quot;] .theme-dot { background: oklch(54.854% 0.117 12); }</code></pre></div>
+          </div>
+
+          <p><strong>2. Tell the plugin the name exists</strong>, or it will refuse to set it:</p>
+
+          <div class="docs-code">
+            <div class="docs-code__bar docs-code__bar--plain">
+              <span class="docs-code__label">Extending the list</span>
+              <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+            </div>
+            <div class="docs-code__body"><pre><code class="language-js">SeadragonUI.ThemeSwitch({ themes: [&#x27;pine&#x27;, &#x27;ocean&#x27;, &#x27;grape&#x27;, &#x27;sunset&#x27;, &#x27;slate&#x27;, &#x27;rose&#x27;] });</code></pre></div>
+          </div>
+
+          <p><strong>3. Add an option</strong> to each picker &mdash; a button with
+          <code>data-theme-value="rose"</code> and a <code>.theme-dot</code> inside it.</p>
+
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Nothing else to change</p>
+              <p>No component needs touching. Everything that uses the primary family picks the new scale up
+              from the custom properties, in light and dark both.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="what-to-watch-for">What to watch for</h2>
+
+          <p><strong>Contrast is per theme and per mode.</strong> Ten combinations, and the one that usually
+          breaks is text on a solid primary button. Step 700 under white text is the pairing to check first,
+          then step 300 under dark text in dark mode.</p>
+
+          <p><strong>A low-chroma theme can lose its signal.</strong> Slate sits at <code>0.035</code> chroma,
+          close enough to the neutral greys that a primary button can stop reading as the primary action.
+          Lean on weight and placement there rather than colour alone.</p>
+
+          <p><strong>Themes that sit near a status colour.</strong> Sunset is orange and warning is amber. Put
+          a primary button next to a warning alert in that theme and make sure the difference is still
+          obvious.</p>
+
+          <p><strong>Hard-coded brand colour.</strong> A component with the house green written into it looks
+          right in pine and wrong in the other four. If a colour should follow the theme, it has to come from
+          <code>--primary</code> or a <code>--color-primary-*</code> step.</p>
+        </section>
+
+        <section>
+          <h2 id="checking-your-work">Checking your work</h2>
+
+          <ul>
+            <li>Walk the five swatches with the page in light mode, then again in dark. Watch the primary
+            buttons, links, focus rings and any tinted backgrounds.</li>
+            <li>Confirm the status colours did not move: success, warning and danger should look identical in
+            all five.</li>
+            <li>Reload after picking a theme. It should come back without a flash of the default.</li>
+            <li>Open a second tab. The theme should follow, since the choice is shared through storage
+            unless you asked for <code>sessionStorage</code>.</li>
+          </ul>
+        </section>
+
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+  <!-- Copy feedback -->
+  <div id="toast" role="status" aria-live="polite">
+    <svg class="size-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4 10-10"/></svg>
+    <span id="toastLabel" class="font-semibold"></span>
+    <code id="toastValue"></code>
+  </div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+</body>
+</html>

@@ -1,0 +1,722 @@
+/*!
+ * Maps: the frame around a Leaflet map
+ *
+ * Leaflet draws the map. This file draws everything around it — the header
+ * over it, the toolbar, the box that gives the map a size, the veil while a
+ * request is out, the message when there is nothing to plot — and it restyles
+ * Leaflet's own chrome, which arrives looking like 2011.
+ *
+ * WHY THERE IS NO COLOUR CODE IN maps.js. The Charts component has to read
+ * its palette out of CSS and hand Chart.js plain rgb(), because a canvas is
+ * one opaque image to the stylesheet. A Leaflet map is not: tiles are <img>,
+ * markers are <div>, and lines and regions are SVG <path>. Every one of them
+ * can be reached by a selector. So the whole palette below is just CSS, the
+ * script's only job is to put the right class on the right element, and a
+ * token changed here lands on the map with no JavaScript involved at all.
+ *
+ * SVG PRESENTATION ATTRIBUTES LOSE TO CSS, which is the trick that makes the
+ * paragraph above true. Leaflet writes stroke="#3388ff" onto each path as an
+ * attribute; any stylesheet rule beats an attribute, so .maps-tone-3 { stroke }
+ * wins without !important and without touching Leaflet's options.
+ *
+ * WHY HALF THIS FILE IS OUTSIDE @layer components. leaflet.css is unlayered,
+ * and an unlayered rule beats a layered one however specific the layered one
+ * is — that is what cascade layers are for and it cannot be out-specified.
+ * Anything here that overrides a .leaflet-* rule therefore has to be unlayered
+ * too. The kit's own .maps-* classes stay in the layer where they belong, and
+ * the Leaflet overrides live in their own marked section after it. Load order
+ * still matters: maps.css must come after leaflet.css.
+ *
+ * THE DEFAULT MAP HAS NO BASEMAP. Tiles are images fetched from somebody's
+ * server at run time, so a map that needs them is a map that is blank behind a
+ * firewall, blank on a plane, and blank when the page is opened from disk —
+ * which is how a kit of standalone pages is usually first opened. So the
+ * default is --maps-canvas-bg with a faint graticule over it: a deliberate
+ * surface for your markers and regions rather than a broken one. Add
+ * data-maps-tiles="osm" and a real basemap appears. The Maps documentation
+ * page has the whole argument and the attribution rules that come with it.
+ */
+
+:root {
+  --maps-height: 360px;
+  --maps-radius: 12px;
+  --maps-gap: 14px;
+  --maps-bar-gap: 8px;
+  --maps-line: var(--line);
+  --maps-ink: var(--ink);
+  --maps-muted: var(--muted);
+  --maps-surface: var(--surface);
+  --maps-veil: color-mix(in oklab, var(--surface) 72%, transparent);
+
+  /* The no-basemap surface, and the graticule drawn over it. */
+  --maps-canvas-bg: var(--soft);
+  --maps-graticule: color-mix(in oklab, var(--line) 70%, transparent);
+  /* Not the spacing, which is whole degrees and set by the view: the closest
+     two lines may come before the next step up is used instead. */
+  --maps-graticule-step: 56px;
+
+  /* Tiles are somebody else's pixels: they cannot be themed, only filtered.
+     Light leaves them alone; .dark inverts them back through the hue wheel,
+     which is the one treatment that keeps land and water the right way round.
+     Set it to none if you serve a dark basemap of your own. */
+  --maps-tile-filter: none;
+
+  --maps-pin-ink: var(--surface);
+  --maps-pin-ring: color-mix(in oklab, var(--surface) 86%, transparent);
+  --maps-pin-shadow: color-mix(in oklab, var(--ink) 28%, transparent);
+
+  --maps-cluster-ink: var(--surface);
+  --maps-cluster-halo: color-mix(in oklab, var(--primary) 26%, transparent);
+
+  --maps-popup-bg: var(--surface);
+  --maps-popup-ink: var(--ink);
+  --maps-tooltip-bg: var(--ink);
+  --maps-tooltip-ink: var(--surface);
+
+  /* The same eight the Charts component uses, so a dashboard whose chart and
+     whose map describe the same series describes them in the same colour. */
+  --maps-series-1: var(--primary);
+  --maps-series-2: var(--info);
+  --maps-series-3: var(--warning);
+  --maps-series-4: var(--secondary);
+  --maps-series-5: var(--success);
+  --maps-series-6: var(--danger);
+  --maps-series-7: var(--color-primary-400);
+  --maps-series-8: var(--color-info-400);
+
+  /* A choropleth is bins, not a gradient: five steps a legend can list and an
+     eye can tell apart, light to dark in one family. */
+  --maps-choro-1: var(--color-primary-100);
+  --maps-choro-2: var(--color-primary-300);
+  --maps-choro-3: var(--color-primary-500);
+  --maps-choro-4: var(--color-primary-700);
+  --maps-choro-5: var(--color-primary-900);
+  --maps-choro-empty: color-mix(in oklab, var(--muted) 20%, transparent);
+  /* The edge, and it matters more than it looks. A sequential ramp has to
+     start near the page colour, so the lowest bin is always close to the
+     surface behind it — that is normal on a map and it is the outline that
+     keeps the region readable anyway. Drawn in --line it was not an outline
+     at all: 1.1:1 against the no-basemap surface. */
+  --maps-choro-edge: var(--muted);
+
+  /* The one icon leaflet.css asks for that the kit might still need: the
+     layers control, if a project adds one. Shipped as a mask, not a PNG. */
+  --maps-layers-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2 2 7l10 5 10-5-10-5Z'/%3E%3Cpath d='m2 17 10 5 10-5'/%3E%3Cpath d='m2 12 10 5 10-5'/%3E%3C/svg%3E");
+
+  --maps-shape-weight: 3px;
+  --maps-shape-fill: 0.18;
+}
+
+.dark {
+  --maps-tile-filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9)
+                      saturate(0.75);
+
+  --maps-choro-1: var(--color-primary-900);
+  --maps-choro-2: var(--color-primary-700);
+  --maps-choro-3: var(--color-primary-500);
+  --maps-choro-4: var(--color-primary-300);
+  --maps-choro-5: var(--color-primary-100);
+}
+
+@layer components {
+
+  /* ---- the shell ------------------------------------------------------- */
+
+  .maps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--maps-gap);
+    min-width: 0;
+  }
+
+  .maps-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--maps-bar-gap);
+  }
+
+  .maps-title {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    color: var(--maps-ink);
+  }
+
+  .maps-sub {
+    margin: 2px 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--maps-muted);
+  }
+
+  .maps-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--maps-bar-gap);
+  }
+
+  /* ---- the map and its box --------------------------------------------- */
+
+  .maps-frame {
+    position: relative;
+    width: 100%;
+    height: var(--maps-height);
+    min-width: 0;
+    border-radius: var(--maps-radius);
+    border: 1px solid var(--maps-line);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Absolute for the same reason the chart canvas is: Leaflet measures its
+     container, and a container measured from its own contents is a loop. */
+  .maps-canvas {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* ---- states ----------------------------------------------------------- */
+
+  .maps-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 900;              /* over Leaflet's panes, under its controls */
+    display: grid;
+    place-items: center;
+    background: var(--maps-veil);
+  }
+
+  .maps-empty {
+    position: absolute;
+    inset: 0;
+    z-index: 901;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 4px;
+    padding: 18px;
+    text-align: center;
+    background: var(--maps-surface);
+  }
+
+  .maps-empty__title {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--maps-ink);
+  }
+
+  .maps-empty__hint {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--maps-muted);
+  }
+
+  /* ---- markers ---------------------------------------------------------- */
+
+  /* Both pin shapes are one element with a ::after, built so the hit area is
+     the shape and not its bounding box. Leaflet is told the size and the
+     anchor in JS (it has to place the thing), so the numbers here and the
+     numbers in PINS inside maps.js are a matched pair — change one, change
+     the other. */
+  .maps-pin {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--tone, var(--maps-series-1));
+    border: 2px solid var(--maps-pin-ring);
+    box-shadow: 0 1px 4px var(--maps-pin-shadow);
+    border-radius: 50%;
+    transition: transform 0.12s ease-out;
+  }
+
+  /* A square with one sharp corner, turned 45deg about its centre so that
+     corner points down. Its tip then sits half a diagonal below the box,
+     which is where PINS.drop.anchor in maps.js puts the geographic point. */
+  .maps-pin--drop {
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+  }
+
+  /* The hole in the teardrop, kept upright by undoing the parent's rotation. */
+  .maps-pin--drop::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    border-radius: 50%;
+    background: var(--maps-pin-ink);
+  }
+
+  .maps-pin:hover,
+  .leaflet-marker-icon:focus-visible .maps-pin {
+    transform: scale(1.18);
+  }
+
+  .maps-pin--drop:hover,
+  .leaflet-marker-icon:focus-visible .maps-pin--drop {
+    transform: rotate(-45deg) scale(1.18);
+  }
+
+  /* ---- clusters --------------------------------------------------------- */
+
+  .maps-cluster {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--tone, var(--maps-series-1));
+    color: var(--maps-cluster-ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 0 0 6px var(--maps-cluster-halo),
+                0 1px 4px var(--maps-pin-shadow);
+  }
+
+  .maps-cluster--md { font-size: 0.8125rem; }
+  .maps-cluster--lg { font-size: 0.875rem; }
+
+  /* ---- shapes and regions ------------------------------------------------ */
+
+  /* These land on SVG paths, so they set SVG properties. The tone classes are
+     shared by lines, polygons, circles and GeoJSON features alike. */
+  .maps-shape {
+    stroke-width: var(--maps-shape-weight);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: fill-opacity 0.12s ease-out, stroke-width 0.12s ease-out;
+  }
+
+  /* Two classes, not one, and that is the whole point of the doubled
+     selector: .maps-tone-N below also sets fill (a marker and a polygon both
+     need it), and at equal specificity the later rule would win and paint a
+     route in as a solid wedge. Leaflet does write fill="none" on a polyline,
+     but a presentation attribute loses to any rule at all. */
+  .maps-shape.maps-shape--line { fill: none; }
+  .maps-shape--area { fill-opacity: var(--maps-shape-fill); }
+
+  /* The graticule, which maps.js draws only when there is no basemap under
+     it, so a real one never gets lines ruled across it. Hairline and never
+     interactive: it is a sense of scale, not a thing to click. */
+  .maps-graticule {
+    stroke: var(--maps-graticule);
+    stroke-width: 1;
+    fill: none;
+  }
+
+  .maps-shape:hover,
+  .maps-shape:focus-visible {
+    stroke-width: calc(var(--maps-shape-weight) + 1px);
+    fill-opacity: calc(var(--maps-shape-fill) + 0.14);
+    outline: none;
+  }
+
+  .maps-tone-1 { stroke: var(--maps-series-1); fill: var(--maps-series-1); --tone: var(--maps-series-1); }
+  .maps-tone-2 { stroke: var(--maps-series-2); fill: var(--maps-series-2); --tone: var(--maps-series-2); }
+  .maps-tone-3 { stroke: var(--maps-series-3); fill: var(--maps-series-3); --tone: var(--maps-series-3); }
+  .maps-tone-4 { stroke: var(--maps-series-4); fill: var(--maps-series-4); --tone: var(--maps-series-4); }
+  .maps-tone-5 { stroke: var(--maps-series-5); fill: var(--maps-series-5); --tone: var(--maps-series-5); }
+  .maps-tone-6 { stroke: var(--maps-series-6); fill: var(--maps-series-6); --tone: var(--maps-series-6); }
+  .maps-tone-7 { stroke: var(--maps-series-7); fill: var(--maps-series-7); --tone: var(--maps-series-7); }
+  .maps-tone-8 { stroke: var(--maps-series-8); fill: var(--maps-series-8); --tone: var(--maps-series-8); }
+
+  /* A choropleth region: the fill carries the value, so the stroke steps back
+     to a hairline of the page's own line colour and the bins do the talking. */
+  .maps-choro {
+    stroke: var(--maps-choro-edge);
+    stroke-width: 1px;
+    fill-opacity: 0.85;
+    transition: fill-opacity 0.12s ease-out;
+  }
+
+  .maps-choro:hover,
+  .maps-choro:focus-visible {
+    fill-opacity: 1;
+    stroke: var(--maps-ink);
+    stroke-width: 2px;
+    outline: none;
+  }
+
+  .maps-choro-1 { fill: var(--maps-choro-1); --tone: var(--maps-choro-1); }
+  .maps-choro-2 { fill: var(--maps-choro-2); --tone: var(--maps-choro-2); }
+  .maps-choro-3 { fill: var(--maps-choro-3); --tone: var(--maps-choro-3); }
+  .maps-choro-4 { fill: var(--maps-choro-4); --tone: var(--maps-choro-4); }
+  .maps-choro-5 { fill: var(--maps-choro-5); --tone: var(--maps-choro-5); }
+  .maps-choro-0 { fill: var(--maps-choro-empty); --tone: var(--maps-choro-empty); }
+
+  /* ---- the legend -------------------------------------------------------- */
+
+  .maps-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .maps-legend__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.8125rem;
+    color: var(--maps-ink);
+    cursor: pointer;
+    border-radius: 6px;
+  }
+
+  .maps-legend__item[aria-pressed="false"] {
+    color: var(--maps-muted);
+    text-decoration: line-through;
+  }
+
+  .maps-legend__item[aria-pressed="false"] .maps-legend__swatch { opacity: 0.35; }
+
+  /* A choropleth legend is a scale, not a set of toggles: no button, and the
+     swatches sit edge to edge so the steps read as one ramp. */
+  .maps-legend--scale { gap: 6px 0; align-items: center; }
+  .maps-legend--scale .maps-legend__item { cursor: default; gap: 0; }
+  .maps-legend--scale .maps-legend__swatch {
+    width: 34px;
+    height: 10px;
+    border-radius: 0;
+  }
+  .maps-legend--scale li:first-child .maps-legend__swatch {
+    border-radius: 3px 0 0 3px;
+  }
+  .maps-legend--scale li:last-child .maps-legend__swatch {
+    border-radius: 0 3px 3px 0;
+  }
+  .maps-legend__tick {
+    font-size: 0.75rem;
+    color: var(--maps-muted);
+    font-variant-numeric: tabular-nums;
+    padding: 0 6px 0 4px;
+  }
+
+  .maps-legend__swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    background: var(--swatch, var(--maps-series-1));
+    flex: none;
+  }
+
+  /* ---- the scroll note --------------------------------------------------- */
+
+  /* A full-width map that eats the wheel traps the reader halfway down the
+     page. The default is therefore to let the page scroll and ask for ctrl to
+     zoom; this is what says so, and only while the wheel is actually turned. */
+  .maps-gesture {
+    position: absolute;
+    inset: 0;
+    z-index: 902;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--maps-surface);
+    background: color-mix(in oklab, var(--ink) 58%, transparent);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease-out, visibility 0.18s;
+    pointer-events: none;
+  }
+
+  .maps-gesture.is-on { opacity: 1; visibility: visible; }
+
+  /* ---- modifiers ---------------------------------------------------------- */
+
+  /* Edge to edge in a card that already has its own padding and heading. */
+  .maps--flush { gap: 0; }
+  .maps--flush .maps-frame { border: 0; border-radius: 0; }
+
+  .maps--short { --maps-height: 220px; }
+  .maps--tall  { --maps-height: 520px; }
+
+  /* Fullscreen is the Fullscreen API when it is there and a fixed overlay when
+     it is not, so both paths need the frame to fill whatever contains it. */
+  .maps-frame:fullscreen,
+  .maps-frame.is-full {
+    border-radius: 0;
+    border: 0;
+    height: 100%;
+  }
+
+  .maps-frame.is-full {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    width: 100%;
+  }
+}
+
+/* ========================================================================== *
+   Leaflet's own chrome, restyled.
+
+   UNLAYERED ON PURPOSE. leaflet.css is unlayered, and no amount of
+   specificity lets a rule inside @layer components beat it. These have to sit
+   out here, and maps.css has to be linked after leaflet.css.
+   ========================================================================== */
+
+.leaflet-container {
+  font: inherit;
+  background: var(--maps-canvas-bg);
+  color: var(--maps-ink);
+  outline-offset: 2px;
+}
+
+/* Somebody else's pixels, filtered rather than themed. See --maps-tile-filter. */
+.leaflet-tile-pane { filter: var(--maps-tile-filter); }
+
+/* Leaflet draws the default pin's bounding box; ours is the shape itself. */
+.leaflet-marker-icon.maps-marker { background: none; border: 0; }
+
+/* The three rules in leaflet.css that point at images/ — see
+   vendor/leaflet/README.md. None of them can fire once these are here. */
+.leaflet-default-icon-path { background-image: none; }
+
+.leaflet-control-layers-toggle,
+.leaflet-retina .leaflet-control-layers-toggle {
+  /* A mask rather than a background image, so the glyph takes its colour from
+     a token and follows .dark. A data URI cannot read currentColor. */
+  background-image: none;
+  background-color: var(--maps-ink);
+  mask: var(--maps-layers-glyph) center / 20px 20px no-repeat;
+  -webkit-mask: var(--maps-layers-glyph) center / 20px 20px no-repeat;
+}
+
+/* ---- controls ------------------------------------------------------------ */
+
+/* Two classes, and it takes two. Leaflet puts .leaflet-touch on any container
+   on a device that reports touch, and its own `.leaflet-touch .leaflet-bar` is
+   a class heavier than a bare `.leaflet-bar` -- so a one-class rule here loses
+   outright, and the control wears Leaflet's 2px rgba(0,0,0,.2) border with no
+   shadow on every touch-capable machine, which now means most laptops too.
+   `.leaflet-container` is on the map element always, whatever the markup calls
+   it, so it is the hook to lean on: it brings this back level on specificity,
+   and this file loads after leaflet.css, so level is enough to win. */
+.leaflet-container .leaflet-bar,
+.leaflet-container .leaflet-control-layers {
+  border: 1px solid var(--maps-line);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px color-mix(in oklab, var(--ink) 12%, transparent);
+  background: var(--maps-surface);
+  overflow: hidden;
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  background: var(--maps-surface);
+  color: var(--maps-ink);
+  border-bottom: 1px solid var(--maps-line);
+  font-size: 1rem;
+}
+
+.leaflet-bar a:last-child { border-bottom: 0; }
+
+.leaflet-bar a:hover,
+.leaflet-bar a:focus-visible {
+  background: var(--soft);
+  color: var(--maps-ink);
+}
+
+.leaflet-bar a.leaflet-disabled {
+  background: var(--soft);
+  color: var(--maps-muted);
+}
+
+/* The kit's own control buttons, in a Leaflet control position. */
+.maps-ctrl {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--maps-line);
+  background: var(--maps-surface);
+  color: var(--maps-ink);
+  cursor: pointer;
+}
+
+.maps-ctrl:last-child { border-bottom: 0; }
+.maps-ctrl:hover { background: var(--soft); }
+.maps-ctrl[aria-pressed="true"] { background: var(--soft); color: var(--primary); }
+.maps-ctrl.is-busy { opacity: 0.55; cursor: progress; }
+.maps-ctrl svg { width: 16px; height: 16px; }
+
+/* ---- popups and tooltips -------------------------------------------------- */
+
+.leaflet-popup-content-wrapper {
+  background: var(--maps-popup-bg);
+  color: var(--maps-popup-ink);
+  border: 1px solid var(--maps-line);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px color-mix(in oklab, var(--ink) 16%, transparent);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.leaflet-popup-content .maps-popup__title {
+  margin: 0 0 2px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--maps-ink);
+}
+
+.leaflet-popup-content .maps-popup__text {
+  margin: 0;
+  color: var(--maps-muted);
+}
+
+.leaflet-popup-tip {
+  background: var(--maps-popup-bg);
+  border: 1px solid var(--maps-line);
+  box-shadow: none;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--maps-muted);
+  padding: 6px 7px 0 0;
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover {
+  color: var(--maps-ink);
+  background: none;
+}
+
+.leaflet-tooltip {
+  background: var(--maps-tooltip-bg);
+  color: var(--maps-tooltip-ink);
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+/* A permanent label is not a tooltip: it is type printed on the map, so it
+   loses the bubble and gets a halo instead, which is how a label stays
+   readable over a pale region and a dark one alike. */
+.leaflet-tooltip.maps-label {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0 0 2px;
+  color: var(--maps-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-shadow:
+     0  1px 2px var(--maps-surface),  0 -1px 2px var(--maps-surface),
+     1px 0   2px var(--maps-surface), -1px 0   2px var(--maps-surface);
+}
+
+.leaflet-tooltip.maps-label::before { display: none; }
+
+.leaflet-tooltip-top::before    { border-top-color: var(--maps-tooltip-bg); }
+.leaflet-tooltip-bottom::before { border-bottom-color: var(--maps-tooltip-bg); }
+.leaflet-tooltip-left::before   { border-left-color: var(--maps-tooltip-bg); }
+.leaflet-tooltip-right::before  { border-right-color: var(--maps-tooltip-bg); }
+
+/* ---- attribution ---------------------------------------------------------- */
+
+/* Quieter, never gone: OpenStreetMap's licence requires the credit to be
+   visible, and hiding it is both a licence breach and bad manners.
+
+   Two classes for the same reason as the control bar above: Leaflet writes
+   `.leaflet-container .leaflet-control-attribution`, which outweighs a bare
+   class, so the themed background here was being thrown away and the credit
+   sat on Leaflet's own rgba(255,255,255,.8) -- a white strip across the corner
+   of every map in dark mode. */
+.leaflet-container .leaflet-control-attribution {
+  background: color-mix(in oklab, var(--maps-surface) 86%, transparent);
+  color: var(--maps-muted);
+  font-size: 0.6875rem;
+  padding: 2px 7px;
+  border-radius: 6px 0 0 0;
+}
+
+/* A map with no basemap has nothing to credit, and maps.js clears the prefix
+   to say so -- but Leaflet has already made the control, and an empty box is
+   still a box: a few stray pixels of surface in the bottom corner, with
+   nothing in them. There is no licence argument for keeping that. */
+.leaflet-container .leaflet-control-attribution:empty { display: none; }
+
+.leaflet-control-attribution a {
+  color: var(--maps-muted);
+  text-decoration: underline;
+}
+
+.leaflet-control-attribution a:hover { color: var(--maps-ink); }
+
+.leaflet-control-scale-line {
+  background: color-mix(in oklab, var(--maps-surface) 80%, transparent);
+  border-color: var(--maps-muted);
+  color: var(--maps-ink);
+  font-size: 0.6875rem;
+}
+
+/* ---- focus ---------------------------------------------------------------- */
+
+/* Leaflet turns the outline off on its focusable elements. A keyboard reaches
+   every marker in this component, so it goes back on. */
+.leaflet-container :focus-visible,
+.leaflet-marker-icon:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* A canvas-less print still wants the markers and the shapes; the tiles will
+   not be there, which is one more reason the blank surface is the default. */
+@media print {
+  .maps-tools,
+  .maps-veil,
+  .maps-gesture,
+  .leaflet-control-container { display: none !important; }
+
+  .maps-frame {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* maps.js reads this and stops passing animate/duration to Leaflet's flyTo,
+     zoom and cluster transitions; the rule is here so the preference is
+     expressed in one place and the script asks the stylesheet, not the query. */
+  .maps { --maps-animate: 0; }
+
+  .maps-pin,
+  .maps-shape,
+  .maps-choro,
+  .maps-gesture { transition: none; }
+
+  .leaflet-cluster-anim .leaflet-marker-icon,
+  .leaflet-cluster-anim .leaflet-marker-shadow,
+  .leaflet-cluster-spider-leg { transition: none; }
+}

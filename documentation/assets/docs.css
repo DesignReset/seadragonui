@@ -1,0 +1,890 @@
+/*!
+ * Cork Admin — documentation shell
+ * ---------------------------------------------------------------------------
+ * Docs-only styles. Every rule is scoped under `.docs` (set on <body>) so it
+ * can never reach the dashboard or the components showcase pages.
+ *
+ * All colour comes from the tokens already defined in seadragonui/ui-main.css:
+ *   surfaces  --page --surface --soft --ink --muted --line
+ *   brand     --primary --secondary --info --success --warning --danger
+ *             (these switch per theme: the 700 step in light, 300 in dark)
+ * Tints are derived with color-mix() instead of hard-coded steps, so they
+ * follow the theme automatically and no token file has to change.
+ *
+ * Breakpoints match Tailwind's defaults exactly, mobile-first:
+ *   sm 40rem/640  md 48rem/768  lg 64rem/1024  xl 80rem/1280  2xl 96rem/1536
+ * ------------------------------------------------------------------------- */
+
+.docs {
+  --docs-sidebar-w: 17.5rem;   /* 280px */
+  --docs-toc-w: 12.5rem;       /* 200px */
+  --docs-content-w: 48rem;     /* 768px */
+  --docs-topbar-h: 3.5rem;     /* 56px */
+}
+
+/* ===========================================================================
+   1. Mobile top bar — below lg only
+   ======================================================================== */
+.docs-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  height: var(--docs-topbar-h);
+  padding: 0 .75rem;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in oklab, var(--page) 90%, transparent);
+  backdrop-filter: blur(8px);
+}
+.docs-topbar__spacer { flex: 1 1 auto; }
+.docs-topbar .docs-brand { height: auto; padding: 0; }
+
+/* Shown only while the sidebar is a drawer */
+@media (min-width: 64rem) {
+  .docs-mobile-only { display: none !important; }
+}
+
+/* ===========================================================================
+   2. Sidebar
+   ======================================================================== */
+.docs-sidebar {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: var(--docs-sidebar-w);
+  background: var(--surface);
+  border-inline-end: 1px solid var(--line);
+  transform: translateX(-100%);
+  transition: transform .25s ease;
+}
+.docs-sidebar.is-open { transform: none; }
+/* inset-inline-start puts the closed drawer against the right edge in RTL, so
+   it has to be pushed out the other way. */
+[dir="rtl"] .docs-sidebar { transform: translateX(100%); }
+[dir="rtl"] .docs-sidebar.is-open { transform: none; }
+
+.docs-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgb(0 0 0 / .45);
+}
+
+/* Logo row */
+.docs-sidebar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  flex: 0 0 auto;
+  padding-inline-end: .75rem;
+}
+.docs-sidebar__head .docs-brand { flex: 1 1 auto; min-width: 0; }
+.docs-brand {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex: 0 0 auto;
+  height: 4rem;
+  padding: 0 1rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.docs-brand__mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: .5rem;
+  background: var(--primary);
+  color: #fff;
+  flex: 0 0 auto;
+}
+.dark .docs-brand__mark { color: #0c1b16; }
+.docs-brand__mark svg { width: 1rem; height: 1rem; }
+.docs-brand__name {
+  font-family: var(--font-display, inherit);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.docs-brand__meta {
+  display: block;
+  font-family: var(--font-sans, inherit);
+  font-size: .6875rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+
+/* Search */
+.docs-search { flex: 0 0 auto; padding: 0 1rem 1rem; }
+.docs-search__field { position: relative; display: block; }
+.docs-search__icon {
+  position: absolute;
+  inset-inline-start: .75rem;
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.docs-search__input {
+  width: 100%;
+  height: 2.25rem;
+  padding-block: 0;
+  padding-inline: 2.25rem 3.25rem;
+  font: inherit;
+  font-size: .8125rem;
+  color: var(--ink);
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  appearance: none;
+}
+.docs-search__input::placeholder { color: var(--muted); }
+.docs-search__input:focus { border-color: var(--primary); outline: none; }
+.docs-search__input::-webkit-search-cancel-button { appearance: none; }
+
+.docs-kbd {
+  position: absolute;
+  inset-inline-end: .5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: .125rem .3125rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: .6875rem;
+  line-height: 1.2;
+  color: var(--muted);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  pointer-events: none;
+}
+
+/* Nav */
+.docs-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 .75rem 1.5rem;
+}
+.docs-nav__group + .docs-nav__group { margin-top: 1.5rem; }
+.docs-nav__title {
+  margin: 0 0 .375rem;
+  padding: 0 .5rem;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.docs-nav__list { margin: 0; padding: 0; list-style: none; }
+.docs-nav__link {
+  display: block;
+  padding: .375rem .5rem;
+  font-size: .8125rem;
+  line-height: 1.35rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: .5rem;
+  transition: background-color .15s ease, color .15s ease;
+}
+.docs-nav__link:hover {
+  color: var(--ink);
+  background: var(--soft);
+}
+.docs-nav__link[aria-current="page"] {
+  font-weight: 600;
+  color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 12%, var(--surface));
+}
+.docs-nav__empty {
+  padding: .25rem .5rem;
+  font-size: .75rem;
+  color: var(--muted);
+}
+
+/* Bottom bar */
+.docs-sidebar__foot {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .5rem;
+  padding: .625rem 1rem;
+  border-top: 1px solid var(--line);
+}
+/* One row of controls. The foot used to be a single row; the colour themes
+   need a second, because five swatches do not fit beside the other two. */
+.docs-sidebar__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+/* ---- Colour theme swatches -------------------------------------------- */
+/* The dots themselves are coloured by _base/_theme-switch/theme-switch.css,
+   keyed off [data-theme-value]; this is only the row and the selected ring,
+   so the theme colours stay defined in one place. */
+.docs-swatches {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+}
+.docs-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+  /* The ring is drawn in the gap the padding leaves, so a selected swatch is
+     the same size as the rest and the row does not shift. */
+  box-shadow: inset 0 0 0 2px transparent;
+  transition: box-shadow .15s ease;
+}
+.docs-swatch:hover { box-shadow: inset 0 0 0 2px var(--line); }
+.docs-swatch[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
+.docs-iconlink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: .5rem;
+  color: var(--muted);
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.docs-iconlink:hover {
+  color: var(--ink);
+  background: var(--soft);
+  border-color: var(--line);
+}
+.docs-iconlink svg { width: 1.125rem; height: 1.125rem; }
+
+/* Two-icon segmented theme control */
+.docs-seg {
+  display: inline-flex;
+  padding: .125rem;
+  gap: .125rem;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.docs-seg__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: .375rem;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.docs-seg__btn svg { width: .875rem; height: .875rem; }
+.docs-seg__btn:hover { color: var(--ink); }
+.docs-seg__btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .08);
+}
+
+/* The direction control carries short words rather than icons: "left to right"
+   has no icon that reads at 14px without being guessed at. */
+.docs-seg--text { gap: .25rem; }
+.docs-seg--text .docs-seg__btn {
+  width: auto;
+  padding: 0 .5rem;
+  font: inherit;
+  font-size: .625rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+/* Keeps the two controls together at the end of the bar, with the GitHub
+   link alone at the start. */
+.docs-sidebar__switches {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+}
+
+/* ===========================================================================
+   3. Main area
+   ======================================================================== */
+.docs-main { min-width: 0; }
+.docs-grid {
+  width: 100%;
+  padding: 1.75rem 1.25rem 4rem;
+}
+.docs-article { min-width: 0; }
+.docs-toc { display: none; }
+
+/* ===========================================================================
+   4. Page header
+   ======================================================================== */
+.docs-pagehead { margin-bottom: 2rem; }
+.docs-pagehead__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.docs-pagehead h1 {
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+.docs-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: .3125rem;
+  flex: 0 0 auto;
+  margin-top: .375rem;
+  font-size: .75rem;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.docs-edit:hover { color: var(--ink); }
+.docs-edit svg { width: .875rem; height: .875rem; }
+.docs-lead {
+  margin: .625rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ===========================================================================
+   5. Article body
+   ======================================================================== */
+.docs-prose > section + section { margin-top: 2.75rem; }
+/* The :not() keeps these two rules out of example previews. A preview holds a
+   component, not prose, and a component heading — .accordion-heading,
+   .modal-title, .timeline-title, .card-title, .pop-title — already says what
+   margin and type it wants. docs.css is unlayered and the component files sit
+   in @layer components, so docs wins every tie and the component cannot
+   defend itself: an accordion item was pushed 28px apart in the docs and 0 in
+   production, with the trigger text at the prose 16px instead of its own.
+   Excluding the preview is what lets the component layer through; resetting
+   to `inherit` inside the preview would not, it would flatten every title to
+   body type. Same reasoning as the list reset under .docs-example__preview. */
+.docs-prose h2:not(.docs-example__preview *) {
+  margin: 0 0 .75rem;
+  font-family: var(--font-display, inherit);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  scroll-margin-top: 5rem;
+}
+.docs-prose h3:not(.docs-example__preview *) {
+  margin: 1.75rem 0 .5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  scroll-margin-top: 5rem;
+}
+/* Guarded for the same reason as the headings above: a <p> in a preview is
+   the component's own text. Unguarded, a card subtitle came out at the prose
+   15px/1.7 with 16px under it instead of its own 13px/1.5 with none, and a
+   preview's `text-2xl` utility lost to the prose rule because utilities sit
+   in a layer and docs.css does not. */
+.docs-prose p:not(.docs-example__preview *) {
+  margin: 0 0 1rem;
+  font-size: .9375rem;
+  line-height: 1.7;
+}
+/* Lists carry the guard too. Until 2026-12-08 they were countered the other
+   way, by a reset under .docs-example__preview that set `inherit` on every
+   row; that was its own distortion — transfer rows came out at line-height
+   20.25px in the docs against 17.55px in production, where .transfer-item
+   asks for 1.3. Keeping the prose rule out instead lets the component say
+   what a row is, which is the whole point of showing one. A list in a
+   preview that no component styles falls back to the preflight in @layer
+   base: no marker, no padding, no margin — exactly what the same markup
+   gives on a production page. */
+.docs-prose ul:not(.docs-example__preview *),
+.docs-prose ol:not(.docs-example__preview *) { margin: 0 0 1rem; padding-inline-start: 1.25rem; }
+.docs-prose ul:not(.docs-example__preview *) { list-style: disc; }
+.docs-prose ol:not(.docs-example__preview *) { list-style: decimal; }
+.docs-prose li:not(.docs-example__preview *) {
+  margin-bottom: .375rem;
+  font-size: .9375rem;
+  line-height: 1.7;
+}
+.docs-prose li:not(.docs-example__preview *)::marker { color: var(--muted); }
+.docs-prose > section > :last-child { margin-bottom: 0; }
+/* A link or a <strong> inside a preview belongs to the component's own
+   content, so these two stop at the preview edge as well: a plain <a> there
+   reads as the kit's preflight leaves it — inherited colour, no underline —
+   which is what the same markup does in production. */
+.docs-prose a:not([class]):not(.docs-example__preview *) {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.docs-prose strong:not(.docs-example__preview *) { font-weight: 600; color: var(--ink); }
+.docs-prose hr:not(.docs-example__preview *) { margin: 2rem 0; border: 0; border-top: 1px solid var(--line); }
+
+/* Inline code chip */
+/* The chip is for code named in the prose. Inside a preview a <code> is the
+   component's content — the modal and tabs examples style theirs with
+   utilities, and the chip was winning over them. */
+.docs-prose code:not(pre code):not(.docs-example__preview *),
+.docs-code-chip {
+  padding: .0625rem .3125rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: .8125em;
+  color: var(--ink);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  white-space: nowrap;
+}
+
+/* ===========================================================================
+   6. Code blocks (plain + tabbed)
+   ======================================================================== */
+.docs-code {
+  margin: 0 0 1.25rem;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+}
+.docs-code__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 2.5rem;
+  padding-block: 0;
+  padding-inline: .25rem .5rem;
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+}
+.docs-code__bar--plain { padding-inline-start: .875rem; }
+.docs-code__tabs { display: flex; align-items: center; gap: .125rem; overflow-x: auto; }
+.docs-tab {
+  flex: 0 0 auto;
+  padding: .375rem .625rem;
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: .375rem;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.docs-tab:hover { color: var(--ink); }
+.docs-tab[aria-selected="true"] {
+  color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 12%, var(--surface));
+}
+.docs-code__label {
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.docs-code__body { position: relative; }
+.docs-code pre {
+  margin: 0;
+  padding: .875rem 1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: .8125rem;
+  line-height: 1.7;
+  color: var(--ink);
+  tab-size: 2;
+}
+.docs-code pre code { font: inherit; background: none; border: 0; padding: 0; white-space: pre; }
+
+/* Copy button */
+.docs-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: .3125rem;
+  flex: 0 0 auto;
+  padding: .25rem .5rem;
+  font: inherit;
+  font-size: .6875rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .375rem;
+  cursor: pointer;
+  transition: color .15s ease, border-color .15s ease;
+}
+.docs-copy:hover { color: var(--ink); border-color: var(--ink); }
+.docs-copy svg { width: .8125rem; height: .8125rem; }
+.docs-copy.is-done { color: var(--success); border-color: var(--success); }
+.docs-copy__done { display: none; }
+.docs-copy.is-done .docs-copy__idle { display: none; }
+.docs-copy.is-done .docs-copy__done { display: inline; }
+
+/* ===========================================================================
+   7. Callouts
+   ======================================================================== */
+.docs-callout {
+  --tint: var(--info);
+  display: flex;
+  gap: .75rem;
+  margin: 0 0 1.25rem;
+  padding: .875rem 1rem;
+  background: color-mix(in oklab, var(--tint) 10%, var(--surface));
+  border: 1px solid color-mix(in oklab, var(--tint) 30%, var(--line));
+  border-radius: .75rem;
+}
+.docs-callout--info    { --tint: var(--info); }
+.docs-callout--success { --tint: var(--success); }
+.docs-callout--warning { --tint: var(--warning); }
+.docs-callout--danger  { --tint: var(--danger); }
+.docs-callout__icon { flex: 0 0 auto; margin-top: .125rem; color: var(--tint); }
+.docs-callout__icon svg { width: 1.125rem; height: 1.125rem; }
+.docs-callout__body { min-width: 0; }
+.docs-callout__body > :last-child { margin-bottom: 0; }
+.docs-callout__title {
+  margin: 0 0 .25rem;
+  font-size: .875rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.docs-callout__body p,
+.docs-callout__body li { font-size: .875rem; line-height: 1.65; }
+
+/* ===========================================================================
+   8. Preview / Code block (component pages)
+   ======================================================================== */
+.docs-example {
+  margin: 0 0 1.25rem;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+}
+.docs-example__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 2.5rem;
+  padding-block: 0;
+  padding-inline: .25rem .5rem;
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+}
+.docs-example__preview {
+  padding: 1.75rem 1.25rem;
+  background: var(--surface);
+}
+/* No list reset here any more. A tree, a transfer list or a sortable board
+   used to come out at the prose type size with 6px between every row; that
+   was first countered by resetting rows to `inherit` inside the preview, and
+   since 2026-12-08 by keeping the prose rules out of the preview altogether
+   (see the :not() guards in section 5). The guard is the better half of the
+   trade: `inherit` silenced the component as well as the prose. */
+.docs-example__preview--overlay {
+  /* Dropdowns, popovers and tooltips open on top of the page. The example box
+     clips its children, so give the preview enough room for the open layer. */
+  min-height: 19rem;
+}
+.docs-example__panel[hidden] { display: none; }
+.docs-example__panel pre {
+  margin: 0;
+  padding: .875rem 1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: .8125rem;
+  line-height: 1.7;
+  color: var(--ink);
+  tab-size: 2;
+}
+
+/* ===========================================================================
+   9. Tables
+   ======================================================================== */
+.docs-tablewrap {
+  margin: 0 0 1.25rem;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+}
+.docs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+  text-align: start;
+}
+.docs-table th,
+.docs-table td {
+  padding: .625rem .875rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.docs-table thead th {
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--soft);
+  white-space: nowrap;
+}
+.docs-table tbody tr:nth-child(even) {
+  background: color-mix(in oklab, var(--soft) 55%, var(--surface));
+}
+.docs-table tbody tr:last-child td { border-bottom: 0; }
+.docs-table td code { white-space: nowrap; }
+.docs-table__empty {
+  padding: 1.75rem .875rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ===========================================================================
+   10. Status badges + changelog tags
+   ======================================================================== */
+.docs-badge {
+  --tint: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: .3125rem;
+  padding: .125rem .5rem;
+  font-size: .6875rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--tint);
+  background: color-mix(in oklab, var(--tint) 14%, var(--surface));
+  border: 1px solid color-mix(in oklab, var(--tint) 30%, var(--line));
+  border-radius: 999px;
+}
+.docs-badge::before {
+  content: "";
+  width: .375rem;
+  height: .375rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+.docs-badge--ready    { --tint: var(--success); }
+.docs-badge--progress { --tint: var(--warning); }
+.docs-badge--planned  { --tint: var(--secondary); }
+
+.docs-tag {
+  --tint: var(--muted);
+  display: inline-block;
+  padding: .0625rem .4375rem;
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--tint);
+  background: color-mix(in oklab, var(--tint) 14%, var(--surface));
+  border-radius: .25rem;
+}
+.docs-tag--added   { --tint: var(--success); }
+.docs-tag--changed { --tint: var(--info); }
+.docs-tag--fixed   { --tint: var(--danger); }
+
+/* Changelog release */
+.docs-release__head {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin-bottom: .75rem;
+}
+.docs-release__head h2 { margin: 0; }
+.docs-release__date { font-size: .8125rem; color: var(--muted); }
+.docs-changeset { margin: 0 0 1rem; }
+.docs-changeset__head { margin: 0 0 .375rem; }
+.docs-changeset ul { margin: 0; }
+
+/* ===========================================================================
+   11. Prev / next
+   ======================================================================== */
+.docs-prevnext {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .75rem;
+  margin-top: 3rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+.docs-prevnext__card {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .75rem 1rem;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  transition: border-color .15s ease;
+}
+.docs-prevnext__card:hover { border-color: var(--primary); }
+.docs-prevnext__card--next { text-align: end; }
+.docs-prevnext__label { font-size: .6875rem; font-weight: 600; color: var(--muted); }
+.docs-prevnext__title {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.docs-prevnext__card--next .docs-prevnext__title { justify-content: flex-end; }
+.docs-prevnext__title svg { width: .875rem; height: .875rem; flex: 0 0 auto; color: var(--muted); }
+/* Keeps a single card on its own side once the row is two columns wide */
+.docs-prevnext__slot { display: none; }
+
+/* ===========================================================================
+   12. "On this page"
+   ======================================================================== */
+.docs-toc__title {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  margin: 0 0 .625rem;
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.docs-toc__title svg { width: .875rem; height: .875rem; color: var(--muted); }
+.docs-toc__list {
+  margin: 0;
+  padding-block: 0;
+  padding-inline: .0625rem 0;
+  list-style: none;
+  border-inline-start: 1px solid var(--line);
+}
+.docs-toc__link {
+  display: block;
+  margin-inline-start: -1px;
+  padding-block: .25rem;
+  padding-inline: .625rem 0;
+  border-inline-start: 2px solid transparent;
+  font-size: .8125rem;
+  line-height: 1.45;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .15s ease, border-color .15s ease;
+}
+.docs-toc__link:hover { color: var(--ink); border-inline-start-color: var(--muted); }
+.docs-toc__link.is-active {
+  font-weight: 600;
+  color: var(--primary);
+  border-inline-start-color: var(--primary);
+}
+.docs-toc__item--sub .docs-toc__link { padding-inline-start: 1.375rem; font-size: .78125rem; }
+
+/* ===========================================================================
+   13. Breakpoints
+   ======================================================================== */
+
+/* sm (640px): prev/next sit side by side, wider page gutter */
+@media (min-width: 40rem) {
+  .docs-prevnext { grid-template-columns: 1fr 1fr; }
+  .docs-prevnext__slot { display: block; }
+  .docs-grid { padding-inline: 2rem; }
+  .docs-pagehead h1 { font-size: 2.25rem; }
+}
+
+/* lg (1024px): sidebar is permanent, main area is inset by its width */
+@media (min-width: 64rem) {
+  .docs-topbar { display: none; }
+  /* The [dir="rtl"] drawer rule in section 2 is more specific than a bare
+     .docs-sidebar, so it has to be named here too or the sidebar stays
+     pushed off the right edge once it is no longer a drawer. */
+  .docs-sidebar,
+  [dir="rtl"] .docs-sidebar { transform: none; transition: none; }
+  .docs-scrim { display: none !important; }
+  .docs-main { padding-inline-start: var(--docs-sidebar-w); }
+  .docs-grid { padding-top: 2.5rem; }
+}
+
+/* xl (1280px): content is centred and the TOC gets its own sticky rail */
+@media (min-width: 80rem) {
+  .docs-grid {
+    display: grid;
+    grid-template-columns: minmax(0, var(--docs-content-w)) var(--docs-toc-w);
+    gap: 4rem;
+    justify-content: center;
+    padding-inline: 3rem;
+  }
+  .docs-toc {
+    display: block;
+    align-self: start;            /* required for sticky inside a grid row */
+    position: sticky;
+    top: 2.5rem;
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+  }
+}
+
+/* The project already disables transitions globally under reduced motion;
+   this keeps the drawer from sliding as well. */
+@media (prefers-reduced-motion: reduce) {
+  .docs-sidebar { transition: none; }
+}
+
+/* ===========================================================================
+   14. Right to left
+
+   The LTR/RTL control in the sidebar sets dir on <html>, so the whole page
+   mirrors: the shell above is written in logical properties, and the kit's
+   own stylesheets already carry their [dir="rtl"] rules. What is left here is
+   the handful of things direction alone gets wrong.
+   ======================================================================== */
+
+/* Code is always left to right, whichever way the prose runs. Without this the
+   block mirrors and a long line starts its scroll at the wrong end. */
+[dir="rtl"] .docs-code pre,
+[dir="rtl"] .docs-example__panel pre {
+  direction: ltr;
+  text-align: left;
+}
+
+/* An inline chip is a fragment of LTR code inside RTL prose: isolate it so its
+   brackets and dots do not get reordered by the surrounding run.
+   The :not() guard matches the other prose rules — see the note in section 5:
+   docs.css is unlayered and would otherwise reach into a live preview. */
+[dir="rtl"] .docs-prose code:not(pre code):not(.docs-example__preview *) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Arrows point along the reading direction, the same way the kit flips
+   .pager-icon in pagination.css. */
+[dir="rtl"] .docs-prevnext__title svg { scale: -1 1; }
+
+/* The skip link is positioned by Tailwind utilities in the markup of every
+   page; this moves it to the side focus actually comes from. */
+[dir="rtl"] .docs > a[href="#content"]:focus {
+  left: auto;
+  right: 1rem;
+}

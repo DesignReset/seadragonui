@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid | Cork Admin Docs</title>
+  <meta name="description" content="The layout system: the container, Tailwind breakpoints, columns, gutters, placement, alignment and when to use flex instead.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../_base/_grid-structure/grid-structure.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="foundations/grid.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Grid</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">The container, Tailwind's breakpoints, twelve columns and the gutters between them.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             Ported from the original html/components/foundation/grid.html,
+             since removed: the content and its structure CSS / JS are unchanged,
+             only the page shell is the documentation one. The stylesheet and
+             script still live in seadragonui/_base/_grid-structure/.
+             ================================================================== -->
+      <p class="max-w-[68ch] text-[15px] leading-relaxed text-muted">
+        Layout in this kit is plain CSS grid, driven by Tailwind utilities &mdash; there is no row or column component
+        to import. Three things do all the work: the <strong class="font-semibold text-ink">container</strong> that
+        centers a page and sets its gutters, <strong class="font-semibold text-ink">Tailwind's five breakpoints</strong>
+        (<code class="rounded bg-soft px-1.5 py-0.5 text-xs">sm</code>,
+        <code class="rounded bg-soft px-1.5 py-0.5 text-xs">md</code>,
+        <code class="rounded bg-soft px-1.5 py-0.5 text-xs">lg</code>,
+        <code class="rounded bg-soft px-1.5 py-0.5 text-xs">xl</code>,
+        <code class="rounded bg-soft px-1.5 py-0.5 text-xs">2xl</code>) and a
+        <strong class="font-semibold text-ink">twelve-column grid</strong> you opt into per section. This page is
+        itself built that way: a container, a sidebar track, a content track, and a right rail that appears at 1024px.
+      </p>
+
+      <!-- ===================== CONTAINER ===================== -->
+      <section id="container" class="mt-14 mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="container-title">
+        <h2 id="container-title" class="font-display text-3xl font-bold leading-tight">Container</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Every full-width band on a page &mdash; header, hero, body, footer &mdash; puts its content inside
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">container-x</code>. The band paints edge to edge; the
+          container keeps the content aligned with every other band on the page.
+        </p>
+
+        <div class="stage">
+          <span class="stage-label">container-x at work</span>
+          <div class="container-demo">
+            <div class="gutter-mark is-left" aria-hidden="true"></div>
+            <div class="gutter-mark is-right" aria-hidden="true"></div>
+            <div class="cell is-plain">content column &mdash; max 1200px wide, centered</div>
+          </div>
+          <p class="mt-3 text-xs italic text-muted">The hatched edges are the 24px gutters. Resize the window: the content column shrinks, the gutters do not.</p>
+        </div>
+
+        <div class="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
+          <table class="grid-table">
+            <thead>
+              <tr><th>Part</th><th>Value</th><th>Why</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>mx-auto</code></td>
+                <td class="is-num">&mdash;</td>
+                <td class="text-muted">Centers the column once the viewport is wider than the maximum.</td>
+              </tr>
+              <tr>
+                <td><code>w-full</code></td>
+                <td class="is-num">100%</td>
+                <td class="text-muted">Fills the band on narrow screens, before the maximum ever applies.</td>
+              </tr>
+              <tr>
+                <td><code>max-w-[1200px]</code></td>
+                <td class="is-num">1200px</td>
+                <td class="text-muted">The reading width of the kit. It sits between <code>lg</code> and <code>xl</code>: the right rail arrives at <code>lg</code>, and by <code>xl</code> the container has stopped growing.</td>
+              </tr>
+              <tr>
+                <td><code>px-6</code></td>
+                <td class="is-num">24px</td>
+                <td class="text-muted">The page gutter. Nothing in the kit touches the viewport edge.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block mt-4">
+<pre><code>&lt;!-- The band is full width; the container holds the content --&gt;
+&lt;section class="border-b border-line bg-soft"&gt;
+  &lt;div class="container-x py-14"&gt;
+    &lt;h2 class="font-display text-3xl font-bold"&gt;Section&lt;/h2&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+        </div>
+
+        <div class="mt-4 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">Never nest two containers.</strong> Padding compounds, and the inner
+          content drifts out of alignment with the rest of the page. One container per band, as the direct child of
+          the band.
+          <button class="grid-copy ml-1" data-copy="container-x" data-copy-label="container-x" aria-label="Copy container-x">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+            container-x
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================== BREAKPOINTS ===================== -->
+      <section id="breakpoints" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="breakpoints-title">
+        <h2 id="breakpoints-title" class="font-display text-3xl font-bold leading-tight">Breakpoints</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          The kit uses Tailwind's own breakpoints, unchanged &mdash; five of them, authored in
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">rem</code> so they scale with the root font size.
+          They are <strong class="font-semibold text-ink">min-width</strong> rules: an unprefixed class is the phone
+          layout, and each prefix takes over from its width up.
+        </p>
+
+        <div class="vw-board">
+          <span class="text-[11px] font-bold uppercase tracking-[.14em] text-muted">Your viewport</span>
+          <span class="vw-num" id="vwNum">&mdash;</span>
+          <span class="text-[11px] font-bold uppercase tracking-[.14em] text-muted">Active</span>
+          <span class="vw-num" id="bpNow">&mdash;</span>
+          <span class="bp-pills" id="bpPills" aria-hidden="true"></span>
+        </div>
+
+        <div class="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
+          <table class="grid-table">
+            <thead>
+              <tr><th>Prefix</th><th>From</th><th>Where it is used in the kit</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>(none)</code></td>
+                <td class="is-num">0px</td>
+                <td class="text-muted">One column, drawer navigation, stacked cards. Write this layout first.</td>
+              </tr>
+              <tr>
+                <td><code>sm:</code></td>
+                <td class="is-num">40rem / 640px</td>
+                <td class="text-muted">Large phone and small tablet. Cards go two across; metric rows get their label column back.</td>
+              </tr>
+              <tr>
+                <td><code>md:</code></td>
+                <td class="is-num">48rem / 768px</td>
+                <td class="text-muted">Tablet. The real breakpoint of the kit: the sidebar stops being a drawer and the header menu appears.</td>
+              </tr>
+              <tr>
+                <td><code>lg:</code></td>
+                <td class="is-num">64rem / 1024px</td>
+                <td class="text-muted">Small laptop. Enough room for a third track, so the &ldquo;On this page&rdquo; rail appears.</td>
+              </tr>
+              <tr>
+                <td><code>xl:</code></td>
+                <td class="is-num">80rem / 1280px</td>
+                <td class="text-muted">Desktop. Past the container's 1200px maximum, so the page has stopped growing &mdash; useful for the space outside it.</td>
+              </tr>
+              <tr>
+                <td><code>2xl:</code></td>
+                <td class="is-num">96rem / 1536px</td>
+                <td class="text-muted">Large desktop. Rarely needed here; reach for it when a wide dashboard wants an extra column.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="stage mt-4">
+          <span class="stage-label">One grid, four shapes &mdash; resize to see it move</span>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            <div class="cell">1</div>
+            <div class="cell">2</div>
+            <div class="cell">3</div>
+            <div class="cell">4</div>
+          </div>
+        </div>
+
+        <div class="code-block mt-4">
+<pre><code>&lt;div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"&gt;
+  &lt;!-- 1 column on a phone, 2 from 640px, 3 from 768px, 4 from 1024px --&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="mt-4 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">Mobile first, and no max-width queries.</strong> A prefix never
+          applies <em>below</em> its width, so <code class="rounded bg-surface px-1.5 py-0.5 text-xs">md:grid-cols-3</code>
+          leaves the phone layout alone. The one place the kit does use a max-width query &mdash; the sidebar drawer
+          below <code class="rounded bg-surface px-1.5 py-0.5 text-xs">md</code> &mdash; lives in CSS, not in
+          utilities, because it changes the kind of component rather than the number of columns.
+        </div>
+      </section>
+
+      <!-- ===================== TWELVE COLUMNS ===================== -->
+      <section id="columns" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="columns-title">
+        <h2 id="columns-title" class="font-display text-3xl font-bold leading-tight">Twelve columns</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">grid-cols-12</code> gives a section twelve equal tracks;
+          children take as many as they need with <code class="rounded bg-soft px-1.5 py-0.5 text-xs">col-span-*</code>.
+          Twelve divides by 2, 3, 4 and 6, which covers halves, thirds, quarters and sixths without a fraction in sight.
+        </p>
+
+        <div class="stage">
+          <span class="stage-label">The twelve tracks</span>
+          <div class="g12 ruler" data-ruler="12"></div>
+        </div>
+
+        <div class="stage">
+          <span class="stage-label">Common splits</span>
+          <div class="g12">
+            <div class="cell col-span-12">col-span-12</div>
+          </div>
+          <div class="g12 mt-3">
+            <div class="cell col-span-6">col-span-6</div>
+            <div class="cell col-span-6">col-span-6</div>
+          </div>
+          <div class="g12 mt-3">
+            <div class="cell col-span-4">col-span-4</div>
+            <div class="cell col-span-4">col-span-4</div>
+            <div class="cell col-span-4">col-span-4</div>
+          </div>
+          <div class="g12 mt-3">
+            <div class="cell col-span-3">col-span-3</div>
+            <div class="cell col-span-3">col-span-3</div>
+            <div class="cell col-span-3">col-span-3</div>
+            <div class="cell col-span-3">col-span-3</div>
+          </div>
+          <div class="g12 mt-3">
+            <div class="cell col-span-8">col-span-8</div>
+            <div class="cell is-accent col-span-4">col-span-4</div>
+          </div>
+        </div>
+
+        <div class="code-block mt-4">
+<pre><code>&lt;div class="grid grid-cols-12 gap-4"&gt;
+  &lt;main class="col-span-12 md:col-span-8"&gt;Article&lt;/main&gt;
+  &lt;aside class="col-span-12 md:col-span-4"&gt;Related&lt;/aside&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="stage mt-4">
+          <span class="stage-label">Spans change per breakpoint too</span>
+          <div class="g12">
+            <div class="cell col-span-12 md:col-span-8">col-span-12 md:col-span-8</div>
+            <div class="cell is-accent col-span-12 md:col-span-4">col-span-12 md:col-span-4</div>
+          </div>
+        </div>
+
+        <div class="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
+          <table class="grid-table">
+            <thead>
+              <tr><th>Utility</th><th>Does</th><th>Copy</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>grid grid-cols-12</code></td>
+                <td class="text-muted">Twelve equal tracks on the parent.</td>
+                <td><button class="grid-copy" data-copy="grid grid-cols-12 gap-4" data-copy-label="grid-cols-12" aria-label="Copy grid grid-cols-12 gap-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>copy</button></td>
+              </tr>
+              <tr>
+                <td><code>col-span-6</code></td>
+                <td class="text-muted">A child covers six tracks &mdash; half the row.</td>
+                <td><button class="grid-copy" data-copy="col-span-6" data-copy-label="col-span-6" aria-label="Copy col-span-6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>copy</button></td>
+              </tr>
+              <tr>
+                <td><code>col-span-full</code></td>
+                <td class="text-muted">The whole row, whatever the track count is.</td>
+                <td><button class="grid-copy" data-copy="col-span-full" data-copy-label="col-span-full" aria-label="Copy col-span-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>copy</button></td>
+              </tr>
+              <tr>
+                <td><code>grid-cols-[200px_1fr]</code></td>
+                <td class="text-muted">A fixed track beside a flexible one &mdash; what this page's shell uses, instead of spending columns on a sidebar.</td>
+                <td><button class="grid-copy" data-copy="md:grid-cols-[200px_1fr]" data-copy-label="grid-cols-[200px_1fr]" aria-label="Copy md:grid-cols-[200px_1fr]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>copy</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================== GUTTERS ===================== -->
+      <section id="gutters" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="gutters-title">
+        <h2 id="gutters-title" class="font-display text-3xl font-bold leading-tight">Gutters</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Gutters are <code class="rounded bg-soft px-1.5 py-0.5 text-xs">gap-*</code> on the grid, never margins on
+          the children: the gap sits only <em>between</em> tracks, so no stray space ends up at the edges. One spacing
+          step is 4px, so <code class="rounded bg-soft px-1.5 py-0.5 text-xs">gap-4</code> is 16px.
+        </p>
+
+        <div class="mb-3 flex flex-wrap items-center gap-3">
+          <div class="gap-switch" id="gapSwitch" role="group" aria-label="Gutter size">
+            <button class="gap-btn" data-gap-set="0" aria-pressed="false">gap-0</button>
+            <button class="gap-btn" data-gap-set="2" aria-pressed="false">gap-2</button>
+            <button class="gap-btn" data-gap-set="4" aria-pressed="true">gap-4</button>
+            <button class="gap-btn" data-gap-set="6" aria-pressed="false">gap-6</button>
+            <button class="gap-btn" data-gap-set="10" aria-pressed="false">gap-10</button>
+          </div>
+          <span class="vw-num" id="gapReadout">gap-4 &middot; 16px</span>
+        </div>
+
+        <div class="stage">
+          <span class="stage-label">Sample grid</span>
+          <div class="g12" data-gap="4">
+            <div class="cell col-span-6">col-span-6</div>
+            <div class="cell col-span-6">col-span-6</div>
+            <div class="cell col-span-4">col-span-4</div>
+            <div class="cell col-span-4">col-span-4</div>
+            <div class="cell col-span-4">col-span-4</div>
+          </div>
+        </div>
+
+        <div class="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
+          <table class="grid-table">
+            <thead>
+              <tr><th>Utility</th><th>Size</th><th>Use for</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>gap-2</code></td><td class="is-num">8px</td><td class="text-muted">Chips, icon rows, anything that should read as one cluster.</td></tr>
+              <tr><td><code>gap-3</code></td><td class="is-num">12px</td><td class="text-muted">Dense tiles and swatch grids.</td></tr>
+              <tr><td><code>gap-4</code></td><td class="is-num">16px</td><td class="text-muted">The default for card grids in this kit.</td></tr>
+              <tr><td><code>gap-6</code></td><td class="is-num">24px</td><td class="text-muted">Sections side by side; matches the page gutter.</td></tr>
+              <tr><td><code>gap-10</code> / <code>gap-14</code></td><td class="is-num">40px / 56px</td><td class="text-muted">Page shells, where the tracks are whole regions.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block mt-4">
+<pre><code>&lt;!-- One value for both axes --&gt;
+&lt;div class="grid grid-cols-12 gap-4"&gt;&lt;/div&gt;
+
+&lt;!-- Or split them: wider columns, tighter rows --&gt;
+&lt;div class="grid grid-cols-12 gap-x-6 gap-y-3"&gt;&lt;/div&gt;
+
+&lt;!-- Gutters can grow with the viewport --&gt;
+&lt;div class="grid grid-cols-12 gap-4 md:gap-6 lg:gap-10"&gt;&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ===================== PLACEMENT & ORDER ===================== -->
+      <section id="placement" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="placement-title">
+        <h2 id="placement-title" class="font-display text-3xl font-bold leading-tight">Placement &amp; order</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          A span says how wide; <code class="rounded bg-soft px-1.5 py-0.5 text-xs">col-start-*</code> says where.
+          Lines are numbered 1 to 13 for twelve tracks &mdash; thirteen lines around twelve columns. Use a start line to
+          indent or center a block, and <code class="rounded bg-soft px-1.5 py-0.5 text-xs">order-*</code> to move an
+          item visually without touching the markup.
+        </p>
+
+        <div class="stage">
+          <span class="stage-label">Indent and center with start lines</span>
+          <div class="g12">
+            <div class="cell col-span-6 col-start-4">col-start-4 col-span-6</div>
+          </div>
+          <div class="g12 mt-3">
+            <div class="cell col-span-4 col-start-9">col-start-9 col-span-4</div>
+          </div>
+          <div class="g12 mt-3">
+            <div class="cell col-start-2 col-end-12">col-start-2 col-end-12</div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <span class="stage-label">Rows: a tall item beside stacked ones</span>
+          <div class="g12">
+            <div class="cell is-tall col-span-8 row-span-2">col-span-8 row-span-2</div>
+            <div class="cell is-short col-span-4">col-span-4</div>
+            <div class="cell is-short is-accent col-span-4">col-span-4</div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <span class="stage-label">Sidebar first in the markup, second on desktop</span>
+          <div class="g12">
+            <div class="cell is-accent col-span-12 md:order-2 md:col-span-4">aside &middot; md:order-2</div>
+            <div class="cell col-span-12 md:order-1 md:col-span-8">main &middot; md:order-1</div>
+          </div>
+        </div>
+
+        <div class="code-block mt-4">
+<pre><code>&lt;div class="grid grid-cols-12 gap-4"&gt;
+  &lt;!-- Reads first, shows second from 768px --&gt;
+  &lt;aside class="col-span-12 md:order-2 md:col-span-4"&gt;&lt;/aside&gt;
+  &lt;main class="col-span-12 md:order-1 md:col-span-8"&gt;&lt;/main&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="mt-4 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">Order is paint order only.</strong> Keyboard focus and screen readers
+          follow the markup, so a visual order that disagrees with the DOM will read out of sequence. Reorder when the
+          markup order is the sensible reading order and the visual order is a matter of taste &mdash; not to patch a
+          layout whose markup is in the wrong order.
+        </div>
+      </section>
+
+      <!-- ===================== LAYOUT PATTERNS ===================== -->
+      <section id="patterns" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="patterns-title">
+        <h2 id="patterns-title" class="font-display text-3xl font-bold leading-tight">Layout patterns</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Four shapes cover nearly every screen in the kit. Each is one grid declaration on a wrapper &mdash; copy the
+          class string and fill the tracks.
+        </p>
+
+        <!-- Docs shell -->
+        <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Docs shell &mdash; this page</h3>
+        <div class="stage">
+          <div class="grid grid-cols-1 gap-3 md:grid-cols-[200px_1fr] lg:grid-cols-[200px_1fr_190px]">
+            <div class="cell is-tall">sidebar &middot; 200px</div>
+            <div class="cell is-tall">content &middot; 1fr</div>
+            <div class="cell is-tall is-accent hidden lg:flex">rail &middot; 190px</div>
+          </div>
+        </div>
+        <div class="code-block mt-3">
+<pre><code>&lt;div class="container-x md:grid md:grid-cols-[200px_1fr] md:gap-14 lg:grid-cols-[200px_1fr_190px] lg:gap-10"&gt;
+  &lt;aside id="sidebar"&gt;&lt;/aside&gt;
+  &lt;main class="min-w-0"&gt;&lt;/main&gt;
+  &lt;aside id="toc" class="hidden lg:block"&gt;&lt;/aside&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+        <p class="mt-2 text-xs italic text-muted">The grid itself only switches on at <code>md</code>; below that the three regions are plain blocks and the sidebar becomes a drawer.</p>
+
+        <!-- Card grid -->
+        <h3 class="mt-10 mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Card grid</h3>
+        <div class="stage">
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            <div class="cell">1</div><div class="cell">2</div><div class="cell">3</div>
+            <div class="cell">4</div><div class="cell">5</div>
+          </div>
+        </div>
+        <div class="code-block mt-3">
+<pre><code>&lt;div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"&gt;&lt;/div&gt;</code></pre>
+        </div>
+
+        <!-- Auto-fit -->
+        <h3 class="mt-10 mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Auto-fit &mdash; no breakpoints at all</h3>
+        <div class="stage">
+          <div class="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(180px,1fr))]">
+            <div class="cell">min 180px</div>
+            <div class="cell">min 180px</div>
+            <div class="cell">min 180px</div>
+            <div class="cell">min 180px</div>
+          </div>
+        </div>
+        <div class="code-block mt-3">
+<pre><code>&lt;div class="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(180px,1fr))]"&gt;&lt;/div&gt;</code></pre>
+        </div>
+        <p class="mt-2 text-xs italic text-muted">The count follows the available width, which is what you want for a list of unknown length &mdash; and it responds to the container, not the viewport.</p>
+
+        <!-- Split -->
+        <h3 class="mt-10 mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Split band &mdash; copy beside a figure</h3>
+        <div class="stage">
+          <div class="grid grid-cols-1 items-center gap-6 md:grid-cols-2">
+            <div class="cell is-tall">copy</div>
+            <div class="cell is-tall is-accent">figure</div>
+          </div>
+        </div>
+        <div class="code-block mt-3">
+<pre><code>&lt;div class="grid grid-cols-1 items-center gap-6 md:grid-cols-2"&gt;&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ===================== ALIGNMENT ===================== -->
+      <section id="alignment" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="alignment-title">
+        <h2 id="alignment-title" class="font-display text-3xl font-bold leading-tight">Alignment</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Grid items stretch to fill their track by default, which is why cards in a row come out the same height
+          without any work. Override it on the grid with
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">items-*</code>, or on one item with
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">self-*</code>.
+        </p>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="stage">
+            <span class="stage-label">items-stretch &mdash; the default</span>
+            <div class="grid h-[120px] grid-cols-3 items-stretch gap-3">
+              <div class="cell">a</div><div class="cell">b</div><div class="cell">c</div>
+            </div>
+          </div>
+          <div class="stage">
+            <span class="stage-label">items-center</span>
+            <div class="grid h-[120px] grid-cols-3 items-center gap-3">
+              <div class="cell">a</div><div class="cell">b</div><div class="cell">c</div>
+            </div>
+          </div>
+          <div class="stage">
+            <span class="stage-label">items-start</span>
+            <div class="grid h-[120px] grid-cols-3 items-start gap-3">
+              <div class="cell">a</div><div class="cell">b</div><div class="cell">c</div>
+            </div>
+          </div>
+          <div class="stage">
+            <span class="stage-label">items-end + self-start on b</span>
+            <div class="grid h-[120px] grid-cols-3 items-end gap-3">
+              <div class="cell">a</div><div class="cell is-accent self-start">b</div><div class="cell">c</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
+          <table class="grid-table">
+            <thead>
+              <tr><th>Utility</th><th>Axis</th><th>Does</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>items-start / center / end / stretch</code></td><td class="is-num">block</td><td class="text-muted">Vertical alignment of every item inside its track.</td></tr>
+              <tr><td><code>justify-items-start / center / end</code></td><td class="is-num">inline</td><td class="text-muted">Horizontal alignment of every item inside its track.</td></tr>
+              <tr><td><code>place-items-center</code></td><td class="is-num">both</td><td class="text-muted">Both at once &mdash; the shortcut behind the kit's icon tiles.</td></tr>
+              <tr><td><code>self-start / center / end</code></td><td class="is-num">block</td><td class="text-muted">One item opts out of the grid's rule.</td></tr>
+              <tr><td><code>content-center / between</code></td><td class="is-num">block</td><td class="text-muted">Distributes the rows themselves when the grid is taller than its content.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================== GRID OR FLEX ===================== -->
+      <section id="grid-or-flex" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="grid-or-flex-title">
+        <h2 id="grid-or-flex-title" class="font-display text-3xl font-bold leading-tight">Grid or flex</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Both ship with the kit and both are one utility away. The question is whether the
+          <strong class="font-semibold text-ink">structure</strong> or the
+          <strong class="font-semibold text-ink">content</strong> should decide the sizes.
+        </p>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4 10-10"/></svg>
+              Reach for grid
+            </p>
+            <ul class="space-y-2 text-sm text-muted">
+              <li>Page shells and dashboards &mdash; the tracks are decided up front.</li>
+              <li>Card and tile grids, where rows must line up across the page.</li>
+              <li>Anything two-dimensional: an item spanning rows as well as columns.</li>
+              <li>Label-beside-value rows that should share one label column.</li>
+            </ul>
+          </div>
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-secondary">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              Reach for flex
+            </p>
+            <ul class="space-y-2 text-sm text-muted">
+              <li>One row or one column of items sized by their content.</li>
+              <li>Toolbars and header bars &mdash; <code class="rounded bg-soft px-1.5 py-0.5 text-xs">justify-between</code> and a spacer.</li>
+              <li>Chip, tag and button clusters that wrap as they please.</li>
+              <li>An icon next to a label, where the pair should stay together.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">They nest happily.</strong> The kit's header is a flex row inside
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">container-x</code>, sitting above a page that is a
+          grid. Pick per element, not per page.
+        </div>
+      </section>
+
+      <!-- ===================== CUSTOMIZING ===================== -->
+      <section id="customizing" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="customizing-title">
+        <h2 id="customizing-title" class="font-display text-3xl font-bold leading-tight">Customizing</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          The breakpoints are Tailwind's own, so there is nothing to declare &mdash;
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">seadragonui/ui-main.css</code> leaves them alone and
+          only sets what the kit adds. Override one, or add a sixth, in the same
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">@theme</code> block; the container is a component class
+          further down the file. Edit there, rebuild, and every page follows.
+        </p>
+
+        <div class="code-block">
+<pre><code>/* seadragonui/ui-main.css — the stock scale, inherited, nothing to write:
+   sm 40rem · md 48rem · lg 64rem · xl 80rem · 2xl 96rem */
+@theme {
+  /* only what the kit adds — fonts, color scales, … */
+  --font-display: "Baloo Bhaina 2", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1200px] px-6; }
+}</code></pre>
+        </div>
+
+        <div class="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
+          <table class="grid-table">
+            <thead>
+              <tr><th>To change</th><th>Do this</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="text-ink">Page width</td><td class="text-muted">Edit <code>max-w-[1200px]</code> in <code>.container-x</code>. Keep it at or above <code>--breakpoint-lg</code> (64rem), or the right rail appears before the container has room for it.</td></tr>
+              <tr><td class="text-ink">Page gutter</td><td class="text-muted">Edit <code>px-6</code> in <code>.container-x</code>; every band moves together.</td></tr>
+              <tr><td class="text-ink">Move a breakpoint</td><td class="text-muted">Redeclare just that one &mdash; <code>--breakpoint-md: 56rem</code> in <code>@theme</code>. The other four stay at Tailwind's values.</td></tr>
+              <tr><td class="text-ink">Add a breakpoint</td><td class="text-muted">Add <code>--breakpoint-3xl: 120rem</code> to <code>@theme</code>. The <code>3xl:</code> prefix then works on every utility.</td></tr>
+              <tr><td class="text-ink">A one-off track size</td><td class="text-muted">Use an arbitrary value &mdash; <code>grid-cols-[240px_1fr]</code> &mdash; rather than adding a theme key for a single screen.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mt-4 text-sm text-muted">
+          Tailwind only emits the classes it finds in the HTML, so rebuild
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">seadragonui/seadragonui.css</code> after writing new layout
+          classes. From <code class="rounded bg-soft px-1.5 py-0.5 text-xs">seadragonui</code>:
+        </p>
+        <div class="code-block mt-3">
+<pre><code># watches every page in /html and rewrites seadragonui/seadragonui.css
+npm run ui:dev</code></pre>
+        </div>
+      </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <section id="accessibility" class="scroll-mt-24" aria-labelledby="accessibility-title">
+        <h2 id="accessibility-title" class="font-display text-3xl font-bold leading-tight">Accessibility</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          A layout is accessible when it still works at 320px wide, at 200% zoom, and when it is read in markup order
+          rather than looked at.
+        </p>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4 10-10"/></svg>
+              Do
+            </p>
+            <ul class="space-y-2 text-sm text-muted">
+              <li>Write the markup in reading order, then arrange it.</li>
+              <li>Put <code class="rounded bg-soft px-1.5 py-0.5 text-xs">min-w-0</code> on a grid child that holds long text, a table or a code block &mdash; a track's minimum is its content, so without it the whole page scrolls sideways.</li>
+              <li>Let content reflow into one column on a phone instead of shrinking it.</li>
+              <li>Use a landmark per region: <code class="rounded bg-soft px-1.5 py-0.5 text-xs">header</code>, <code class="rounded bg-soft px-1.5 py-0.5 text-xs">main</code>, <code class="rounded bg-soft px-1.5 py-0.5 text-xs">aside</code>, <code class="rounded bg-soft px-1.5 py-0.5 text-xs">footer</code>.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-warning">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>
+              Avoid
+            </p>
+            <ul class="space-y-2 text-sm text-muted">
+              <li>Fixing a wrong markup order with <code class="rounded bg-soft px-1.5 py-0.5 text-xs">order-*</code> &mdash; focus keeps the old path.</li>
+              <li>Position as the only cue that two things are related; a heading or label should say so too.</li>
+              <li>Fixed pixel heights on tracks that hold text &mdash; it clips at large font sizes.</li>
+              <li>Horizontal scroll on the page itself. Scroll a table or a palette strip, not the layout.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">Reflow.</strong> WCAG asks that content work at 320px wide without
+          two-dimensional scrolling &mdash; one column, wrapped text, nothing cut off. The kit's unprefixed layer is
+          that layout, so it comes for free as long as the phone case is written first.
+        </div>
+      </section>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+  <!-- Copy feedback -->
+  <div id="toast" role="status" aria-live="polite">
+    <svg class="size-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4 10-10"/></svg>
+    <span id="toastLabel" class="font-semibold"></span>
+    <code id="toastValue"></code>
+  </div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { GridStructure } from '../../_base/_grid-structure/grid-structure.js';
+
+  GridStructure();
+</script>
+</body>
+</html>

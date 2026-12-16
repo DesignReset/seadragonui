@@ -1,0 +1,336 @@
+/* Pagination component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   Markup:
+     <nav class="pagination" aria-label="Search results pages">
+       <ul class="pager">
+         <li><a class="pager-link pager-link--nav" href="?page=4" rel="prev"
+                aria-label="Previous page"><svg class="pager-icon" …></svg></a></li>
+         <li><a class="pager-link" href="?page=1">1</a></li>
+         <li><span class="pager-gap" aria-hidden="true">&hellip;</span></li>
+         <li><a class="pager-link" href="?page=4">4</a></li>
+         <li><a class="pager-link" href="?page=5" aria-current="page">5</a></li>
+         <li><a class="pager-link" href="?page=6">6</a></li>
+         <li><span class="pager-gap" aria-hidden="true">&hellip;</span></li>
+         <li><a class="pager-link" href="?page=12">12</a></li>
+         <li><a class="pager-link pager-link--nav" href="?page=6" rel="next"
+                aria-label="Next page"><svg class="pager-icon" …></svg></a></li>
+       </ul>
+     </nav>
+
+   A <nav> WITH A LABEL, because a page often has more than one of these — a
+   table at the top and a comment thread at the bottom — and two landmarks
+   both called "pagination" are no help to anyone navigating by landmark. The
+   label says which list it pages.
+
+   A LIST, because that is what it is: an ordered set of sibling destinations.
+   It also means assistive technology announces how many there are, which is
+   the one thing a row of loose links cannot say.
+
+   aria-current="page" IS THE STATE, not a class. The current page's styling
+   hangs off the attribute, the way the breadcrumb's does, so the thing that
+   is announced and the thing that is drawn cannot disagree. There is no
+   .is-active here on purpose: a kit that offers both ends up with pages
+   where one is set and the other is not.
+
+   LINKS OR BUTTONS. Where each page has a URL, these are <a href> — that is
+   what makes them openable in a new tab, shareable and crawlable. Where
+   paging happens in script with no URL per page, use <button type="button">;
+   both are styled identically and .pager-link is deliberately not named
+   .pager-a.
+
+   A DISABLED PREVIOUS IS NOT A DISABLED LINK. On page one there is nowhere
+   previous to go, and aria-disabled on an <a href> does nothing to stop a
+   click — the attribute is a promise to assistive technology that the markup
+   then breaks. So render it as a <span class="pager-link pager-link--nav
+   is-disabled" aria-hidden="true">: with no href it is not focusable and not
+   clickable, which is the actual truth. A <button disabled> is the other
+   honest option where buttons are in use.
+
+   THE ELLIPSIS IS DECORATION. .pager-gap is aria-hidden: "ellipsis" or
+   "dot dot dot" read aloud between two page numbers is noise, and the jump
+   from 1 to 4 in the numbers already says pages were skipped.
+
+   THE TABLE FOOTER (.pager-foot) is the row that sits under a table: how
+   many rows to show, which rows these are, and the pager itself. The range
+   is a live region, because in a table that pages in script nothing else
+   announces that the rows changed — the new rows just appear. On a page that
+   genuinely navigates, the announcement is redundant and harmless.
+
+   .pager-select is THIS FOOTER'S select, not the kit's form select — there
+   is no Select component yet, and when there is one it should replace this
+   rather than sit beside it. It is styled here only so the footer is not
+   half-finished. */
+
+:root {
+  --pager-size: 34px;
+  --pager-gap: 4px;
+  --pager-radius: 9px;
+  --pager-accent: var(--primary);
+}
+
+@layer components {
+
+  .pagination {
+    display: block;
+    min-width: 0;
+  }
+
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--pager-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ---- Items ------------------------------------------------------------ */
+  /* One rule for <a>, <button> and <span>, so the three honest ways to mark
+     up a page link all land in the same place. appearance:none and the font
+     reset are there for the <button> case: a button inherits neither the
+     page's font nor its colour. */
+  .pager-link {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: var(--pager-size);
+    height: var(--pager-size);
+    padding-inline: 10px;
+    appearance: none;
+    border: 1.5px solid transparent;
+    border-radius: var(--pager-radius);
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .pager-link:hover { background: var(--soft); color: var(--ink); }
+
+  /* ---- The current page ------------------------------------------------- */
+  /* The current page stays a link, so a keyboard reader has something to
+     land on and aria-current has something to sit on, but it goes nowhere
+     when clicked.
+
+     Three signals, not one. A filled background is the loud one, and on its
+     own it would be colour doing all the work — so the weight goes up too,
+     which survives a greyscale printout and a reader who cannot separate the
+     hues, and aria-current carries it for anyone who hears the page rather
+     than sees it. */
+  .pager-link[aria-current="page"] {
+    border-color: var(--pager-accent);
+    background: var(--pager-accent);
+    font-weight: 800;
+    color: var(--surface);
+    cursor: default;
+  }
+
+  /* In dark mode the accent is a light step of the scale, so white-on-accent
+     all but disappears. The text goes dark instead — the same flip
+     .btn-primary and the checkbox's tick already make. */
+  .dark .pager-link[aria-current="page"] { color: var(--page); }
+
+  .pager-link[aria-current="page"]:hover { background: var(--pager-accent); }
+
+  /* ---- Previous and next ------------------------------------------------ */
+  .pager-link--nav { padding-inline: 8px; }
+
+  .pager-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* The arrows mirror in a right-to-left page; the numbers do not, which is
+     why this is on the icon and not on the item. */
+  [dir="rtl"] .pager-icon { scale: -1 1; }
+
+  /* ---- Nowhere to go ---------------------------------------------------- */
+  /* Reached as a <span> with no href, or a <button disabled>. Both end up
+     here. Pointer events go off as well as the opacity down: a dimmed thing
+     that still takes a click is worse than one that looks enabled. */
+  .pager-link.is-disabled,
+  .pager-link:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    pointer-events: none;
+    background: transparent;
+  }
+
+  /* ---- The gap ---------------------------------------------------------- */
+  .pager-gap {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: calc(var(--pager-size) * .7);
+    height: var(--pager-size);
+    font-size: 13px;
+    line-height: 1;
+    color: var(--muted);
+    user-select: none;
+  }
+
+  /* ---- Variants --------------------------------------------------------- */
+  /* Bordered: every item carries its edge, for a pager on a busy surface
+     where a hover fill is not enough to find. */
+  .pager--outline .pager-link:not([aria-current="page"]) {
+    border-color: var(--line);
+    background: var(--surface);
+  }
+  .pager--outline .pager-link:not([aria-current="page"]):hover {
+    border-color: color-mix(in oklab, var(--pager-accent) 45%, var(--line));
+    color: var(--ink);
+  }
+
+  /* Round. The items become circles, so the padding goes and the width is
+     fixed — a three-digit page number in a circle is a lozenge, and this
+     variant is for lists short enough not to reach one. */
+  .pager--pill { --pager-radius: 999px; }
+  .pager--pill .pager-link {
+    width: var(--pager-size);
+    min-width: var(--pager-size);
+    padding-inline: 0;
+  }
+
+  /* Quiet: the current page is marked by weight and an underline rather than
+     a fill, for a pager inside a card that already has a coloured header. */
+  .pager--quiet .pager-link[aria-current="page"] {
+    border-color: transparent;
+    background: transparent;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--pager-accent);
+  }
+  .dark .pager--quiet .pager-link[aria-current="page"] { color: var(--ink); }
+
+  /* ---- Sizes ------------------------------------------------------------ */
+  .pager--sm {
+    --pager-size: 28px;
+    --pager-radius: 7px;
+  }
+  .pager--sm .pager-link { padding-inline: 8px; font-size: 12.5px; }
+  .pager--sm .pager-icon { width: 14px; height: 14px; }
+
+  .pager--lg {
+    --pager-size: 40px;
+    --pager-radius: 11px;
+  }
+  .pager--lg .pager-link { padding-inline: 12px; font-size: 14px; }
+
+  /* ---- Prev and next at the edges --------------------------------------- */
+  /* The numbers stay centred and the two arrows go to the ends — the shape
+     a wide table footer usually wants. The arrows are pushed out with
+     margin rather than reordered, so the DOM order still matches the
+     reading order. */
+  .pager--apart { width: 100%; }
+  .pager--apart > li:first-child { margin-inline-end: auto; }
+  .pager--apart > li:last-child { margin-inline-start: auto; }
+
+  /* ---- Compact, for a phone --------------------------------------------- */
+  /* Twelve numbers do not fit on a 360px screen. This hides them and leaves
+     prev, next and the current page, which is enough to move and to know
+     where you are.
+
+     display:none, not a visually-hidden class, and that is the point: it
+     takes the numbers away from everyone equally. Hiding them only visually
+     would leave a screen reader announcing twelve page links that nobody
+     looking at the screen can reach, which is a worse experience than the
+     two arrows everyone gets. */
+  .pager--compact .pager-link:not([aria-current="page"]):not(.pager-link--nav),
+  .pager--compact .pager-gap { display: none; }
+
+  /* ---- Table footer ----------------------------------------------------- */
+  .pager-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px 20px;
+    padding: 12px 4px 4px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* The rows control goes first in the DOM and is pushed left, so the
+     reading order is "how many, which ones, where to" — the order the
+     questions actually come in. */
+  .pager-rows {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-inline-end: auto;
+    white-space: nowrap;
+  }
+
+  .pager-select {
+    appearance: none;
+    box-sizing: border-box;
+    height: 30px;
+    /* Physical, not logical, and deliberately so: background-position has no
+       logical form, so the chevron below cannot follow the writing direction
+       on its own. Padding that flipped while the arrow stayed put would put
+       the two on top of each other, so both are stated physically and both
+       are flipped together in the [dir="rtl"] rule after this one. */
+    padding: 0 28px 0 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    /* The arrow is a background image rather than a pseudo-element: a
+       <select> cannot carry ::before or ::after, and wrapping it in a box
+       just to hang one on is more markup than two gradients. Each is a 5px
+       square cut corner to corner, and side by side they make the chevron. */
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: right 15px center, right 10px center;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  [dir="rtl"] .pager-select {
+    padding: 0 10px 0 28px;
+    background-position: left 10px center, left 15px center;
+  }
+
+  .pager-select:hover { border-color: color-mix(in oklab, var(--pager-accent) 45%, var(--line)); }
+
+  /* The range readout. Tabular figures so it does not shuffle as the numbers
+     change, and nowrap because "1–10 of 97" broken across two lines in a
+     footer looks like two separate facts. */
+  .pager-range {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pager-link { transition: none; }
+  }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  .pager-link:focus-visible,
+  .pager-select:focus-visible {
+    outline: 2px solid var(--pager-accent);
+    outline-offset: 2px;
+  }
+}

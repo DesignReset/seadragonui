@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toast | Cork Admin Docs</title>
+  <meta name="description" content="The toast component: variants, the six positions, stacking against replacing and queueing, actions, duration and pausing, the JavaScript plugin API and what it needs to stay accessible.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../toast/toast.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/toast.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Toast</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A brief message at the corner of the screen that takes no focus and blocks nothing &mdash; driven by the Toast JavaScript plugin.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/toast.html and
+             seadragonui/toast/. Every trigger below raises a real toast, so the
+             examples are the component rather than a picture of it.
+             ================================================================== -->
+        <section>
+          <h2 id="overview">Overview</h2>
+
+          <p>A short message at the corner of the screen, for something that has just happened and does not need an answer &mdash; a row saved, an upload finished, a job failed. It takes no focus and blocks nothing, which is exactly what separates it from a <a href="modal.html">modal</a>: a modal is for a decision, a toast is for news.</p>
+
+          <p>A toast is built by script, so there is no resting markup to copy. The only thing you write is the trigger, and often not even that.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Where it came from</p>
+              <p>The shape of this component follows <a href="https://github.com/polonel/SnackBar" target="_blank" rel="noreferrer noopener">polonel/SnackBar</a>, with three deliberate differences: colour comes from the theme rather than from inline styles so toasts flip with dark mode, the message is set as text rather than as <code>innerHTML</code>, and more than one toast can be on screen at once.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="basic-usage">Basic usage</h2>
+
+          <p>Link the stylesheet and the script, call <code>Toast()</code> once, and any element with <code>data-toast-show</code> becomes a trigger. Nothing else is needed for the common case.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <button type="button" class="btn btn-primary"
+                    data-toast-show
+                    data-toast-text="Your changes are saved.">Save</button>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot;
+        data-toast-show
+        data-toast-text=&quot;Your changes are saved.&quot;&gt;Save&lt;/button&gt;</code></pre>
+          </div>
+        </div>
+
+          <p>The same toast from script, which is where you go the moment the message depends on something.</p>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Page setup</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;../../seadragonui/toast/toast.css&quot;&gt;
+&lt;script src=&quot;../../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Toast();&lt;/script&gt;
+
+&lt;!-- With a bundler, in your own JS instead:
+     import { Toast } from &#x27;seadragonui&#x27;;   // or &#x27;seadragonui/toast&#x27;
+     Toast(); --&gt;</code></pre></div>
+        </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">JavaScript</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-javascript">Toast.show({ text: &#x27;Your changes are saved.&#x27; });</code></pre></div>
+        </div>
+
+          <p><code>Toast()</code> also sets the defaults for the page, so the position and duration are decided in one place rather than at every call.</p>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">JavaScript</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-javascript">import { Toast } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Toast
+
+Toast({
+  position: &#x27;bottom-end&#x27;,   // the default
+  duration: 5000,
+  mode: &#x27;stack&#x27;,
+  max: 4
+});</code></pre></div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="variants">Variants</h2>
+
+          <p>Five variants, each drawn from a scale that already exists in <code>ui-main.css</code>, so a toast flips with <code>.dark</code> like everything else. There is no colour option on the plugin on purpose &mdash; a hard-coded background would look the same in both themes.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="Nothing special happened.">Neutral</button>
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="A new version is available."
+                      data-toast-variant="info">Info</button>
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="Project archived."
+                      data-toast-variant="success">Success</button>
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="Your session ends in 5 minutes."
+                      data-toast-variant="warning">Warning</button>
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="Upload failed. Nothing was saved."
+                      data-toast-variant="danger">Danger</button>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap gap-2&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;Nothing special happened.&quot;&gt;Neutral&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;A new version is available.&quot;
+          data-toast-variant=&quot;info&quot;&gt;Info&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;Project archived.&quot;
+          data-toast-variant=&quot;success&quot;&gt;Success&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;Your session ends in 5 minutes.&quot;
+          data-toast-variant=&quot;warning&quot;&gt;Warning&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;Upload failed. Nothing was saved.&quot;
+          data-toast-variant=&quot;danger&quot;&gt;Danger&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+          <p>A title turns the message into a second line, for when the headline and the detail are different things.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-title="Export ready"
+                      data-toast-text="report-2026-11.csv is in your downloads."
+                      data-toast-variant="success">With a title</button>
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="Plain and quiet."
+                      data-toast-icon="false">Without an icon</button>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap gap-2&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-title=&quot;Export ready&quot;
+          data-toast-text=&quot;report-2026-11.csv is in your downloads.&quot;
+          data-toast-variant=&quot;success&quot;&gt;With a title&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;Plain and quiet.&quot;
+          data-toast-icon=&quot;false&quot;&gt;Without an icon&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="position">Position</h2>
+
+          <p>Six positions. <code>start</code> and <code>end</code> follow the writing direction, the same way the drawer placements on the <a href="modal.html#placement">modal</a> do; <code>left</code> and <code>right</code> are accepted and mapped onto them.</p>
+
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Position</th><th scope="col">Also accepts</th></tr></thead>
+              <tbody>
+                <tr><td><code>top-start</code></td><td><code>top-left</code></td></tr>
+                <tr><td><code>top-center</code></td><td><code>top</code></td></tr>
+                <tr><td><code>top-end</code></td><td><code>top-right</code></td></tr>
+                <tr><td><code>bottom-start</code></td><td><code>bottom-left</code></td></tr>
+                <tr><td><code>bottom-center</code></td><td><code>bottom</code></td></tr>
+                <tr><td><code>bottom-end</code> <em>(default)</em></td><td><code>bottom-right</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="top-start"
+                      data-toast-position="top-start"
+                      data-toast-variant="info">top-start</button>
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="top-center"
+                      data-toast-position="top-center"
+                      data-toast-variant="info">top-center</button>
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="top-end"
+                      data-toast-position="top-end"
+                      data-toast-variant="info">top-end</button>
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="bottom-start"
+                      data-toast-position="bottom-start"
+                      data-toast-variant="info">bottom-start</button>
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="bottom-center"
+                      data-toast-position="bottom-center"
+                      data-toast-variant="info">bottom-center</button>
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="bottom-end"
+                      data-toast-position="bottom-end"
+                      data-toast-variant="info">bottom-end</button>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap gap-2&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;top-start&quot;
+          data-toast-position=&quot;top-start&quot;
+          data-toast-variant=&quot;info&quot;&gt;top-start&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;top-center&quot;
+          data-toast-position=&quot;top-center&quot;
+          data-toast-variant=&quot;info&quot;&gt;top-center&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;top-end&quot;
+          data-toast-position=&quot;top-end&quot;
+          data-toast-variant=&quot;info&quot;&gt;top-end&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;bottom-start&quot;
+          data-toast-position=&quot;bottom-start&quot;
+          data-toast-variant=&quot;info&quot;&gt;bottom-start&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;bottom-center&quot;
+          data-toast-position=&quot;bottom-center&quot;
+          data-toast-variant=&quot;info&quot;&gt;bottom-center&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;bottom-end&quot;
+          data-toast-position=&quot;bottom-end&quot;
+          data-toast-variant=&quot;info&quot;&gt;bottom-end&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Each position is its own region</p>
+              <p>A region is created the first time a position is used and kept afterwards. Toasts stack, replace and queue within their own region, so a <code>top-end</code> toast never waits for a <code>bottom-end</code> one.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="stacking">Stacking, replacing, queueing</h2>
+
+          <p>The interesting question is what a second toast does while the first is still up. Press any of these three several times quickly and watch the difference.</p>
+
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Mode</th><th scope="col">What a second toast does</th><th scope="col">Reach for it when</th></tr></thead>
+              <tbody>
+                <tr><td><code>stack</code> <em>(default)</em></td><td>Both are shown, newest nearest the edge. Each keeps its own countdown. Past <code>max</code> the oldest is pushed out.</td><td>Messages are independent and losing one would matter.</td></tr>
+                <tr><td><code>replace</code></td><td>The current toast leaves and the new one takes its place. This is what SnackBar does.</td><td>Each message supersedes the last &mdash; a status that keeps changing.</td></tr>
+                <tr><td><code>queue</code></td><td>The new toast waits until the current one has gone, then goes up on its own.</td><td>Order matters and you would rather nothing overlapped.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="Stacked message"
+                      data-toast-mode="stack"
+                      data-toast-variant="info"
+                      data-toast-progress="true">Stack (press me repeatedly)</button>
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="Replacing message"
+                      data-toast-mode="replace"
+                      data-toast-position="bottom-center"
+                      data-toast-variant="warning"
+                      data-toast-progress="true">Replace</button>
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="Queued message"
+                      data-toast-mode="queue"
+                      data-toast-position="bottom-start"
+                      data-toast-duration="2000"
+                      data-toast-variant="success"
+                      data-toast-progress="true">Queue</button>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap gap-2&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;Stacked message&quot;
+          data-toast-mode=&quot;stack&quot;
+          data-toast-variant=&quot;info&quot;
+          data-toast-progress=&quot;true&quot;&gt;Stack (press me repeatedly)&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;Replacing message&quot;
+          data-toast-mode=&quot;replace&quot;
+          data-toast-position=&quot;bottom-center&quot;
+          data-toast-variant=&quot;warning&quot;
+          data-toast-progress=&quot;true&quot;&gt;Replace&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;Queued message&quot;
+          data-toast-mode=&quot;queue&quot;
+          data-toast-position=&quot;bottom-start&quot;
+          data-toast-duration=&quot;2000&quot;
+          data-toast-variant=&quot;success&quot;
+          data-toast-progress=&quot;true&quot;&gt;Queue&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+          <p>The mode can be set once for the page or per toast. <code>max</code> only applies to stacking.</p>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">JavaScript</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-javascript">Toast({ mode: &#x27;stack&#x27;, max: 3 });   // for the page
+
+Toast.show({ text: &#x27;Syncing…&#x27;, mode: &#x27;replace&#x27; });   // for this one</code></pre></div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="actions">Actions</h2>
+
+          <p>An action is the one thing a toast may ask of you, and it is almost always <em>Undo</em>. Clicking it fires <code>toast:action</code>, runs <code>onClick</code> and then dismisses the toast; <code>dismiss: false</code> or <code>preventDefault()</code> on the event keeps it up.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="btn btn-primary"
+                      data-toast-show
+                      data-toast-text="Project archived."
+                      data-toast-variant="success"
+                      data-toast-action="Undo"
+                      data-toast-duration="10000"
+                      data-toast-progress="true">Archive project</button>
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="Reconnect to keep editing."
+                      data-toast-variant="danger"
+                      data-toast-action="Retry"
+                      data-toast-duration="0">Stays until answered</button>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap gap-2&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot;
+          data-toast-show
+          data-toast-text=&quot;Project archived.&quot;
+          data-toast-variant=&quot;success&quot;
+          data-toast-action=&quot;Undo&quot;
+          data-toast-duration=&quot;10000&quot;
+          data-toast-progress=&quot;true&quot;&gt;Archive project&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;Reconnect to keep editing.&quot;
+          data-toast-variant=&quot;danger&quot;
+          data-toast-action=&quot;Retry&quot;
+          data-toast-duration=&quot;0&quot;&gt;Stays until answered&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">JavaScript</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-javascript">Toast.show({
+  text: &#x27;Project archived.&#x27;,
+  variant: &#x27;success&#x27;,
+  duration: 10000,
+  action: {
+    text: &#x27;Undo&#x27;,
+    onClick: (toast) =&gt; { restoreProject(); }
+  }
+});</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Give an action time to be used</p>
+              <p>Five seconds is long enough to read a message, not to read it, decide and click Undo. Any toast carrying an action wants a longer <code>duration</code> &mdash; or <code>0</code>, which keeps it up until it is answered. The countdown already pauses while the pointer is over the toast or focus is inside it.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="duration-and-pausing">Duration and pausing</h2>
+
+          <p>The default is five seconds. <code>0</code> means it stays until the close button, the action or <code>dismiss()</code> takes it away. The countdown holds while the pointer is over the toast or focus is inside it, and picks up where it left off &mdash; the progress bar, when shown, pauses with it.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="Gone in two."
+                      data-toast-duration="2000"
+                      data-toast-progress="true"
+                      data-toast-variant="info">2 seconds</button>
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="Hover me and the bar stops."
+                      data-toast-duration="12000"
+                      data-toast-progress="true"
+                      data-toast-variant="info">12 seconds — hover to hold it</button>
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="This one waits for you."
+                      data-toast-duration="0"
+                      data-toast-variant="warning">Until dismissed</button>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap gap-2&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;Gone in two.&quot;
+          data-toast-duration=&quot;2000&quot;
+          data-toast-progress=&quot;true&quot;
+          data-toast-variant=&quot;info&quot;&gt;2 seconds&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;Hover me and the bar stops.&quot;
+          data-toast-duration=&quot;12000&quot;
+          data-toast-progress=&quot;true&quot;
+          data-toast-variant=&quot;info&quot;&gt;12 seconds — hover to hold it&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;This one waits for you.&quot;
+          data-toast-duration=&quot;0&quot;
+          data-toast-variant=&quot;warning&quot;&gt;Until dismissed&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="sizes">Sizes</h2>
+
+          <p>Two modifiers, passed as <code>className</code> or <code>data-toast-class</code>. Below 480px every region becomes a full-width strip regardless, because a fixed-width card in a corner of a phone is worse than one that spans it.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="A longer message that wants the room: the nightly export finished with 3 rows skipped."
+                      data-toast-class="toast--wide"
+                      data-toast-variant="warning">Wide</button>
+              <button type="button" class="btn btn-outline"
+                      data-toast-show
+                      data-toast-text="Copied"
+                      data-toast-class="toast--compact"
+                      data-toast-icon="false"
+                      data-toast-dismissible="false"
+                      data-toast-duration="1500">Compact</button>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap gap-2&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;A longer message that wants the room: the nightly export finished with 3 rows skipped.&quot;
+          data-toast-class=&quot;toast--wide&quot;
+          data-toast-variant=&quot;warning&quot;&gt;Wide&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;
+          data-toast-show
+          data-toast-text=&quot;Copied&quot;
+          data-toast-class=&quot;toast--compact&quot;
+          data-toast-icon=&quot;false&quot;
+          data-toast-dismissible=&quot;false&quot;
+          data-toast-duration=&quot;1500&quot;&gt;Compact&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="plugin-api">Plugin API</h2>
+
+          <p>The same shape as the rest of the kit: a factory that sets the defaults, data-attributes that beat them, and bubbling events.</p>
+
+          <h3 id="options">Options</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>text</code></td><td>string</td><td><code>''</code></td><td>The message. Set as text, not markup.</td></tr>
+                <tr><td><code>title</code></td><td>string</td><td><code>null</code></td><td>An optional bold line above the message.</td></tr>
+                <tr><td><code>variant</code></td><td>string</td><td><code>'neutral'</code></td><td><code>neutral</code> <code>info</code> <code>success</code> <code>warning</code> <code>danger</code>.</td></tr>
+                <tr><td><code>position</code></td><td>string</td><td><code>'bottom-end'</code></td><td>One of the six positions below.</td></tr>
+                <tr><td><code>duration</code></td><td>number</td><td><code>5000</code></td><td>Milliseconds on screen. <code>0</code> keeps it until something dismisses it.</td></tr>
+                <tr><td><code>mode</code></td><td>string</td><td><code>'stack'</code></td><td><code>stack</code>, <code>replace</code> or <code>queue</code> &mdash; what a second toast does.</td></tr>
+                <tr><td><code>max</code></td><td>number</td><td><code>4</code></td><td>How many may stack before the oldest is pushed out.</td></tr>
+                <tr><td><code>dismissible</code></td><td>boolean</td><td><code>true</code></td><td>Show the close button.</td></tr>
+                <tr><td><code>pauseOnHover</code></td><td>boolean</td><td><code>true</code></td><td>Hold the countdown while hovered or focused.</td></tr>
+                <tr><td><code>progress</code></td><td>boolean</td><td><code>false</code></td><td>Draw the countdown bar along the bottom.</td></tr>
+                <tr><td><code>action</code></td><td>object</td><td><code>null</code></td><td><code>{ text, onClick, dismiss }</code>. <code>dismiss: false</code> leaves the toast up.</td></tr>
+                <tr><td><code>icon</code></td><td>string | false</td><td>per variant</td><td>SVG markup, inner paths, or <code>false</code> for none.</td></tr>
+                <tr><td><code>html</code></td><td>boolean</td><td><code>false</code></td><td>Let <code>text</code> carry markup. Only for strings you wrote yourself.</td></tr>
+                <tr><td><code>live</code></td><td>string</td><td>per variant</td><td><code>'polite'</code> or <code>'assertive'</code>. Danger is assertive, the rest polite.</td></tr>
+                <tr><td><code>className</code></td><td>string</td><td><code>''</code></td><td>Extra classes on the toast, for <code>toast--wide</code> and the like.</td></tr>
+                <tr><td><code>onShow</code></td><td>function</td><td><code>null</code></td><td>Called with the instance once it is on screen.</td></tr>
+                <tr><td><code>onDismiss</code></td><td>function</td><td><code>null</code></td><td>Called with the instance and the reason it went.</td></tr>
+                <tr><td><code>root</code></td><td>Element</td><td><code>document.body</code></td><td>Where regions are appended.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="attributes">Attributes</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-toast-show</code></td><td>Makes the element a trigger. Everything below is read from it.</td></tr>
+                <tr><td><code>data-toast-text</code></td><td>The message.</td></tr>
+                <tr><td><code>data-toast-title</code></td><td>The bold line above it.</td></tr>
+                <tr><td><code>data-toast-variant</code></td><td><code>info</code>, <code>success</code>, <code>warning</code>, <code>danger</code>.</td></tr>
+                <tr><td><code>data-toast-position</code></td><td>Where it appears.</td></tr>
+                <tr><td><code>data-toast-duration</code></td><td>Milliseconds, or <code>0</code>.</td></tr>
+                <tr><td><code>data-toast-mode</code></td><td><code>stack</code>, <code>replace</code> or <code>queue</code>.</td></tr>
+                <tr><td><code>data-toast-action</code></td><td>The action button&rsquo;s label. Clicking it dismisses the toast and fires <code>toast:action</code>.</td></tr>
+                <tr><td><code>data-toast-dismissible</code></td><td><code>"false"</code> to drop the close button.</td></tr>
+                <tr><td><code>data-toast-progress</code></td><td><code>"true"</code> to draw the countdown bar.</td></tr>
+                <tr><td><code>data-toast-icon</code></td><td>SVG markup, or <code>"false"</code> for none.</td></tr>
+                <tr><td><code>data-toast-class</code></td><td>Extra classes for the toast.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="methods">Methods</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Member</th><th scope="col">Returns</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>Toast(options)</code></td><td>object</td><td>Sets the page defaults and returns <code>{ show, dismissAll, defaults }</code>. The <code>data-toast-show</code> triggers work once it has been called.</td></tr>
+                <tr><td><code>Toast.show(options)</code></td><td>instance</td><td>Shows one. In queue mode you get a placeholder that becomes the real toast when its turn comes.</td></tr>
+                <tr><td><code>Toast.dismissAll(position)</code></td><td>&mdash;</td><td>Dismisses everything, or just one position&rsquo;s worth.</td></tr>
+                <tr><td><code>Toast.get(el)</code></td><td>instance</td><td>The instance for an element inside a toast, or <code>null</code>.</td></tr>
+                <tr><td><code>Toast.positions</code></td><td>array</td><td>The six position names.</td></tr>
+                <tr><td><code>Toast.defaults</code></td><td>object</td><td>The shipped defaults, before any <code>Toast()</code> call.</td></tr>
+                <tr><td><code>Toast.reset()</code></td><td>&mdash;</td><td>Dismisses everything, removes the regions and restores the defaults.</td></tr>
+                <tr><td><code>Toast.destroy()</code></td><td>&mdash;</td><td>The same, and stops listening for triggers until <code>Toast()</code> is called again.</td></tr>
+                <tr><td><code>toast.dismiss(reason)</code></td><td>instance</td><td>Take it away now.</td></tr>
+                <tr><td><code>toast.pause()</code> / <code>toast.resume()</code></td><td>instance</td><td>Hold the countdown, or let it run on.</td></tr>
+                <tr><td><code>toast.isOpen()</code></td><td>boolean</td><td>Whether it is on screen.</td></tr>
+                <tr><td><code>toast.el</code></td><td>Element</td><td>The toast element.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="events">Events</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Bubbles</th><th scope="col"><code>detail</code></th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><td><code>toast:show</code></td><td>Yes</td><td><code>{ toast }</code></td><td>Once it is in the page.</td></tr>
+                <tr><td><code>toast:action</code></td><td>Yes</td><td><code>{ toast }</code></td><td>Cancelable &mdash; <code>preventDefault()</code> keeps the toast up.</td></tr>
+                <tr><td><code>toast:dismiss</code></td><td>Yes</td><td><code>{ toast, reason }</code></td><td><code>reason</code> is <code>timeout</code>, <code>close</code>, <code>action</code>, <code>overflow</code>, <code>replaced</code>, <code>dismissAll</code> or <code>manual</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">JavaScript</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-javascript">const toast = Toast.show({ text: &#x27;Uploading…&#x27;, duration: 0, variant: &#x27;info&#x27; });
+
+// later
+toast.dismiss();
+
+document.addEventListener(&#x27;toast:dismiss&#x27;, (e) =&gt; {
+  if (e.detail.reason === &#x27;action&#x27;) console.log(&#x27;they clicked it&#x27;);
+});
+
+// keep a toast up when its action is clicked
+document.addEventListener(&#x27;toast:action&#x27;, (e) =&gt; {
+  e.preventDefault();
+});</code></pre></div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="accessibility">Accessibility</h2>
+
+          <ul>
+            <li>Each region is an <code>aria-live</code> region, created and put in the page <em>before</em> the first toast goes into it. A live region filled in the same breath it is created is often not announced at all, so the first toast waits one beat — a frame, or a 32&nbsp;ms timer in a background tab where frames stop coming. Anything raised during that beat waits in the same line and goes up in the order it was asked for.</li>
+            <li>A <code>danger</code> toast is <code>role="alert"</code>, which interrupts; every other variant is <code>role="status"</code>, which waits for a pause. Override either with <code>live</code>.</li>
+            <li>The countdown pauses on hover and on focus, and <code>duration: 0</code> switches it off entirely. A message that disappears on a timer and cannot be stopped fails <a href="https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html" target="_blank" rel="noreferrer noopener">WCAG 2.2.1 Timing Adjustable</a>.</li>
+            <li>If focus is inside a toast when it goes, it is handed back to the element that raised it rather than being dropped on the page.</li>
+            <li>The close button is a real <code>&lt;button&gt;</code> with an <code>aria-label</code>, and the icon is <code>aria-hidden</code>.</li>
+            <li>The variant is carried by an icon as well as a colour, so the difference between a success and a failure does not rest on colour alone.</li>
+            <li>A region takes no pointer events, so the corner of the page underneath stays clickable; the toasts themselves take them back.</li>
+          </ul>
+
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A toast is not where a decision goes</p>
+              <p>Nothing moves focus to a toast, and a keyboard user reaches its action only by tabbing to it before it disappears. Anything that <em>must</em> be read or answered belongs in a <a href="modal.html">modal</a>, or inline on the page &mdash; not here.</p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { Toast } from '../../toast/toast.js';
+
+  Toast();
+</script>
+</body>
+</html>

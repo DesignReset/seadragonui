@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../dist/seadragonui.css">
+</head>
+<body class="p-8">
+  <div class="alert alert--warning" data-alert role="status">
+    <div class="alert-body"><p class="alert-title">Test alert</p></div>
+    <button type="button" class="alert-close" data-alert-close aria-label="Dismiss">×</button>
+  </div>
+  <!-- add markup for other components here (copy from documentation/) -->
+
+
+  <div class="accordion" data-accordion>
+  <div class="accordion-item" data-accordion-item data-accordion-open>
+    <h3 class="accordion-heading">
+      <button type="button" class="accordion-trigger" data-accordion-trigger>
+      <span class="accordion-title">What is in the kit?</span>
+      <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+      </button>
+    </h3>
+    <div class="accordion-panel" data-accordion-panel hidden>
+      <div class="accordion-body">
+        <p>Foundations first &mdash; colors, typography, shadows and the grid &mdash; then the components
+          built on top of them, and a set of extras for the parts of an app that are never quite generic.</p>
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item" data-accordion-item>
+    <h3 class="accordion-heading">
+      <button type="button" class="accordion-trigger" data-accordion-trigger>
+      <span class="accordion-title">Can I use it with my own build?</span>
+      <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+      </button>
+    </h3>
+    <div class="accordion-panel" data-accordion-panel hidden>
+      <div class="accordion-body">
+        <p>Yes. Every plugin is a plain script with no dependencies and a global factory function, and the
+          styles sit in Tailwind&rsquo;s <code class="rounded bg-soft px-1.5 py-0.5 text-xs">components</code> layer so your utility classes still win.</p>
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item" data-accordion-item>
+    <h3 class="accordion-heading">
+      <button type="button" class="accordion-trigger" data-accordion-trigger>
+      <span class="accordion-title">Does it work without JavaScript?</span>
+      <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+      </button>
+    </h3>
+    <div class="accordion-panel" data-accordion-panel hidden>
+      <div class="accordion-body">
+        <p>The panels carry <code class="rounded bg-soft px-1.5 py-0.5 text-xs">hidden</code> in the markup, so without the script the content is collapsed
+          and unreachable. If the text must be readable either way, leave the first panel open.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<div class="dropdown" data-dropdown>
+  <button type="button" class="btn btn-outline" data-dropdown-toggle>
+    Options
+    <svg class="dropdown-caret size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+  </button>
+  <div class="dropdown-menu" data-dropdown-menu role="menu" aria-label="Options" hidden>
+    <p class="dropdown-header" role="presentation">Account</p>
+    <button type="button" class="dropdown-item" role="menuitem">Profile</button>
+    <button type="button" class="dropdown-item" role="menuitem">Settings</button>
+    <div class="dropdown-divider" role="separator"></div>
+    <button type="button" class="dropdown-item" role="menuitem">Sign out</button>
+  </div>
+</div>
+
+
+
+
+<div class="dropdown" data-dropdown>
+  <button type="button" class="btn btn-outline" data-dropdown-toggle>
+    Options
+    <svg class="dropdown-caret size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+  </button>
+  <div class="dropdown-menu" data-dropdown-menu role="menu" aria-label="Options" hidden>
+    <p class="dropdown-header" role="presentation">abc</p>
+    <button type="button" class="dropdown-item" role="menuitem">ssss</button>
+    <button type="button" class="dropdown-item" role="menuitem">rrtfff</button>
+    <div class="dropdown-divider" role="separator"></div>
+    <button type="button" class="dropdown-item" role="menuitem">tst</button>
+  </div>
+</div>
+
+  <!-- vendor libs first, e.g. <script src="../vendor/chartjs/chart.umd.js"></script> -->
+  <script src="../dist/seadragonui.global.js"></script>
+  <!-- <script>
+    SeadragonUI.Alert();
+    SeadragonUI.Accordion();
+    SeadragonUI.Dropdown();
+    document.addEventListener('alert:dismissed', e => console.log('dismissed:', e.detail.reason));
+    console.log('Loaded:', Object.keys(SeadragonUI));
+  </script> -->
+  <script type="module">
+    import { Alert, Dropdown } from '../dist/index.js';
+    import Accordion from '../dist/accordion/index.js';   // one component on its own
+    Alert();
+    Accordion();
+    Dropdown();
+    console.log('ESM ok');
+  </script>
+</body>
+</html>

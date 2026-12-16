@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Highlight | Cork Admin Docs</title>
+  <meta name="description" content="The syntax highlighter: nine languages, one inside another, line numbers, wrapping, the colour variables, the JavaScript plugin API and how to add a grammar of your own.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/highlight.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Highlight</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">Syntax colouring for code samples &mdash; nine languages, nested grammars, and no third-party highlighter behind it.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component lives in seadragonui/highlight/. Every code block on
+             every documentation page is rendered by it, including the ones on
+             this page: the Code panels below are highlighted by the thing they
+             are documenting.
+             ================================================================== -->
+        <section>
+          <h2 id="overview">Overview</h2>
+
+          <p>A syntax highlighter built for this kit, with no Prism and no highlight.js behind it. It reads the code already sitting in a <code>&lt;pre&gt;&lt;code&gt;</code>, wraps the pieces in spans and colours them from the same palette as everything else, so a code sample looks like part of the page rather than something pasted in from another site.</p>
+
+          <p>Nine languages ship with it, and one language can sit inside another &mdash; which is what Blade and Vue actually are. The theme is eight colours rather than twenty: a string is the same ochre whether it came from CSS, PHP or a shell command.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The code itself is never touched</p>
+              <p>Line numbers are drawn with <code>::before</code>, which is not part of <code>innerText</code>. Whatever a copy button reads back is the source, character for character &mdash; including the indentation.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="getting-started">Getting started</h2>
+
+          <p>Link the stylesheet, write a normal <code>&lt;pre&gt;&lt;code&gt;</code>, load the script and call it. The <code>language-*</code> class is the usual convention and the one most editors already write.</p>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Page setup</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;../../seadragonui/highlight/highlight.css&quot;&gt;
+
+&lt;pre&gt;&lt;code class=&quot;language-css&quot;&gt;.card { color: var(--ink); }&lt;/code&gt;&lt;/pre&gt;
+
+&lt;script src=&quot;../../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Highlight();&lt;/script&gt;
+
+&lt;!-- With a bundler, in your own JS instead:
+     import { Highlight } from &#x27;seadragonui&#x27;;   // or &#x27;seadragonui/highlight&#x27;
+     Highlight(); --&gt;</code></pre></div>
+        </div>
+
+          <p>Calling <code>Highlight()</code> again later is harmless: a block that has already been done is left as it is. Pass options to change the default for every block on the page.</p>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">JavaScript</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code>import { Highlight } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Highlight
+
+// every pre &gt; code on the page
+Highlight();
+
+// …with a numbered gutter everywhere
+Highlight({ lineNumbers: true });
+
+// …or only inside one region
+Highlight({ root: document.querySelector(&#x27;.docs-article&#x27;) });</code></pre></div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="languages">Languages</h2>
+
+          <p>Nine grammars ship with the component. Each one answers to several names, so whichever alias a codebase already uses will work.</p>
+
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Language</th><th scope="col"><code>language-*</code> class</th><th scope="col">Also answers to</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><td>HTML</td><td><code>language-html</code></td><td><code>markup</code> <code>xml</code> <code>svg</code> <code>htm</code></td><td>Hands <code>&lt;script&gt;</code> to JavaScript, <code>&lt;style&gt;</code> to CSS, and <code>style=</code> / <code>on*=</code> attributes to the same.</td></tr>
+                <tr><td>CSS</td><td><code>language-css</code></td><td><code>scss</code> <code>less</code> <code>postcss</code></td><td>Tells a declaration from a selector, so <code>a:hover</code> is not mistaken for a property.</td></tr>
+                <tr><td>JavaScript</td><td><code>language-javascript</code></td><td><code>js</code> <code>jsx</code> <code>ts</code> <code>node</code></td><td>Template literals highlight their <code>${&hellip;}</code> holes as code. Regular expressions are told from division by what precedes them.</td></tr>
+                <tr><td>JSON</td><td><code>language-json</code></td><td><code>jsonc</code> <code>json5</code></td><td>Keys are coloured apart from string values.</td></tr>
+                <tr><td>Shell</td><td><code>language-shell</code></td><td><code>sh</code> <code>bash</code> <code>console</code></td><td>The first word of each pipeline stage is the command. A copied-in <code>$</code> prompt is kept out of it.</td></tr>
+                <tr><td>PHP</td><td><code>language-php</code></td><td><code>php8</code> <code>php7</code></td><td>Variables inside double-quoted strings and heredocs still stand out.</td></tr>
+                <tr><td>Blade</td><td><code>language-blade</code></td><td><code>blade.php</code> <code>laravel-blade</code></td><td>HTML plus <code>{{ }}</code>, <code>{!! !!}</code>, <code>{{-- --}}</code> and the <code>@directives</code>, whose arguments are PHP.</td></tr>
+                <tr><td>Vue</td><td><code>language-vue</code></td><td><code>sfc</code> <code>vue-html</code></td><td>A single-file component: <code>&lt;script&gt;</code> and <code>&lt;style&gt;</code> as themselves, and directive values as JavaScript expressions.</td></tr>
+                <tr><td>Plain</td><td><code>language-plain</code></td><td><code>text</code> <code>txt</code> <code>none</code></td><td>Deliberately uncoloured &mdash; for a folder tree or console output.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Here is each of them, written exactly as you would write it in a page.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <pre><code class="language-html">&lt;div class=&quot;card&quot; data-card&gt;
+  &lt;!-- The header carries the title and the close control --&gt;
+  &lt;header class=&quot;card-header&quot;&gt;
+    &lt;h2 class=&quot;card-title&quot;&gt;Monthly revenue&lt;/h2&gt;
+    &lt;button type=&quot;button&quot; class=&quot;icon-btn&quot; aria-label=&quot;Close&quot;&gt;&amp;times;&lt;/button&gt;
+  &lt;/header&gt;
+  &lt;p class=&quot;card-body&quot;&gt;Up 12% on last month.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>            &lt;pre&gt;&lt;code class=&quot;language-html&quot;&gt;&amp;lt;div class=&amp;quot;card&amp;quot; data-card&amp;gt;
+  &amp;lt;!-- The header carries the title and the close control --&amp;gt;
+  &amp;lt;header class=&amp;quot;card-header&amp;quot;&amp;gt;
+    &amp;lt;h2 class=&amp;quot;card-title&amp;quot;&amp;gt;Monthly revenue&amp;lt;/h2&amp;gt;
+    &amp;lt;button type=&amp;quot;button&amp;quot; class=&amp;quot;icon-btn&amp;quot; aria-label=&amp;quot;Close&amp;quot;&amp;gt;&amp;amp;times;&amp;lt;/button&amp;gt;
+  &amp;lt;/header&amp;gt;
+  &amp;lt;p class=&amp;quot;card-body&amp;quot;&amp;gt;Up 12% on last month.&amp;lt;/p&amp;gt;
+&amp;lt;/div&amp;gt;&lt;/code&gt;&lt;/pre&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <pre><code class="language-css">/* A card sits on the surface colour, never on the page colour. */
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.card:hover { border-color: var(--primary); }
+
+@media (min-width: 40rem) {
+  .card { padding: 1.5rem; }
+}</code></pre>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>            &lt;pre&gt;&lt;code class=&quot;language-css&quot;&gt;/* A card sits on the surface colour, never on the page colour. */
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.card:hover { border-color: var(--primary); }
+
+@media (min-width: 40rem) {
+  .card { padding: 1.5rem; }
+}&lt;/code&gt;&lt;/pre&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <pre><code class="language-javascript">/* Count up to a target, then stop. */
+function countUp(el, target) {
+  let value = 0;
+  const step = Math.max(1, Math.round(target / 60));
+
+  const timer = setInterval(() =&gt; {
+    value = Math.min(target, value + step);
+    el.textContent = `${value} of ${target}`;
+    if (value === target) clearInterval(timer);
+  }, 16);
+
+  return { stop: () =&gt; { clearInterval(timer); } };
+}</code></pre>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>            &lt;pre&gt;&lt;code class=&quot;language-javascript&quot;&gt;/* Count up to a target, then stop. */
+function countUp(el, target) {
+  let value = 0;
+  const step = Math.max(1, Math.round(target / 60));
+
+  const timer = setInterval(() =&amp;gt; {
+    value = Math.min(target, value + step);
+    el.textContent = `${value} of ${target}`;
+    if (value === target) clearInterval(timer);
+  }, 16);
+
+  return { stop: () =&amp;gt; { clearInterval(timer); } };
+}&lt;/code&gt;&lt;/pre&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <pre><code class="language-json">{
+  &quot;name&quot;: &quot;seadragonui&quot;,
+  &quot;private&quot;: true,
+  &quot;scripts&quot;: {
+    &quot;ui:dev&quot;: &quot;npx @tailwindcss/cli -i ./ui-main.css -o ./seadragonui.css --watch&quot;,
+    &quot;ui:build&quot;: &quot;npx @tailwindcss/cli -i ./ui-main.css -o ./seadragonui.css --minify&quot;
+  },
+  &quot;devDependencies&quot;: { &quot;@tailwindcss/cli&quot;: &quot;^4.0.0&quot; }
+}</code></pre>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>            &lt;pre&gt;&lt;code class=&quot;language-json&quot;&gt;{
+  &amp;quot;name&amp;quot;: &amp;quot;seadragonui&amp;quot;,
+  &amp;quot;private&amp;quot;: true,
+  &amp;quot;scripts&amp;quot;: {
+    &amp;quot;ui:dev&amp;quot;: &amp;quot;npx @tailwindcss/cli -i ./ui-main.css -o ./seadragonui.css --watch&amp;quot;,
+    &amp;quot;ui:build&amp;quot;: &amp;quot;npx @tailwindcss/cli -i ./ui-main.css -o ./seadragonui.css --minify&amp;quot;
+  },
+  &amp;quot;devDependencies&amp;quot;: { &amp;quot;@tailwindcss/cli&amp;quot;: &amp;quot;^4.0.0&amp;quot; }
+}&lt;/code&gt;&lt;/pre&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <pre><code class="language-shell"># Build the stylesheet once, then watch it
+cd seadragonui
+npm install
+npm run ui:build
+
+# Serve the kit from the project root
+$ python -m http.server 4173</code></pre>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>            &lt;pre&gt;&lt;code class=&quot;language-shell&quot;&gt;# Build the stylesheet once, then watch it
+cd seadragonui
+npm install
+npm run ui:build
+
+# Serve the kit from the project root
+$ python -m http.server 4173&lt;/code&gt;&lt;/pre&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <pre><code class="language-php">&lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Project;
+
+class ProjectController extends Controller
+{
+    public function index(Request $request): View
+    {
+        // Only the projects this person can actually see.
+        $projects = Project::query()
+            -&gt;whereBelongsTo($request-&gt;user())
+            -&gt;latest()
+            -&gt;paginate(20);
+
+        return view(&#x27;projects.index&#x27;, [&#x27;projects&#x27; =&gt; $projects]);
+    }
+}</code></pre>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>            &lt;pre&gt;&lt;code class=&quot;language-php&quot;&gt;&amp;lt;?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Project;
+
+class ProjectController extends Controller
+{
+    public function index(Request $request): View
+    {
+        // Only the projects this person can actually see.
+        $projects = Project::query()
+            -&amp;gt;whereBelongsTo($request-&amp;gt;user())
+            -&amp;gt;latest()
+            -&amp;gt;paginate(20);
+
+        return view(&amp;#x27;projects.index&amp;#x27;, [&amp;#x27;projects&amp;#x27; =&amp;gt; $projects]);
+    }
+}&lt;/code&gt;&lt;/pre&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <pre><code class="language-blade">{{-- Projects list, one card per row --}}
+@extends(&#x27;layouts.app&#x27;)
+
+@section(&#x27;content&#x27;)
+  &lt;div class=&quot;grid gap-4&quot;&gt;
+    @forelse ($projects as $project)
+      &lt;x-project-card :project=&quot;$project&quot; class=&quot;shadow-sm&quot; /&gt;
+    @empty
+      &lt;p class=&quot;text-muted&quot;&gt;{{ __(&#x27;Nothing here yet.&#x27;) }}&lt;/p&gt;
+    @endforelse
+  &lt;/div&gt;
+
+  {!! $projects-&gt;links() !!}
+@endsection</code></pre>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>            &lt;pre&gt;&lt;code class=&quot;language-blade&quot;&gt;{{-- Projects list, one card per row --}}
+@extends(&amp;#x27;layouts.app&amp;#x27;)
+
+@section(&amp;#x27;content&amp;#x27;)
+  &amp;lt;div class=&amp;quot;grid gap-4&amp;quot;&amp;gt;
+    @forelse ($projects as $project)
+      &amp;lt;x-project-card :project=&amp;quot;$project&amp;quot; class=&amp;quot;shadow-sm&amp;quot; /&amp;gt;
+    @empty
+      &amp;lt;p class=&amp;quot;text-muted&amp;quot;&amp;gt;{{ __(&amp;#x27;Nothing here yet.&amp;#x27;) }}&amp;lt;/p&amp;gt;
+    @endforelse
+  &amp;lt;/div&amp;gt;
+
+  {!! $projects-&amp;gt;links() !!}
+@endsection&lt;/code&gt;&lt;/pre&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <pre><code class="language-vue">&lt;template&gt;
+  &lt;button
+    class=&quot;btn btn-primary&quot;
+    :disabled=&quot;busy&quot;
+    @click=&quot;save&quot;
+    v-if=&quot;canSave&quot;
+  &gt;
+    {{ busy ? &#x27;Saving…&#x27; : &#x27;Save changes&#x27; }}
+  &lt;/button&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  data() {
+    return { busy: false };
+  },
+  methods: {
+    async save() {
+      this.busy = true;
+      await fetch(&#x27;/api/save&#x27;, { method: &#x27;POST&#x27; });
+      this.busy = false;
+    }
+  }
+};
+&lt;/script&gt;
+
+&lt;style scoped&gt;
+.btn { min-width: 9rem; }
+&lt;/style&gt;</code></pre>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>            &lt;pre&gt;&lt;code class=&quot;language-vue&quot;&gt;&amp;lt;template&amp;gt;
+  &amp;lt;button
+    class=&amp;quot;btn btn-primary&amp;quot;
+    :disabled=&amp;quot;busy&amp;quot;
+    @click=&amp;quot;save&amp;quot;
+    v-if=&amp;quot;canSave&amp;quot;
+  &amp;gt;
+    {{ busy ? &amp;#x27;Saving…&amp;#x27; : &amp;#x27;Save changes&amp;#x27; }}
+  &amp;lt;/button&amp;gt;
+&amp;lt;/template&amp;gt;
+
+&amp;lt;script&amp;gt;
+export default {
+  data() {
+    return { busy: false };
+  },
+  methods: {
+    async save() {
+      this.busy = true;
+      await fetch(&amp;#x27;/api/save&amp;#x27;, { method: &amp;#x27;POST&amp;#x27; });
+      this.busy = false;
+    }
+  }
+};
+&amp;lt;/script&amp;gt;
+
+&amp;lt;style scoped&amp;gt;
+.btn { min-width: 9rem; }
+&amp;lt;/style&amp;gt;&lt;/code&gt;&lt;/pre&gt;</code></pre>
+          </div>
+        </div>
+
+        </section>
+
+        <section>
+          <h2 id="embedded-languages">One language inside another</h2>
+
+          <p>The scanner can hand part of a match to a different grammar, and that is the whole trick behind the three host languages. An HTML page holds CSS and JavaScript; a Blade template holds PHP; a Vue component holds all three. None of them is a special case &mdash; they are the same mechanism pointed at different things.</p>
+
+          <p>In the block below the stylesheet is coloured as CSS, the script as JavaScript, the <code>style</code> attribute as CSS and the <code>onclick</code> attribute as JavaScript, all inside one HTML sample.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    .badge { border-radius: 999px; background: var(--soft); }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;span class=&quot;badge&quot; style=&quot;color: var(--primary)&quot; onclick=&quot;alert(&#x27;hi&#x27;)&quot;&gt;New&lt;/span&gt;
+  &lt;script&gt;
+    document.querySelector(&#x27;.badge&#x27;).hidden = false;
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>            &lt;pre&gt;&lt;code class=&quot;language-html&quot;&gt;&amp;lt;!doctype html&amp;gt;
+&amp;lt;html lang=&amp;quot;en&amp;quot;&amp;gt;
+&amp;lt;head&amp;gt;
+  &amp;lt;style&amp;gt;
+    .badge { border-radius: 999px; background: var(--soft); }
+  &amp;lt;/style&amp;gt;
+&amp;lt;/head&amp;gt;
+&amp;lt;body&amp;gt;
+  &amp;lt;span class=&amp;quot;badge&amp;quot; style=&amp;quot;color: var(--primary)&amp;quot; onclick=&amp;quot;alert(&amp;#x27;hi&amp;#x27;)&amp;quot;&amp;gt;New&amp;lt;/span&amp;gt;
+  &amp;lt;script&amp;gt;
+    document.querySelector(&amp;#x27;.badge&amp;#x27;).hidden = false;
+  &amp;lt;/script&amp;gt;
+&amp;lt;/body&amp;gt;
+&amp;lt;/html&amp;gt;&lt;/code&gt;&lt;/pre&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="detecting-the-language">Detecting the language</h2>
+
+          <p>A block that names no language is guessed at. Each test adds to a score &mdash; a closing tag counts towards HTML, <code>&lt;?php</code> towards PHP, a <code>@section</code> towards Blade, a quoted key towards JSON &mdash; and the highest score wins. Nothing scoring well enough is left as plain text, which is the right answer for a folder tree or a block of console output.</p>
+
+          <p>Guessing is a convenience, not a contract. Name the language whenever you know it, and always for a block that mixes two.</p>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">JavaScript</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code>Highlight.detect(&#x27;cd seadragonui\nnpm install&#x27;);       // &#x27;shell&#x27;
+Highlight.detect(&#x27;{ &quot;name&quot;: &quot;seadragonui&quot; }&#x27;);         // &#x27;json&#x27;
+Highlight.detect(&#x27;@extends(&quot;layouts.app&quot;)&#x27;);         // &#x27;blade&#x27;
+Highlight.detect(&#x27;cork-v6/\n  html/\n  seadragonui/&#x27;);  // &#x27;plain&#x27;
+
+// Override a guess for one block
+Highlight.get(document.querySelector(&#x27;#install&#x27;)).setLanguage(&#x27;shell&#x27;);</code></pre></div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="line-numbers">Line numbers</h2>
+
+          <p>Add <code>data-line-numbers</code> to the <code>&lt;pre&gt;</code>. The numbers are a CSS counter drawn with <code>::before</code>, so they stay out of the text, out of a selection and out of anything copied. They are sticky to the left edge, so they stay put while a long line scrolls underneath.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <pre data-line-numbers><code class="language-javascript">/* Count up to a target, then stop. */
+function countUp(el, target) {
+  let value = 0;
+  const step = Math.max(1, Math.round(target / 60));
+
+  const timer = setInterval(() =&gt; {
+    value = Math.min(target, value + step);
+    el.textContent = `${value} of ${target}`;
+    if (value === target) clearInterval(timer);
+  }, 16);
+
+  return { stop: () =&gt; { clearInterval(timer); } };
+}</code></pre>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>            &lt;pre data-line-numbers&gt;&lt;code class=&quot;language-javascript&quot;&gt;/* Count up to a target, then stop. */
+function countUp(el, target) {
+  let value = 0;
+  const step = Math.max(1, Math.round(target / 60));
+
+  const timer = setInterval(() =&amp;gt; {
+    value = Math.min(target, value + step);
+    el.textContent = `${value} of ${target}`;
+    if (value === target) clearInterval(timer);
+  }, 16);
+
+  return { stop: () =&amp;gt; { clearInterval(timer); } };
+}&lt;/code&gt;&lt;/pre&gt;</code></pre>
+          </div>
+        </div>
+
+          <p>A block that shows an excerpt can start its numbering wherever the excerpt really begins.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <pre data-line-numbers data-start-line="8"><code class="language-css">.card:hover { border-color: var(--primary); }
+
+@media (min-width: 40rem) {
+  .card { padding: 1.5rem; }
+}</code></pre>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>            &lt;pre data-line-numbers data-start-line=&quot;8&quot;&gt;&lt;code class=&quot;language-css&quot;&gt;.card:hover { border-color: var(--primary); }
+
+@media (min-width: 40rem) {
+  .card { padding: 1.5rem; }
+}&lt;/code&gt;&lt;/pre&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Multi-line tokens stay one colour</p>
+              <p>A block comment or a template literal is cut at each newline so it can sit in its own line span, and its colour is reopened on the next line. The gutter never breaks a token.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="wrapping">Wrapping long lines</h2>
+
+          <p>By default a long line scrolls sideways, which keeps the code honest about its real shape. Where that is more annoying than useful &mdash; a wide class attribute, say &mdash; <code>data-wrap</code> starts the block wrapped, and <code>data-wrap-toggle</code> gives the reader a button to decide for themselves.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <pre data-wrap-toggle><code class="language-html">&lt;a class=&quot;card group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition duration-200 hover:-translate-y-0.5 hover:border-primary&quot; href=&quot;#&quot;&gt;Card&lt;/a&gt;</code></pre>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>            &lt;pre data-wrap-toggle&gt;&lt;code class=&quot;language-html&quot;&gt;&amp;lt;a class=&amp;quot;card group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition duration-200 hover:-translate-y-0.5 hover:border-primary&amp;quot; href=&amp;quot;#&amp;quot;&amp;gt;Card&amp;lt;/a&amp;gt;&lt;/code&gt;&lt;/pre&gt;</code></pre>
+          </div>
+        </div>
+
+          <p>A button anywhere on the page can drive a block instead, which is how a code block with its own toolbar should do it.</p>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">HTML</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code>&lt;button type=&quot;button&quot; data-hl-wrap=&quot;#install&quot;&gt;Wrap&lt;/button&gt;
+
+&lt;pre id=&quot;install&quot; data-language=&quot;shell&quot;&gt;&lt;code&gt;npm run ui:build&lt;/code&gt;&lt;/pre&gt;</code></pre></div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="theming">Theming</h2>
+
+          <p>Every colour is a variable, and every one of them is drawn from a scale that already exists in <code>ui-main.css</code>. Light uses the 700 and 800 steps, dark the 300s, matching how the semantic colours flip. Redefine any of them to retheme the highlighter without touching the component.</p>
+
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Variable</th><th scope="col">Colours</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+              <tbody>
+                <tr><td><code>--hl-comment</code></td><td>Comments, in italic</td><td><code>--muted</code></td><td><code>--muted</code></td></tr>
+                <tr><td><code>--hl-punctuation</code></td><td>Braces, brackets, semicolons</td><td>ink at 65%</td><td>ink at 65%</td></tr>
+                <tr><td><code>--hl-operator</code></td><td>Operators and plain assignment</td><td>ink at 80%</td><td>ink at 80%</td></tr>
+                <tr><td><code>--hl-keyword</code></td><td>Keywords, at-rules, directives</td><td><code>--color-secondary-700</code></td><td><code>--color-secondary-300</code></td></tr>
+                <tr><td><code>--hl-function</code></td><td>Functions and class names</td><td><code>--color-info-700</code></td><td><code>--color-info-300</code></td></tr>
+                <tr><td><code>--hl-name</code></td><td>Tags, selectors, properties, attributes</td><td><code>--color-primary-700</code></td><td><code>--color-primary-300</code></td></tr>
+                <tr><td><code>--hl-string</code></td><td>Strings and regular expressions</td><td><code>--color-warning-800</code></td><td><code>--color-warning-300</code></td></tr>
+                <tr><td><code>--hl-literal</code></td><td>Numbers, booleans, variables</td><td><code>--color-danger-700</code></td><td><code>--color-danger-300</code></td></tr>
+                <tr><td><code>--hl-bg</code></td><td>What the gutter paints over</td><td><code>--surface</code></td><td><code>--surface</code></td></tr>
+                <tr><td><code>--hl-gutter</code></td><td>The line numbers themselves</td><td>muted at 60%</td><td>muted at 60%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">CSS</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code>/* A cooler theme, set once for the whole page */
+:root {
+  --hl-keyword: var(--color-info-700);
+  --hl-string: var(--color-success-700);
+}
+.dark {
+  --hl-keyword: var(--color-info-300);
+  --hl-string: var(--color-success-300);
+}</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Blocks on a different background</p>
+              <p>The line-number gutter paints <code>--hl-bg</code> behind itself so code scrolling sideways does not run under the numbers. If a block sits on something other than the surface colour, set <code>--hl-bg</code> on it to match.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="plugin-api">Plugin API</h2>
+
+          <p>The same shape as the rest of the kit: a factory that scans the page, an instance cached on each element, and data-attributes that beat the JavaScript options.</p>
+
+          <h3 id="options">Options</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>root</code></td><td>Element</td><td><code>document</code></td><td>Where to look for blocks.</td></tr>
+                <tr><td><code>language</code></td><td>string</td><td><code>'auto'</code></td><td>The language for every block it finds. A block that names its own wins.</td></tr>
+                <tr><td><code>lineNumbers</code></td><td>boolean</td><td><code>false</code></td><td>Draw the numbered gutter.</td></tr>
+                <tr><td><code>startLine</code></td><td>number</td><td><code>1</code></td><td>The number the first line carries.</td></tr>
+                <tr><td><code>wrap</code></td><td>boolean</td><td><code>false</code></td><td>Start with long lines wrapped instead of scrolling sideways.</td></tr>
+                <tr><td><code>wrapToggle</code></td><td>boolean</td><td><code>false</code></td><td>Add a button that switches wrapping on and off.</td></tr>
+                <tr><td><code>onDone</code></td><td>function</td><td><code>null</code></td><td>Called with the instance once a block is highlighted.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="attributes">Attributes</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">On</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>class="language-css"</code></td><td><code>&lt;code&gt;</code> or <code>&lt;pre&gt;</code></td><td>The language. <code>lang-css</code> works too.</td></tr>
+                <tr><td><code>data-language="css"</code></td><td><code>&lt;pre&gt;</code></td><td>The same thing, and it beats the class.</td></tr>
+                <tr><td><code>data-line-numbers</code></td><td><code>&lt;pre&gt;</code></td><td>Gutter on for this block. <code>"false"</code> turns it off again.</td></tr>
+                <tr><td><code>data-start-line="42"</code></td><td><code>&lt;pre&gt;</code></td><td>Start the numbering somewhere other than 1.</td></tr>
+                <tr><td><code>data-wrap</code></td><td><code>&lt;pre&gt;</code></td><td>Start this block wrapped.</td></tr>
+                <tr><td><code>data-wrap-toggle</code></td><td><code>&lt;pre&gt;</code></td><td>Give this block its own wrap button.</td></tr>
+                <tr><td><code>data-no-highlight</code></td><td><code>&lt;pre&gt;</code> or <code>&lt;code&gt;</code></td><td>Leave this block entirely alone.</td></tr>
+                <tr><td><code>data-highlight</code></td><td>any element</td><td>Highlight this element even though it is not a <code>pre &gt; code</code>.</td></tr>
+                <tr><td><code>data-hl-wrap="#id"</code></td><td>a button</td><td>Clicking it toggles wrapping on that block. Left empty, it drives the nearest one.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="methods">Methods and properties</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Member</th><th scope="col">Returns</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>render()</code></td><td>instance</td><td>Highlight again from the original text. Safe to call repeatedly.</td></tr>
+                <tr><td><code>setLanguage(name)</code></td><td>instance</td><td>Switch language and re-render.</td></tr>
+                <tr><td><code>setWrap(on)</code> / <code>toggleWrap()</code></td><td>instance</td><td>Wrap long lines, or stop.</td></tr>
+                <tr><td><code>setLineNumbers(on)</code></td><td>instance</td><td>Gutter on or off.</td></tr>
+                <tr><td><code>source</code></td><td>string</td><td>The code exactly as it was before highlighting.</td></tr>
+                <tr><td><code>language</code></td><td>string</td><td>The language actually used, after any guess.</td></tr>
+                <tr><td><code>destroy()</code></td><td>&mdash;</td><td>Put the original text back and drop the classes.</td></tr>
+                <tr><td><code>Highlight.get(el)</code></td><td>instance</td><td>The instance on that block, or <code>null</code>.</td></tr>
+                <tr><td><code>Highlight.code(text, lang)</code></td><td>string</td><td>Highlighted HTML for a string, with no element involved.</td></tr>
+                <tr><td><code>Highlight.detect(text)</code></td><td>string</td><td>The language it looks like.</td></tr>
+                <tr><td><code>Highlight.register(name, grammar, aliases)</code></td><td>grammar</td><td>Add a language.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="events">Events</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Bubbles</th><th scope="col"><code>detail</code></th></tr></thead>
+              <tbody>
+                <tr><td><code>highlight:done</code></td><td>Yes</td><td><code>{ highlight, language }</code></td></tr>
+                <tr><td><code>highlight:wrap</code></td><td>Yes</td><td><code>{ highlight, wrap }</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">JavaScript</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code>const pre = document.querySelector(&#x27;#sample&#x27;);
+const hl = Highlight.get(pre);
+
+hl.setLanguage(&#x27;php&#x27;);     // re-highlight as something else
+hl.toggleWrap();           // wrap long lines
+hl.setLineNumbers(true);   // show the gutter
+hl.destroy();              // put the plain text back
+
+document.addEventListener(&#x27;highlight:done&#x27;, (e) =&gt; {
+  console.log(e.detail.language);
+});</code></pre></div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="adding-a-language">Adding a language</h2>
+
+          <p>A grammar is an ordered list of rules. Each rule owns a sticky regular expression, which can only match at the scanner&rsquo;s current position; the first rule that matches wins, and anything no rule claims stays plain text. Order is meaning &mdash; put the comment rule above the string rule and a quote inside a comment stays a comment.</p>
+
+          <p>A rule can also hand its capture groups somewhere else: <code>parts</code> describes the groups in order, and a part can name another language or a sub-grammar of its own with <code>#name</code>.</p>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">JavaScript</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code>Highlight.register(&#x27;toml&#x27;, {
+  rules: [
+    { type: &#x27;comment&#x27;, re: /#[^\n]*/y },
+
+    // [section]
+    { type: &#x27;class&#x27;, re: /^\s*\[[^\]]+\]/my },
+
+    // key = value — the key and the = are coloured separately
+    { re: /(^\s*)([\w.-]+)(\s*=)/my,
+      parts: [{ type: null }, { type: &#x27;property&#x27; }, { type: &#x27;operator&#x27; }] },
+
+    { type: &#x27;string&#x27;, re: /&quot;(?:\\[\s\S]|[^&quot;\\])*&quot;|&#x27;[^&#x27;]*&#x27;/y },
+    { type: &#x27;boolean&#x27;, re: /\b(?:true|false)\b/y },
+    { type: &#x27;number&#x27;, re: /\b\d[\d_]*(?:\.\d+)?\b/y },
+    { type: &#x27;punctuation&#x27;, re: /[{}\[\],]/y }
+  ]
+}, [&#x27;tml&#x27;]);
+
+Highlight();   // blocks marked language-toml now colour</code></pre></div>
+        </div>
+
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Two things a rule must do</p>
+              <p>Give every pattern the sticky <code>y</code> flag, or it will match somewhere further down the block and the scanner will put the text back in the wrong order. And if a rule uses <code>parts</code>, its capture groups must account for the whole match &mdash; when they do not, the engine colours the match as one token rather than silently dropping the gap.</p>
+            </div>
+          </div>
+
+          <p>The token type becomes an <code>hl-</code> class, so a new grammar that reuses the names above is themed already. A name of its own just needs a colour.</p>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">CSS</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code>.hl-section { color: var(--hl-function); font-weight: 600; }</code></pre></div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="accessibility">Accessibility</h2>
+
+          <ul>
+            <li>Highlighting adds <code>&lt;span&gt;</code> elements and nothing else. The block keeps its <code>&lt;pre&gt;&lt;code&gt;</code> structure, which is what a screen reader announces as code, and the reading order is unchanged.</li>
+            <li>No <code>aria-hidden</code> is added, so none of the code is hidden from assistive technology.</li>
+            <li>Line numbers are <code>::before</code> content and are not announced as part of the code, which is the right behaviour &mdash; they are a visual aid, not something the author wrote.</li>
+            <li>Colour is never the only carrier of meaning here: the code reads the same without it, and the highlighting is decoration over text that is already correct.</li>
+            <li>The wrap button is a real <code>&lt;button&gt;</code> with <code>aria-pressed</code>, so its state is announced and it is reachable from the keyboard.</li>
+          </ul>
+
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Check your own token colours for contrast</p>
+              <p>The colours that ship are taken from the kit&rsquo;s own scales and clear 4.5:1 against the surface in both themes. If you retheme, check the replacements the same way &mdash; a syntax theme lifted from elsewhere often will not.</p>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+</body>
+</html>

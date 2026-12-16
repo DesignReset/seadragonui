@@ -1,0 +1,262 @@
+/*!
+ * Charts: the frame around a <canvas>
+ *
+ * Chart.js draws the chart. This file draws everything around it — the header
+ * over it, the toolbar, the box that gives the canvas a size, the veil while
+ * a request is out, the message when a series comes back empty — and, more
+ * importantly, it is where the chart's COLOURS are declared.
+ *
+ * WHY COLOURS LIVE IN CSS AND NOT IN THE SCRIPT. A canvas cannot read a
+ * custom property: ctx.fillStyle takes a string, and nothing redraws when a
+ * token changes. The obvious way out is a palette of hex literals in the
+ * script, and then the charts are the one part of the kit that does not
+ * follow the theme. So the tokens below are the palette, charts.js reads them
+ * off this element through the browser (which resolves var(), color-mix() and
+ * oklch() for it), and re-reads them when .dark is toggled. Authors restyle a
+ * chart the same way they restyle anything else here: set a property.
+ *
+ * --charts-series-1 .. -8 ARE THE SERIES PALETTE, in order. They are six
+ * families the kit already has plus two steps, chosen so that neighbours in
+ * the list are also neighbours on a chart and still tell each other apart.
+ * Override as many as you like on one .charts element; a ninth series wraps
+ * back to the first, which is a hint that nine series want a different chart.
+ *
+ * THE FRAME OWNS THE HEIGHT, NOT THE CANVAS. Chart.js resizes a canvas to its
+ * parent, and a canvas with no sized parent grows every frame — the classic
+ * runaway where the page gets taller forever. .charts-frame is that parent: it
+ * has a height, position: relative and overflow: hidden, and the canvas is
+ * absolutely placed inside it. Set --charts-height (or data-charts-height) and
+ * nothing anywhere else needs touching.
+ *
+ * THE DATA TABLE IS NOT DECORATION. Every chart carries a real <table> of its
+ * numbers, .sr-only, after the canvas. A canvas is one image to a screen
+ * reader however many ARIA labels it is given, and a summary sentence is not
+ * the data. It costs a few hundred bytes of DOM and it is the difference
+ * between a chart being readable and being a picture of numbers.
+ */
+
+:root {
+  --charts-height: 320px;
+  --charts-radius: 12px;
+  --charts-gap: 14px;
+  --charts-bar-gap: 8px;
+  --charts-line: var(--line);
+  --charts-ink: var(--ink);
+  --charts-muted: var(--muted);
+  --charts-surface: var(--surface);
+  --charts-grid: color-mix(in oklab, var(--line) 85%, transparent);
+  --charts-veil: color-mix(in oklab, var(--surface) 72%, transparent);
+  --charts-tooltip-bg: var(--ink);
+  --charts-tooltip-ink: var(--surface);
+  --charts-point: var(--surface);
+
+  --charts-series-1: var(--primary);
+  --charts-series-2: var(--info);
+  --charts-series-3: var(--warning);
+  --charts-series-4: var(--secondary);
+  --charts-series-5: var(--success);
+  --charts-series-6: var(--danger);
+  --charts-series-7: var(--color-primary-400);
+  --charts-series-8: var(--color-info-400);
+}
+
+@layer components {
+
+  /* ---- the shell ------------------------------------------------------- */
+
+  .charts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--charts-gap);
+    min-width: 0;
+  }
+
+  .charts-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--charts-bar-gap);
+  }
+
+  .charts-title {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    color: var(--charts-ink);
+  }
+
+  .charts-sub {
+    margin: 2px 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--charts-muted);
+  }
+
+  .charts-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--charts-bar-gap);
+  }
+
+  /* ---- the canvas and its box ------------------------------------------ */
+
+  .charts-frame {
+    position: relative;
+    width: 100%;
+    height: var(--charts-height);
+    min-width: 0;
+    border-radius: var(--charts-radius);
+    overflow: hidden;
+  }
+
+  /* Absolute, so the canvas can never push the frame it is measured against
+     taller than itself. That feedback loop is what makes an unsized Chart.js
+     canvas grow without end. */
+  .charts-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ---- states ----------------------------------------------------------- */
+
+  .charts-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    background: var(--charts-veil);
+    border-radius: inherit;
+  }
+
+  .charts-empty {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 4px;
+    padding: 18px;
+    text-align: center;
+    background: var(--charts-surface);
+    border-radius: inherit;
+  }
+
+  .charts-empty__title {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--charts-ink);
+  }
+
+  .charts-empty__hint {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--charts-muted);
+  }
+
+  /* ---- modifiers -------------------------------------------------------- */
+
+  /* A chart with no axes, no legend and no padding, for a stat card. The
+     height comes down with it: a sparkline that keeps the full 320px is a
+     chart that happens to have nothing drawn on most of it. */
+  .charts--spark {
+    --charts-height: 56px;
+    gap: 0;
+  }
+
+  .charts--spark .charts-frame { border-radius: 8px; }
+
+  /* Side by side with the number it belongs to. */
+  .charts--inline {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .charts--inline .charts-frame { flex: 1 1 0; }
+
+  /* ---- the toolbar's menu ----------------------------------------------- */
+
+  /* The export menu is a .dropdown; only its items need anything from here,
+     and only because a menu item that is a download gets a second line. */
+  .charts-menu-note {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--charts-muted);
+  }
+
+  /* ---- the legend ------------------------------------------------------- */
+
+  /* Chart.js draws its own legend on the canvas, which cannot be selected,
+     wrapped or tabbed to. This is the HTML one charts.js fills instead when
+     the chart asks for data-charts-legend="html" and carries a
+     <ul data-charts-legend-list> for it to fill. */
+  .charts-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .charts-legend__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.8125rem;
+    color: var(--charts-ink);
+    cursor: pointer;
+    border-radius: 6px;
+  }
+
+  .charts-legend__item[aria-pressed="false"] {
+    color: var(--charts-muted);
+    text-decoration: line-through;
+  }
+
+  .charts-legend__item[aria-pressed="false"] .charts-legend__swatch {
+    opacity: 0.35;
+  }
+
+  .charts-legend__swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    background: var(--swatch, var(--charts-series-1));
+    flex: none;
+  }
+}
+
+/* Outside the layer: a canvas is a raster, and a raster at screen resolution
+   prints as a blur. Chart.js is told to draw at the printer's pixel ratio
+   instead (charts.js listens for beforeprint), and the frame is allowed to
+   break cleanly. */
+@media print {
+  .charts-tools,
+  .charts-veil { display: none !important; }
+
+  .charts-frame {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* charts.js reads this and passes animation: false to Chart.js; the rule is
+     here so the preference is expressed in one place and the script asks the
+     stylesheet rather than the media query. */
+  .charts { --charts-animate: 0; }
+}

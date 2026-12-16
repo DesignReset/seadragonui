@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loader | Cork Admin Docs</title>
+  <meta name="description" content="The loader component: six shapes, three places to put one, and a single property that sizes all of them.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../loader/loader.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/loader.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Loader</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">The loader component: six shapes, three places to put one, and a single property that sizes all of them.</p>
+      </header>
+
+            <article class="docs-prose">
+        <!-- =====================================================================
+             LOADER
+             Generated by scratchpad/doc_loader.py. The Code panel of every example is the
+             preview markup itself, escaped, so the two cannot drift apart.
+             ================================================================== -->
+        <h2 id="anatomy">Anatomy</h2>
+          <p>A loader is one element. The bare <code>.loader</code> is the turning ring &mdash; the shape nine pages in ten want &mdash; and the span inside it is the only thing it says out loud.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <span class="loader" role="status">
+              <span class="sr-only">Loading&hellip;</span>
+            </span>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;span class=&quot;loader&quot; role=&quot;status&quot;&gt;
+  &lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+            </div>
+        </div>
+          <p>There is deliberately no <code>.loader--spinner</code>. The ring is the default rather than a variant of it, so the common case costs nothing to write and nothing to remember; the other five shapes replace it.</p>
+          <p>Three of those shapes are built from parts rather than drawn by the frame, because the number of parts is what makes them what they are: three dots, three bars, five bars. The parts are empty spans with one class each.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Element</th><th scope="col">Class</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>&lt;span&gt;</code></td><td><code>.loader</code></td><td>The loader itself. The ring is drawn on this element&rsquo;s own border; the other shapes switch it off and lay their parts out in a row.</td></tr>
+                <tr><td><code>&lt;span&gt;</code></td><td><code>.loader-dot</code></td><td>One dot. Three of them for <code>--dots</code>, one for <code>--pulse</code>.</td></tr>
+                <tr><td><code>&lt;span&gt;</code></td><td><code>.loader-bar</code></td><td>One bar. Three for <code>--bars</code>, five for <code>--wave</code> &mdash; the resting heights come from the stylesheet, so the five are written identically.</td></tr>
+                <tr><td><code>&lt;span&gt;</code></td><td><code>.sr-only</code></td><td>The words. See <a href="#accessibility">Accessibility</a> &mdash; this is the whole accessible output of the component, and it is not optional.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="shapes">Shapes</h2>
+          <p>Six, and they are not interchangeable: a ring is the loudest and a single pulsing dot the quietest, which matters when the thing that is loading is a row in a table rather than a page.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap items-center gap-10">
+              <span class="loader" role="status">
+                <span class="sr-only">Loading&hellip;</span>
+              </span>
+
+              <span class="loader loader--dots" role="status">
+                <span class="loader-dot"></span>
+                <span class="loader-dot"></span>
+                <span class="loader-dot"></span>
+                <span class="sr-only">Loading&hellip;</span>
+              </span>
+
+              <span class="loader loader--bars" role="status">
+                <span class="loader-bar"></span>
+                <span class="loader-bar"></span>
+                <span class="loader-bar"></span>
+                <span class="sr-only">Loading&hellip;</span>
+              </span>
+
+              <span class="loader loader--wave" role="status">
+                <span class="loader-bar"></span>
+                <span class="loader-bar"></span>
+                <span class="loader-bar"></span>
+                <span class="loader-bar"></span>
+                <span class="loader-bar"></span>
+                <span class="sr-only">Loading&hellip;</span>
+              </span>
+
+              <span class="loader loader--pulse" role="status">
+                <span class="loader-dot"></span>
+                <span class="sr-only">Loading&hellip;</span>
+              </span>
+
+              <span class="loader loader--ping" role="status">
+                <span class="sr-only">Loading&hellip;</span>
+              </span>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap items-center gap-10&quot;&gt;
+  &lt;span class=&quot;loader&quot; role=&quot;status&quot;&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;
+  &lt;/span&gt;
+
+  &lt;span class=&quot;loader loader--dots&quot; role=&quot;status&quot;&gt;
+    &lt;span class=&quot;loader-dot&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;loader-dot&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;loader-dot&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;
+  &lt;/span&gt;
+
+  &lt;span class=&quot;loader loader--bars&quot; role=&quot;status&quot;&gt;
+    &lt;span class=&quot;loader-bar&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;loader-bar&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;loader-bar&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;
+  &lt;/span&gt;
+
+  &lt;span class=&quot;loader loader--wave&quot; role=&quot;status&quot;&gt;
+    &lt;span class=&quot;loader-bar&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;loader-bar&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;loader-bar&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;loader-bar&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;loader-bar&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;
+  &lt;/span&gt;
+
+  &lt;span class=&quot;loader loader--pulse&quot; role=&quot;status&quot;&gt;
+    &lt;span class=&quot;loader-dot&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;
+  &lt;/span&gt;
+
+  &lt;span class=&quot;loader loader--ping&quot; role=&quot;status&quot;&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Shape</th><th scope="col">Class</th><th scope="col">Parts</th><th scope="col">Where it earns its place</th></tr></thead>
+              <tbody>
+                <tr><td>Ring</td><td><em>none &mdash; the bare class</em></td><td>&mdash;</td><td>The default. A page, a panel, a dialog: anywhere the thing being waited for is the main thing on screen.</td></tr>
+                <tr><td>Dots</td><td><code>.loader--dots</code></td><td>3 &times; <code>.loader-dot</code></td><td>Beside text. It reads as typing or thinking rather than as machinery, which suits a chat reply or a search that is still running.</td></tr>
+                <tr><td>Bars</td><td><code>.loader--bars</code></td><td>3 &times; <code>.loader-bar</code></td><td>Where a chart or a table is about to appear &mdash; it already looks like the thing it is standing in for.</td></tr>
+                <tr><td>Wave</td><td><code>.loader--wave</code></td><td>5 &times; <code>.loader-bar</code></td><td>Audio, transcription, anything streaming. Longer than it is tall, so it fills a wide gap better than a ring.</td></tr>
+                <tr><td>Pulse</td><td><code>.loader--pulse</code></td><td>1 &times; <code>.loader-dot</code></td><td>The quietest. A cell in a table, a dot beside a status label &mdash; places where a turning ring would be the loudest thing on the screen.</td></tr>
+                <tr><td>Ping</td><td><code>.loader--ping</code></td><td>&mdash;</td><td>Live rather than loading: a connection that is up, a feed that is listening. It expands outwards instead of going round, so it reads as a signal rather than as work.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The ping ring is thinner on purpose</p>
+              <p>Its stroke runs at full colour all the way round, where the ring&rsquo;s is three quarters rail. At the shared thickness it carries about four times the ink and reads as a heavier object in a row of them, so it takes a fourteenth of the diameter where everything else takes an eighth.</p>
+            </div>
+          </div>
+        <h2 id="sizes">Sizes</h2>
+          <p>One property drives everything. The ring&rsquo;s thickness, the dots&rsquo; diameter and the bars&rsquo; width and height are all fractions of <code>--loader-size</code>, so there is never a second number to keep in step.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap items-center gap-6">
+              <span class="loader loader--xs" role="status"><span class="sr-only">Loading&hellip;</span></span>
+              <span class="loader loader--sm" role="status"><span class="sr-only">Loading&hellip;</span></span>
+              <span class="loader" role="status"><span class="sr-only">Loading&hellip;</span></span>
+              <span class="loader loader--lg" role="status"><span class="sr-only">Loading&hellip;</span></span>
+              <span class="loader loader--xl" role="status"><span class="sr-only">Loading&hellip;</span></span>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap items-center gap-6&quot;&gt;
+  &lt;span class=&quot;loader loader--xs&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;loader loader--sm&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;loader&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;loader loader--lg&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;loader loader--xl&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col"><code>--loader-size</code></th><th scope="col">Ring thickness</th><th scope="col">Use</th></tr></thead>
+              <tbody>
+                <tr><td><code>.loader--xs</code></td><td>14px</td><td>2px</td><td>Inside a button, beside a line of small text.</td></tr>
+                <tr><td><code>.loader--sm</code></td><td>18px</td><td>2.25px</td><td>Beside body text, in a table row.</td></tr>
+                <tr><td><em>none</em></td><td>24px</td><td>3px</td><td>The default. A panel or a card.</td></tr>
+                <tr><td><code>.loader--lg</code></td><td>32px</td><td>4px</td><td>A region that is empty while it loads.</td></tr>
+                <tr><td><code>.loader--xl</code></td><td>44px</td><td>5.5px</td><td>A whole page or a dialog with nothing else in it.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Anything else goes straight into the property, and the five named sizes are nothing more than five values of it:</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Any size</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;span class=&quot;loader&quot; style=&quot;--loader-size: 56px&quot; role=&quot;status&quot;&gt;
+  &lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;
+&lt;/span&gt;</code></pre></div>
+        </div>
+        <h2 id="colours">Colour</h2>
+          <p>A loader takes the colour of the text around it, and this is the one place the component parts company with <a href="progress.html">progress</a>. A progress bar paints itself on a rail and has to carry its own colour. A loader almost always sits <em>inside</em> something that is already coloured, so inheriting makes it right in all of them with no modifier at all.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap items-center gap-6">
+              <button class="btn btn-primary" type="button" aria-busy="true" disabled>
+                <span class="loader loader--xs"></span>
+                Saving&hellip;
+              </button>
+
+              <p class="text-sm text-muted m-0">
+                <span class="loader loader--xs"></span>
+                Checking the register&hellip;
+              </p>
+
+              <p class="text-sm font-semibold text-danger m-0">
+                <span class="loader loader--xs"></span>
+                Retrying&hellip;
+              </p>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap items-center gap-6&quot;&gt;
+  &lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; aria-busy=&quot;true&quot; disabled&gt;
+    &lt;span class=&quot;loader loader--xs&quot;&gt;&lt;/span&gt;
+    Saving&amp;hellip;
+  &lt;/button&gt;
+
+  &lt;p class=&quot;text-sm text-muted m-0&quot;&gt;
+    &lt;span class=&quot;loader loader--xs&quot;&gt;&lt;/span&gt;
+    Checking the register&amp;hellip;
+  &lt;/p&gt;
+
+  &lt;p class=&quot;text-sm font-semibold text-danger m-0&quot;&gt;
+    &lt;span class=&quot;loader loader--xs&quot;&gt;&lt;/span&gt;
+    Retrying&amp;hellip;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>Nothing in that example names a colour. The loader in the filled button is the button&rsquo;s label colour, the one in the help line is <code>--muted</code>, and the one in the warning is <code>--danger</code> &mdash; all three from <code>currentColor</code>.</p>
+          <p>The modifiers are for the other case: a loader standing on its own, with nothing to inherit from.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap items-center gap-6">
+              <span class="loader loader--primary" role="status"><span class="sr-only">Loading&hellip;</span></span>
+              <span class="loader loader--secondary" role="status"><span class="sr-only">Loading&hellip;</span></span>
+              <span class="loader loader--info" role="status"><span class="sr-only">Loading&hellip;</span></span>
+              <span class="loader loader--success" role="status"><span class="sr-only">Loading&hellip;</span></span>
+              <span class="loader loader--warning" role="status"><span class="sr-only">Loading&hellip;</span></span>
+              <span class="loader loader--danger" role="status"><span class="sr-only">Loading&hellip;</span></span>
+              <span class="loader loader--muted" role="status"><span class="sr-only">Loading&hellip;</span></span>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap items-center gap-6&quot;&gt;
+  &lt;span class=&quot;loader loader--primary&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;loader loader--secondary&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;loader loader--info&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;loader loader--success&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;loader loader--warning&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;loader loader--danger&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;loader loader--muted&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;sr-only&quot;&gt;Loading&amp;hellip;&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>The unlit part of the ring is not a fixed grey. It is 22% of whatever the loader&rsquo;s own colour is, so the same ring reads correctly on a filled button, on a card and on the page &mdash; which no single grey manages.</p>
+        <h2 id="placing">Where a loader goes</h2>
+          <p>Three situations, three wrappers. They differ in what is on the screen underneath: nothing at all, nothing yet, or something that is about to be replaced.</p>
+        <h3 id="placing-label">Beside words</h3>
+          <p><code>.loader-label</code> is the pattern to prefer over a bare loader dropped into a sentence: it aligns by flexbox rather than by a guess about the font. The words are the status, so <code>role="status"</code> goes on the wrapper and the <code>.sr-only</code> span is not needed &mdash; there is already something to read.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <p class="loader-label" role="status">
+              <span class="loader loader--sm"></span>
+              Checking the register&hellip;
+            </p>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;p class=&quot;loader-label&quot; role=&quot;status&quot;&gt;
+  &lt;span class=&quot;loader loader--sm&quot;&gt;&lt;/span&gt;
+  Checking the register&amp;hellip;
+&lt;/p&gt;</code></pre>
+            </div>
+        </div>
+        <h3 id="placing-box">A region that is not there yet</h3>
+          <p><code>.loader-box</code> centres a loader and a line of text in a space that has nothing in it so far. Its height is a floor rather than a fixed size, so the box does not shrink to the loader and make the page jump when the content lands.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="rounded-xl border border-line bg-surface">
+              <div class="loader-box" role="status">
+                <span class="loader loader--lg"></span>
+                <p>Loading the last 30 days&hellip;</p>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;rounded-xl border border-line bg-surface&quot;&gt;
+  &lt;div class=&quot;loader-box&quot; role=&quot;status&quot;&gt;
+    &lt;span class=&quot;loader loader--lg&quot;&gt;&lt;/span&gt;
+    &lt;p&gt;Loading the last 30 days&amp;hellip;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h3 id="placing-overlay">Over something already on screen</h3>
+          <p><code>.loader-overlay</code> is for a region whose content is being replaced rather than filled for the first time &mdash; a table being re-sorted, a chart being refetched. The old content stays visible underneath, muted, which is the point: it tells you where you are while the new content arrives.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="relative rounded-xl border border-line bg-surface p-5" aria-busy="true">
+              <h4 class="text-base font-semibold m-0">Orders by channel</h4>
+              <dl class="mt-3 space-y-2 text-sm">
+                <div class="flex justify-between"><dt class="text-muted">Shop</dt><dd class="font-semibold">412</dd></div>
+                <div class="flex justify-between"><dt class="text-muted">Market</dt><dd class="font-semibold">288</dd></div>
+                <div class="flex justify-between"><dt class="text-muted">Wholesale</dt><dd class="font-semibold">96</dd></div>
+                <div class="flex justify-between"><dt class="text-muted">Trade counter</dt><dd class="font-semibold">41</dd></div>
+              </dl>
+              <div class="loader-overlay" role="status">
+                <span class="loader"></span>
+                <p>Refreshing&hellip;</p>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;relative rounded-xl border border-line bg-surface p-5&quot; aria-busy=&quot;true&quot;&gt;
+  &lt;h4 class=&quot;text-base font-semibold m-0&quot;&gt;Orders by channel&lt;/h4&gt;
+  &lt;dl class=&quot;mt-3 space-y-2 text-sm&quot;&gt;
+    &lt;div class=&quot;flex justify-between&quot;&gt;&lt;dt class=&quot;text-muted&quot;&gt;Shop&lt;/dt&gt;&lt;dd class=&quot;font-semibold&quot;&gt;412&lt;/dd&gt;&lt;/div&gt;
+    &lt;div class=&quot;flex justify-between&quot;&gt;&lt;dt class=&quot;text-muted&quot;&gt;Market&lt;/dt&gt;&lt;dd class=&quot;font-semibold&quot;&gt;288&lt;/dd&gt;&lt;/div&gt;
+    &lt;div class=&quot;flex justify-between&quot;&gt;&lt;dt class=&quot;text-muted&quot;&gt;Wholesale&lt;/dt&gt;&lt;dd class=&quot;font-semibold&quot;&gt;96&lt;/dd&gt;&lt;/div&gt;
+    &lt;div class=&quot;flex justify-between&quot;&gt;&lt;dt class=&quot;text-muted&quot;&gt;Trade counter&lt;/dt&gt;&lt;dd class=&quot;font-semibold&quot;&gt;41&lt;/dd&gt;&lt;/div&gt;
+  &lt;/dl&gt;
+  &lt;div class=&quot;loader-overlay&quot; role=&quot;status&quot;&gt;
+    &lt;span class=&quot;loader&quot;&gt;&lt;/span&gt;
+    &lt;p&gt;Refreshing&amp;hellip;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The overlay needs three things from its parent</p>
+              <p><strong>position: relative</strong>, or the overlay escapes to the nearest positioned ancestor and lands somewhere else on the page entirely. The <code>relative</code> utility is enough.</p>
+              <p><strong>aria-busy="true"</strong> while it is up. Without it the stale numbers underneath are still read as current, and a reader who cannot see the scrim has no way of knowing they are about to change.</p>
+              <p><strong>The controls underneath disabled.</strong> The overlay covers the content but does not stop it being tabbed into or clicked through its own gaps. Disable them, or mark the region <code>inert</code>.</p>
+            </div>
+          </div>
+        <h3 id="placing-button">Inside a button</h3>
+          <p>No special class, and nothing in the button component changes. A <code>--xs</code> loader is 14px &mdash; well inside the button&rsquo;s own 36px, so nothing about its height moves, and the <code>.btn</code>&rsquo;s 8px gap already spaces it from the label. <code>currentColor</code> makes it the label&rsquo;s colour on every button variant at once.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap items-center gap-3">
+              <button class="btn btn-primary" type="button" aria-busy="true" disabled>
+                <span class="loader loader--xs"></span>
+                Saving&hellip;
+              </button>
+              <button class="btn btn-outline" type="button" aria-busy="true" disabled>
+                <span class="loader loader--xs"></span>
+                Exporting&hellip;
+              </button>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap items-center gap-3&quot;&gt;
+  &lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; aria-busy=&quot;true&quot; disabled&gt;
+    &lt;span class=&quot;loader loader--xs&quot;&gt;&lt;/span&gt;
+    Saving&amp;hellip;
+  &lt;/button&gt;
+  &lt;button class=&quot;btn btn-outline&quot; type=&quot;button&quot; aria-busy=&quot;true&quot; disabled&gt;
+    &lt;span class=&quot;loader loader--xs&quot;&gt;&lt;/span&gt;
+    Exporting&amp;hellip;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Change the label, not just the button</p>
+              <p><code>aria-busy</code> says the control is working; it does not say what it is doing. Swapping &ldquo;Save&rdquo; for &ldquo;Saving&hellip;&rdquo; is what makes the state readable without seeing the spinner, and it costs one string.</p>
+              <p>Keep the button the same width if you can &mdash; a row of buttons that reflows when one of them starts working is a worse problem than a slightly long label.</p>
+            </div>
+          </div>
+        <h2 id="text">Text that is still arriving</h2>
+          <p>Two of the loaders animate text that is already on the page rather than drawing a mark beside it. They take no size, no colour modifier and no role of their own, because the words around them are the status.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="space-y-4">
+              <p class="text-sm text-muted m-0" role="status">
+                Reconnecting<span class="loader-caret"></span>
+              </p>
+
+              <p class="text-base font-semibold m-0" role="status">
+                <span class="loader-shimmer">Preparing your export</span>
+              </p>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;space-y-4&quot;&gt;
+  &lt;p class=&quot;text-sm text-muted m-0&quot; role=&quot;status&quot;&gt;
+    Reconnecting&lt;span class=&quot;loader-caret&quot;&gt;&lt;/span&gt;
+  &lt;/p&gt;
+
+  &lt;p class=&quot;text-base font-semibold m-0&quot; role=&quot;status&quot;&gt;
+    &lt;span class=&quot;loader-shimmer&quot;&gt;Preparing your export&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">What it does</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><td><code>.loader-caret</code></td><td>A block caret that blinks after the last character.</td><td><code>steps(1)</code> rather than a fade, because a terminal caret does not fade. It is sized in <code>em</code>, so it matches whatever text it follows.</td></tr>
+                <tr><td><code>.loader-shimmer</code></td><td>A light travelling along the text.</td><td>The gradient is clipped to the glyphs, which means the text itself has to go transparent &mdash; so this is the one class here that needs a fallback when motion is off. See <a href="#motion">Motion</a>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="or-progress">Loader, progress, or skeleton?</h2>
+          <p>All three exist and none replaces the others. The test is not how much you know about the work &mdash; it is what the page can already say about what is coming.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Situation</th><th scope="col">Reach for</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                <tr><td>An upload, a save, a report &mdash; a named task the page already shows</td><td><a href="progress.html"><code>.progress-track--indeterminate</code></a></td><td>It sits exactly where the determinate bar would and carries the task&rsquo;s own label. If the percentage ever becomes known, the same bar shows it and nothing on the page moves.</td></tr>
+                <tr><td>A region that has not been filled yet, shape unknown</td><td><code>.loader-box</code></td><td>There is no task to label, because the thing that would carry the label is the thing that has not arrived.</td></tr>
+                <tr><td>A region that has not been filled yet, shape known in advance</td><td><a href="skeleton.html"><code>.skeleton-group</code></a></td><td>A card, a profile, a list: the layout is fixed, so a picture of it is a promise the page can keep, and the content lands into a space that is already the right size. Where the shape is not known, a skeleton guessing at it wrongly is worse than a loader promising nothing.</td></tr>
+                <tr><td>A region being replaced</td><td><code>.loader-overlay</code></td><td>The old content is the label. The overlay says it is stale without taking it away.</td></tr>
+                <tr><td>A control that is working</td><td><code>.loader</code> inside it</td><td>The control already has a name and a place; it only needs to look busy.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="accessibility">Accessibility</h2>
+          <p><code>role="status"</code> carries real text, not an <code>aria-label</code>. A status is a live region, and a live region announces its <em>contents</em> when they appear. A name on the region is a name &mdash; some screen readers read it here, others drop it silently, and nothing about the markup tells you which you are getting. The <code>.sr-only</code> span is the whole accessible output of this component.</p>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Which also means nothing needs aria-hidden</p>
+              <p>The shapes are empty <code>&lt;span&gt;</code>s: no role, no text, nothing exposed, so there is nothing to hide. Marking them <code>aria-hidden</code> anyway is a habit carried over from icon fonts, where the element really did have content in it.</p>
+            </div>
+          </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Goes on</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                <tr><td><code>role="status"</code></td><td>The <code>.loader</code>, or the wrapper when there is visible text</td><td>One of them, never both. Two nested live regions announce the same thing twice.</td></tr>
+                <tr><td><code>.sr-only</code> text</td><td>Inside the element carrying <code>role="status"</code></td><td>Only when there is no visible text already. <code>.loader-label</code>, <code>.loader-box</code> and <code>.loader-overlay</code> all have words of their own, so the span would be a second copy.</td></tr>
+                <tr><td><code>aria-busy="true"</code></td><td>The region or control being waited on &mdash; not the loader</td><td>It marks what is stale. On a button it says the control is working; on a panel under an overlay it stops the old content being read as current.</td></tr>
+                <tr><td><code>aria-hidden</code></td><td>Nothing here</td><td>See above.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Say what is loading, not that something is. &ldquo;Loading&hellip;&rdquo; on its own is the default because it is better than silence, but &ldquo;Loading the last 30 days&rdquo; is the one worth writing &mdash; particularly on a page with more than one loader, where three identical announcements are indistinguishable.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A loader is not a wait</p>
+              <p>Nothing here stops a keyboard reaching what is underneath it. The overlay is a scrim, not a modal: it covers controls but leaves them focusable and clickable through its own edges. Disable them, or mark the region <code>inert</code>, if interacting with stale content would do something wrong.</p>
+            </div>
+          </div>
+        <h2 id="motion">Reduced motion</h2>
+          <p>A loader <em>is</em> the information &mdash; it is the only thing on screen saying the page has not finished. Stopping it outright leaves a still ring, which reads as stalled, so the drawn shapes are slowed instead. That is the same call <a href="progress.html#indeterminate">progress</a> makes for its indeterminate bar.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Under <code>prefers-reduced-motion</code></th><th scope="col">What happens</th></tr></thead>
+              <tbody>
+                <tr><td>Ring, dots, bars, wave, pulse, ping</td><td>One cycle every 2.6 seconds instead of one per second. All six take their duration from <code>--loader-speed</code> &mdash; the wave, the pulse and the ping as multiples of it &mdash; so it is one line.</td></tr>
+                <tr><td><code>.loader-caret</code></td><td>Goes still and stays lit. It blinks on and off with nothing in between, and slowing a hard flash makes it more noticeable rather than less &mdash; so it stops being a blinking caret and goes on being a caret.</td></tr>
+                <tr><td><code>.loader-shimmer</code></td><td>Falls back to plain <code>--muted</code> text. Its whole appearance is the moving highlight; stopped, it is text with a stripe frozen across it, so the gradient comes off entirely.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="custom-properties">Custom properties</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>--loader-size</code></td><td><code>24px</code></td><td>The diameter, and with it the thickness, the dots and the bars.</td></tr>
+                <tr><td><code>--loader-color</code></td><td><code>currentColor</code></td><td>The lit part. Inherited rather than set, by default &mdash; see <a href="#colours">Colour</a>.</td></tr>
+                <tr><td><code>--loader-rail</code></td><td><code>color-mix(in oklab, var(--loader-color) 22%, transparent)</code></td><td>The unlit part of the ring. Derived from the colour rather than fixed, so it works on a button, a card and the page alike.</td></tr>
+                <tr><td><code>--loader-speed</code></td><td><code>1s</code></td><td>One cycle. The pulse and the ping run at multiples of it, so changing this changes every shape together.</td></tr>
+                <tr><td><code>--loader-track</code></td><td><code>max(2px, calc(var(--loader-size) / 8))</code></td><td>The ring&rsquo;s stroke. The floor matters: below 2px a ring stops looking like a stroke and starts looking like an artefact. <code>--ping</code> overrides this to a fourteenth.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Set them on the element for one loader, or on a container for a group of them:</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Scoping</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;toolbar&quot; style=&quot;--loader-size: 16px; --loader-color: var(--muted)&quot;&gt;
+  &lt;!-- every loader in here is 16px and muted --&gt;
+&lt;/div&gt;</code></pre></div>
+        </div>
+        <h2 id="classes">Classes</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">Applies to</th><th scope="col">Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>.loader</code></td><td>The element</td><td>The loader. On its own it is the turning ring.</td></tr>
+                <tr><td><code>.loader-dot</code></td><td>Child</td><td>One dot, for <code>--dots</code> and <code>--pulse</code>.</td></tr>
+                <tr><td><code>.loader-bar</code></td><td>Child</td><td>One bar, for <code>--bars</code> and <code>--wave</code>.</td></tr>
+                <tr><td><code>.loader--dots</code></td><td>Modifier</td><td>Three dots rising in turn.</td></tr>
+                <tr><td><code>.loader--bars</code></td><td>Modifier</td><td>Three bars pumping from the centre.</td></tr>
+                <tr><td><code>.loader--wave</code></td><td>Modifier</td><td>Five bars, shortest at the edges.</td></tr>
+                <tr><td><code>.loader--pulse</code></td><td>Modifier</td><td>One dot, breathing.</td></tr>
+                <tr><td><code>.loader--ping</code></td><td>Modifier</td><td>A ring with a copy of itself expanding out of it.</td></tr>
+                <tr><td><code>.loader--xs</code></td><td>Modifier</td><td>14px.</td></tr>
+                <tr><td><code>.loader--sm</code></td><td>Modifier</td><td>18px.</td></tr>
+                <tr><td><code>.loader--lg</code></td><td>Modifier</td><td>32px.</td></tr>
+                <tr><td><code>.loader--xl</code></td><td>Modifier</td><td>44px.</td></tr>
+                <tr><td><code>.loader--primary</code></td><td>Modifier</td><td>Sets <code>--loader-color</code> to <code>--primary</code>.</td></tr>
+                <tr><td><code>.loader--secondary</code></td><td>Modifier</td><td>&hellip;to <code>--secondary</code>.</td></tr>
+                <tr><td><code>.loader--info</code></td><td>Modifier</td><td>&hellip;to <code>--info</code>.</td></tr>
+                <tr><td><code>.loader--success</code></td><td>Modifier</td><td>&hellip;to <code>--success</code>.</td></tr>
+                <tr><td><code>.loader--warning</code></td><td>Modifier</td><td>&hellip;to <code>--warning</code>.</td></tr>
+                <tr><td><code>.loader--danger</code></td><td>Modifier</td><td>&hellip;to <code>--danger</code>.</td></tr>
+                <tr><td><code>.loader--muted</code></td><td>Modifier</td><td>&hellip;to <code>--muted</code>.</td></tr>
+                <tr><td><code>.loader-label</code></td><td>Wrapper</td><td>A loader and a line of text, aligned.</td></tr>
+                <tr><td><code>.loader-box</code></td><td>Wrapper</td><td>A centred loader in a region that has nothing in it yet.</td></tr>
+                <tr><td><code>.loader-overlay</code></td><td>Wrapper</td><td>A scrim with a loader on it, over content being replaced.</td></tr>
+                <tr><td><code>.loader-caret</code></td><td>Inline</td><td>A blinking block caret after text.</td></tr>
+                <tr><td><code>.loader-shimmer</code></td><td>Inline</td><td>Text with a light travelling along it.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="assets">Assets</h2>
+          <p>One stylesheet, and no script at all &mdash; nothing about a loader depends on knowing when it started.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Page head</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/seadragonui.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/loader/loader.css&quot;&gt;</code></pre></div>
+        </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+</body>
+</html>

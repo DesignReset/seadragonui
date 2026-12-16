@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Table | Cork Admin Docs</title>
+  <meta name="description" content="The table component: a real table with sticky heads, density and treatment modifiers, column sorting, row selection, totals and an empty state.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../table/table.css">
+  <link rel="stylesheet" href="../../checkbox/checkbox.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/table.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Table</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A real table, styled through its elements &mdash; so the browser still says &ldquo;Amount, row 3&rdquo; without being told to.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/table.html and
+             seadragonui/table/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+        <h2 id="basic">Basic usage</h2>
+          <p>A table in a wrapper. The wrapper is what carries the border, the radius and the horizontal scroll &mdash; a table cannot be made narrow, and past a point it can only be slid. Everything inside is styled through the elements, so the markup is the markup the browser wants.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="table-wrap">
+              <table class="table">
+                <caption class="sr-only">Three invoices</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Client</th>
+                    <th scope="col">Issued</th>
+                    <th scope="col" class="table-num">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Northwind Supply</th>
+                    <td>3 Feb 2026</td>
+                    <td class="table-num">1,280.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Harbour Books</th>
+                    <td>28 Jan 2026</td>
+                    <td class="table-num">430.50</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Abbot &amp; Finch</th>
+                    <td>11 Feb 2026</td>
+                    <td class="table-num">9,120.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;table-wrap&quot;&gt;
+  &lt;table class=&quot;table&quot;&gt;
+    &lt;caption class=&quot;sr-only&quot;&gt;Three invoices&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Client&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Issued&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;table-num&quot;&gt;Amount&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;Northwind Supply&lt;/th&gt;
+        &lt;td&gt;3 Feb 2026&lt;/td&gt;
+        &lt;td class=&quot;table-num&quot;&gt;1,280.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;Harbour Books&lt;/th&gt;
+        &lt;td&gt;28 Jan 2026&lt;/td&gt;
+        &lt;td class=&quot;table-num&quot;&gt;430.50&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;Abbot &amp;amp; Finch&lt;/th&gt;
+        &lt;td&gt;11 Feb 2026&lt;/td&gt;
+        &lt;td class=&quot;table-num&quot;&gt;9,120.00&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why a real table</p>
+              <p>A grid of <code>&lt;div&gt;</code>s has to re-announce every cell&rsquo;s column by hand, and cannot say how many rows there are until they have all been read. A <code>&lt;table&gt;</code> with real <code>&lt;th scope&gt;</code> says &ldquo;Amount, row 3&rdquo; on its own. The <code>&lt;caption&gt;</code> names it; keep it, and use <code>sr-only</code> when a heading above the table already names it on screen.</p>
+            </div>
+          </div>
+        <h2 id="anatomy">Anatomy</h2>
+          <p>Almost nothing here needs a class. These are the parts an element cannot express on its own.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">On</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>.table-wrap</code></td><td>div around the table</td><td>The scroll container. Carries the border, the radius and <code>overflow-x</code>, and takes the focus ring when the region is scrollable.</td></tr>
+                <tr><td><code>.table</code></td><td>table</td><td>The table. Sets <code>border-collapse: separate</code>, which is what makes a sticky header possible at all.</td></tr>
+                <tr><td><code>.table-num</code></td><td>th / td</td><td>Right-aligned, tabular figures. Put it on the head cell as well as the body cells.</td></tr>
+                <tr><td><code>.table-check</code></td><td>th / td</td><td>The selection column: as narrow as its contents, never wrapped.</td></tr>
+                <tr><td><code>.table-actions</code></td><td>th / td</td><td>The trailing column of buttons, pushed to the end of the row.</td></tr>
+                <tr><td><code>.table-clip</code></td><td>td</td><td>Long text that runs out with an ellipsis rather than wrapping the row to three lines.</td></tr>
+                <tr><td><code>.table-sort</code></td><td>button inside a th</td><td>The sort control. Fills the head cell, which gives its padding up to it.</td></tr>
+                <tr><td><code>.table-sort__arrow</code></td><td>span inside the button</td><td>The two triangles. Decoration &mdash; it carries <code>aria-hidden</code>.</td></tr>
+                <tr><td><code>.table-empty</code></td><td>td spanning the table</td><td>The empty state, so the columns stay where they are.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="numbers">Numbers</h2>
+          <p>Money, counts and anything else compared down a column goes in <code>.table-num</code>. It is right-aligned so the decimal points stack, and set in tabular figures so the column does not shiver when a cell changes.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="table-wrap">
+              <table class="table table--dense">
+                <caption class="sr-only">Seats by plan</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Plan</th>
+                    <th scope="col" class="table-num">Seats</th>
+                    <th scope="col" class="table-num">Monthly</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Team</th><td class="table-num">9</td><td class="table-num">108.00</td></tr>
+                  <tr><th scope="row">Business</th><td class="table-num">124</td><td class="table-num">1,488.00</td></tr>
+                  <tr><th scope="row">Enterprise</th><td class="table-num">1,097</td><td class="table-num">13,164.00</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><th scope="row">Total</th><td class="table-num">1,230</td><td class="table-num">14,760.00</td></tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;table-wrap&quot;&gt;
+  &lt;table class=&quot;table table--dense&quot;&gt;
+    &lt;caption class=&quot;sr-only&quot;&gt;Seats by plan&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Plan&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;table-num&quot;&gt;Seats&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;table-num&quot;&gt;Monthly&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Team&lt;/th&gt;&lt;td class=&quot;table-num&quot;&gt;9&lt;/td&gt;&lt;td class=&quot;table-num&quot;&gt;108.00&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Business&lt;/th&gt;&lt;td class=&quot;table-num&quot;&gt;124&lt;/td&gt;&lt;td class=&quot;table-num&quot;&gt;1,488.00&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Enterprise&lt;/th&gt;&lt;td class=&quot;table-num&quot;&gt;1,097&lt;/td&gt;&lt;td class=&quot;table-num&quot;&gt;13,164.00&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Total&lt;/th&gt;&lt;td class=&quot;table-num&quot;&gt;1,230&lt;/td&gt;&lt;td class=&quot;table-num&quot;&gt;14,760.00&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tfoot&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <p>The <code>tfoot</code> is the one place a number is allowed to be heavier than the data above it. It is set apart by its background and its weight rather than by a heavier rule, and it is a real <code>&lt;tfoot&gt;</code>, so a screen reader can jump to the totals without reading the table.</p>
+        <h2 id="treatments">Treatments</h2>
+          <p>Four modifiers, none of them on by default. Zebra stripes earn their keep on a wide table and are noise on a narrow one; hover is a pointer affordance and is switched off where there is no pointer.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="table-wrap">
+              <table class="table table--zebra table--bordered">
+                <caption class="sr-only">Regions</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Region</th>
+                    <th scope="col" class="table-num">Open</th>
+                    <th scope="col" class="table-num">Closed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">North</th><td class="table-num">14</td><td class="table-num">92</td></tr>
+                  <tr><th scope="row">South</th><td class="table-num">8</td><td class="table-num">71</td></tr>
+                  <tr><th scope="row">East</th><td class="table-num">21</td><td class="table-num">60</td></tr>
+                  <tr><th scope="row">West</th><td class="table-num">3</td><td class="table-num">88</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;table-wrap&quot;&gt;
+  &lt;table class=&quot;table table--zebra table--bordered&quot;&gt;
+    &lt;caption class=&quot;sr-only&quot;&gt;Regions&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Region&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;table-num&quot;&gt;Open&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;table-num&quot;&gt;Closed&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;North&lt;/th&gt;&lt;td class=&quot;table-num&quot;&gt;14&lt;/td&gt;&lt;td class=&quot;table-num&quot;&gt;92&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;South&lt;/th&gt;&lt;td class=&quot;table-num&quot;&gt;8&lt;/td&gt;&lt;td class=&quot;table-num&quot;&gt;71&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;East&lt;/th&gt;&lt;td class=&quot;table-num&quot;&gt;21&lt;/td&gt;&lt;td class=&quot;table-num&quot;&gt;60&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;West&lt;/th&gt;&lt;td class=&quot;table-num&quot;&gt;3&lt;/td&gt;&lt;td class=&quot;table-num&quot;&gt;88&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Modifier</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.table--hover</code></td><td>Tints the row under the pointer. Inside <code>@media (hover: hover)</code>, so a touch screen does not light every row up under a scroll.</td></tr>
+                <tr><td><code>.table--zebra</code></td><td>Tints every second row.</td></tr>
+                <tr><td><code>.table--bordered</code></td><td>Adds vertical rules, for a table read down a column rather than across a row.</td></tr>
+                <tr><td><code>.table--dense</code></td><td>Tighter rows: 10&times;7 padding instead of 14&times;12.</td></tr>
+                <tr><td><code>.table--roomy</code></td><td>Looser rows: 18&times;16.</td></tr>
+                <tr><td><code>.table--sticky</code></td><td>Pins the head while the body scrolls. Needs a height on the wrapper.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="sticky">A head that stays put</h2>
+          <p><code>.table--sticky</code> pins the head cells. A header can only stick inside something that scrolls, so give the wrapper a height with a utility &mdash; the component sets none, because how tall the table should be is the page&rsquo;s business.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="table-wrap max-h-56">
+              <table class="table table--sticky table--dense">
+                <caption class="sr-only">Recent events</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Event</th>
+                    <th scope="col">Actor</th>
+                    <th scope="col" class="table-num">At</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Invoice sent</th><td>Ada Okafor</td><td class="table-num">09:14</td></tr>
+                  <tr><th scope="row">Payment received</th><td>System</td><td class="table-num">09:31</td></tr>
+                  <tr><th scope="row">Client added</th><td>Tomas Marek</td><td class="table-num">10:02</td></tr>
+                  <tr><th scope="row">Invoice voided</th><td>Rosa Kent</td><td class="table-num">10:48</td></tr>
+                  <tr><th scope="row">Reminder sent</th><td>System</td><td class="table-num">11:15</td></tr>
+                  <tr><th scope="row">Note added</th><td>Ada Okafor</td><td class="table-num">11:40</td></tr>
+                  <tr><th scope="row">Export started</th><td>Rosa Kent</td><td class="table-num">12:05</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;table-wrap max-h-56&quot;&gt;
+  &lt;table class=&quot;table table--sticky table--dense&quot;&gt;
+    &lt;caption class=&quot;sr-only&quot;&gt;Recent events&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Event&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Actor&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;table-num&quot;&gt;At&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Invoice sent&lt;/th&gt;&lt;td&gt;Ada Okafor&lt;/td&gt;&lt;td class=&quot;table-num&quot;&gt;09:14&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Payment received&lt;/th&gt;&lt;td&gt;System&lt;/td&gt;&lt;td class=&quot;table-num&quot;&gt;09:31&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Client added&lt;/th&gt;&lt;td&gt;Tomas Marek&lt;/td&gt;&lt;td class=&quot;table-num&quot;&gt;10:02&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Invoice voided&lt;/th&gt;&lt;td&gt;Rosa Kent&lt;/td&gt;&lt;td class=&quot;table-num&quot;&gt;10:48&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Reminder sent&lt;/th&gt;&lt;td&gt;System&lt;/td&gt;&lt;td class=&quot;table-num&quot;&gt;11:15&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Note added&lt;/th&gt;&lt;td&gt;Ada Okafor&lt;/td&gt;&lt;td class=&quot;table-num&quot;&gt;11:40&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Export started&lt;/th&gt;&lt;td&gt;Rosa Kent&lt;/td&gt;&lt;td class=&quot;table-num&quot;&gt;12:05&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why the head keeps a shadow rather than a border</p>
+              <p>The table is <code>border-collapse: separate</code>, because collapsed borders belong to the table and scroll away with it. A sticky head would slide out from under its own underline. The rule under a sticky head is therefore an <code>inset</code> box-shadow, which does not scroll.</p>
+            </div>
+          </div>
+        <h2 id="sorting">Sorting</h2>
+          <p>A column is sortable when its <code>&lt;th&gt;</code> carries <code>data-sort</code> and holds a <code>.table-sort</code> button. Clicking goes ascending, descending, and then back to the order the page delivered &mdash; pass <code>tristate: false</code> to stop at two.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="table-wrap">
+              <table class="table table--hover" data-table data-demo="sort">
+                <caption class="sr-only">Clients, sortable by name, date and amount</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-sort="client" aria-sort="none">
+              <button type="button" class="table-sort">
+                Client <span class="table-sort__arrow" aria-hidden="true"></span>
+              </button>
+            </th>
+                    <th scope="col" data-sort="date" data-sort-type="date" aria-sort="none">
+              <button type="button" class="table-sort">
+                Issued <span class="table-sort__arrow" aria-hidden="true"></span>
+              </button>
+            </th>
+                    <th scope="col" class="table-num" data-sort="amount" data-sort-type="number" aria-sort="none">
+              <button type="button" class="table-sort">
+                Amount <span class="table-sort__arrow" aria-hidden="true"></span>
+              </button>
+            </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Northwind Supply</th>
+                    <td data-sort-value="2026-02-03">3 Feb 2026</td>
+                    <td class="table-num" data-sort-value="1280">1,280.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Harbour Books</th>
+                    <td data-sort-value="2026-01-28">28 Jan 2026</td>
+                    <td class="table-num" data-sort-value="430.5">430.50</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Abbot &amp; Finch</th>
+                    <td data-sort-value="2026-02-11">11 Feb 2026</td>
+                    <td class="table-num" data-sort-value="9120">9,120.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Vale &amp; Co</th>
+                    <td data-sort-value="2026-01-09">9 Jan 2026</td>
+                    <td class="table-num" data-sort-value="75">75.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;table-wrap&quot;&gt;
+  &lt;table class=&quot;table table--hover&quot; data-table data-demo=&quot;sort&quot;&gt;
+    &lt;caption class=&quot;sr-only&quot;&gt;Clients, sortable by name, date and amount&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot; data-sort=&quot;client&quot; aria-sort=&quot;none&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+    Client &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; data-sort=&quot;date&quot; data-sort-type=&quot;date&quot; aria-sort=&quot;none&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+    Issued &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;table-num&quot; data-sort=&quot;amount&quot; data-sort-type=&quot;number&quot; aria-sort=&quot;none&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+    Amount &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;Northwind Supply&lt;/th&gt;
+        &lt;td data-sort-value=&quot;2026-02-03&quot;&gt;3 Feb 2026&lt;/td&gt;
+        &lt;td class=&quot;table-num&quot; data-sort-value=&quot;1280&quot;&gt;1,280.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;Harbour Books&lt;/th&gt;
+        &lt;td data-sort-value=&quot;2026-01-28&quot;&gt;28 Jan 2026&lt;/td&gt;
+        &lt;td class=&quot;table-num&quot; data-sort-value=&quot;430.5&quot;&gt;430.50&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;Abbot &amp;amp; Finch&lt;/th&gt;
+        &lt;td data-sort-value=&quot;2026-02-11&quot;&gt;11 Feb 2026&lt;/td&gt;
+        &lt;td class=&quot;table-num&quot; data-sort-value=&quot;9120&quot;&gt;9,120.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;Vale &amp;amp; Co&lt;/th&gt;
+        &lt;td data-sort-value=&quot;2026-01-09&quot;&gt;9 Jan 2026&lt;/td&gt;
+        &lt;td class=&quot;table-num&quot; data-sort-value=&quot;75&quot;&gt;75.00&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <h3 id="sort-values">Sort on the value, read the formatting</h3>
+          <p>A cell&rsquo;s text and its sortable value are not the same thing. &ldquo;1,280.00&rdquo; sorts below &ldquo;430.50&rdquo; as text, and &ldquo;3 Feb 2026&rdquo; sorts nowhere useful at all. Put the comparable value in <code>data-sort-value</code> and leave the readable one in the cell.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">On</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-sort="key"</code></td><td>th</td><td>Marks the column sortable and names it. The name is what comes back in the event.</td></tr>
+                <tr><td><code>data-sort-type</code></td><td>th</td><td><code>text</code> (default), <code>number</code> or <code>date</code>.</td></tr>
+                <tr><td><code>aria-sort</code></td><td>th</td><td>The state: <code>none</code>, <code>ascending</code> or <code>descending</code>. Set it to one of the last two in the markup to render already sorted.</td></tr>
+                <tr><td><code>data-sort-value</code></td><td>td</td><td>What to compare, when the text does not compare the way it reads.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">One value drives the arrow and the announcement</p>
+              <p>The arrow is drawn in CSS from <code>aria-sort</code> on the <code>&lt;th&gt;</code>. There is no second class holding the same state, so what a screen reader announces and what an eye sees cannot drift apart. Text is compared with the browser&rsquo;s own collator, so accents and case sort the way the reader&rsquo;s language says they should rather than the way their code points do. Blank and unparseable cells go last in both directions: a blank is missing data, not the smallest value.</p>
+            </div>
+          </div>
+        <h2 id="selection">Selection</h2>
+          <p>A <code>.table-check</code> column holding an ordinary checkbox. The head&rsquo;s box is marked <code>data-table-all</code>: it drives the rows and shows a dash when they disagree, exactly as the checkbox group does.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="table-wrap">
+              <table class="table table--hover" data-table data-demo="select">
+                <caption class="sr-only">Invoices, selectable</caption>
+                <thead>
+                  <tr>
+                    <th class="table-check">
+              <label class="checkbox">
+                <input class="checkbox-input" type="checkbox" data-table-all>
+                <span class="checkbox-mark" aria-hidden="true"></span>
+                <span class="sr-only">Select all invoices</span>
+              </label>
+            </th>
+                    <th scope="col">Invoice</th>
+                    <th scope="col">Client</th>
+                    <th scope="col" class="table-num">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="table-check">
+              <label class="checkbox">
+                <input class="checkbox-input" type="checkbox" value="INV-1024">
+                <span class="checkbox-mark" aria-hidden="true"></span>
+                <span class="sr-only">Select INV-1024</span>
+              </label>
+            </td>
+                    <th scope="row">INV-1024</th>
+                    <td>Northwind Supply</td>
+                    <td class="table-num">1,280.00</td>
+                  </tr>
+                  <tr>
+                    <td class="table-check">
+              <label class="checkbox">
+                <input class="checkbox-input" type="checkbox" value="INV-1025">
+                <span class="checkbox-mark" aria-hidden="true"></span>
+                <span class="sr-only">Select INV-1025</span>
+              </label>
+            </td>
+                    <th scope="row">INV-1025</th>
+                    <td>Harbour Books</td>
+                    <td class="table-num">430.50</td>
+                  </tr>
+                  <tr>
+                    <td class="table-check">
+              <label class="checkbox">
+                <input class="checkbox-input" type="checkbox" value="INV-1026" disabled>
+                <span class="checkbox-mark" aria-hidden="true"></span>
+                <span class="sr-only">Select INV-1026, paid and locked</span>
+              </label>
+            </td>
+                    <th scope="row">INV-1026</th>
+                    <td>Abbot &amp; Finch</td>
+                    <td class="table-num">9,120.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="mt-3 text-[13px] text-muted" data-demo-readout="select">Nothing selected.</p>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;table-wrap&quot;&gt;
+  &lt;table class=&quot;table table--hover&quot; data-table data-demo=&quot;select&quot;&gt;
+    &lt;caption class=&quot;sr-only&quot;&gt;Invoices, selectable&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th class=&quot;table-check&quot;&gt;
+  &lt;label class=&quot;checkbox&quot;&gt;
+    &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; data-table-all&gt;
+    &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Select all invoices&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Invoice&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Client&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;table-num&quot;&gt;Amount&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td class=&quot;table-check&quot;&gt;
+  &lt;label class=&quot;checkbox&quot;&gt;
+    &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; value=&quot;INV-1024&quot;&gt;
+    &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Select INV-1024&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/td&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV-1024&lt;/th&gt;
+        &lt;td&gt;Northwind Supply&lt;/td&gt;
+        &lt;td class=&quot;table-num&quot;&gt;1,280.00&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td class=&quot;table-check&quot;&gt;
+  &lt;label class=&quot;checkbox&quot;&gt;
+    &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; value=&quot;INV-1025&quot;&gt;
+    &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Select INV-1025&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/td&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV-1025&lt;/th&gt;
+        &lt;td&gt;Harbour Books&lt;/td&gt;
+        &lt;td class=&quot;table-num&quot;&gt;430.50&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td class=&quot;table-check&quot;&gt;
+  &lt;label class=&quot;checkbox&quot;&gt;
+    &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; value=&quot;INV-1026&quot; disabled&gt;
+    &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Select INV-1026, paid and locked&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/td&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV-1026&lt;/th&gt;
+        &lt;td&gt;Abbot &amp;amp; Finch&lt;/td&gt;
+        &lt;td class=&quot;table-num&quot;&gt;9,120.00&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+
+&lt;p class=&quot;mt-3 text-[13px] text-muted&quot; data-demo-readout=&quot;select&quot;&gt;Nothing selected.&lt;/p&gt;</code></pre>
+          </div>
+        </div>
+          <p>A disabled row box is left alone: the head neither ticks it nor counts it. Ticking &ldquo;select all&rdquo; should not quietly switch on something the page has said cannot be switched on &mdash; INV-1026 above is paid, and stays out of it.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The selected row is styled from the checkbox</p>
+              <p>There is no <code>.is-selected</code> to keep in step. The row tint comes from <code>tr:has(.table-check input:checked)</code>, so a row cannot be painted as selected while its box says otherwise.</p>
+            </div>
+          </div>
+        <h2 id="empty">Nothing to show</h2>
+          <p>One cell spanning the table, so the columns stay where they are and the head still explains what is missing.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="table-wrap">
+              <table class="table">
+                <caption class="sr-only">Invoices</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Invoice</th>
+                    <th scope="col">Client</th>
+                    <th scope="col" class="table-num">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="table-empty" colspan="3">
+                      <span class="table-empty__title">No invoices in February</span>
+                      Change the date range, or create one.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;table-wrap&quot;&gt;
+  &lt;table class=&quot;table&quot;&gt;
+    &lt;caption class=&quot;sr-only&quot;&gt;Invoices&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Invoice&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Client&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;table-num&quot;&gt;Amount&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td class=&quot;table-empty&quot; colspan=&quot;3&quot;&gt;
+          &lt;span class=&quot;table-empty__title&quot;&gt;No invoices in February&lt;/span&gt;
+          Change the date range, or create one.
+        &lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="actions">A column of buttons</h2>
+          <p><code>.table-actions</code> is as narrow as its contents and aligned to the end of the row. Give the buttons real labels: twelve rows of &ldquo;Edit&rdquo; is twelve identical controls to a screen reader, which is why each one below names its invoice in an <code>sr-only</code> span.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="table-wrap">
+              <table class="table table--dense table--hover">
+                <caption class="sr-only">Invoices with actions</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Invoice</th>
+                    <th scope="col" class="table-clip">Note</th>
+                    <th scope="col" class="table-actions"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">INV-1024</th>
+                    <td class="table-clip">Chased twice; the buyer has asked for a revised purchase order before the end of the month.</td>
+                    <td class="table-actions">
+                      <button type="button" class="btn">Open<span class="sr-only"> INV-1024</span></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">INV-1025</th>
+                    <td class="table-clip">Paid in full.</td>
+                    <td class="table-actions">
+                      <button type="button" class="btn">Open<span class="sr-only"> INV-1025</span></button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;table-wrap&quot;&gt;
+  &lt;table class=&quot;table table--dense table--hover&quot;&gt;
+    &lt;caption class=&quot;sr-only&quot;&gt;Invoices with actions&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Invoice&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;table-clip&quot;&gt;Note&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;table-actions&quot;&gt;&lt;span class=&quot;sr-only&quot;&gt;Actions&lt;/span&gt;&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV-1024&lt;/th&gt;
+        &lt;td class=&quot;table-clip&quot;&gt;Chased twice; the buyer has asked for a revised purchase order before the end of the month.&lt;/td&gt;
+        &lt;td class=&quot;table-actions&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn&quot;&gt;Open&lt;span class=&quot;sr-only&quot;&gt; INV-1024&lt;/span&gt;&lt;/button&gt;
+        &lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;INV-1025&lt;/th&gt;
+        &lt;td class=&quot;table-clip&quot;&gt;Paid in full.&lt;/td&gt;
+        &lt;td class=&quot;table-actions&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn&quot;&gt;Open&lt;span class=&quot;sr-only&quot;&gt; INV-1025&lt;/span&gt;&lt;/button&gt;
+        &lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="js">JavaScript</h2>
+          <p>Only sorting and selection need it, and both are optional. A table with neither is CSS alone.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Loading it</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+  const { Table } = SeadragonUI;     // with a bundler: import { Table } from &#x27;seadragonui&#x27;;
+
+  Table();                       // every [data-table] on the page
+
+  Table({ tristate: false });    // or with options
+  Table.create(el, options);     // or one table
+  Table.get(el);                 // the instance on a table, or inside one
+&lt;/script&gt;</code></pre></div>
+        </div>
+        <h3 id="js-options">Options</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>root</code></td><td><code>document</code></td><td>Where to look for <code>[data-table]</code>.</td></tr>
+                <tr><td><code>tristate</code></td><td><code>true</code></td><td>A third click restores the order the page delivered. <code>false</code> toggles between ascending and descending only.</td></tr>
+                <tr><td><code>onSort</code></td><td><code>null</code></td><td><code>(instance, detail) =&gt; {}</code>, alongside the event.</td></tr>
+                <tr><td><code>onSelect</code></td><td><code>null</code></td><td><code>(instance, detail) =&gt; {}</code>, alongside the event.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h3 id="js-instance">The instance</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Member</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>sort(key, direction)</code></td><td>Sorts a column. <code>direction</code> is <code>ascending</code> (default), <code>descending</code> or <code>none</code>.</td></tr>
+                <tr><td><code>clearSort()</code></td><td>Back to the order the page delivered.</td></tr>
+                <tr><td><code>sortState()</code></td><td><code>{ key, direction }</code>.</td></tr>
+                <tr><td><code>selection()</code></td><td><code>{ rows, values, checked, total, all, none, indeterminate }</code>. Disabled rows are not counted.</td></tr>
+                <tr><td><code>selectAll(on)</code></td><td>Ticks or unticks every row that is not disabled.</td></tr>
+                <tr><td><code>clearSelection()</code></td><td>Unticks everything.</td></tr>
+                <tr><td><code>refresh()</code></td><td>After the page adds or removes rows. Retakes the original order and re-applies the current sort.</td></tr>
+                <tr><td><code>destroy()</code></td><td>Removes the listeners. The table stays as it is.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h3 id="js-events">Events</h3>
+          <p>Both bubble from the table.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">detail</th></tr></thead>
+              <tbody>
+                <tr><td><code>table:sort</code></td><td><code>{ table, key, direction }</code>. <code>key</code> is <code>null</code> when the sort was cleared.</td></tr>
+                <tr><td><code>table:select</code></td><td><code>{ table, selection, source }</code>. <code>source</code> is <code>all</code>, <code>row</code> or <code>api</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Reacting to a selection</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">document.querySelector(&#x27;[data-table]&#x27;).addEventListener(&#x27;table:select&#x27;, (e) =&gt; {
+  const n = e.detail.selection.checked;
+  bar.hidden = n === 0;
+  bar.textContent = n + (n === 1 ? &#x27; invoice selected&#x27; : &#x27; invoices selected&#x27;);
+});</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Selecting all announces once</p>
+              <p>Ticking the head box sets every row box and fires a <code>change</code> on each, so the page&rsquo;s own listeners hear about every row. The table&rsquo;s own <code>table:select</code> fires once for the whole operation rather than once per row.</p>
+            </div>
+          </div>
+        <h2 id="a11y">Accessibility</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col"></th><th scope="col">What the component does</th></tr></thead>
+              <tbody>
+                <tr><td>Structure</td><td>Real <code>&lt;table&gt;</code>, <code>&lt;th scope&gt;</code>, <code>&lt;caption&gt;</code>, <code>&lt;tfoot&gt;</code>. Nothing is re-implemented with roles.</td></tr>
+                <tr><td>Sort state</td><td><code>aria-sort</code> on the <code>&lt;th&gt;</code> is the only state. The arrow is drawn from it.</td></tr>
+                <tr><td>Sort control</td><td>A real <code>&lt;button&gt;</code> inside the head cell, so it is reachable and operable by keyboard without a <code>tabindex</code>.</td></tr>
+                <tr><td>Scroll region</td><td>While the table is wider than its wrapper, <code>table.js</code> makes the wrapper a tab stop and names it from the <code>&lt;caption&gt;</code> &mdash; and takes both away again when it fits, so a table that needs no scrolling costs no press. Chrome and Firefox now do the first half themselves; Safari does not. Without the script, add <code>tabindex="0"</code> yourself.</td></tr>
+                <tr><td>Selection</td><td>Ordinary checkboxes with <code>sr-only</code> labels naming their row. The head box reflects the rows and shows a dash when they disagree.</td></tr>
+                <tr><td>Row identity</td><td>The first body cell is a <code>&lt;th scope="row"&gt;</code>, so a screen reader can say which row a cell belongs to.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Two things the component cannot do for you</p>
+              <p>Give the table a <code>&lt;caption&gt;</code> &mdash; <code>sr-only</code> if a visible heading already names it. And give repeated row buttons a label that names the row: &ldquo;Open&rdquo; twelve times is twelve identical controls in a list of links.</p>
+            </div>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module" src="../../checkbox/checkbox.js"></script>
+<script type="module">
+  import { Table } from '../../table/table.js';
+
+  Table();
+  document.querySelectorAll('[data-demo="select"]').forEach(function (t) {
+    var out = document.querySelector('[data-demo-readout="select"]');
+    t.addEventListener('table:select', function (e) {
+      var v = e.detail.selection.values;
+      out.textContent = v.length ? v.join(', ') + ' selected.' : 'Nothing selected.';
+    });
+  });
+</script>
+</body>
+</html>

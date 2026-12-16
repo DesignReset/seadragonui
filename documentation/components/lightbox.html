@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lightbox | Cork Admin Docs</title>
+  <meta name="description" content="Click a thumbnail, the picture opens over the page - built on GLightbox, wearing the kit's clothes.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../vendor/glightbox/glightbox.css">
+  <link rel="stylesheet" href="../../lightbox/lightbox.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/lightbox.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Lightbox</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">Click a thumbnail, the picture opens over the page &mdash; built on GLightbox, wearing the kit&rsquo;s clothes.</p>
+      </header>
+
+            <article class="docs-prose">
+        <!-- =====================================================================
+             LIGHTBOX - generated by scratchpad/doc_lightbox.py
+             The chrome comes from _template.html, so the sidebar, topbar and footer
+             scripts cannot drift from the house template. Edit the generator, not
+             this file.
+             ================================================================== -->
+        <h2 id="overview">Overview</h2>
+          <p>A lightbox: click a thumbnail, the picture opens over the page at full size, arrow keys and swipes move through the set, Escape closes it. It wraps <a href="https://biati-digital.github.io/glightbox/">GLightbox</a> 3.3.1, vendored under <code>seadragonui/vendor/glightbox/</code> so a page opened from disk still has it.</p>
+          <p>GLightbox does the awkward parts &mdash; the swipe, the pinch-zoom, the focus trap, lifting an inline element out of the page and putting it back on close. The component supplies the kit&rsquo;s thumbnail grid, the namespaced attributes, the theme-aware scrim and caption panel, a counter, a video path that never touches a CDN, and a live API.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">One instance per gallery, not per element</p>
+              <p>Every other component in this kit is one instance per root element, because every other component <em>is</em> a root element. A lightbox is not: it is a set of triggers scattered through a page and one overlay shared between them. So instances are keyed by gallery name. <code>Lightbox.get('tour')</code> returns the gallery; <code>Lightbox.get(someThumbnail)</code> returns the same object.</p>
+            </div>
+          </div>
+        <h2 id="setup">Setup</h2>
+          <p>Two stylesheets and two scripts, in this order.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Head</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/seadragonui.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/vendor/glightbox/glightbox.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/lightbox/lightbox.css&quot;&gt;</code></pre></div>
+        </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Before &lt;/body&gt;</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;script src=&quot;../seadragonui/vendor/glightbox/glightbox.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Lightbox();&lt;/script&gt;
+
+&lt;!-- With a bundler (npm i glightbox), in your own JS instead:
+     import GLightbox from &#x27;glightbox&#x27;;
+     import { Lightbox } from &#x27;seadragonui&#x27;;
+     Lightbox.defaults.GLightbox = GLightbox;   // once, for every gallery
+     Lightbox(); --&gt;</code></pre></div>
+        </div>
+          <p><code>lightbox.css</code> after <code>glightbox.css</code>, because it overrides it. <code>Lightbox()</code> finds every <code>[data-lightbox]</code> on the page, groups them by gallery name and builds one overlay per group. It defers to <code>DOMContentLoaded</code> on its own, so the call can sit anywhere.</p>
+        <h2 id="grid">The thumbnail grid</h2>
+          <p><code>.lightbox-grid</code> is an auto-filling grid of squares and <code>.lightbox-item</code> is one cell: a cropped, rounded thumbnail that lifts very slightly on hover. Neither is required &mdash; any link carrying <code>data-lightbox</code> works on its own &mdash; but a gallery almost always wants a grid, and writing that grid from utilities at every call site is how six dashboards end up with six slightly different ones.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="lightbox-grid">
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdjOWM3YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM2NTA0YSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSIzNCIgcj0iMjAiIGZpbGw9IiNmM2VmZTYiIG9wYWNpdHk9Ii44NSIvPjxwYXRoIGQ9Ik0wIDE0OGw2NC00NCA1MiAyOCA2MC00OCA3MiA0NiA3Mi0zNHYzOHoiIGZpbGw9IiMyYzQwMzgiIG9wYWNpdHk9Ii41NSIvPjxwYXRoIGQ9Ik0wIDE2Nmw4MC0yOCA2NCAyMCA2OC0yNiAxMDggMjZ2MjJIMHoiIGZpbGw9IiMxZjJlMjgiIG9wYWNpdHk9Ii43Ii8+PC9zdmc+"
+                 data-lightbox data-lightbox-gallery="docs-grid"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YzljN2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjUwNGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iMzQiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjMmM0MDM4IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMWYyZTI4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg==" alt="The hall"></a>
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzljN2E4ZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMzY1MCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iOTEiIGN5PSI0NyIgcj0iMjAiIGZpbGw9IiNmM2VmZTYiIG9wYWNpdHk9Ii44NSIvPjxwYXRoIGQ9Ik0wIDE0OGw2NC00NCA1MiAyOCA2MC00OCA3MiA0NiA3Mi0zNHYzOHoiIGZpbGw9IiM0MDJjM2EiIG9wYWNpdHk9Ii41NSIvPjxwYXRoIGQ9Ik0wIDE2Nmw4MC0yOCA2NCAyMCA2OC0yNiAxMDggMjZ2MjJIMHoiIGZpbGw9IiMyZTFmMjgiIG9wYWNpdHk9Ii43Ii8+PC9zdmc+"
+                 data-lightbox data-lightbox-gallery="docs-grid"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5YzdhOGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTM2NTAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjkxIiBjeT0iNDciIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjNDAyYzNhIiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMmUxZjI4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg==" alt="The terrace"></a>
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2MwYTA2YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZhNTIzNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMTIyIiBjeT0iNjAiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjNGEzYjI1IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMzMyODE4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg=="
+                 data-lightbox data-lightbox-gallery="docs-grid"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjMGEwNmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YTUyMzUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjEyMiIgY3k9IjYwIiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzRhM2IyNSIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzMzMjgxOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="The kitchen"></a>
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzZhOGNhMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJmNGE1YSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMTUzIiBjeT0iNzMiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjMjUzYjRhIiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMTgyODMzIiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg=="
+                 data-lightbox data-lightbox-gallery="docs-grid"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2YThjYTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyZjRhNWEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE1MyIgY3k9IjczIiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzI1M2I0YSIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzE4MjgzMyIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="The library"></a>
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhmYTg2YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhNWEyZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMTg0IiBjeT0iNDYiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjM2I0YTI1IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMjgzMzE4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg=="
+                 data-lightbox data-lightbox-gallery="docs-grid"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4ZmE4NmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTVhMmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE4NCIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzNiNGEyNSIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzI4MzMxOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="The walled garden"></a>
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2EwOGM2YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVhNGEyZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMjE1IiBjeT0iNTkiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjNGEzZDI1IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMzMyYTE4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg=="
+                 data-lightbox data-lightbox-gallery="docs-grid"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhMDhjNmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1YTRhMmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjIxNSIgY3k9IjU5IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzRhM2QyNSIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzMzMmExOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="The west stair"></a>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;lightbox-grid&quot;&gt;
+  &lt;a class=&quot;lightbox-item&quot; href=&quot;hall.jpg&quot;
+     data-lightbox data-lightbox-gallery=&quot;tour&quot;&gt;
+    &lt;img src=&quot;hall-thumb.jpg&quot; alt=&quot;The hall, looking north&quot;&gt;
+  &lt;/a&gt;
+  &lt;a class=&quot;lightbox-item&quot; href=&quot;terrace.jpg&quot;
+     data-lightbox data-lightbox-gallery=&quot;tour&quot;&gt;
+    &lt;img src=&quot;terrace-thumb.jpg&quot; alt=&quot;The terrace at dusk&quot;&gt;
+  &lt;/a&gt;
+  &lt;!-- ... --&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>The cell size is a variable, not a column count, so the grid reflows on its own and never needs a breakpoint:</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">Cell</th><th scope="col">Use</th></tr></thead>
+              <tbody>
+                <tr><td><code>.lightbox-grid</code></td><td>160px minimum, square</td><td>The default. Six to eight across a content column.</td></tr>
+                <tr><td><code>.lightbox-grid--sm</code></td><td>110px minimum</td><td>Contact sheets, attachment strips.</td></tr>
+                <tr><td><code>.lightbox-grid--lg</code></td><td>230px minimum</td><td>A handful of pictures that deserve the room.</td></tr>
+                <tr><td><code>.lightbox-grid--wide</code></td><td>4 / 3 cells</td><td>Screenshots and landscape photography.</td></tr>
+                <tr><td><code>.lightbox-grid--tall</code></td><td>3 / 4 cells</td><td>Portraits, phone screenshots.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>--sm</code> and <code>--lg</code> set the minimum; <code>--wide</code> and <code>--tall</code> set the shape. They combine.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="lightbox-grid lightbox-grid--wide lightbox-grid--lg">
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2MwYTA2YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZhNTIzNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMTIyIiBjeT0iNjAiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjNGEzYjI1IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMzMyODE4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg=="
+                 data-lightbox data-lightbox-gallery="docs-wide"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjMGEwNmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YTUyMzUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjEyMiIgY3k9IjYwIiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzRhM2IyNSIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzMzMjgxOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="The kitchen"></a>
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzZhOGNhMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJmNGE1YSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMTUzIiBjeT0iNzMiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjMjUzYjRhIiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMTgyODMzIiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg=="
+                 data-lightbox data-lightbox-gallery="docs-wide"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2YThjYTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyZjRhNWEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE1MyIgY3k9IjczIiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzI1M2I0YSIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzE4MjgzMyIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="The library"></a>
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhmYTg2YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhNWEyZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMTg0IiBjeT0iNDYiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjM2I0YTI1IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMjgzMzE4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg=="
+                 data-lightbox data-lightbox-gallery="docs-wide"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4ZmE4NmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTVhMmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE4NCIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzNiNGEyNSIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzI4MzMxOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="The walled garden"></a>
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2EwOGM2YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVhNGEyZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMjE1IiBjeT0iNTkiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjNGEzZDI1IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMzMyYTE4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg=="
+                 data-lightbox data-lightbox-gallery="docs-wide"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhMDhjNmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1YTRhMmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjIxNSIgY3k9IjU5IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzRhM2QyNSIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzMzMmExOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="The west stair"></a>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;lightbox-grid lightbox-grid--wide lightbox-grid--lg&quot;&gt;
+  &lt;a class=&quot;lightbox-item&quot; href=&quot;kitchen.jpg&quot; data-lightbox data-lightbox-gallery=&quot;rooms&quot;&gt;
+    &lt;img src=&quot;kitchen-thumb.jpg&quot; alt=&quot;The kitchen&quot;&gt;
+  &lt;/a&gt;
+  &lt;!-- ... --&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Alt text belongs on the thumbnail</p>
+              <p>The <code>&lt;img&gt;</code> inside the trigger is the only part of a gallery a screen reader meets before anything opens, so its <code>alt</code> is the real description. <code>data-lightbox-title</code> is the caption, not a substitute. For a purely decorative strip, <code>alt=""</code> on the image and a label on the link.</p>
+            </div>
+          </div>
+        <h2 id="captions">Captions</h2>
+          <p><code>data-lightbox-title</code> and <code>data-lightbox-desc</code> fill the panel under the picture. The description may hold markup; the title may not. Long descriptions are clipped to <code>moreLength</code> characters with a <q>See more</q> toggle.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="lightbox-grid lightbox-grid--lg">
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2EwOGM2YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVhNGEyZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMjE1IiBjeT0iNTkiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjNGEzZDI1IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMzMyYTE4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg=="
+                 data-lightbox data-lightbox-gallery="docs-caps"
+                 data-lightbox-title="The west stair"
+                 data-lightbox-desc="Original treads, new balustrade."><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhMDhjNmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1YTRhMmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjIxNSIgY3k9IjU5IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzRhM2QyNSIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzMzMmExOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="The west stair"></a>
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdhOGY5YyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM2NDE0YSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMjQ2IiBjeT0iNzIiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjMmMzNTNhIiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMWYyNTI4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg=="
+                 data-lightbox data-lightbox-gallery="docs-caps"
+                 data-lightbox-title="The studio"
+                 data-lightbox-desc="North light all day."><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YThmOWMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjQxNGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI0NiIgY3k9IjcyIiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjMzUzYSIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMjUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="The studio"></a>
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzljOGE3YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhM2YzNiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMjc3IiBjeT0iNDUiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjM2EzMjJjIiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMjgyMjFmIiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg=="
+                 data-lightbox data-lightbox-gallery="docs-caps"
+                 data-lightbox-title="The long barn"
+                 data-lightbox-desc="Still waiting on a roof."><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5YzhhN2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTNmMzYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI3NyIgY3k9IjQ1IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzNhMzIyYyIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzI4MjIxZiIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="The long barn"></a>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;a class=&quot;lightbox-item&quot; href=&quot;stair.jpg&quot;
+   data-lightbox data-lightbox-gallery=&quot;tour&quot;
+   data-lightbox-title=&quot;The west stair&quot;
+   data-lightbox-desc=&quot;Original treads, new balustrade.&quot;&gt;
+  &lt;img src=&quot;stair-thumb.jpg&quot; alt=&quot;The west stair&quot;&gt;
+&lt;/a&gt;</code></pre>
+            </div>
+        </div>
+          <p>A caption can also ride on the thumbnail itself, with <code>.lightbox-item__cap</code>. It sits in a gradient so it stays legible over any picture. Most grids do not want one &mdash; the lightbox carries the real caption &mdash; but a grid that has to be readable without being opened does.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="lightbox-grid lightbox-grid--lg">
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdjOWM3YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM2NTA0YSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSIzNCIgcj0iMjAiIGZpbGw9IiNmM2VmZTYiIG9wYWNpdHk9Ii44NSIvPjxwYXRoIGQ9Ik0wIDE0OGw2NC00NCA1MiAyOCA2MC00OCA3MiA0NiA3Mi0zNHYzOHoiIGZpbGw9IiMyYzQwMzgiIG9wYWNpdHk9Ii41NSIvPjxwYXRoIGQ9Ik0wIDE2Nmw4MC0yOCA2NCAyMCA2OC0yNiAxMDggMjZ2MjJIMHoiIGZpbGw9IiMxZjJlMjgiIG9wYWNpdHk9Ii43Ii8+PC9zdmc+"
+                 data-lightbox data-lightbox-gallery="docs-tilecap"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YzljN2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjUwNGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iMzQiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjMmM0MDM4IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMWYyZTI4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg==" alt="The hall"><span class="lightbox-item__cap">The hall</span></a>
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzljN2E4ZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMzY1MCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iOTEiIGN5PSI0NyIgcj0iMjAiIGZpbGw9IiNmM2VmZTYiIG9wYWNpdHk9Ii44NSIvPjxwYXRoIGQ9Ik0wIDE0OGw2NC00NCA1MiAyOCA2MC00OCA3MiA0NiA3Mi0zNHYzOHoiIGZpbGw9IiM0MDJjM2EiIG9wYWNpdHk9Ii41NSIvPjxwYXRoIGQ9Ik0wIDE2Nmw4MC0yOCA2NCAyMCA2OC0yNiAxMDggMjZ2MjJIMHoiIGZpbGw9IiMyZTFmMjgiIG9wYWNpdHk9Ii43Ii8+PC9zdmc+"
+                 data-lightbox data-lightbox-gallery="docs-tilecap"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5YzdhOGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTM2NTAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjkxIiBjeT0iNDciIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjNDAyYzNhIiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMmUxZjI4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg==" alt="The terrace"><span class="lightbox-item__cap">The terrace</span></a>
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2MwYTA2YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZhNTIzNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMTIyIiBjeT0iNjAiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjNGEzYjI1IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMzMyODE4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg=="
+                 data-lightbox data-lightbox-gallery="docs-tilecap"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjMGEwNmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YTUyMzUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjEyMiIgY3k9IjYwIiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzRhM2IyNSIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzMzMjgxOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="The kitchen"><span class="lightbox-item__cap">The kitchen</span></a>
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzZhOGNhMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJmNGE1YSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMTUzIiBjeT0iNzMiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjMjUzYjRhIiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMTgyODMzIiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg=="
+                 data-lightbox data-lightbox-gallery="docs-tilecap"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2YThjYTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyZjRhNWEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE1MyIgY3k9IjczIiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzI1M2I0YSIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzE4MjgzMyIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="The library"><span class="lightbox-item__cap">The library</span></a>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;a class=&quot;lightbox-item&quot; href=&quot;hall.jpg&quot; data-lightbox data-lightbox-gallery=&quot;tour&quot;&gt;
+  &lt;img src=&quot;hall-thumb.jpg&quot; alt=&quot;The hall&quot;&gt;
+  &lt;span class=&quot;lightbox-item__cap&quot;&gt;The hall&lt;/span&gt;
+&lt;/a&gt;</code></pre>
+            </div>
+        </div>
+          <p><code>data-lightbox-desc-position</code> moves the panel for a single slide; the <code>descPosition</code> option moves it for the whole gallery. <code>bottom</code> is the default; <code>top</code>, <code>left</code> and <code>right</code> are the others. Left and right fall back to bottom below 769&nbsp;px, which is GLightbox&rsquo;s own behaviour and the right one.</p>
+        <h2 id="galleries">Galleries</h2>
+          <p><code>data-lightbox-gallery</code> is the grouping key. Triggers that share a name share an overlay and navigate between each other; triggers with different names do not. A trigger with no name at all is given a generated one and becomes a gallery of one &mdash; which is the only markup this component writes that an author did not ask for.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Two galleries on one page</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;a data-lightbox data-lightbox-gallery=&quot;tour&quot; href=&quot;hall.jpg&quot;&gt;...&lt;/a&gt;
+&lt;a data-lightbox data-lightbox-gallery=&quot;tour&quot; href=&quot;terrace.jpg&quot;&gt;...&lt;/a&gt;
+
+&lt;a data-lightbox data-lightbox-gallery=&quot;plans&quot; href=&quot;ground.png&quot;&gt;...&lt;/a&gt;
+&lt;a data-lightbox data-lightbox-gallery=&quot;plans&quot; href=&quot;first.png&quot;&gt;...&lt;/a&gt;</code></pre></div>
+        </div>
+          <p>A gallery of one gets no arrows and no counter. Nothing has to be turned off for that &mdash; the component hides both when there is only one slide.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <a class="lightbox-link" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzljOGE3YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhM2YzNiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMjc3IiBjeT0iNDUiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjM2EzMjJjIiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMjgyMjFmIiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg==" data-lightbox
+               data-lightbox-title="The long barn"
+               data-lightbox-desc="Still waiting on a roof.">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              See the barn
+            </a>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;a class=&quot;lightbox-link&quot; href=&quot;barn.jpg&quot; data-lightbox
+   data-lightbox-title=&quot;The long barn&quot;
+   data-lightbox-desc=&quot;Still waiting on a roof.&quot;&gt;
+  &lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; ...&gt;&lt;/svg&gt;
+  See the barn
+&lt;/a&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Where the events fire</p>
+              <p><code>lightbox:open</code>, <code>lightbox:change</code> and <code>lightbox:close</code> fire on the gallery&rsquo;s <em>host</em>: the <code>[data-lightbox-group="name"]</code> element if the page provides one, otherwise <code>document</code>. They bubble either way, so <code>document.addEventListener</code> always works; the group element exists for pages that would rather scope the listener than filter on <code>event.detail.gallery</code>.</p>
+            </div>
+          </div>
+        <h2 id="types">Slide types</h2>
+          <p>GLightbox decides what a slide is from the URL: an image extension makes an image, an HTML page makes an iframe, a <code>#id</code> makes inline content. <code>data-lightbox-type</code> overrides it.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Type</th><th scope="col">What opens</th><th scope="col">Chosen when</th></tr></thead>
+              <tbody>
+                <tr><td><code>image</code></td><td>The picture, zoomable and draggable</td><td>The URL ends in an image extension &mdash; or is a <code>data:image/</code> URI, see below</td></tr>
+                <tr><td><code>inline</code></td><td>An element already on the page, moved into the slide</td><td>The URL is <code>#some-id</code></td></tr>
+                <tr><td><code>external</code></td><td>An <code>&lt;iframe&gt;</code></td><td>Anything else &mdash; and every video this component rewrites</td></tr>
+                <tr><td><code>video</code></td><td>Plyr</td><td>Never, unless you ask for it &mdash; see Video</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Data URIs need the type spelled out, and this is handled for you</p>
+              <p>GLightbox types a slide by looking for a file extension in the URL. A data URI has none: <code>data:image/svg+xml;base64,&hellip;</code> never matches the image pattern, because the pattern wants a dot before <code>svg</code>. The slide falls through to <code>external</code> and the picture opens in an iframe &mdash; which renders, and is what makes it easy to miss: an iframe showing a picture looks almost right, just unzoomable and oddly boxed. This kit ships no binary assets, so every picture in its own pages is a data URI; the component types them as images before GLightbox sees them.</p>
+            </div>
+          </div>
+        <h2 id="inline">Inline content</h2>
+          <p>Point a trigger at <code>#an-id</code> and that element is lifted out of the page into the slide, then put back where it came from on close. It is a real move, not a clone, so event listeners and form state survive the round trip.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <a class="lightbox-link" href="#docs-lb-panel" data-lightbox
+               data-lightbox-width="560px" data-lightbox-height="auto">
+              Open the panel
+            </a>
+
+            <div id="docs-lb-panel" style="display:none">
+              <div style="padding:24px;max-width:560px">
+                <h3 style="margin:0 0 8px">Inline content</h3>
+                <p class="text-sm text-muted" style="margin:0 0 12px">This whole block lives in the page. It is moved into the slide when the lightbox opens and moved back when it closes &mdash; the same nodes, so anything bound to them still works.</p>
+                <p class="text-sm" style="margin:0">Give it a width, and a height of <code>auto</code> so the slide shrinks to the content.</p>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;a class=&quot;lightbox-link&quot; href=&quot;#panel&quot; data-lightbox
+   data-lightbox-width=&quot;560px&quot; data-lightbox-height=&quot;auto&quot;&gt;
+  Open the panel
+&lt;/a&gt;
+
+&lt;div id=&quot;panel&quot; style=&quot;display:none&quot;&gt;
+  ...
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Hide the source with display:none, not hidden</p>
+              <p>The element has to be out of the flow until it is needed, and <code>display:none</code> is what GLightbox clears when it moves the node. The <code>hidden</code> attribute survives the move and the slide opens empty.</p>
+            </div>
+          </div>
+        <h2 id="iframe">Iframes and external pages</h2>
+          <p>Any other URL opens in an iframe. Set a size, or take the 900&times;506 default &mdash; a 16:9 box that fits a laptop window with room for the chrome.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <a class="lightbox-link" href="calendar.html" data-lightbox
+               data-lightbox-type="external"
+               data-lightbox-width="90vw" data-lightbox-height="80vh"
+               data-lightbox-title="The Calendar component">
+              Open the Calendar page
+            </a>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;a class=&quot;lightbox-link&quot; href=&quot;/docs/calendar.html&quot; data-lightbox
+   data-lightbox-type=&quot;external&quot;
+   data-lightbox-width=&quot;90vw&quot; data-lightbox-height=&quot;80vh&quot;
+   data-lightbox-title=&quot;The Calendar component&quot;&gt;
+  Open the Calendar page
+&lt;/a&gt;</code></pre>
+            </div>
+        </div>
+          <p>A page that sends <code>X-Frame-Options: DENY</code> or a <code>frame-ancestors</code> policy will refuse to load, and the slide stays blank. That is the remote site&rsquo;s decision and there is nothing this component can do about it &mdash; check before linking out.</p>
+        <h2 id="video">Video, and why it never reaches a CDN</h2>
+          <p>This is the one place the component rewrites an author&rsquo;s markup rather than translating it, so it is worth knowing exactly what happens.</p>
+          <p>GLightbox types any YouTube, Vimeo or <code>.mp4</code> URL as <code>video</code>, and a video slide fetches the Plyr player &mdash; script and stylesheet &mdash; from <code>cdn.plyr.io</code> the moment it opens. That is a third-party request this kit will not make: the whole premise is that a page works from disk. Plyr is not vendored either, because it is 130&nbsp;KB to restyle a play button.</p>
+          <p>So video triggers are rewritten before GLightbox sees them:</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">You write</th><th scope="col">What opens</th><th scope="col">Slide type</th></tr></thead>
+              <tbody>
+                <tr><td><code>youtube.com/watch?v=&hellip;</code>, <code>youtu.be/&hellip;</code>, <code>/shorts/&hellip;</code></td><td><code>youtube-nocookie.com/embed/&lt;id&gt;</code> in an iframe</td><td><code>external</code></td></tr>
+                <tr><td><code>vimeo.com/&lt;id&gt;</code></td><td><code>player.vimeo.com/video/&lt;id&gt;</code> in an iframe</td><td><code>external</code></td></tr>
+                <tr><td><code>clip.mp4</code>, <code>.webm</code>, <code>.ogv</code>, <code>.mov</code>, <code>.m4v</code></td><td>A hidden <code>&lt;video controls&gt;</code> added to the page, shown as inline content</td><td><code>inline</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>None of those is typed <code>video</code>, so the Plyr code path is never entered and nothing is fetched. The original URL is kept on <code>data-lightbox-href</code>, and the element is stamped <code>data-lightbox-video="done"</code> so a <code>reload()</code> cannot rewrite it twice.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">A self-hosted clip</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;button type=&quot;button&quot; class=&quot;lightbox-link&quot;
+        data-lightbox data-lightbox-gallery=&quot;clips&quot;
+        data-lightbox-src=&quot;walkthrough.mp4&quot;
+        data-lightbox-title=&quot;Walkthrough&quot;&gt;
+  Play the walkthrough
+&lt;/button&gt;</code></pre></div>
+        </div>
+          <p><code>videoAttrs</code> is what goes on that generated <code>&lt;video&gt;</code> element; it defaults to <code>controls playsinline preload="metadata"</code>. Set <code>video: false</code> to turn the whole rewrite off and let GLightbox type video URLs itself.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">What is given up, and how to get it back</p>
+              <p>Plyr&rsquo;s chrome. A YouTube slide wears YouTube&rsquo;s own player skin rather than a themed one, and a self-hosted clip wears the browser&rsquo;s. A page that genuinely wants Plyr can force <code>type: video</code> through the escape hatch and point <code>plyr.js</code> / <code>plyr.css</code> at vendored copies &mdash; at which point the CDN default applies again unless those paths are set, which is the author&rsquo;s call to make and not this component&rsquo;s.</p>
+            </div>
+          </div>
+        <h2 id="attributes">Data attributes</h2>
+          <p>Everything is namespaced <code>data-lightbox-*</code> and copied onto the <code>data-*</code> name GLightbox reads. Copied rather than renamed, so a page that already used GLightbox&rsquo;s own attributes keeps working, and an attribute you set yourself always wins.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Value</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-lightbox</code></td><td>&mdash;</td><td>Marks the element as a trigger. Required.</td></tr>
+                <tr><td><code>data-lightbox-gallery</code></td><td>name</td><td>Groups triggers into one overlay.</td></tr>
+                <tr><td><code>data-lightbox-group</code></td><td>name</td><td>On an <em>ancestor</em>: makes that element the host the gallery&rsquo;s events fire on.</td></tr>
+                <tr><td><code>data-lightbox-src</code></td><td>URL</td><td>The slide source, for a trigger that is not an <code>&lt;a&gt;</code>.</td></tr>
+                <tr><td><code>data-lightbox-title</code></td><td>text</td><td>The caption heading.</td></tr>
+                <tr><td><code>data-lightbox-desc</code></td><td>text or HTML</td><td>The caption body. <code>-description</code> also works.</td></tr>
+                <tr><td><code>data-lightbox-desc-position</code></td><td>bottom | top | left | right</td><td>Moves the panel, for this slide.</td></tr>
+                <tr><td><code>data-lightbox-type</code></td><td>image | inline | external | video</td><td>Overrides the type GLightbox guessed.</td></tr>
+                <tr><td><code>data-lightbox-width</code></td><td>CSS length</td><td>Inline and iframe slides.</td></tr>
+                <tr><td><code>data-lightbox-height</code></td><td>CSS length or <code>auto</code></td><td>Inline and iframe slides.</td></tr>
+                <tr><td><code>data-lightbox-effect</code></td><td>zoom | fade | slide | none</td><td>The open animation, for this slide.</td></tr>
+                <tr><td><code>data-lightbox-alt</code></td><td>text</td><td>Alt text on the full-size image.</td></tr>
+                <tr><td><code>data-lightbox-srcset</code> / <code>-sizes</code></td><td>as HTML</td><td>Responsive sources for the full-size image.</td></tr>
+                <tr><td><code>data-lightbox-zoom</code></td><td><code>false</code></td><td>Turns pinch and wheel zoom off for this slide.</td></tr>
+                <tr><td><code>data-lightbox-drag</code></td><td><code>false</code></td><td>Turns drag-to-pan off for this slide.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A trigger that is not a link needs data-lightbox-src</p>
+              <p>GLightbox reads a source off exactly two kinds of element: <code>element.href</code> on an <code>&lt;a&gt;</code> and <code>element.src</code> on an <code>&lt;img&gt;</code>. Give <code>data-lightbox</code> to a <code>&lt;button&gt;</code> or a <code>&lt;div&gt;</code> and the slide is built with no source at all &mdash; it opens empty, with nothing in the console to say why. Put the URL on <code>data-lightbox-src</code> and the component bridges it. That is also why nothing here needs an <code>href</code> attribute on a button, which is not valid HTML. Non-link triggers also pick up <code>role="button"</code> and <code>tabindex="0"</code> so they can be reached and fired from the keyboard.</p>
+            </div>
+          </div>
+        <h2 id="options">Options</h2>
+          <p>Pass them to <code>Lightbox()</code> for every gallery on the page, or to <code>Lightbox.create()</code> for one. <code>Lightbox.defaults</code> is the live object, so editing it in a shared script changes the page&rsquo;s baseline.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>gallery</code></td><td><code>null</code></td><td>Restrict <code>Lightbox()</code> to one gallery name.</td></tr>
+                <tr><td><code>selector</code></td><td><code>null</code></td><td>A selector of your own, replacing the gallery query.</td></tr>
+                <tr><td><code>loop</code></td><td><code>false</code></td><td>Wrap from the last slide to the first.</td></tr>
+                <tr><td><code>zoomable</code></td><td><code>true</code></td><td>Pinch and wheel zoom on images.</td></tr>
+                <tr><td><code>draggable</code></td><td><code>true</code></td><td>Drag to pan a zoomed image, swipe to navigate.</td></tr>
+                <tr><td><code>touchNavigation</code></td><td><code>true</code></td><td>Swipe between slides.</td></tr>
+                <tr><td><code>keyboardNavigation</code></td><td><code>true</code></td><td>Arrows and Escape.</td></tr>
+                <tr><td><code>closeOnOutsideClick</code></td><td><code>true</code></td><td>Click the scrim to close.</td></tr>
+                <tr><td><code>closeButton</code></td><td><code>true</code></td><td>The &times; in the corner.</td></tr>
+                <tr><td><code>preload</code></td><td><code>true</code></td><td>Load the neighbouring slides ahead of time.</td></tr>
+                <tr><td><code>counter</code></td><td><code>true</code></td><td>The <q>3 of 12</q> indicator. Hidden on a gallery of one.</td></tr>
+                <tr><td><code>descPosition</code></td><td><code>'bottom'</code></td><td>Where the caption panel sits.</td></tr>
+                <tr><td><code>width</code> / <code>height</code></td><td><code>'900px'</code> / <code>'506px'</code></td><td>Inline and iframe slides.</td></tr>
+                <tr><td><code>openEffect</code> / <code>closeEffect</code></td><td><code>'zoom'</code></td><td>zoom | fade | none.</td></tr>
+                <tr><td><code>slideEffect</code></td><td><code>'slide'</code></td><td>slide | fade | zoom | none.</td></tr>
+                <tr><td><code>moreText</code> / <code>moreLength</code></td><td><code>'See more'</code> / <code>60</code></td><td>The long-description toggle.</td></tr>
+                <tr><td><code>video</code></td><td><code>true</code></td><td>Rewrite video triggers. <code>false</code> leaves them to GLightbox.</td></tr>
+                <tr><td><code>videoAttrs</code></td><td><code>'controls playsinline preload="metadata"'</code></td><td>Attributes on the generated <code>&lt;video&gt;</code>.</td></tr>
+                <tr><td><code>options</code></td><td><code>null</code></td><td>Raw GLightbox options, merged over everything above.</td></tr>
+                <tr><td><code>GLightbox</code></td><td><code>null</code></td><td>The library itself, for a bundler: <code>import GLightbox from 'glightbox'</code>. Not given, <code>Lightbox.defaults.GLightbox</code> is used, then <code>window.GLightbox</code>.</td></tr>
+                <tr><td><code>onOpen</code> / <code>onChange</code> / <code>onClose</code></td><td><code>null</code></td><td>Callbacks, alongside the events.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="api">JavaScript API</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Call</th><th scope="col">Returns</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>Lightbox(options)</code></td><td>array of instances</td><td>Build every <code>[data-lightbox]</code> gallery on the page.</td></tr>
+                <tr><td><code>Lightbox.create(what, options)</code></td><td>instance</td><td>One gallery, from a gallery name, a selector, an element or a list.</td></tr>
+                <tr><td><code>Lightbox.get(what)</code></td><td>instance | <code>null</code></td><td>By gallery name, or by any trigger in it.</td></tr>
+                <tr><td><code>Lightbox.all()</code></td><td>array</td><td>Every instance on the page.</td></tr>
+                <tr><td><code>Lightbox.defaults</code></td><td>object</td><td>The live defaults.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>On an instance:</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Call</th><th scope="col">Returns</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.open(i)</code></td><td>the instance</td><td>Open, at slide <code>i</code> if given.</td></tr>
+                <tr><td><code>.close()</code></td><td>the instance</td><td></td></tr>
+                <tr><td><code>.next()</code> / <code>.prev()</code></td><td>the instance</td><td></td></tr>
+                <tr><td><code>.goTo(i)</code></td><td>the instance</td><td>Jump to a slide, zero-based.</td></tr>
+                <tr><td><code>.add(slide, index)</code></td><td>the new count</td><td>Insert a slide config; the counter re-syncs.</td></tr>
+                <tr><td><code>.remove(index)</code></td><td>the instance</td><td></td></tr>
+                <tr><td><code>.count()</code> / <code>.index()</code></td><td>number</td><td>How many, and where.</td></tr>
+                <tr><td><code>.slides()</code></td><td>array</td><td>A copy of the current slide configs.</td></tr>
+                <tr><td><code>.reload()</code></td><td>the instance</td><td>Re-scan the DOM after triggers were added or removed.</td></tr>
+                <tr><td><code>.destroy()</code></td><td><code>null</code></td><td>Unbind, remove the counter, forget the instance.</td></tr>
+                <tr><td><code>.glightbox</code></td><td>GLightbox</td><td>The instance underneath, for anything not covered here.</td></tr>
+                <tr><td><code>.name</code> / <code>.host</code></td><td>string / element</td><td>The gallery name, and what its events fire on.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="lightbox-grid lightbox-grid--sm" style="max-width:420px">
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdjOWM3YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM2NTA0YSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSIzNCIgcj0iMjAiIGZpbGw9IiNmM2VmZTYiIG9wYWNpdHk9Ii44NSIvPjxwYXRoIGQ9Ik0wIDE0OGw2NC00NCA1MiAyOCA2MC00OCA3MiA0NiA3Mi0zNHYzOHoiIGZpbGw9IiMyYzQwMzgiIG9wYWNpdHk9Ii41NSIvPjxwYXRoIGQ9Ik0wIDE2Nmw4MC0yOCA2NCAyMCA2OC0yNiAxMDggMjZ2MjJIMHoiIGZpbGw9IiMxZjJlMjgiIG9wYWNpdHk9Ii43Ii8+PC9zdmc+"
+                 data-lightbox data-lightbox-gallery="docs-api"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YzljN2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjUwNGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iMzQiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjMmM0MDM4IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMWYyZTI4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg==" alt="The hall"></a>
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2MwYTA2YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZhNTIzNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMTIyIiBjeT0iNjAiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjNGEzYjI1IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMzMyODE4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg=="
+                 data-lightbox data-lightbox-gallery="docs-api"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjMGEwNmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YTUyMzUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjEyMiIgY3k9IjYwIiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzRhM2IyNSIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzMzMjgxOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="The kitchen"></a>
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhmYTg2YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhNWEyZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMTg0IiBjeT0iNDYiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjM2I0YTI1IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMjgzMzE4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg=="
+                 data-lightbox data-lightbox-gallery="docs-api"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4ZmE4NmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTVhMmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE4NCIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzNiNGEyNSIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzI4MzMxOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="The walled garden"></a>
+              <a class="lightbox-item" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDMyMCAxODAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdhOGY5YyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM2NDE0YSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMjQ2IiBjeT0iNzIiIHI9IjIwIiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMCAxNDhsNjQtNDQgNTIgMjggNjAtNDggNzIgNDYgNzItMzR2Mzh6IiBmaWxsPSIjMmMzNTNhIiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMCAxNjZsODAtMjggNjQgMjAgNjgtMjYgMTA4IDI2djIySDB6IiBmaWxsPSIjMWYyNTI4IiBvcGFjaXR5PSIuNyIvPjwvc3ZnPg=="
+                 data-lightbox data-lightbox-gallery="docs-api"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YThmOWMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjQxNGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI0NiIgY3k9IjcyIiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjMzUzYSIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMjUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="The studio"></a>
+            </div>
+            <div class="flex flex-wrap gap-2" style="margin-top:12px">
+              <button type="button" class="btn btn-primary btn-sm" id="docs-lb-open">Open the first</button>
+              <button type="button" class="btn btn-outline btn-sm" id="docs-lb-prev">Previous</button>
+              <button type="button" class="btn btn-outline btn-sm" id="docs-lb-next">Next</button>
+            </div>
+            <p class="text-sm text-muted" style="margin-top:10px" id="docs-lb-log">No events yet.</p>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">import { Lightbox } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Lightbox
+
+const tour = Lightbox.get(&#x27;tour&#x27;);
+
+tour.open(0);
+tour.next();
+tour.goTo(3);
+
+document.addEventListener(&#x27;lightbox:change&#x27;, (e) =&gt; {
+  if (e.detail.gallery !== &#x27;tour&#x27;) return;
+  console.log(e.detail.api.index() + 1, &#x27;of&#x27;, e.detail.api.count());
+});</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Call Lightbox.get() after the galleries exist</p>
+              <p><code>Lightbox()</code> defers its work to <code>DOMContentLoaded</code>, so a script tag in the body runs <em>before</em> any gallery has been built and <code>Lightbox.get('tour')</code> returns <code>null</code>. Register your own <code>DOMContentLoaded</code> listener after the <code>Lightbox()</code> call and it runs second, which is what the example pages do.</p>
+            </div>
+          </div>
+        <h2 id="events">Events</h2>
+          <p>All three bubble and carry the gallery name, so one listener on <code>document</code> can serve a page full of galleries.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Fires</th><th scope="col"><code>detail</code></th></tr></thead>
+              <tbody>
+                <tr><td><code>lightbox:open</code></td><td>The overlay has opened</td><td><code>gallery</code>, <code>api</code>, <code>index</code></td></tr>
+                <tr><td><code>lightbox:change</code></td><td>A slide has finished animating in</td><td><code>gallery</code>, <code>api</code>, <code>index</code>, <code>slide</code>, <code>trigger</code></td></tr>
+                <tr><td><code>lightbox:close</code></td><td>The overlay has closed</td><td><code>gallery</code>, <code>api</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">change fires after the animation, not before</p>
+              <p>It is hung on the slide&rsquo;s <em>in</em> animation, so on a slide that has not been loaded yet it can be the better part of a second behind the click. <code>index()</code> is already correct before that &mdash; the event marks the slide being visible, not the navigation happening. One also fires for the first slide, immediately after <code>lightbox:open</code>.</p>
+            </div>
+          </div>
+        <h2 id="counter">The counter</h2>
+          <p>A <q>3 of 12</q> readout in the corner of the overlay, mounted into GLightbox&rsquo;s container on open and removed with it. It is <code>role="status" aria-live="polite"</code>, so it is announced rather than silent: on a gallery of twenty, <q>where am I</q> is the question the counter exists to answer, and a sighted reader gets the answer for free. On a gallery of one it renders empty.</p>
+        <h2 id="keyboard">Keyboard and focus</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Key</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>Enter</kbd> / <kbd>Space</kbd></td><td>Open, from a focused trigger</td></tr>
+                <tr><td><kbd>&larr;</kbd> / <kbd>&rarr;</kbd></td><td>Previous and next slide</td></tr>
+                <tr><td><kbd>Esc</kbd></td><td>Close</td></tr>
+                <tr><td><kbd>Tab</kbd></td><td>Cycles the overlay&rsquo;s own controls; focus is trapped while it is open</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>GLightbox traps focus and returns it to the trigger on close. The component adds the focus ring: the arrows and the close button take <code>:focus-visible</code> from the kit, not the vendor&rsquo;s own outline, and <code>.gbtn.focused</code> &mdash; the class GLightbox sets when it moves focus by keyboard &mdash; is styled to match.</p>
+        <h2 id="theming">Theming</h2>
+          <p>Unlike the Calendar, GLightbox has stable semantic class names, so this component is dressed the ordinary way: a set of variables, and rules that override the vendor&rsquo;s. Change a variable rather than a rule.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Variable</th><th scope="col">Light</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>--lightbox-scrim</code></td><td><code>rgb(14 16 20 / .88)</code></td><td>The backdrop behind the slide.</td></tr>
+                <tr><td><code>--lightbox-panel</code></td><td><code>var(--surface)</code></td><td>The caption panel.</td></tr>
+                <tr><td><code>--lightbox-ink</code> / <code>--lightbox-muted</code></td><td><code>var(--ink)</code> / <code>var(--muted)</code></td><td>Caption title and body.</td></tr>
+                <tr><td><code>--lightbox-line</code></td><td><code>var(--line)</code></td><td>The panel&rsquo;s hairline.</td></tr>
+                <tr><td><code>--lightbox-panel-radius</code></td><td><code>12px</code></td><td>Corner of the caption panel.</td></tr>
+                <tr><td><code>--lightbox-shadow</code></td><td>two layers</td><td>Under the slide.</td></tr>
+                <tr><td><code>--lightbox-btn-bg</code> / <code>-hover</code></td><td><code>rgb(255 255 255 / .12)</code> / <code>.22</code></td><td>Arrow and close buttons, on the scrim.</td></tr>
+                <tr><td><code>--lightbox-btn-ink</code></td><td><code>#fff</code></td><td>Their glyphs.</td></tr>
+                <tr><td><code>--lightbox-btn-size</code> / <code>-radius</code></td><td><code>44px</code> / <code>10px</code></td><td>Their box.</td></tr>
+                <tr><td><code>--lightbox-ring</code></td><td><code>var(--color-primary-300)</code></td><td>The focus ring, on the scrim.</td></tr>
+                <tr><td><code>--lightbox-counter-ink</code></td><td><code>rgb(255 255 255 / .78)</code></td><td>The counter.</td></tr>
+                <tr><td><code>--lightbox-grid-min</code> / <code>-gap</code></td><td><code>160px</code> / <code>10px</code></td><td>The thumbnail grid.</td></tr>
+                <tr><td><code>--lightbox-thumb-radius</code></td><td><code>10px</code></td><td>Thumbnail corners.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The buttons sit on the scrim rather than on the page, so they are deliberately not themed from <code>--surface</code>: a white-on-white close button over a light caption panel is the one place a themed overlay goes wrong. They stay a translucent white in both modes, which measures 13.6:1 in dark and 9.6:1 in light.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The overrides are unlayered, and must stay that way</p>
+              <p><code>@layer components</code> loses to unlayered CSS, whatever the specificity. <code>glightbox.css</code> is unlayered, so a <code>.goverlay</code> rule written inside the layer would be beaten by the vendor&rsquo;s own. The grid helpers are in the layer because they are the kit&rsquo;s; everything with a <code>.g</code> prefix sits outside it.</p>
+            </div>
+          </div>
+        <h2 id="fixes">Two things the stylesheet fixes</h2>
+          <p>Worth naming, because both look like faults in this component and neither is.</p>
+        <h3 id="fix-arrows">Ghost arrows on a gallery of one</h3>
+          <p>GLightbox hides the arrows on a single-slide gallery by setting <code>opacity: .1</code> rather than hiding them. Against its own black scrim that is invisible; against this component&rsquo;s paler button fill it is a pair of faint grey ghosts that can still be clicked. <code>.glightbox-button-hidden</code> is taken to <code>opacity: 0</code> and <code>pointer-events: none</code>.</p>
+        <h3 id="fix-collapse">Captioned iframe and inline slides collapsing</h3>
+          <p><code>.ginner-container</code> is a 100vh flex column. Give an iframe or inline slide a caption and the caption panel takes the whole column, leaving the content two pixels tall. It is GLightbox&rsquo;s own bug &mdash; it reproduces with this stylesheet removed &mdash; and it is fixed by telling the column which child flexes:</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">The fix, in lightbox.css</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-css">.ginner-container &gt; .gslide-description { flex: 0 0 auto; }
+.ginner-container &gt; .gslide-external,
+.ginner-container &gt; .gslide-inline     { flex: 1 1 auto; min-height: 0; height: auto; }</code></pre></div>
+        </div>
+        <h2 id="motion">Reduced motion and printing</h2>
+          <p>Under <code>prefers-reduced-motion: reduce</code> all three effects become <code>none</code> at construction time &mdash; not disabled in CSS, because GLightbox hangs its slide-changed callback on the animation&rsquo;s end event, and an animation that is suppressed by a stylesheet never ends. The thumbnail hover scale goes too.</p>
+          <p>An open lightbox does not print. The overlay is a fixed, full-viewport layer over the page; what belongs on paper is the page underneath, so the overlay and the counter are hidden and the thumbnail grid prints as itself.</p>
+        <h2 id="escape">The escape hatch</h2>
+          <p>GLightbox has more options than this component exposes. <code>options</code> is merged over everything it builds, so anything not covered is still reachable &mdash; and <code>instance.glightbox</code> is the object itself.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Raw GLightbox options</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">Lightbox({
+  loop: true,
+  options: {
+    autoplayVideos: false,
+    dragAutoSnap: true,
+    svg: { close: &#x27;&lt;svg ...&gt;&lt;/svg&gt;&#x27; },
+    slideExtraAttributes: { image: &#x27;loading=&quot;lazy&quot;&#x27; }
+  }
+});</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">selector is the one option to be careful with</p>
+              <p>The component builds <code>selector</code> from the gallery name, and that is what keeps galleries apart. Setting your own replaces it, which is sometimes exactly right &mdash; a gallery assembled from elements that do not share an ancestor &mdash; and otherwise merges every trigger it matches into one overlay.</p>
+            </div>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script src="../../vendor/glightbox/glightbox.js"></script>
+<script type="module">
+import { Lightbox } from '../../lightbox/lightbox.js';
+
+Lightbox();
+document.addEventListener('DOMContentLoaded', function () {
+  var api = Lightbox.get('docs-api');
+  if (!api) return;
+  document.getElementById('docs-lb-open').addEventListener('click', function () { api.open(0); });
+  document.getElementById('docs-lb-next').addEventListener('click', function () { api.next(); });
+  document.getElementById('docs-lb-prev').addEventListener('click', function () { api.prev(); });
+  var out = document.getElementById('docs-lb-log');
+  ['lightbox:open', 'lightbox:change', 'lightbox:close'].forEach(function (name) {
+    document.addEventListener(name, function (e) {
+      if (e.detail.gallery !== 'docs-api') return;
+      out.textContent = name + '  \u2014  slide ' + (e.detail.api.index() + 1) +
+                        ' of ' + e.detail.api.count();
+    });
+  });
+});
+</script>
+</body>
+</html>

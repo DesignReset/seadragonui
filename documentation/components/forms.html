@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forms | Cork Admin Docs</title>
+  <meta name="description" content="The text fields the rest of the kit is sized against - and the one rule that keeps a form from coming out three different heights.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../field/field.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/forms.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Forms</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">The text fields the rest of the kit is sized against &mdash; and the one rule that keeps a form from coming out three different heights.</p>
+      </header>
+
+            <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/forms.html and
+             seadragonui/field/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+        <h2 id="anatomy">Anatomy</h2>
+          <p>A field is a label, a control, and the words that explain it. Only the control is required; everything around it is there so the person filling the form knows what is being asked and why. The wrapper is a two-column grid rather than a stack, which is what lets the corner hint sit on the label&rsquo;s row without a wrapper element around the two of them.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field">
+              <label class="field-label" for="d-f-email">Email</label>
+              <span class="field-hint">Required</span>
+              <input class="input" id="d-f-email" type="email"
+                     name="email" placeholder="name@company.com"
+                     aria-describedby="d-f-email-help">
+              <p class="field-help" id="d-f-email-help">We only use this to sign you in.</p>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field&quot;&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;d-f-email&quot;&gt;Email&lt;/label&gt;
+  &lt;span class=&quot;field-hint&quot;&gt;Required&lt;/span&gt;
+  &lt;input class=&quot;input&quot; id=&quot;d-f-email&quot; type=&quot;email&quot;
+         name=&quot;email&quot; placeholder=&quot;name@company.com&quot;
+         aria-describedby=&quot;d-f-email-help&quot;&gt;
+  &lt;p class=&quot;field-help&quot; id=&quot;d-f-email-help&quot;&gt;We only use this to sign you in.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>The label takes column one, the hint column two pushed to the end, and every other child spans both. Those children are listed by name in the CSS rather than matched with a universal selector, so a utility-sized element dropped into a field is not silently stretched to full width.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">Element</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>.field</code></td><td>div</td><td>The grid. One field, with everything that belongs to it.</td></tr>
+                <tr><td><code>.field-label</code></td><td>label</td><td>The question. A real <code>&lt;label&gt;</code> pointing at the control with <code>for</code>.</td></tr>
+                <tr><td><code>.field-hint</code></td><td>span</td><td>&ldquo;Required&rdquo;, &ldquo;Max 280 characters&rdquo;. The label&rsquo;s row, far end.</td></tr>
+                <tr><td><code>.field-help</code></td><td>p</td><td>The sentence under the control. Point <code>aria-describedby</code> at it.</td></tr>
+                <tr><td><code>.field-error</code></td><td>p</td><td>What went wrong. Hidden while empty &mdash; see below.</td></tr>
+                <tr><td><code>.input</code></td><td>input</td><td>A single-line control. Any <code>type</code> that draws as a text box.</td></tr>
+                <tr><td><code>.textarea</code></td><td>textarea</td><td>The multi-line one.</td></tr>
+                <tr><td><code>.select</code></td><td>select</td><td>A real <code>&lt;select&gt;</code> with the UA arrow replaced.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The hint is not the help text</p>
+              <p><code>.field-hint</code> is in the corner, at 12px, in <code>--muted</code>, and it is easy to miss &mdash; which is fine for the word &ldquo;Optional&rdquo; and wrong for anything a person needs in order to answer. A format, a rule, an example: those go in <code>.field-help</code>, under the control, where they are read in the order the form is filled in and where <code>aria-describedby</code> can reach them.</p>
+            </div>
+          </div>
+        <h2 id="controls">The three controls</h2>
+          <p>One rule styles all three, because a text box, a multi-line box and a select differ in exactly two things: how tall they are, and whether they have an arrow. Everything else matching is the point &mdash; the same height, the same radius, the same border, the same text size, so a form made of all three reads as one set of boxes rather than three.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field-grid">
+              <div class="field">
+                <label class="field-label" for="d-f-name">Full name</label>
+                <input class="input" id="d-f-name" type="text" name="name" placeholder="Ada Lovelace">
+              </div>
+              <div class="field">
+                <label class="field-label" for="d-f-plan">Plan</label>
+                <select class="select" id="d-f-plan" name="plan">
+                  <option>Starter</option>
+                  <option selected>Team</option>
+                  <option>Enterprise</option>
+                </select>
+              </div>
+              <div class="field field--wide">
+                <label class="field-label" for="d-f-notes">Notes</label>
+                <span class="field-hint">Optional</span>
+                <textarea class="textarea" id="d-f-notes" name="notes" rows="3"
+                          placeholder="Anything we should know before the call."></textarea>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field-grid&quot;&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-name&quot;&gt;Full name&lt;/label&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-f-name&quot; type=&quot;text&quot; name=&quot;name&quot; placeholder=&quot;Ada Lovelace&quot;&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-plan&quot;&gt;Plan&lt;/label&gt;
+    &lt;select class=&quot;select&quot; id=&quot;d-f-plan&quot; name=&quot;plan&quot;&gt;
+      &lt;option&gt;Starter&lt;/option&gt;
+      &lt;option selected&gt;Team&lt;/option&gt;
+      &lt;option&gt;Enterprise&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field field--wide&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-notes&quot;&gt;Notes&lt;/label&gt;
+    &lt;span class=&quot;field-hint&quot;&gt;Optional&lt;/span&gt;
+    &lt;textarea class=&quot;textarea&quot; id=&quot;d-f-notes&quot; name=&quot;notes&quot; rows=&quot;3&quot;
+              placeholder=&quot;Anything we should know before the call.&quot;&gt;&lt;/textarea&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>A <code>&lt;textarea&gt;</code> has no single line to centre, so <code>--field-h</code> becomes a floor and the padding does the work instead. It resizes vertically only: a box that can be dragged wider than its column breaks the layout around it.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why the select arrow is a background image</p>
+              <p>A <code>&lt;select&gt;</code> may not contain anything but <code>&lt;option&gt;</code>, so there is nowhere to put an icon element. The arrow is a data-URI in <code>--field-caret</code>, positioned from the right edge. <code>currentColor</code> cannot be used inside a <code>url()</code>, so the stroke is spelled out and a second declaration swaps it in dark &mdash; which is the only reason that custom property sits outside the <code>@layer</code>.</p>
+            </div>
+          </div>
+        <h2 id="sizes">Sizes</h2>
+          <p>Three, and the middle one is the default. The modifier sets <code>--field-h</code>, <code>--field-px</code> and <code>--field-size</code> together, so a size change moves the height, the padding and the text at once rather than leaving a 44px box with 13px type in it.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="d-f-sm">Small</label>
+                <input class="input input--sm" id="d-f-sm" type="text" placeholder="30px">
+              </div>
+              <div class="field">
+                <label class="field-label" for="d-f-md">Default</label>
+                <input class="input" id="d-f-md" type="text" placeholder="36px">
+              </div>
+              <div class="field">
+                <label class="field-label" for="d-f-lg">Large</label>
+                <input class="input input--lg" id="d-f-lg" type="text" placeholder="44px">
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field-row&quot;&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-sm&quot;&gt;Small&lt;/label&gt;
+    &lt;input class=&quot;input input--sm&quot; id=&quot;d-f-sm&quot; type=&quot;text&quot; placeholder=&quot;30px&quot;&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-md&quot;&gt;Default&lt;/label&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-f-md&quot; type=&quot;text&quot; placeholder=&quot;36px&quot;&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-lg&quot;&gt;Large&lt;/label&gt;
+    &lt;input class=&quot;input input--lg&quot; id=&quot;d-f-lg&quot; type=&quot;text&quot; placeholder=&quot;44px&quot;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Modifier</th><th scope="col">Height</th><th scope="col">Padding</th><th scope="col">Text</th></tr></thead>
+              <tbody>
+                <tr><td><code>.input--sm</code> <code>.textarea--sm</code> <code>.select--sm</code></td><td><code>30px</code></td><td><code>10px</code></td><td><code>13px</code></td></tr>
+                <tr><td>&mdash;</td><td><code>36px</code></td><td><code>12px</code></td><td><code>14px</code></td></tr>
+                <tr><td><code>.input--lg</code> <code>.textarea--lg</code> <code>.select--lg</code></td><td><code>44px</code></td><td><code>14px</code></td><td><code>15px</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">36px and 8px are not arbitrary</p>
+              <p><code>.btn</code> is <code>h-9 rounded-lg</code> &mdash; 36px tall with an 8px radius &mdash; and the <a href="input-group.html">input group</a> exists to weld the two together with a shared border. A control that is any other height cannot sit flush beside a button. Change <code>--field-h</code> or <code>--field-radius</code> and the button no longer matches; the two have to be read together.</p>
+            </div>
+          </div>
+        <h2 id="styles">Style variants</h2>
+          <p>Three, for the places an outlined box is the wrong weight. They change the edge and the fill, never the size, so a variant still lines up with everything around it.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="d-f-soft">Filled</label>
+                <input class="input input--soft" id="d-f-soft" type="text" placeholder="On a card, where an outline reads heavy">
+              </div>
+              <div class="field">
+                <label class="field-label" for="d-f-line">Underlined</label>
+                <input class="input input--line" id="d-f-line" type="text" placeholder="For a dense row of fields">
+              </div>
+              <div class="field">
+                <label class="field-label" for="d-f-pill">Pill</label>
+                <input class="input input--pill" id="d-f-pill" type="search" placeholder="Search">
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field-row&quot;&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-soft&quot;&gt;Filled&lt;/label&gt;
+    &lt;input class=&quot;input input--soft&quot; id=&quot;d-f-soft&quot; type=&quot;text&quot; placeholder=&quot;On a card, where an outline reads heavy&quot;&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-line&quot;&gt;Underlined&lt;/label&gt;
+    &lt;input class=&quot;input input--line&quot; id=&quot;d-f-line&quot; type=&quot;text&quot; placeholder=&quot;For a dense row of fields&quot;&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-pill&quot;&gt;Pill&lt;/label&gt;
+    &lt;input class=&quot;input input--pill&quot; id=&quot;d-f-pill&quot; type=&quot;search&quot; placeholder=&quot;Search&quot;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p><code>--soft</code> drops the border to transparent and fills with <code>--soft</code>, then puts the border back on hover so the box still has an edge when you reach for it. <code>--line</code> keeps one edge at the bottom and removes the horizontal padding, so the text starts where the label does. <code>--pill</code> changes the radius and nothing else; it is for a search box, not for a form.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Underlined is a weaker boundary, deliberately</p>
+              <p>A box with four edges is a boundary that WCAG&nbsp;1.4.11 asks to clear 3:1, and the kit&rsquo;s control grey does. One edge under the text is not that box &mdash; there is no box. The single edge it does have is kept at the full control weight rather than dropped to <code>--line</code>, but a row of underlined fields still says &ldquo;here is a form&rdquo; more quietly than a row of outlined ones. Use it where the density is worth that, and not for a form someone meets once.</p>
+            </div>
+          </div>
+        <h2 id="states">States</h2>
+          <p>Hover darkens the edge to <code>--ink</code>. Focus draws a 2px ring outside the control <em>and</em> moves the border to the focus colour, because a 2px ring on a 1px border is hard to place on a dense form when it is the only thing that moved.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field-grid">
+              <div class="field">
+                <label class="field-label" for="d-f-ro">Read-only</label>
+                <input class="input" id="d-f-ro" type="text" value="acme-7f21c9" readonly>
+                <p class="field-help">Still selectable, still copyable, still in the tab order.</p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="d-f-dis">Disabled</label>
+                <input class="input" id="d-f-dis" type="text" placeholder="Not available" disabled>
+                <p class="field-help">Out of the tab order, and not submitted with the form.</p>
+              </div>
+              <div class="field field--error field--wide">
+                <label class="field-label" for="d-f-err">Account number</label>
+                <input class="input" id="d-f-err" type="text" value="12-34"
+                       aria-invalid="true" aria-describedby="d-f-err-msg">
+                <p class="field-error" id="d-f-err-msg">Account numbers are eight digits.</p>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field-grid&quot;&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-ro&quot;&gt;Read-only&lt;/label&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-f-ro&quot; type=&quot;text&quot; value=&quot;acme-7f21c9&quot; readonly&gt;
+    &lt;p class=&quot;field-help&quot;&gt;Still selectable, still copyable, still in the tab order.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-dis&quot;&gt;Disabled&lt;/label&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-f-dis&quot; type=&quot;text&quot; placeholder=&quot;Not available&quot; disabled&gt;
+    &lt;p class=&quot;field-help&quot;&gt;Out of the tab order, and not submitted with the form.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field field--error field--wide&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-err&quot;&gt;Account number&lt;/label&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-f-err&quot; type=&quot;text&quot; value=&quot;12-34&quot;
+           aria-invalid=&quot;true&quot; aria-describedby=&quot;d-f-err-msg&quot;&gt;
+    &lt;p class=&quot;field-error&quot; id=&quot;d-f-err-msg&quot;&gt;Account numbers are eight digits.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>Read-only and disabled are not the same state and do not look the same. Read-only keeps its edge and loses the fill, because the value is still real: it can be selected, copied and tabbed to. Disabled dims the whole control to <code>--field-disabled</code>, because it cannot be reached at all.</p>
+          <p>The error state is on the control, not on the field, so <code>.input--error</code> works on a bare input with no wrapper. <code>.field--error</code> on the wrapper is the convenience form and colours whichever of the three controls is inside. Both are set for you by the <a href="form-validation.html">validation plugin</a>.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title"><code>.field-error</code> disappears when it is empty</p>
+              <p><code>:empty</code> sets <code>display: none</code>, so you can leave the paragraph in the markup permanently and let the plugin write into it &mdash; the field does not carry a blank line waiting for a mistake. <code>:empty</code> is exact about this: a single space inside would show the element, which is the right answer, because a space is content.</p>
+            </div>
+          </div>
+        <h2 id="layout">Laying fields out</h2>
+          <p>Two helpers, here rather than left to utilities because a form is the one place the same three lines get retyped on every page. <code>.field-row</code> is a wrapping flex row where each field claims at least 14rem; <code>.field-grid</code> is one column that becomes two at 40rem, with <code>.field--wide</code> spanning both.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <form class="field-grid">
+              <div class="field">
+                <label class="field-label" for="d-f-first">First name</label>
+                <input class="input" id="d-f-first" type="text" name="first" autocomplete="given-name">
+              </div>
+              <div class="field">
+                <label class="field-label" for="d-f-last">Last name</label>
+                <input class="input" id="d-f-last" type="text" name="last" autocomplete="family-name">
+              </div>
+              <div class="field field--wide">
+                <label class="field-label" for="d-f-street">Street address</label>
+                <input class="input" id="d-f-street" type="text" name="street" autocomplete="street-address">
+              </div>
+              <div class="field">
+                <label class="field-label" for="d-f-city">City</label>
+                <input class="input" id="d-f-city" type="text" name="city" autocomplete="address-level2">
+              </div>
+              <div class="field">
+                <label class="field-label" for="d-f-post">Postcode</label>
+                <input class="input" id="d-f-post" type="text" name="postcode" autocomplete="postal-code"
+                       inputmode="numeric">
+              </div>
+            </form>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;form class=&quot;field-grid&quot;&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-first&quot;&gt;First name&lt;/label&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-f-first&quot; type=&quot;text&quot; name=&quot;first&quot; autocomplete=&quot;given-name&quot;&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-last&quot;&gt;Last name&lt;/label&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-f-last&quot; type=&quot;text&quot; name=&quot;last&quot; autocomplete=&quot;family-name&quot;&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field field--wide&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-street&quot;&gt;Street address&lt;/label&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-f-street&quot; type=&quot;text&quot; name=&quot;street&quot; autocomplete=&quot;street-address&quot;&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-city&quot;&gt;City&lt;/label&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-f-city&quot; type=&quot;text&quot; name=&quot;city&quot; autocomplete=&quot;address-level2&quot;&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-f-post&quot;&gt;Postcode&lt;/label&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-f-post&quot; type=&quot;text&quot; name=&quot;postcode&quot; autocomplete=&quot;postal-code&quot;
+           inputmode=&quot;numeric&quot;&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+        </div>
+          <p>A field can also put its label beside the control instead of above it with <code>.field--inline</code>. The label column is sized by its content rather than fixed, which means two inline fields stacked in a column will <em>not</em> line up with each other &mdash; so this is for a one-off filter or a search bar, not for a form.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field field--inline">
+              <label class="field-label" for="d-f-per">Rows per page</label>
+              <select class="select select--sm" id="d-f-per">
+                <option>10</option>
+                <option selected>25</option>
+                <option>50</option>
+              </select>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field field--inline&quot;&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;d-f-per&quot;&gt;Rows per page&lt;/label&gt;
+  &lt;select class=&quot;select select--sm&quot; id=&quot;d-f-per&quot;&gt;
+    &lt;option&gt;10&lt;/option&gt;
+    &lt;option selected&gt;25&lt;/option&gt;
+    &lt;option&gt;50&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="fieldset">Grouping with a fieldset</h2>
+          <p>When several controls answer one question, the question goes in a <code>&lt;legend&gt;</code> and the controls go in a <code>&lt;fieldset&gt;</code>. <code>.fieldset</code> takes the UA border and padding off and leaves the semantics, which is the same call <a href="checkbox.html">checkbox</a>, <a href="radio.html">radio</a> and <a href="rating.html">rating</a> make.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend">Billing address</legend>
+              <div class="field-grid">
+                <div class="field">
+                  <label class="field-label" for="d-f-bcity">City</label>
+                  <input class="input" id="d-f-bcity" type="text" name="billing-city">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="d-f-bpost">Postcode</label>
+                  <input class="input" id="d-f-bpost" type="text" name="billing-postcode">
+                </div>
+              </div>
+            </fieldset>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;fieldset class=&quot;fieldset&quot;&gt;
+  &lt;legend class=&quot;fieldset-legend&quot;&gt;Billing address&lt;/legend&gt;
+  &lt;div class=&quot;field-grid&quot;&gt;
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label class=&quot;field-label&quot; for=&quot;d-f-bcity&quot;&gt;City&lt;/label&gt;
+      &lt;input class=&quot;input&quot; id=&quot;d-f-bcity&quot; type=&quot;text&quot; name=&quot;billing-city&quot;&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label class=&quot;field-label&quot; for=&quot;d-f-bpost&quot;&gt;Postcode&lt;/label&gt;
+      &lt;input class=&quot;input&quot; id=&quot;d-f-bpost&quot; type=&quot;text&quot; name=&quot;billing-postcode&quot;&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="float">The floating label</h2>
+          <p>The one variant where the label is also the placeholder. It sits inside the control while the box is empty and unfocused, and rises to a small line at the top as soon as either changes. It comes with conditions, and they are not optional.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <label class="field field--float">
+              <input class="input" id="d-f-float" type="text" name="company" placeholder=" ">
+              <span class="field-label">Company name</span>
+            </label>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;label class=&quot;field field--float&quot;&gt;
+  &lt;input class=&quot;input&quot; id=&quot;d-f-float&quot; type=&quot;text&quot; name=&quot;company&quot; placeholder=&quot; &quot;&gt;
+  &lt;span class=&quot;field-label&quot;&gt;Company name&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Condition</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                <tr><td>The control <strong>must</strong> carry a <code>placeholder</code></td><td>The rule keys off <code>:placeholder-shown</code>, which never matches without one. A single space &mdash; <code>placeholder=&quot; &quot;</code> &mdash; is the convention and is enough.</td></tr>
+                <tr><td>The label comes <strong>after</strong> the control in the markup</td><td>A sibling combinator can only look forwards. <code>for</code> and <code>id</code> carry the association, and that does not care about order; so does wrapping both in a <code>&lt;label&gt;</code>, as above.</td></tr>
+                <tr><td>Help text still goes underneath</td><td>There is nowhere above the control to put it &mdash; the label is already there.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">This is the variant that blurs the kit&rsquo;s own rule</p>
+              <p>Everywhere else, the label is never the placeholder: a placeholder vanishes the moment someone types, carries no accessible name, and is drawn too light to read comfortably in every engine. The floating label keeps the accessible name &mdash; the label element is real and stays in the document &mdash; but it is still small and dim once it has floated, which is exactly the moment someone checking their own answer most wants to read the question. Use it where space is genuinely short, and not because it looks tidier.</p>
+            </div>
+          </div>
+        <h2 id="accessibility">Accessibility</h2>
+        <h3 id="a11y-label">Every control has a real label</h3>
+          <p><code>.field-label</code> is a <code>&lt;label&gt;</code> with a <code>for</code> that matches the control&rsquo;s <code>id</code>, or the two are wrapped in one. Not an <code>aria-label</code>, not a placeholder, not a heading above the box &mdash; a label, because that is the one thing that is also a click target, is read by every assistive technology, and survives translation.</p>
+        <h3 id="a11y-described">Help and error are joined with <code>aria-describedby</code></h3>
+          <p>Point the control&rsquo;s <code>aria-describedby</code> at <code>.field-help</code>, and the validation plugin will <em>append</em> the error&rsquo;s id to the same attribute rather than replacing it &mdash; so a field keeps its help text when it goes wrong. Both are read after the label and the value, which is the order they are useful in.</p>
+        <h3 id="a11y-border">The border clears 3:1</h3>
+          <p><code>--surface</code> on <code>--page</code> is about 1.03:1, so the fill says nothing about where the box is; the edge is the control&rsquo;s only boundary and is therefore subject to WCAG&nbsp;1.4.11 at 3:1. It takes the kit&rsquo;s control grey &mdash; <code>color-mix(in oklab, var(--muted) 75%, var(--line))</code>, the same mix the checkbox, radio, switch, slider and touchspin edges take. That measures 3.46:1 on <code>--surface</code> and 3.26:1 on <code>--page</code> in light, 4.32 and 4.70 in dark. Bare <code>--line</code> is 1.33:1, which is right for dividing a card from a page and far too quiet for a control.</p>
+        <h3 id="a11y-autocomplete">Write the <code>autocomplete</code> token</h3>
+          <p><code>autocomplete=&quot;given-name&quot;</code>, <code>&quot;street-address&quot;</code>, <code>&quot;postal-code&quot;</code>, <code>&quot;one-time-code&quot;</code>. It is what lets a browser fill a form in one gesture, and WCAG&nbsp;1.3.5 asks for it on any field collecting information about the person using it. It costs one attribute and there is no reason to leave it off.</p>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Already handled for you</p>
+              <p><code>main.css</code> sets a visible <code>:focus-visible</code> ring on everything, and this component adds a border-colour change on top of it so a focused field is obvious on a dense form. Hover, read-only, disabled and the reduced-motion case are all in the stylesheet &mdash; nothing on this page needs a script.</p>
+            </div>
+          </div>
+        <h2 id="custom-properties">Custom properties</h2>
+          <p>Set them on <code>:root</code> to move every field in the product, or on one <code>.field</code> to move one.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>--field-h</code></td><td><code>36px</code></td><td>Control height. Matched to <code>.btn</code> &mdash; see the warning above.</td></tr>
+                <tr><td><code>--field-px</code></td><td><code>12px</code></td><td>Horizontal padding, and where the select arrow sits.</td></tr>
+                <tr><td><code>--field-radius</code></td><td><code>8px</code></td><td>Corner radius. Also matched to <code>.btn</code>.</td></tr>
+                <tr><td><code>--field-size</code></td><td><code>14px</code></td><td>Text size inside the control.</td></tr>
+                <tr><td><code>--field-bg</code></td><td><code>var(--surface)</code></td><td>The fill.</td></tr>
+                <tr><td><code>--field-fg</code></td><td><code>var(--ink)</code></td><td>The typed value.</td></tr>
+                <tr><td><code>--field-line</code></td><td><code>color-mix(in oklab, var(--muted) 75%, var(--line))</code></td><td>The edge. A control boundary, so it clears 3:1.</td></tr>
+                <tr><td><code>--field-line-focus</code></td><td><code>var(--primary)</code></td><td>The edge while focused.</td></tr>
+                <tr><td><code>--field-placeholder</code></td><td><code>var(--muted)</code></td><td>Placeholder text.</td></tr>
+                <tr><td><code>--field-disabled</code></td><td><code>.55</code></td><td>Opacity of a disabled control.</td></tr>
+                <tr><td><code>--field-caret</code></td><td>SVG data URI</td><td>The select arrow. Swapped in <code>.dark</code>, which is why it sits outside the layer.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="classes">Class reference</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.field</code></td><td>The two-column grid around one control.</td></tr>
+                <tr><td><code>.field-label</code></td><td>The question. Column one.</td></tr>
+                <tr><td><code>.field-hint</code></td><td>A short aside on the label&rsquo;s row, far end.</td></tr>
+                <tr><td><code>.field-help</code></td><td>The explanation under the control.</td></tr>
+                <tr><td><code>.field-error</code></td><td>The message under the control. Hidden while empty.</td></tr>
+                <tr><td><code>.input</code> <code>.textarea</code> <code>.select</code></td><td>The three controls.</td></tr>
+                <tr><td><code>.input--sm</code> <code>.input--lg</code></td><td>30px and 44px. Also on <code>.textarea</code> and <code>.select</code>.</td></tr>
+                <tr><td><code>.input--soft</code></td><td>Filled instead of outlined. Also on the other two.</td></tr>
+                <tr><td><code>.input--line</code></td><td>One edge, under the text. Also on the other two.</td></tr>
+                <tr><td><code>.input--pill</code></td><td>Fully rounded. Input only.</td></tr>
+                <tr><td><code>.input--error</code></td><td>Red edge, set by hand. Also on the other two.</td></tr>
+                <tr><td><code>.field--error</code></td><td>Red edge on whichever control is inside.</td></tr>
+                <tr><td><code>.field--inline</code></td><td>Label beside the control instead of above it.</td></tr>
+                <tr><td><code>.field--float</code></td><td>The floating label. Needs a <code>placeholder</code>.</td></tr>
+                <tr><td><code>.field-row</code></td><td>A wrapping row of fields, each at least 14rem.</td></tr>
+                <tr><td><code>.field-grid</code></td><td>One column, two from 40rem.</td></tr>
+                <tr><td><code>.field--wide</code></td><td>Spans both columns of a <code>.field-grid</code>.</td></tr>
+                <tr><td><code>.fieldset</code></td><td>A <code>&lt;fieldset&gt;</code> with the UA border and padding removed.</td></tr>
+                <tr><td><code>.fieldset-legend</code></td><td>The question a group of controls answers.</td></tr>
+                <tr><td><code>.select-wrap</code></td><td>Reserved. A wrapper around a select is allowed to span the field&rsquo;s full width; it has no styling of its own.</td></tr>
+              </tbody>
+            </table>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+</body>
+</html>

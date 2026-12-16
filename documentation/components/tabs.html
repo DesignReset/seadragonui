@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabs | Cork Admin Docs</title>
+  <meta name="description" content="The tabs component: markup, pairing, variants, icons and counts, sizes, orientation, states, the JavaScript plugin API and its keyboard behaviour.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../tabs/tabs.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/tabs.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Tabs</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">One strip of buttons, one panel showing at a time &mdash; driven by the Tabs JavaScript plugin.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/tabs.html and
+             seadragonui/tabs/. The examples below are copies of that
+             markup: change the component first, then update this page.
+             ================================================================== -->
+        <section>
+          <h2 id="default">Default</h2>
+
+          <p>A tab set is a strip of buttons and a matching set of panels. Nothing needs an id: the plugin pairs them in document order and writes every <code>role</code>, <code>aria-selected</code>, <code>aria-controls</code> and <code>tabindex</code> itself.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+<div class="tabs" data-tabs>
+  <div class="tabs-list" role="tablist" aria-label="Project sections">
+    <button type="button" class="tabs-tab" data-tabs-tab>Overview</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>Activity</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>Settings</button>
+  </div>
+
+  <div class="tabs-panels">
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">Who owns this project, when it last changed, and what is waiting on someone.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The running log of what changed and who changed it.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">Everything configurable about the project.</p>
+    </div>
+  </div>
+</div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class=&quot;tabs&quot; data-tabs&gt;
+  &lt;div class=&quot;tabs-list&quot; role=&quot;tablist&quot; aria-label=&quot;Project sections&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Overview&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Activity&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Settings&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;tabs-panels&quot;&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;Who owns this project, when it last changed, and what is waiting on someone.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The running log of what changed and who changed it.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;Everything configurable about the project.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <p>Load the stylesheet and the plugin, then call <code>Tabs()</code> once &mdash; it wires every <code>[data-tabs]</code> on the page.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Setup</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy the setup snippet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;../../seadragonui/tabs/tabs.css&quot;&gt;
+
+&lt;script src=&quot;../../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Tabs();&lt;/script&gt;
+
+&lt;!-- With a bundler, in your own JS instead:
+     import { Tabs } from &#x27;seadragonui&#x27;;   // or &#x27;seadragonui/tabs&#x27;
+     Tabs(); --&gt;</code></pre></div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="pairing-tabs-and-panels">Pairing tabs and panels</h2>
+
+          <p>Order is the default pairing, which keeps the markup free of ids. When the panels cannot sit in the same order as the tabs &mdash; a template renders them elsewhere, or one panel is shared &mdash; point a tab at a panel by id with <code>data-tabs-target</code>.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+<div class="tabs" data-tabs>
+  <div class="tabs-list" role="tablist" aria-label="Report">
+    <button type="button" class="tabs-tab" data-tabs-tab data-tabs-target="report-chart">Chart</button>
+    <button type="button" class="tabs-tab" data-tabs-tab data-tabs-target="report-table">Table</button>
+  </div>
+
+  <div class="tabs-panels">
+    <div class="tabs-panel" data-tabs-panel id="report-table">
+      <p class="text-sm text-muted">This panel comes first in the markup, but its tab is second in the strip.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel id="report-chart">
+      <p class="text-sm text-muted">And this one comes second in the markup, but its tab is first.</p>
+    </div>
+  </div>
+</div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class=&quot;tabs&quot; data-tabs&gt;
+  &lt;div class=&quot;tabs-list&quot; role=&quot;tablist&quot; aria-label=&quot;Report&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab data-tabs-target=&quot;report-chart&quot;&gt;Chart&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab data-tabs-target=&quot;report-table&quot;&gt;Table&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;tabs-panels&quot;&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel id=&quot;report-table&quot;&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;This panel comes first in the markup, but its tab is second in the strip.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel id=&quot;report-chart&quot;&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;And this one comes second in the markup, but its tab is first.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A tab with no panel still works</p>
+              <p>If the orders do not line up and a tab finds no panel, the plugin leaves that tab clickable but skips the ARIA wiring for it. A tab strip with three tabs and two panels is almost always a markup mistake, so check the counts match.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="variants">Variants</h2>
+
+          <p>Four looks, all driven by one class on the wrapper. The default is the underline strip above; the other three are below.</p>
+          <h3>Pills</h3>
+
+          <p>A filled pill for the selected tab. Good above a chart or a list where a bottom rule would compete with the content.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+<div class="tabs tabs--pills" data-tabs>
+  <div class="tabs-list" role="tablist" aria-label="View">
+    <button type="button" class="tabs-tab" data-tabs-tab>Day</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>Week</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>Month</button>
+  </div>
+
+  <div class="tabs-panels">
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The Day view.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The Week view.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The Month view.</p>
+    </div>
+  </div>
+</div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class=&quot;tabs tabs--pills&quot; data-tabs&gt;
+  &lt;div class=&quot;tabs-list&quot; role=&quot;tablist&quot; aria-label=&quot;View&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Day&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Week&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Month&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;tabs-panels&quot;&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The Day view.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The Week view.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The Month view.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <h3>Segmented</h3>
+
+          <p>The selected tab lifts out of a recessed track. Suits two to four short, equally weighted choices, and it stretches its tabs to fill the width by default.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+<div class="tabs tabs--segmented" data-tabs>
+  <div class="tabs-list" role="tablist" aria-label="Range">
+    <button type="button" class="tabs-tab" data-tabs-tab>Live</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>Draft</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>Archived</button>
+  </div>
+
+  <div class="tabs-panels">
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">Showing Live records.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">Showing Draft records.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">Showing Archived records.</p>
+    </div>
+  </div>
+</div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class=&quot;tabs tabs--segmented&quot; data-tabs&gt;
+  &lt;div class=&quot;tabs-list&quot; role=&quot;tablist&quot; aria-label=&quot;Range&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Live&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Draft&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Archived&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;tabs-panels&quot;&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;Showing Live records.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;Showing Draft records.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;Showing Archived records.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <h3>Enclosed</h3>
+
+          <p>Folder tabs, where the selected one joins the surface below it. Use it when the panel has a visible border or background of its own.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+<div class="tabs tabs--enclosed" data-tabs>
+  <div class="tabs-list" role="tablist" aria-label="Editor">
+    <button type="button" class="tabs-tab" data-tabs-tab>Content</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>SEO</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>Preview</button>
+  </div>
+
+  <div class="tabs-panels">
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The Content pane.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The SEO pane.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The Preview pane.</p>
+    </div>
+  </div>
+</div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class=&quot;tabs tabs--enclosed&quot; data-tabs&gt;
+  &lt;div class=&quot;tabs-list&quot; role=&quot;tablist&quot; aria-label=&quot;Editor&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Content&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;SEO&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Preview&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;tabs-panels&quot;&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The Content pane.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The SEO pane.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The Preview pane.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="icons-and-counts">Icons and counts</h2>
+
+          <p>A tab holds whatever you put in it. <code>.tabs-icon</code> sizes an inline SVG to the label, and <code>.tabs-badge</code> is a pill for a count, which inverts on the selected tab.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+<div class="tabs" data-tabs>
+  <div class="tabs-list" role="tablist" aria-label="Inbox">
+    <button type="button" class="tabs-tab" data-tabs-tab>
+      <svg class="tabs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+      Inbox
+      <span class="tabs-badge">24</span>
+    </button>
+    <button type="button" class="tabs-tab" data-tabs-tab>
+      <svg class="tabs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg>
+      Done
+      <span class="tabs-badge">3</span>
+    </button>
+    <button type="button" class="tabs-tab" data-tabs-tab>
+      <svg class="tabs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/></svg>
+      Trash
+    </button>
+  </div>
+
+  <div class="tabs-panels">
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The icon is decorative, so it carries <code class="rounded bg-soft px-1.5 py-0.5 text-xs">aria-hidden</code>. The count is plain markup &mdash; whatever renders the page sets it.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">Three finished items.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">Nothing in the trash.</p>
+    </div>
+  </div>
+</div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class=&quot;tabs&quot; data-tabs&gt;
+  &lt;div class=&quot;tabs-list&quot; role=&quot;tablist&quot; aria-label=&quot;Inbox&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;
+      &lt;svg class=&quot;tabs-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 6h16v12H4z&quot;/&gt;&lt;path d=&quot;m4 7 8 6 8-6&quot;/&gt;&lt;/svg&gt;
+      Inbox
+      &lt;span class=&quot;tabs-badge&quot;&gt;24&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;
+      &lt;svg class=&quot;tabs-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m5 12 5 5L19 7&quot;/&gt;&lt;/svg&gt;
+      Done
+      &lt;span class=&quot;tabs-badge&quot;&gt;3&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;
+      &lt;svg class=&quot;tabs-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14&quot;/&gt;&lt;/svg&gt;
+      Trash
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;tabs-panels&quot;&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The icon is decorative, so it carries &lt;code class=&quot;rounded bg-soft px-1.5 py-0.5 text-xs&quot;&gt;aria-hidden&lt;/code&gt;. The count is plain markup &amp;mdash; whatever renders the page sets it.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;Three finished items.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;Nothing in the trash.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="sizes">Sizes</h2>
+
+          <p>Two modifiers either side of the default: <code>.tabs--sm</code> for dense panels and tables, <code>.tabs--lg</code> for a page-level strip.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+<div class="tabs tabs--sm" data-tabs>
+  <div class="tabs-list" role="tablist" aria-label="Small tabs">
+    <button type="button" class="tabs-tab" data-tabs-tab>Summary</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>Detail</button>
+  </div>
+
+  <div class="tabs-panels">
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The Summary panel at the small size.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The Detail panel at the small size.</p>
+    </div>
+  </div>
+</div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class=&quot;tabs tabs--sm&quot; data-tabs&gt;
+  &lt;div class=&quot;tabs-list&quot; role=&quot;tablist&quot; aria-label=&quot;Small tabs&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Summary&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Detail&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;tabs-panels&quot;&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The Summary panel at the small size.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The Detail panel at the small size.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+<div class="tabs tabs--lg" data-tabs>
+  <div class="tabs-list" role="tablist" aria-label="Large tabs">
+    <button type="button" class="tabs-tab" data-tabs-tab>Summary</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>Detail</button>
+  </div>
+
+  <div class="tabs-panels">
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The Summary panel at the large size.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The Detail panel at the large size.</p>
+    </div>
+  </div>
+</div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class=&quot;tabs tabs--lg&quot; data-tabs&gt;
+  &lt;div class=&quot;tabs-list&quot; role=&quot;tablist&quot; aria-label=&quot;Large tabs&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Summary&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Detail&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;tabs-panels&quot;&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The Summary panel at the large size.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The Detail panel at the large size.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <p><code>.tabs--stretch</code> is separate from the sizes and spreads the tabs across the full width, which reads well for a short, fixed set of steps.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+<div class="tabs tabs--stretch" data-tabs>
+  <div class="tabs-list" role="tablist" aria-label="Full width">
+    <button type="button" class="tabs-tab" data-tabs-tab>Shipping</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>Billing</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>Review</button>
+  </div>
+
+  <div class="tabs-panels">
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The Shipping step.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The Billing step.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The Review step.</p>
+    </div>
+  </div>
+</div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class=&quot;tabs tabs--stretch&quot; data-tabs&gt;
+  &lt;div class=&quot;tabs-list&quot; role=&quot;tablist&quot; aria-label=&quot;Full width&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Shipping&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Billing&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Review&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;tabs-panels&quot;&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The Shipping step.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The Billing step.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The Review step.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="orientation">Orientation</h2>
+
+          <p><code>data-tabs-orientation="vertical"</code> stacks the strip down the left, swaps the arrow keys to up and down, and sets <code>aria-orientation</code> on the tablist. The plugin adds <code>.tabs--vertical</code> for you, so the attribute alone is enough.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+<div class="tabs" data-tabs data-tabs-orientation="vertical">
+  <div class="tabs-list" role="tablist" aria-label="Account settings">
+    <button type="button" class="tabs-tab" data-tabs-tab>Profile</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>Notifications</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>Security</button>
+  </div>
+
+  <div class="tabs-panels">
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">Name, avatar and the address other people see.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">What gets emailed, and how often.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">Password, sessions and two-factor authentication.</p>
+    </div>
+  </div>
+</div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class=&quot;tabs&quot; data-tabs data-tabs-orientation=&quot;vertical&quot;&gt;
+  &lt;div class=&quot;tabs-list&quot; role=&quot;tablist&quot; aria-label=&quot;Account settings&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Profile&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Notifications&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Security&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;tabs-panels&quot;&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;Name, avatar and the address other people see.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;What gets emailed, and how often.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;Password, sessions and two-factor authentication.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Vertical tabs need the room</p>
+              <p>The strip reserves 11rem beside the panel. Below about 40rem of page width that is most of the screen, so switch to the horizontal set at small breakpoints rather than letting the panel collapse.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="states">States</h2>
+
+          <p>A tab is disabled by the plain <code>disabled</code> attribute or by <code>data-tabs-disabled</code>; either way the arrow keys skip it and clicks do nothing. <code>data-tabs-selected</code> picks the tab that opens on load.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+<div class="tabs" data-tabs data-tabs-selected="1">
+  <div class="tabs-list" role="tablist" aria-label="Plan">
+    <button type="button" class="tabs-tab" data-tabs-tab>Free</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>Pro</button>
+    <button type="button" class="tabs-tab" data-tabs-tab disabled>Enterprise</button>
+  </div>
+
+  <div class="tabs-panels">
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The free plan.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">Pro is selected on load, because the wrapper carries <code class="rounded bg-soft px-1.5 py-0.5 text-xs">data-tabs-selected="1"</code>.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">Enterprise &mdash; unreachable while the tab is disabled.</p>
+    </div>
+  </div>
+</div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class=&quot;tabs&quot; data-tabs data-tabs-selected=&quot;1&quot;&gt;
+  &lt;div class=&quot;tabs-list&quot; role=&quot;tablist&quot; aria-label=&quot;Plan&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Free&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Pro&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab disabled&gt;Enterprise&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;tabs-panels&quot;&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The free plan.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;Pro is selected on load, because the wrapper carries &lt;code class=&quot;rounded bg-soft px-1.5 py-0.5 text-xs&quot;&gt;data-tabs-selected=&quot;1&quot;&lt;/code&gt;.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;Enterprise &amp;mdash; unreachable while the tab is disabled.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A disabled first tab is handled</p>
+              <p>If the tab you ask for is disabled, the plugin falls back to the first enabled one rather than opening nothing.</p>
+            </div>
+          </div>
+          <h3>Manual activation</h3>
+
+          <p>By default the arrow keys select as they move, which is the WAI-ARIA recommendation and the right choice when panels are already in the page. When showing a panel is expensive &mdash; it fetches, or draws a chart &mdash; <code>manual</code> lets the arrows move focus alone and waits for Enter or Space.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+<div class="tabs" data-tabs data-tabs-activation="manual">
+  <div class="tabs-list" role="tablist" aria-label="Expensive panels">
+    <button type="button" class="tabs-tab" data-tabs-tab>Summary</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>Full report</button>
+    <button type="button" class="tabs-tab" data-tabs-tab>Raw data</button>
+  </div>
+
+  <div class="tabs-panels">
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">Focus a tab and press the arrow keys: focus moves, but the panel does not change until you press Enter or Space.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The full report.</p>
+    </div>
+    <div class="tabs-panel" data-tabs-panel>
+      <p class="text-sm text-muted">The raw data.</p>
+    </div>
+  </div>
+</div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class=&quot;tabs&quot; data-tabs data-tabs-activation=&quot;manual&quot;&gt;
+  &lt;div class=&quot;tabs-list&quot; role=&quot;tablist&quot; aria-label=&quot;Expensive panels&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Summary&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Full report&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;tabs-tab&quot; data-tabs-tab&gt;Raw data&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;tabs-panels&quot;&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;Focus a tab and press the arrow keys: focus moves, but the panel does not change until you press Enter or Space.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The full report.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tabs-panel&quot; data-tabs-panel&gt;
+      &lt;p class=&quot;text-sm text-muted&quot;&gt;The raw data.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="plugin-api">Plugin API</h2>
+
+          <p><code>Tabs()</code> initialises every tab set on the page and returns the instances. <code>Tabs.create()</code> does one element with its own options, and <code>Tabs.get()</code> hands back the instance already on an element.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">JavaScript</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy the API snippet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code>import { Tabs } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Tabs
+
+// Initialise every [data-tabs] on the page
+Tabs();
+
+// …or one tab set, with options
+const instance = Tabs.create(document.querySelector(&#x27;#report&#x27;), {
+  selected:    1,
+  activation:  &#x27;manual&#x27;,
+  orientation: &#x27;vertical&#x27;,
+  onChange: (tabs, index) =&gt; {
+    console.log(&#x27;now showing panel&#x27;, index);
+  }
+});
+
+instance.select(2);        // show the third panel
+instance.next();           // and move on
+instance.selected();       // =&gt; 2
+instance.destroy();        // unbind, leave the markup in place
+
+// The instance is also reachable from the element
+Tabs.get(document.querySelector(&#x27;#report&#x27;));</code></pre></div>
+        </div>
+          <h3>Options</h3>
+
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>root</code></td><td>Element</td><td><code>document</code></td><td>Where to look for <code>[data-tabs]</code>.</td></tr>
+                <tr><td><code>selected</code></td><td>number</td><td><code>0</code></td><td>Which tab is selected on load, counting from zero.</td></tr>
+                <tr><td><code>activation</code></td><td>string</td><td><code>'automatic'</code></td><td><code>'automatic'</code> selects as the arrow keys move; <code>'manual'</code> only moves focus and waits for Enter or Space.</td></tr>
+                <tr><td><code>orientation</code></td><td>string</td><td><code>'horizontal'</code></td><td><code>'vertical'</code> stacks the strip down the left and swaps the arrow keys.</td></tr>
+                <tr><td><code>onChange</code></td><td>function</td><td><code>null</code></td><td>Called with <code>(instance, index)</code> on every change, the initial one included.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Data attributes</h3>
+
+          <p>Every attribute below beats the matching JavaScript option, so one call to <code>Tabs()</code> can still leave each tab set configured differently in the markup.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">On</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-tabs</code></td><td>wrapper</td><td>Marks the tab set. Required.</td></tr>
+                <tr><td><code>data-tabs-tab</code></td><td>button</td><td>Marks a tab. Required.</td></tr>
+                <tr><td><code>data-tabs-panel</code></td><td>element</td><td>Marks a panel. Required.</td></tr>
+                <tr><td><code>data-tabs-selected</code></td><td>wrapper</td><td>Index selected on load. Beats the <code>selected</code> option.</td></tr>
+                <tr><td><code>data-tabs-activation</code></td><td>wrapper</td><td><code>automatic</code> or <code>manual</code>.</td></tr>
+                <tr><td><code>data-tabs-orientation</code></td><td>wrapper</td><td><code>horizontal</code> or <code>vertical</code>. Vertical also adds <code>.tabs--vertical</code>.</td></tr>
+                <tr><td><code>data-tabs-target</code></td><td>button</td><td>Pair this tab with the panel of that id instead of pairing by order.</td></tr>
+                <tr><td><code>data-tabs-disabled</code></td><td>button</td><td>Skip the tab. The <code>disabled</code> attribute on a <code>&lt;button&gt;</code> does the same.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Instance members</h3>
+
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Member</th><th scope="col">Returns</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>select(index)</code></td><td>—</td><td>Show that panel. A disabled or out-of-range index is ignored.</td></tr>
+                <tr><td><code>next()</code></td><td>—</td><td>Select the next enabled tab, wrapping at the end.</td></tr>
+                <tr><td><code>prev()</code></td><td>—</td><td>Select the previous enabled tab, wrapping at the start.</td></tr>
+                <tr><td><code>selected()</code></td><td>number</td><td>The index showing now.</td></tr>
+                <tr><td><code>count()</code></td><td>number</td><td>How many tabs there are, disabled ones included.</td></tr>
+                <tr><td><code>destroy()</code></td><td>—</td><td>Unbind the listeners, clear the ARIA state and show every panel.</td></tr>
+                <tr><td><code>el</code></td><td>Element</td><td>The wrapper the instance is bound to.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Events</h3>
+
+          <p><code>tabs:change</code> bubbles, so one listener on a container covers every tab set inside it. It does not fire for the selection made on load &mdash; use the <code>onChange</code> option if you need that one too.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Bubbles</th><th scope="col"><code>detail</code></th></tr></thead>
+              <tbody>
+                <tr><td><code>tabs:change</code></td><td>Yes</td><td><code>{ tabs, index, previousIndex, tab, panel }</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">JavaScript</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy the event snippet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code>document.addEventListener(&#x27;tabs:change&#x27;, (e) =&gt; {
+  // e.detail = { tabs, index, previousIndex, tab, panel }
+  if (e.detail.index === 2) loadRawData(e.detail.panel);
+});</code></pre></div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="accessibility">Accessibility</h2>
+
+          <p>The plugin implements the WAI-ARIA tabs pattern. It sets <code>role="tab"</code>, <code>role="tabpanel"</code> and <code>aria-selected</code>, ties each pair together with <code>aria-controls</code> and <code>aria-labelledby</code>, and hides the panels that are not showing with the <code>hidden</code> attribute rather than CSS, so they leave the accessibility tree entirely.</p>
+          <h3>Keyboard</h3>
+
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>Tab</code></td><td>Move into the strip, then on to the open panel. The strip is one stop, not one per tab.</td></tr>
+                <tr><td><code>&rarr;</code> / <code>&larr;</code></td><td>Previous and next tab (horizontal). Wraps at both ends, skips disabled tabs.</td></tr>
+                <tr><td><code>&darr;</code> / <code>&uarr;</code></td><td>The same, when the orientation is vertical.</td></tr>
+                <tr><td><code>Home</code> / <code>End</code></td><td>First and last enabled tab.</td></tr>
+                <tr><td><code>Enter</code> / <code>Space</code></td><td>Select the focused tab. Only needed with manual activation.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The strip uses a roving <code>tabindex</code>: only the selected tab is in the tab order, so Tab moves past the whole strip in one press instead of stopping at every tab. Each panel gets <code>tabindex="0"</code> so that a panel which scrolls, or holds no focusable element of its own, can still be reached and read.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Label the strip</p>
+              <p>Give the tablist an <code>aria-label</code>, or point it at a visible heading with <code>aria-labelledby</code>. Without one, a screen reader announces the set as an unnamed tab list, which says nothing about what the tabs switch between.</p>
+            </div>
+          </div>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">What you still owe</p>
+              <p>Write tab labels that read on their own &mdash; &ldquo;Billing&rdquo;, not &ldquo;Tab 2&rdquo;. Keep them short enough that the strip does not scroll on a phone. And if a panel loads its content, say so inside the panel rather than leaving it empty while the request is in flight.</p>
+            </div>
+          </div>
+        </section>
+
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { Tabs } from '../../tabs/tabs.js';
+
+  Tabs();
+</script>
+</body>
+</html>

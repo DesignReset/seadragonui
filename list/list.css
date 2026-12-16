@@ -1,0 +1,325 @@
+/* List component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:flex, ...) on the same elements still win.
+
+   Markup:
+     <ul class="list list--divided">
+       <li class="list-subhead">Today</li>
+
+       <li class="list-row">
+         <span class="list-media"><span class="avatar avatar--sm">…</span></span>
+         <span class="list-text">
+           <span class="list-title">Ada Okafor</span>
+           <span class="list-desc">Moved three invoices to review.</span>
+         </span>
+         <span class="list-meta">2h</span>
+       </li>
+     </ul>
+
+   A list of things with the same shape: a person, a file, a notification. It
+   is a real <ul> of real <li>s, so the number of items is announced before
+   the reading starts and the arrow keys of a screen reader's list mode work
+   without being told to.
+
+   The row is a three-part grid — media, text, trailing — and every part is
+   optional. The text column is the one that gives, so a long title truncates
+   while an avatar and a timestamp keep their size.
+
+   Three ways a row can be interactive, and they are not interchangeable:
+
+     • list-row--link, with an <a class="list-cover">. The whole row opens one
+       destination. The anchor is the title, and a ::after stretched over the
+       row makes the rest of it clickable too — so the accessible name of the
+       link is the title and not the entire row read out.
+
+     • list-row--button, with a <button class="list-cover">. Same shape, but
+       the row does something rather than going somewhere.
+
+     • list--selectable, which is a listbox: the <ul> takes role="listbox",
+       each row takes role="option" and aria-selected, and list.js gives it
+       one tab stop and arrow keys. See list.js.
+
+   A row with buttons inside it cannot also be a link or a button — nothing
+   may be nested inside a link or a button. Put the actions in list-actions
+   and leave the row inert; the title inside can still be an ordinary link.
+
+   One naming note. Tailwind ships `list-item`, `list-inside`, `list-none` and
+   the `list-disc`/`list-decimal` markers as utilities, which is why the row
+   here is `list-row` and not `list-item`. */
+
+:root {
+  --list-pad-x: 14px;
+  --list-pad-y: 11px;
+  --list-gap: 12px;
+  --list-accent: var(--primary);
+}
+
+@layer components {
+
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-width: 0;
+    color: var(--ink);
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  /* ---- The row ---------------------------------------------------------- */
+  /* Flex, not grid. Grid would hold the three parts in the same columns down
+     the whole list, which sounds better than it is: the tracks exist whether
+     or not a row fills them, so a row with no avatar pays for the gap beside
+     the avatar it does not have and starts 12px further in than it should.
+     Flex gives the text everything left over and costs nothing for the parts
+     a row leaves out. */
+  .list-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--list-gap);
+    padding: var(--list-pad-y) var(--list-pad-x);
+    min-width: 0;
+  }
+
+  /* ---- Leading ---------------------------------------------------------- */
+  .list-media {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+  }
+
+  .list-media > svg { width: 20px; height: 20px; }
+
+  /* ---- Text ------------------------------------------------------------- */
+  /* It takes the space the other parts do not, and min-width: 0 is what lets
+     it give that space back: a flex item will not shrink below its minimum
+     content size without it, so the ellipsis below would never appear. */
+  .list-text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .list-title {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .list-desc {
+    display: block;
+    min-width: 0;
+    margin-top: 1px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--muted);
+    font-size: 12.75px;
+  }
+
+  /* Two lines of supporting text instead of one, for a notification or a
+     message preview where the second line is the point. */
+  .list-desc--wrap {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+  }
+
+  /* ---- Trailing --------------------------------------------------------- */
+  .list-meta {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .list-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* An action sitting over a row-wide link has to be raised out of its way,
+     the same lift the card component gives its own controls. */
+  .list-actions,
+  .list-raise { position: relative; z-index: 1; }
+
+  /* ---- Subheaders ------------------------------------------------------- */
+  /* A heading inside the list, not a row: it is not selectable, not a target
+     and not counted as an item by anything that reads the list. */
+  .list-subhead {
+    padding: 14px var(--list-pad-x) 6px;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+
+  .list-subhead:first-child { padding-top: var(--list-pad-y); }
+
+  /* ---- Dividers --------------------------------------------------------- */
+  /* Between rows, never under the last one and never under a subheader —
+     a rule above a heading reads as the end of what came before, which is
+     exactly what it is. */
+  .list--divided .list-row + .list-row,
+  .list--divided .list-row + .list-subhead {
+    border-top: 1px solid var(--line);
+  }
+
+  /* Dividers that start where the text starts, for a list whose rows all
+     carry the same size of avatar. The inset is set on the list so one value
+     changes every rule. */
+  .list--inset {
+    --list-inset: 44px;
+  }
+
+  .list--inset.list--divided .list-row + .list-row {
+    border-top-color: transparent;
+    background-image: linear-gradient(var(--line), var(--line));
+    background-repeat: no-repeat;
+    background-size: calc(100% - var(--list-inset) - var(--list-pad-x)) 1px;
+    background-position: var(--list-inset) 0;
+  }
+
+  /* ---- Container -------------------------------------------------------- */
+  /* The list as a boxed panel. Rows clip to the radius so a hover or a
+     selection does not square off the corners. */
+  .list--card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  /* ---- Density ---------------------------------------------------------- */
+  .list--dense {
+    --list-pad-y: 7px;
+    --list-gap: 10px;
+    font-size: 13px;
+  }
+
+  .list--roomy {
+    --list-pad-y: 15px;
+    --list-pad-x: 16px;
+  }
+
+  /* ---- Interactive rows -------------------------------------------------- */
+  /* The cover stretches the anchor's hit area over the whole row while its
+     accessible name stays the title. The row is the positioning context, set
+     on .list-row above. */
+  .list-row--link .list-cover::after,
+  .list-row--button .list-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .list-cover {
+    color: inherit;
+    text-decoration: none;
+    font: inherit;
+    text-align: start;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .list-row--link:hover,
+    .list-row--button:hover,
+    .list--hover .list-row:hover { background: var(--soft); }
+  }
+
+  /* ---- Selection -------------------------------------------------------- */
+  /* aria-selected is the state, the way aria-pressed is on a chip: one
+     attribute drives the look and the announcement together, so a row cannot
+     be painted as chosen while it tells a screen reader it is not. */
+  .list--selectable .list-row {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .list--selectable .list-row[aria-selected="true"] {
+    background: color-mix(in oklab, var(--list-accent) 10%, var(--surface));
+  }
+
+  .dark .list--selectable .list-row[aria-selected="true"] {
+    background: color-mix(in oklab, var(--list-accent) 18%, var(--surface));
+  }
+
+  /* A bar down the leading edge, because the tint alone cannot carry this.
+     Measured against the surface it sits on, the selected row's background is
+     1.16:1 in light and 1.37:1 in dark — it reads as a hint, not as a state,
+     and colour alone is not a signal in any case. The bar is 5.4:1 in light
+     and 5.7:1 in dark, which is what actually says "this one". */
+  .list--selectable .list-row[aria-selected="true"]::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 3px;
+    background: var(--list-accent);
+  }
+
+  .list--selectable .list-row[aria-selected="true"] .list-title { color: var(--list-accent); }
+
+  @media (hover: hover) {
+    .list--selectable .list-row:hover { background: var(--soft); }
+    .list--selectable .list-row[aria-selected="true"]:hover {
+      background: color-mix(in oklab, var(--list-accent) 16%, var(--surface));
+    }
+  }
+
+  /* ---- Disabled --------------------------------------------------------- */
+  .list-row[aria-disabled="true"],
+  .list-row.is-disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* ---- Empty state ------------------------------------------------------ */
+  .list-empty {
+    padding: 32px var(--list-pad-x);
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .list-empty__title {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  /* On a link row the ring is drawn on the ROW, not on the anchor: the
+     anchor's own box is the title, so a ring there would frame two words of
+     a row the whole of which is the target. The same reasoning as the card. */
+  .list-row--link:has(.list-cover:focus-visible),
+  .list-row--button:has(.list-cover:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+    border-radius: 6px;
+  }
+
+  .list-cover:focus-visible { outline: none; }
+
+  .list--selectable .list-row:focus-visible {
+    outline: 2px solid var(--list-accent);
+    outline-offset: -2px;
+    border-radius: 6px;
+  }
+}

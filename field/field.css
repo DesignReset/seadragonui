@@ -1,0 +1,368 @@
+/* Field component — the label, the control, and the words under it
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:flex, ...) on the same elements still win.
+
+   THIS IS THE ONE THE KIT WAS MISSING. Until now every page that needed a
+   text box wrote it out in utilities — `h-9 w-full rounded-lg border
+   border-line bg-surface px-3 text-sm` in one place, `py-2 text-[13px]` in
+   another — so the same control came out two different heights and two
+   different text sizes depending on who typed it. Everything here is the one
+   answer to that, and checkbox, radio, switch, slider, rating, touchspin and
+   OTP are the controls that already had one.
+
+   Markup:
+     <div class="field">
+       <label class="field-label" for="email">Email</label>
+       <span class="field-hint">Optional</span>
+       <input class="input" id="email" type="email"
+              placeholder="name@company.com" aria-describedby="email-help">
+       <p class="field-help" id="email-help">We only use this to sign you in.</p>
+     </div>
+
+   THE FIELD IS A TWO-COLUMN GRID, which is what lets the corner hint sit on
+   the label's row with no wrapper element around the two of them. The label
+   takes column 1, the hint column 2 pushed to the end, and everything else
+   spans both. A wrapper would have been the obvious way and it would have put
+   a <div> between the label and the control for no reason.
+
+   36px AND 8px ARE NOT ARBITRARY. `.btn` is `h-9 rounded-lg`, so a control
+   that is anything else cannot sit flush beside a button — and the input
+   group exists to do exactly that. The two have to be read together: change
+   --field-h here and the button no longer matches.
+
+   THE BORDER IS THE CONTROL'S ONLY BOUNDARY. --surface on --page is about
+   1.03:1, so the fill says nothing about where the box is; the edge has to
+   carry it on its own, which makes it subject to WCAG 1.4.11 at 3:1. Bare
+   --line is 1.33:1 and fails, so this takes the same mix checkbox, radio,
+   switch and the rest already use: 3.46:1 on --surface, 3.26 on --page.
+
+   THE LABEL IS NEVER THE PLACEHOLDER. A placeholder disappears the moment
+   someone types, takes no accessible name with it, and in every engine is
+   drawn too light to read comfortably — so it holds an example of the answer
+   here, never the question. The one variant that blurs this, .field--float,
+   says so in its own comment. */
+
+:root {
+  /* Matched to .btn, deliberately — see the note above. */
+  --field-h: 36px;
+  --field-px: 12px;
+  --field-radius: 8px;
+  --field-size: 14px;
+
+  --field-bg: var(--surface);
+  --field-fg: var(--ink);
+  /* The control edge the rest of the kit uses. 3.46:1 on --surface and
+     3.26:1 on --page in light, 4.33 and 4.70 in dark. */
+  --field-line: color-mix(in oklab, var(--muted) 75%, var(--line));
+  --field-line-focus: var(--primary);
+  --field-placeholder: var(--muted);
+  --field-disabled: .55;
+}
+
+@layer components {
+
+  /* ---- The field ---------------------------------------------------------- */
+  .field {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 6px 12px;
+    min-width: 0;
+  }
+
+  /* Anything that is not the label or the corner hint runs the full width.
+     Listed rather than done with a universal selector so that a utility-sized
+     element dropped into a field is not silently stretched. */
+  .field > .input,
+  .field > .textarea,
+  .field > .select,
+  .field > .select-wrap,
+  .field > .input-group,
+  .field > .otp,
+  .field > .field-help,
+  .field > .field-error {
+    grid-column: 1 / -1;
+  }
+
+  .field-label {
+    grid-column: 1;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  /* "Optional", "Max 280 characters" — the same row as the label, pushed to
+     the far end. It is not the help text and must not carry the only copy of
+     anything a person needs in order to answer. */
+  .field-hint {
+    grid-column: 2;
+    justify-self: end;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .field-help {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  /* Empty until something fills it, and `display: none` while empty so the
+     field does not carry a blank line waiting for a mistake. :empty is exact
+     here — a single space would show it, which is the right answer, because a
+     space is content. */
+  .field-error {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--danger);
+  }
+  .field-error:empty { display: none; }
+
+  /* ---- The controls ------------------------------------------------------- */
+  /* One rule for all three, because a text box, a multi-line box and a select
+     differ in exactly two things: how tall they are and whether they have an
+     arrow. Everything else matching is the point. */
+  .input,
+  .textarea,
+  .select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: var(--field-h);
+    padding: 0 var(--field-px);
+    border: 1px solid var(--field-line);
+    border-radius: var(--field-radius);
+    background: var(--field-bg);
+    font: inherit;
+    font-size: var(--field-size);
+    line-height: calc(var(--field-h) - 2px);
+    color: var(--field-fg);
+    transition: border-color .12s ease, background-color .12s ease;
+  }
+
+  .input::placeholder,
+  .textarea::placeholder {
+    color: var(--field-placeholder);
+    opacity: 1; /* Firefox dims placeholders on its own; this undoes it */
+  }
+
+  /* A textarea has no single line to centre, so the height becomes a floor
+     and the padding does the work. `resize: vertical` only — a box that can
+     be dragged wider than its column breaks the layout around it. */
+  .textarea {
+    height: auto;
+    min-height: calc(var(--field-h) * 2);
+    padding: 8px var(--field-px);
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  /* The arrow is a background image rather than an element, because a <select>
+     may not contain anything but <option>. currentColor cannot be used in a
+     url(), so the colour is spelled out and swapped in dark. */
+  .select {
+    appearance: none;
+    padding-right: calc(var(--field-px) + 18px);
+    background-image: var(--field-caret);
+    background-repeat: no-repeat;
+    background-position: right var(--field-px) center;
+    background-size: 14px 14px;
+    cursor: pointer;
+  }
+
+  /* ---- Hover, focus, read-only, disabled ---------------------------------- */
+  .input:hover:not(:disabled, [readonly]),
+  .textarea:hover:not(:disabled, [readonly]),
+  .select:hover:not(:disabled) {
+    border-color: var(--ink);
+  }
+
+  /* read-only is not disabled: the value is still selectable, copyable and in
+     the tab order, so it keeps its edge and only loses the fill. */
+  .input[readonly],
+  .textarea[readonly] {
+    background: var(--soft);
+    cursor: default;
+  }
+
+  .input:disabled,
+  .textarea:disabled,
+  .select:disabled {
+    opacity: var(--field-disabled);
+    cursor: not-allowed;
+  }
+
+  /* ---- Sizes -------------------------------------------------------------- */
+  .input--sm, .textarea--sm, .select--sm { --field-h: 30px; --field-px: 10px; --field-size: 13px; }
+  .input--lg, .textarea--lg, .select--lg { --field-h: 44px; --field-px: 14px; --field-size: 15px; }
+
+  /* ---- Style variants ----------------------------------------------------- */
+  /* Filled. For a form on --surface, where an outlined box on a white card
+     can read as heavier than the content around it. */
+  .input--soft,
+  .textarea--soft,
+  .select--soft {
+    border-color: transparent;
+    background: var(--soft);
+  }
+  .input--soft:hover:not(:disabled, [readonly]),
+  .textarea--soft:hover:not(:disabled, [readonly]),
+  .select--soft:hover:not(:disabled) {
+    border-color: var(--field-line);
+  }
+
+  /* Underlined. One edge only, so it is NOT a 3:1 boundary in the way a box
+     is — there is no box. It is here because a dense table of inputs reads
+     better without four borders each, and the rule below keeps the one edge
+     it does have at the full control weight rather than at --line. */
+  .input--line,
+  .textarea--line,
+  .select--line {
+    border-width: 0 0 1px;
+    border-radius: 0;
+    padding-left: 0;
+    padding-right: 0;
+    background: transparent;
+  }
+  .select--line { padding-right: 18px; background-position: right center; }
+
+  .input--pill { border-radius: 999px; }
+
+  /* ---- Error ------------------------------------------------------------- */
+  /* The control, not the field, so it works on a bare input too. Driven by
+     the validate plugin, or set by hand with the class. */
+  .input--error,
+  .textarea--error,
+  .select--error,
+  .field--error :where(.input, .textarea, .select) {
+    border-color: var(--danger);
+  }
+
+  /* ---- Layout ------------------------------------------------------------- */
+  /* A row of fields that wraps, and a two-column grid that collapses. Both
+     are here rather than left to utilities because a form is the one place
+     the same three lines get retyped on every page. */
+  .field-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .field-row > .field { flex: 1 1 14rem; }
+
+  .field-grid {
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 40rem) {
+    .field-grid { grid-template-columns: 1fr 1fr; }
+    .field-grid > .field--wide { grid-column: 1 / -1; }
+  }
+
+  /* Label beside the control instead of above it. The label column is sized
+     by content rather than fixed, so two inline fields in a column do not
+     line up — which is why this is for one-off filters and search bars, not
+     for a form. */
+  .field--inline {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+  .field--inline > .field-label { grid-column: 1; }
+  .field--inline > :where(.input, .textarea, .select, .select-wrap, .input-group) {
+    grid-column: 2;
+  }
+  .field--inline > :where(.field-help, .field-error) { grid-column: 2; }
+
+  /* ---- Fieldset ----------------------------------------------------------- */
+  /* A <fieldset> with its UA border and padding taken off. The question goes
+     in the <legend> — the same call checkbox, radio and rating make. */
+  .fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .fieldset-legend {
+    padding: 0;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* ---- Floating label ----------------------------------------------------- */
+  /* THE ONE VARIANT WHERE THE LABEL IS ALSO THE PLACEHOLDER, which is why it
+     is last and why it comes with a warning. It depends on
+     :placeholder-shown, so the input MUST carry a placeholder — a space is
+     enough and `placeholder=" "` is the convention — and the label is small
+     and dim once it has floated, which is the moment someone checking their
+     answer most wants to read it. Use it where space is genuinely short. It
+     also has nowhere to put help text above the control, so help still goes
+     underneath.
+
+     The label comes after the input in the markup so a sibling selector can
+     reach it; `for`/`id` carries the association, which does not care about
+     order. */
+  .field--float {
+    position: relative;
+    display: block;
+  }
+  .field--float > :where(.input, .textarea, .select) {
+    padding-top: 17px;
+    padding-bottom: 1px;
+    line-height: 1.2;
+  }
+  .field--float > .textarea { padding-top: 22px; }
+
+  .field--float > .field-label {
+    position: absolute;
+    inset-inline-start: calc(var(--field-px) + 1px);
+    top: 5px;
+    font-size: 11px;
+    line-height: 1;
+    color: var(--muted);
+    pointer-events: none;
+    transition: top .12s ease, font-size .12s ease, color .12s ease;
+  }
+
+  /* Empty and not being typed in: the label drops into the control and takes
+     the placeholder's place. Anything else and it sits up top. */
+  .field--float > :where(.input, .textarea, .select):placeholder-shown:not(:focus) + .field-label {
+    top: calc((var(--field-h) - 15px) / 2);
+    font-size: var(--field-size);
+  }
+  .field--float > :where(.input, .textarea):focus + .field-label {
+    color: var(--primary);
+  }
+
+  .field--float > :where(.field-help, .field-error) { margin-top: 6px; }
+
+  /* ---- Focus rings -------------------------------------------------------- */
+  /* Drawn outside the control, and the border goes to the focus colour at the
+     same time, so the focused field is obvious without relying on the ring
+     alone — a 2px ring on a 1px border can be hard to place on a dense form. */
+  .input:focus-visible,
+  .textarea:focus-visible,
+  .select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+    border-color: var(--field-line-focus);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .input, .textarea, .select, .field--float > .field-label { transition: none; }
+  }
+}
+
+/* The select arrow, outside @layer so the dark override is a plain cascade
+   step rather than a layered one. */
+:root {
+  --field-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a6f7a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.dark {
+  --field-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa0aa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}

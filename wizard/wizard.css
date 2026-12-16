@@ -1,0 +1,362 @@
+/* Wizard component — a step indicator, and the multi-step form around it
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:flex, ...) on the same elements still win.
+
+   TWO THINGS IN ONE STYLESHEET, and the first works without the second.
+
+   The indicator alone — a stepper, for showing where a process has got to
+   when the steps are not panels you can flip between (a delivery, an
+   approval chain, a checkout rendered a page at a time by the server):
+
+     <ol class="wizard-steps">
+       <li>
+         <span class="wizard-step wizard-step--done">
+           <span class="wizard-num" aria-hidden="true">1</span>
+           <span class="wizard-text">
+             <span class="wizard-title">Account</span>
+             <span class="wizard-note">Completed</span>
+           </span>
+         </span>
+       </li>
+       <li>
+         <span class="wizard-step" aria-current="step"> ...2, Plan... </span>
+       </li>
+       <li>
+         <span class="wizard-step wizard-step--todo"> ...3, Done... </span>
+       </li>
+     </ol>
+
+   The whole wizard — the same indicator, the step panels, and a bar of
+   controls. Add data-wizard and wizard.js drives it:
+
+     <div class="wizard" data-wizard>
+       <ol class="wizard-steps"> ...as above, steps as <button>... </ol>
+       <div class="wizard-panels">
+         <section class="wizard-panel" tabindex="-1"> ... </section>
+         <section class="wizard-panel" tabindex="-1" hidden> ... </section>
+       </div>
+       <div class="wizard-nav">
+         <p class="wizard-count"></p>
+         <button class="btn btn-outline" type="button" data-wizard-back>Back</button>
+         <button class="btn btn-primary" type="button" data-wizard-next>Next</button>
+       </div>
+     </div>
+
+   AN <ol>, because the order is the meaning. That also gets the count and
+   the position announced with no ARIA at all, and it is the same reasoning
+   the timeline is built on.
+
+   aria-current="step" MARKS WHERE THINGS HAVE REACHED, and the styling hangs
+   off the attribute rather than a class beside it, so the state a screen
+   reader announces and the state you can see are the same one fact. Past and
+   future have no ARIA of their own, so they are .wizard-step--done and
+   .wizard-step--todo.
+
+   THREE SHAPES, NOT THREE COLOURS. Still to come is a plain hollow ring,
+   where things have reached is a ring inside a halo, and done is a solid
+   disc with a tick. Each is told apart by its shape before any colour is
+   read, which is what keeps the three states distinguishable when the colour
+   is not available — printed, or to a reader who cannot separate the two
+   hues. Colour agrees with the shape; it never carries the state alone.
+
+   THE STATE IS NEVER IN WORDS HERE. "Done" is a tick and a fill, and a tick
+   is not read out. Where the distinction matters, put it in .wizard-note as
+   the examples do — "Completed", "Waiting on you" — which is the one place
+   it is both visible and announced.
+
+   A step you can go back to is a <button>. A step you cannot reach yet is a
+   <span>: it takes the same classes and draws the same, and it does not take
+   a click or a tab stop that would do nothing. That is the same trade
+   .pager-link makes for a disabled Previous, and for the same reason — an
+   aria-disabled button is still in the tab order and still looks pressable.
+
+   A .wizard-num is aria-hidden: it repeats the position the <ol> already
+   announces, so it is decoration, which is also why the done state can
+   replace the digit with a tick and lose nothing. */
+
+:root {
+  --wz-num: 28px;
+  --wz-w: 2px;
+  --wz-accent: var(--primary);
+  /* Two line colours, for the same reason the timeline has two. The
+     connector between steps is decoration: it says these steps are one
+     sequence, which the <ol> has already said, so it sits below 3:1 on
+     purpose and reads as a hairline. */
+  --wz-line: color-mix(in oklab, var(--muted) 45%, var(--line));
+  /* The ring around a step DOES carry state — hollow against filled is how
+     still-to-come is told from done — so it clears the 3:1 floor, at the
+     same mix the checkbox's box edge uses. */
+  --wz-dot: color-mix(in oklab, var(--muted) 75%, var(--line));
+}
+
+@layer components {
+
+  .wizard {
+    min-width: 0;
+  }
+
+  /* ---- The indicator ---------------------------------------------------- */
+  /* Equal columns, so four steps are four quarters and the connectors are
+     all the same length however long the titles are. */
+  .wizard-steps {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wizard-steps > li {
+    position: relative;
+    min-width: 0;
+  }
+
+  /* The connector runs from the edge of one ring to the edge of the next, so
+     it is drawn on the <li> rather than once across the container: there is
+     then one segment per gap, and each can take the colour of the step it
+     leaves. The trailing inset is negative because the next ring is a whole
+     column away — its centre is at 150% of this cell, so its near edge is
+     50% minus half a ring past this cell's end. */
+  .wizard-steps > li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--wz-num) / 2 - var(--wz-w) / 2);
+    inset-inline-start: calc(50% + var(--wz-num) / 2 + 8px);
+    inset-inline-end: calc(-50% + var(--wz-num) / 2 + 8px);
+    border-top: var(--wz-w) solid var(--wz-line);
+  }
+
+  /* The path already travelled takes the accent. :has, so the class can stay
+     on the step where it belongs rather than being duplicated onto the <li>
+     to give the connector something to read. */
+  .wizard-steps > li:has(.wizard-step--done):not(:last-child)::before {
+    border-color: var(--wz-accent);
+  }
+
+  /* ---- One step --------------------------------------------------------- */
+  /* One rule serves the <span> and the <button>, which is why the button's
+     own appearance, font and alignment are all unset here. */
+  .wizard-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 4px 2px;
+    appearance: none;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: center;
+  }
+
+  button.wizard-step { cursor: pointer; }
+
+  /* ---- The ring --------------------------------------------------------- */
+  .wizard-num {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: var(--wz-num);
+    height: var(--wz-num);
+    border: var(--wz-w) solid var(--wz-dot);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    transition: border-color .14s ease, background-color .14s ease, color .14s ease;
+  }
+
+  .wizard-text {
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .wizard-title {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .wizard-note {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  /* ---- Where things have reached ---------------------------------------- */
+  /* A ring inside a halo: the second of the three shapes. The halo is an
+     outer box-shadow, so it adds a concentric ring without changing the
+     ring's own size — --wz-num is what positions every connector, and a
+     step that grew would pull the line off the next one. It is drawn in a
+     light mix rather than a transparent tint so it is a solid band in
+     greyscale too, which is the point of it.
+
+     The digit stays legible, in the accent and a weight heavier: the step
+     you are on is the one place the number is worth reading. */
+  .wizard-step[aria-current="step"] .wizard-num {
+    border-color: var(--wz-accent);
+    color: var(--wz-accent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--wz-accent) 25%, var(--surface));
+  }
+
+  .wizard-step[aria-current="step"] .wizard-title {
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  /* ---- Done ------------------------------------------------------------- */
+  .wizard-step--done .wizard-num {
+    border-color: var(--wz-accent);
+    background: var(--wz-accent);
+    /* The digit is decoration — aria-hidden, and the <ol> already says which
+       step this is — so the tick takes its place. It stays in the DOM so the
+       plugin moves the state by swapping classes and never rewrites a
+       step's contents. */
+    color: transparent;
+  }
+
+  /* The tick: two borders of a rotated box, so it is drawn rather than set
+     in a font and cannot go missing. The same tick the checkbox draws. */
+  .wizard-step--done .wizard-num::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--wz-num) * .22);
+    height: calc(var(--wz-num) * .44);
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: translate(-50%, -58%) rotate(45deg);
+  }
+
+  /* In dark mode the accent is a light step of the scale, so a white tick on
+     it all but disappears. It goes dark instead — the same flip .btn-primary
+     and the checkbox's tick already make. */
+  .dark .wizard-step--done .wizard-num::after { border-color: var(--page); }
+
+  /* ---- Still to come ---------------------------------------------------- */
+  .wizard-step--todo .wizard-title { color: var(--muted); }
+
+  /* ---- Hover ------------------------------------------------------------ */
+  /* Only a step that is a button can be gone to, so only a button reacts. */
+  button.wizard-step:hover:not(:disabled) .wizard-num {
+    border-color: color-mix(in oklab, var(--wz-accent) 55%, var(--wz-dot));
+  }
+  button.wizard-step--done:hover:not(:disabled) .wizard-num {
+    background: color-mix(in oklab, var(--wz-accent) 88%, var(--ink));
+  }
+
+  /* ---- The panels ------------------------------------------------------- */
+  .wizard-panels {
+    margin-top: 20px;
+    min-width: 0;
+  }
+
+  .wizard-panel { min-width: 0; }
+  .wizard-panel[hidden] { display: none; }
+
+  /* ---- The controls ----------------------------------------------------- */
+  /* The count is first in the DOM and pushes the buttons to the trailing
+     edge, so the reading order is "where you are, then what to do next". */
+  .wizard-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .wizard-count {
+    margin: 0 auto 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  [dir="rtl"] .wizard-count { margin: 0 0 0 auto; }
+
+  /* ---- Vertical --------------------------------------------------------- */
+  /* Ring beside the text rather than above it, and the connector turns to
+     run down the gap between two rings. For a long flow, or a narrow
+     column, where four titles side by side would each be one word wide. */
+  .wizard-steps--vertical {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    gap: 4px;
+  }
+
+  .wizard-steps--vertical .wizard-step {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 4px 0 16px;
+    text-align: start;
+  }
+
+  .wizard-steps--vertical .wizard-text { padding-top: 5px; }
+
+  .wizard-steps--vertical > li:not(:last-child)::before {
+    top: calc(var(--wz-num) + 10px);
+    bottom: -4px;
+    inset-inline-start: calc(var(--wz-num) / 2 - var(--wz-w) / 2);
+    inset-inline-end: auto;
+    border-top: 0;
+    border-inline-start: var(--wz-w) solid var(--wz-line);
+  }
+
+  .wizard-steps--vertical > li:has(.wizard-step--done):not(:last-child)::before {
+    border-inline-start-color: var(--wz-accent);
+  }
+
+  /* ---- Dots ------------------------------------------------------------- */
+  /* A smaller ring with nothing written in it, for a flow with more steps
+     than there is room for numbers. The markup leaves .wizard-num empty —
+     it was only ever decoration. */
+  .wizard-steps--dots { --wz-num: 14px; }
+  .wizard-steps--dots .wizard-step--done .wizard-num::after {
+    border-width: 0 1.5px 1.5px 0;
+  }
+  /* A 14px ring in a 4px halo is more halo than ring, so the band comes in
+     with it. */
+  .wizard-steps--dots .wizard-step[aria-current="step"] .wizard-num {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--wz-accent) 25%, var(--surface));
+  }
+
+  /* Under 40rem the notes are the first thing to go: they are the detail,
+     and four titles need the width more. The same fold the timeline uses. */
+  @media (max-width: 40rem) {
+    .wizard-steps:not(.wizard-steps--vertical) .wizard-note { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wizard-num { transition: none; }
+  }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  /* On the ring for a step, so it lands on the step's own shape rather than
+     around a full-width column of title text. On the panel because the
+     plugin moves focus there after a step change, and a focus ring is the
+     only thing that says where it went. */
+  button.wizard-step:focus-visible { outline: none; }
+  button.wizard-step:focus-visible .wizard-num {
+    outline: 2px solid var(--wz-accent);
+    outline-offset: 3px;
+  }
+
+  .wizard-panel:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+    border-radius: 8px;
+  }
+}

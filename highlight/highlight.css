@@ -1,0 +1,146 @@
+/* Highlight component
+   Plain CSS, placed in Tailwind's `components` layer so utilities on the same
+   elements still win.
+
+   The theme is eight colours, not twenty: every language reuses the same
+   token names, so a string is the same ochre whether it came from CSS, PHP
+   or a shell command. Each one is drawn from a scale that already exists in
+   ui-main.css, which is why highlighted code looks like it belongs to the
+   rest of the kit rather than to a stylesheet someone pasted in.
+
+   Light uses the 700/800 steps and dark the 300s, matching how the semantic
+   colours flip in ui-main.css.
+
+   Override --hl-bg if the block sits on something other than the surface
+   colour; the line-number gutter uses it to mask code scrolling underneath. */
+
+:root {
+  --hl-bg: var(--surface);
+  --hl-comment: var(--muted);
+  /* Dimmer than the code around it, but still 4.5:1 against both the page
+     and the surface in both themes — braces and semicolons are text too. */
+  --hl-punctuation: color-mix(in oklab, var(--ink) 65%, var(--page));
+  --hl-operator: color-mix(in oklab, var(--ink) 80%, var(--page));
+  --hl-keyword: var(--color-secondary-700);
+  --hl-function: var(--color-info-700);
+  --hl-name: var(--color-primary-700);
+  --hl-string: var(--color-warning-800);
+  --hl-literal: var(--color-danger-700);
+  --hl-gutter: color-mix(in oklab, var(--muted) 60%, var(--page));
+  --hl-gutter-line: var(--line);
+}
+
+.dark {
+  --hl-keyword: var(--color-secondary-300);
+  --hl-function: var(--color-info-300);
+  --hl-name: var(--color-primary-300);
+  --hl-string: var(--color-warning-300);
+  --hl-literal: var(--color-danger-300);
+}
+
+@layer components {
+
+  /* ---- The block ------------------------------------------------------- */
+  .hl {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+    tab-size: 2;
+  }
+
+  /* ---- Tokens ---------------------------------------------------------- */
+  .hl-comment { color: var(--hl-comment); font-style: italic; }
+  .hl-punctuation { color: var(--hl-punctuation); }
+  .hl-operator { color: var(--hl-operator); }
+
+  /* Control: keywords, at-rules, Blade directives, Vue directives */
+  .hl-keyword,
+  .hl-important,
+  .hl-doctype,
+  .hl-directive { color: var(--hl-keyword); font-weight: 600; }
+
+  /* Things that are called or constructed */
+  .hl-function,
+  .hl-class { color: var(--hl-function); }
+
+  /* Things that are named: tags, selectors, properties, attributes */
+  .hl-tag,
+  .hl-selector,
+  .hl-property,
+  .hl-attribute,
+  .hl-entity { color: var(--hl-name); }
+
+  /* Text literals */
+  .hl-string,
+  .hl-regex { color: var(--hl-string); }
+
+  /* Value literals */
+  .hl-number,
+  .hl-boolean,
+  .hl-variable { color: var(--hl-literal); }
+
+  /* A tag's own punctuation should not out-shout its name. Mixed towards the
+     punctuation colour rather than the page, so it keeps the tag's hue
+     without dropping below the contrast the plain punctuation already has. */
+  .hl-tag .hl-punctuation {
+    color: color-mix(in oklab, var(--hl-name) 60%, var(--hl-punctuation));
+  }
+
+  /* ---- Line numbers ---------------------------------------------------- */
+  /* The numbers are ::before content, so they are not part of innerText and
+     never reach the clipboard. They stick to the left edge so they stay put
+     while a long line scrolls sideways underneath.
+     The line spans stay inline: each one already ends with its own newline,
+     and a display:block span that happens to be empty contributes no line
+     break at all, which would quietly drop every blank line from the text a
+     copy button reads back. */
+  .hl--numbers code { counter-reset: hl-line; }
+  .hl--numbers .hl-line { counter-increment: hl-line; }
+  .hl--numbers .hl-line::before {
+    content: counter(hl-line);
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    display: inline-block;
+    /* The box is wide enough for two digits (2.5ch) plus a gutter of its own,
+       and the divider is painted on its right edge by the box-shadow below.
+       Without that padding the digits would sit flat against the rule, since
+       they are right-aligned to the very same edge. The padding doubles as
+       headroom: a three-digit number overflows the content box by half a
+       character and still clears the rule. */
+    width: 3.75ch;
+    padding-right: 1.25ch;
+    margin-right: 1.25ch;
+    text-align: right;
+    color: var(--hl-gutter);
+    background: var(--hl-bg);
+    box-shadow: 1px 0 0 var(--hl-gutter-line);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* ---- Wrapping -------------------------------------------------------- */
+  /* Doubled class on purpose: the documentation's own `.docs-code pre code`
+     rule is this specific, so a single class would lose to it and the toggle
+     would do nothing. This is cheaper than !important and stays overridable. */
+  .hl--wrap.hl--wrap,
+  .hl--wrap.hl--wrap code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---- The wrap button ------------------------------------------------- */
+  .hl-wrap-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: .25rem .5rem;
+    font-size: .6875rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: .375rem;
+    cursor: pointer;
+    transition: color .12s ease, border-color .12s ease;
+  }
+  .hl-wrap-btn:hover { color: var(--ink); border-color: var(--muted); }
+  .hl-wrap-btn[aria-pressed="true"] { color: var(--primary); border-color: var(--primary); }
+}

@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rating | Cork Admin Docs</title>
+  <meta name="description" content="The rating component: a read-only star row that renders exact fractions, and a radio-based form control for collecting one.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../rating/rating.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/rating.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Rating</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">Stars you read and stars you give are two different controls. This is both, and which one you need.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/rating.html and
+             seadragonui/rating/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+        <h2 id="which-one">Which one you need</h2>
+          <p>There are two components on this page and they are not interchangeable. A rating someone <strong>reads</strong> is an image of a number, so it is spans. A rating someone <strong>gives</strong> is a form field, so it is radio buttons in a <code>&lt;fieldset&gt;</code> &mdash; which is what gives it the arrow keys, the form value, the group name and the announcement, with nothing written.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">You want</th><th scope="col">Use</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                <tr><td>To show a score someone else gave</td><td><code>.rating</code></td><td>Not focusable, not submittable. Takes any fraction.</td></tr>
+                <tr><td>To collect a score</td><td><code>.rating-input</code></td><td>Radios: a real value in the form, keyboard support, one name for the group.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Using the wrong one fails quietly</p>
+              <p>They look the same on screen, which is exactly why the mistake survives review. A display used as an input leaves the form with no value in it. An input used as a display leaves five focus stops and a radio group on something nobody can change.</p>
+            </div>
+          </div>
+        <h2 id="reading">Reading a rating</h2>
+          <p>One attribute drives the whole row. <code>rating.js</code> writes the stars, the number and the announcement from it, so there is only one number to get wrong.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <span class="rating" data-rating="4.3" data-rating-count="128 reviews">
+              <span class="rating-stars"></span>
+              <span class="rating-value"></span>
+              <span class="rating-count"></span>
+            </span>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;span class=&quot;rating&quot; data-rating=&quot;4.3&quot; data-rating-count=&quot;128 reviews&quot;&gt;
+  &lt;span class=&quot;rating-stars&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;rating-value&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;rating-count&quot;&gt;&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+          </div>
+        </div>
+          <p>The script is optional here too. Set <code>--rating</code> yourself and write the text and the component is complete without it &mdash; what you lose is the guarantee that the drawn number and the announced number agree.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <span class="rating rating--lg">
+              <span class="rating-stars" style="--rating: 5" aria-hidden="true"></span>
+              <span class="rating-value">5.0</span>
+              <span class="rating-text">Outstanding</span>
+            </span>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;span class=&quot;rating rating--lg&quot;&gt;
+  &lt;span class=&quot;rating-stars&quot; style=&quot;--rating: 5&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;rating-value&quot;&gt;5.0&lt;/span&gt;
+  &lt;span class=&quot;rating-text&quot;&gt;Outstanding&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+          </div>
+        </div>
+        <h3 id="fractions">Fractions render exactly</h3>
+          <p>4.3 stars is 4.3 stars. The filled layer is clipped to the exact width the value asks for and masked by the star shapes, so a partial star is cut vertically through the shape itself with the outline still showing behind the rest of it. No rounding to halves, and no second set of half-star graphics.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-col gap-3">
+              <span class="rating" data-rating="0.4"><span class="rating-stars"></span></span>
+              <span class="rating" data-rating="1.5"><span class="rating-stars"></span></span>
+              <span class="rating" data-rating="2.8"><span class="rating-stars"></span></span>
+              <span class="rating" data-rating="4.3"><span class="rating-stars"></span></span>
+              <span class="rating" data-rating="5"><span class="rating-stars"></span></span>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-col gap-3&quot;&gt;
+  &lt;span class=&quot;rating&quot; data-rating=&quot;0.4&quot;&gt;&lt;span class=&quot;rating-stars&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;rating&quot; data-rating=&quot;1.5&quot;&gt;&lt;span class=&quot;rating-stars&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;rating&quot; data-rating=&quot;2.8&quot;&gt;&lt;span class=&quot;rating-stars&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;rating&quot; data-rating=&quot;4.3&quot;&gt;&lt;span class=&quot;rating-stars&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;rating&quot; data-rating=&quot;5&quot;&gt;&lt;span class=&quot;rating-stars&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <p>A scale other than five works the same way &mdash; set <code>data-rating-max</code> and the row gets that many tiles.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <span class="rating" data-rating="7.5" data-rating-max="10">
+              <span class="rating-stars"></span>
+              <span class="rating-value"></span>
+              <span class="rating-count">out of 10</span>
+            </span>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;span class=&quot;rating&quot; data-rating=&quot;7.5&quot; data-rating-max=&quot;10&quot;&gt;
+  &lt;span class=&quot;rating-stars&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;rating-value&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;rating-count&quot;&gt;out of 10&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="giving">Giving a rating</h2>
+          <p>Five radios sharing a name, each wrapped in a <code>&lt;label&gt;</code> so the star is part of the target. The <code>&lt;fieldset&gt;</code> and its <code>&lt;legend&gt;</code> are what tie them together and ask the question. No script at all.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <fieldset class="rating-input">
+              <legend class="rating-legend">How was this article?</legend>
+              <div class="rating-group">
+                <label class="rating-option">
+                  <input class="rating-radio" type="radio" name="d-article" value="1" aria-label="1 star">
+                  <span class="rating-item"></span>
+                </label>
+                <label class="rating-option">
+                  <input class="rating-radio" type="radio" name="d-article" value="2" aria-label="2 stars">
+                  <span class="rating-item"></span>
+                </label>
+                <label class="rating-option">
+                  <input class="rating-radio" type="radio" name="d-article" value="3" aria-label="3 stars">
+                  <span class="rating-item"></span>
+                </label>
+                <label class="rating-option">
+                  <input class="rating-radio" type="radio" name="d-article" value="4" aria-label="4 stars">
+                  <span class="rating-item"></span>
+                </label>
+                <label class="rating-option">
+                  <input class="rating-radio" type="radio" name="d-article" value="5" aria-label="5 stars">
+                  <span class="rating-item"></span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;fieldset class=&quot;rating-input&quot;&gt;
+  &lt;legend class=&quot;rating-legend&quot;&gt;How was this article?&lt;/legend&gt;
+  &lt;div class=&quot;rating-group&quot;&gt;
+    &lt;label class=&quot;rating-option&quot;&gt;
+      &lt;input class=&quot;rating-radio&quot; type=&quot;radio&quot; name=&quot;d-article&quot; value=&quot;1&quot; aria-label=&quot;1 star&quot;&gt;
+      &lt;span class=&quot;rating-item&quot;&gt;&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;rating-option&quot;&gt;
+      &lt;input class=&quot;rating-radio&quot; type=&quot;radio&quot; name=&quot;d-article&quot; value=&quot;2&quot; aria-label=&quot;2 stars&quot;&gt;
+      &lt;span class=&quot;rating-item&quot;&gt;&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;rating-option&quot;&gt;
+      &lt;input class=&quot;rating-radio&quot; type=&quot;radio&quot; name=&quot;d-article&quot; value=&quot;3&quot; aria-label=&quot;3 stars&quot;&gt;
+      &lt;span class=&quot;rating-item&quot;&gt;&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;rating-option&quot;&gt;
+      &lt;input class=&quot;rating-radio&quot; type=&quot;radio&quot; name=&quot;d-article&quot; value=&quot;4&quot; aria-label=&quot;4 stars&quot;&gt;
+      &lt;span class=&quot;rating-item&quot;&gt;&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;rating-option&quot;&gt;
+      &lt;input class=&quot;rating-radio&quot; type=&quot;radio&quot; name=&quot;d-article&quot; value=&quot;5&quot; aria-label=&quot;5 stars&quot;&gt;
+      &lt;span class=&quot;rating-item&quot;&gt;&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+          </div>
+        </div>
+          <p>Hovering previews what would be chosen; the current choice comes back when the pointer leaves. Both are done in CSS with <code>:has()</code> &mdash; an option fills when it is the chosen one, or when a chosen one comes after it. That is why the markup stays in value order, 1 to 5: reversing the row with <code>flex-direction</code>, which is the usual trick, would put value 5 on the left and leave the arrow keys walking the group backwards.</p>
+          <p>Sizes are set on the fieldset.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-col gap-5">
+              <fieldset class="rating-input rating-input--sm">
+                <legend class="rating-legend">Small</legend>
+                <div class="rating-group">
+                  <label class="rating-option"><input class="rating-radio" type="radio" name="d-sm" value="1" aria-label="1 star"><span class="rating-item"></span></label>
+                  <label class="rating-option"><input class="rating-radio" type="radio" name="d-sm" value="2" aria-label="2 stars"><span class="rating-item"></span></label>
+                  <label class="rating-option"><input class="rating-radio" type="radio" name="d-sm" value="3" aria-label="3 stars"><span class="rating-item"></span></label>
+                  <label class="rating-option"><input class="rating-radio" type="radio" name="d-sm" value="4" aria-label="4 stars"><span class="rating-item"></span></label>
+                  <label class="rating-option"><input class="rating-radio" type="radio" name="d-sm" value="5" aria-label="5 stars"><span class="rating-item"></span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="rating-input rating-input--lg">
+                <legend class="rating-legend">Large</legend>
+                <div class="rating-group">
+                  <label class="rating-option"><input class="rating-radio" type="radio" name="d-lg" value="1" aria-label="1 star"><span class="rating-item"></span></label>
+                  <label class="rating-option"><input class="rating-radio" type="radio" name="d-lg" value="2" aria-label="2 stars"><span class="rating-item"></span></label>
+                  <label class="rating-option"><input class="rating-radio" type="radio" name="d-lg" value="3" aria-label="3 stars"><span class="rating-item"></span></label>
+                  <label class="rating-option"><input class="rating-radio" type="radio" name="d-lg" value="4" aria-label="4 stars"><span class="rating-item"></span></label>
+                  <label class="rating-option"><input class="rating-radio" type="radio" name="d-lg" value="5" aria-label="5 stars"><span class="rating-item"></span></label>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-col gap-5&quot;&gt;
+  &lt;fieldset class=&quot;rating-input rating-input--sm&quot;&gt;
+    &lt;legend class=&quot;rating-legend&quot;&gt;Small&lt;/legend&gt;
+    &lt;div class=&quot;rating-group&quot;&gt;
+      &lt;label class=&quot;rating-option&quot;&gt;&lt;input class=&quot;rating-radio&quot; type=&quot;radio&quot; name=&quot;d-sm&quot; value=&quot;1&quot; aria-label=&quot;1 star&quot;&gt;&lt;span class=&quot;rating-item&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+      &lt;label class=&quot;rating-option&quot;&gt;&lt;input class=&quot;rating-radio&quot; type=&quot;radio&quot; name=&quot;d-sm&quot; value=&quot;2&quot; aria-label=&quot;2 stars&quot;&gt;&lt;span class=&quot;rating-item&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+      &lt;label class=&quot;rating-option&quot;&gt;&lt;input class=&quot;rating-radio&quot; type=&quot;radio&quot; name=&quot;d-sm&quot; value=&quot;3&quot; aria-label=&quot;3 stars&quot;&gt;&lt;span class=&quot;rating-item&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+      &lt;label class=&quot;rating-option&quot;&gt;&lt;input class=&quot;rating-radio&quot; type=&quot;radio&quot; name=&quot;d-sm&quot; value=&quot;4&quot; aria-label=&quot;4 stars&quot;&gt;&lt;span class=&quot;rating-item&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+      &lt;label class=&quot;rating-option&quot;&gt;&lt;input class=&quot;rating-radio&quot; type=&quot;radio&quot; name=&quot;d-sm&quot; value=&quot;5&quot; aria-label=&quot;5 stars&quot;&gt;&lt;span class=&quot;rating-item&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/fieldset&gt;
+
+  &lt;fieldset class=&quot;rating-input rating-input--lg&quot;&gt;
+    &lt;legend class=&quot;rating-legend&quot;&gt;Large&lt;/legend&gt;
+    &lt;div class=&quot;rating-group&quot;&gt;
+      &lt;label class=&quot;rating-option&quot;&gt;&lt;input class=&quot;rating-radio&quot; type=&quot;radio&quot; name=&quot;d-lg&quot; value=&quot;1&quot; aria-label=&quot;1 star&quot;&gt;&lt;span class=&quot;rating-item&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+      &lt;label class=&quot;rating-option&quot;&gt;&lt;input class=&quot;rating-radio&quot; type=&quot;radio&quot; name=&quot;d-lg&quot; value=&quot;2&quot; aria-label=&quot;2 stars&quot;&gt;&lt;span class=&quot;rating-item&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+      &lt;label class=&quot;rating-option&quot;&gt;&lt;input class=&quot;rating-radio&quot; type=&quot;radio&quot; name=&quot;d-lg&quot; value=&quot;3&quot; aria-label=&quot;3 stars&quot;&gt;&lt;span class=&quot;rating-item&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+      &lt;label class=&quot;rating-option&quot;&gt;&lt;input class=&quot;rating-radio&quot; type=&quot;radio&quot; name=&quot;d-lg&quot; value=&quot;4&quot; aria-label=&quot;4 stars&quot;&gt;&lt;span class=&quot;rating-item&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+      &lt;label class=&quot;rating-option&quot;&gt;&lt;input class=&quot;rating-radio&quot; type=&quot;radio&quot; name=&quot;d-lg&quot; value=&quot;5&quot; aria-label=&quot;5 stars&quot;&gt;&lt;span class=&quot;rating-item&quot;&gt;&lt;/span&gt;&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/fieldset&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">No half stars in the input</p>
+              <p>The display takes any fraction. The control takes whole stars, because half stars mean ten radios in the width of five, a target under 24px on a phone, and ten <code>aria-label</code>s that all have to say something sensible. If you genuinely need tenths, a <a href="slider.html">slider</a> is the honest control for it.</p>
+            </div>
+          </div>
+        <h2 id="how-its-drawn">How the stars are drawn</h2>
+          <p>Not five glyphs, and not an icon font. The row is one element whose two pseudo-elements are masked into star shapes by an inline SVG: <code>::before</code> is the empty row across the full width, <code>::after</code> is the filled row clipped to the value, and because <code>::after</code> paints last it sits on top. That buys the exact fractions above, one empty element instead of ten nested ones, and a shape that cannot arrive as a missing-glyph box the way a font star can.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Empty is an outline and filled is solid &mdash; on purpose</p>
+              <p>Both colours have to clear 3:1 against the page, which puts them at a similar lightness: measured against each other they are <strong>1.17:1</strong>. That is no luminance difference at all, so a row distinguished only by amber against grey reads as five identical stars to anyone who does not separate the two hues. The states are therefore different <em>shapes</em> and the colour only agrees with them &mdash; the same call the <a href="wizard.html">wizard</a> makes with its three step shapes. Do not &ldquo;fix&rdquo; this by making the empty stars a solid pale grey: that turns the whole row back into a colour-only distinction.</p>
+            </div>
+          </div>
+        <h2 id="accessibility">Accessibility</h2>
+        <h3 id="a11y-announcing">What announces the number</h3>
+          <p>It depends on whether the number is written down, and <code>rating.js</code> works out which case applies from the markup so neither has to be remembered:</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">The markup has</th><th scope="col">The stars get</th><th scope="col">Because</th></tr></thead>
+              <tbody>
+                <tr><td>A <code>.rating-value</code></td><td><code>aria-hidden="true"</code></td><td>The visible number already says it. A <code>role="img"</code> row beside it says it twice.</td></tr>
+                <tr><td>No visible number</td><td><code>role="img"</code> + <code>aria-label</code></td><td>Nothing else says it, so the stars have to.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h3 id="a11y-labels">Each radio needs its own label</h3>
+          <p>The visible label is a star, and the only text that would serve &mdash; &ldquo;3 stars&rdquo; &mdash; is text nobody wants on screen beside it. So each radio carries an <code>aria-label</code>. Leave them off and the group announces as five unnamed radios, which is a rating nobody can give without counting focus stops.</p>
+        <h3 id="a11y-target">Each star is a 24px target</h3>
+          <p><code>.rating-option</code> has a 24px floor in both directions, which is what WCAG&nbsp;2.2 asks of a target. The star drawn inside it can be smaller &mdash; the same split the <a href="slider.html">slider</a> makes between its thumb and its track. The focus ring goes on the option rather than the star, because a ring on the star would be masked away along with it.</p>
+        <h2 id="custom-properties">Custom properties</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>--rating-size</code></td><td><code>18px</code></td><td>One star. The row is this times <code>--rating-max</code>.</td></tr>
+                <tr><td><code>--rating-max</code></td><td><code>5</code></td><td>The top of the scale, for the CSS. The script sets it from <code>data-rating-max</code>.</td></tr>
+                <tr><td><code>--rating-accent</code></td><td><code>var(--color-warning-600)</code></td><td>Filled stars. 600 in light and 300 in dark &mdash; the first steps that clear 3:1 on every kit background.</td></tr>
+                <tr><td><code>--rating-empty</code></td><td><code>color-mix(in oklab, var(--muted) 75%, var(--line))</code></td><td>Empty stars. The control grey, because they are the scale&rsquo;s extent.</td></tr>
+                <tr><td><code>--rating</code></td><td><code>0</code></td><td>The value, 0 to <code>--rating-max</code>. Set by the script, or by hand.</td></tr>
+                <tr><td><code>--rating-star</code></td><td>inline SVG</td><td>The solid star, for the filled state.</td></tr>
+                <tr><td><code>--rating-star-line</code></td><td>inline SVG</td><td>The stroked star, for the empty state.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why the amber looks darker than a gold star elsewhere</p>
+              <p>Because it is the lightest amber that is actually visible. The warning steps a star is usually drawn in reach 2.33:1 at best on white; <code>--color-warning-600</code> is the first that clears 3:1 on <code>--surface</code>, <code>--page</code> and <code>--soft</code> alike, at 4.06, 3.83 and 3.48.</p>
+            </div>
+          </div>
+        <h2 id="options">Options</h2>
+          <p>For the read-only display only. The form control takes no options because it takes no script.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>root</code></td><td>&mdash;</td><td><code>document</code></td><td>Where to look for <code>[data-rating]</code>.</td></tr>
+                <tr><td><code>max</code></td><td><code>data-rating-max</code></td><td><code>5</code></td><td>The top of the scale.</td></tr>
+                <tr><td><code>decimals</code></td><td><code>data-rating-decimals</code></td><td><code>1</code></td><td>Digits in the readout. Trailing zeros are dropped, so 4.0 reads as &ldquo;4&rdquo;.</td></tr>
+                <tr><td><code>label</code></td><td><code>data-rating-label</code></td><td><code>'{v} out of {m}'</code></td><td>The announcement, where <code>{v}</code> is the value and <code>{m}</code> the maximum.</td></tr>
+                <tr><td>&mdash;</td><td><code>data-rating-count</code></td><td>&mdash;</td><td>Text for <code>.rating-count</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Initialising</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Rating } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Rating
+
+Rating();                               // every [data-rating] on the page
+
+Rating({ label: &#x27;{v} stars out of {m}&#x27; });
+
+const r = Rating.get(document.querySelector(&#x27;#score&#x27;));
+r.value();                              // the clamped number
+r.set(3.5);                             // stars, number and announcement together
+r.destroy();</code></pre></div>
+        </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { Rating } from '../../rating/rating.js';
+
+  Rating();
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Components Overview | Cork Admin Docs</title>
+  <meta name="description" content="The Cork Admin component index: each component, its status and a link to its documentation.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/overview.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Components overview</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">Every documented component and where it stands. The list grows as components are built.</p>
+      </header>
+
+      <article class="docs-prose">
+        <section>
+          <h2 id="about-these-components">About these components</h2>
+
+          <p>Every component in the UI kit gets a page here: what it is for, the markup to copy, its variants and states, the classes and attributes it understands, and what it needs to stay accessible.</p>
+
+          <p>Components are built one at a time, and each one&rsquo;s page is added alongside it. The table below is the index — it fills up as components land.</p>
+        </section>
+
+        <section>
+          <h2 id="component-list">Component list</h2>
+
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Component</th><th scope="col">Status</th><th scope="col">Documentation</th></tr></thead>
+              <tbody>
+                <tr><td>Accordion</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="accordion.html">accordion.html</a></td></tr>
+                <tr><td>Alert</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="alert.html">alert.html</a></td></tr>
+                <tr><td>Avatar</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="avatar.html">avatar.html</a></td></tr>
+                <tr><td>Badge</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="badge.html">badge.html</a></td></tr>
+                <tr><td>Breadcrumb</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="breadcrumb.html">breadcrumb.html</a></td></tr>
+                <tr><td>Button</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="button.html">button.html</a></td></tr>
+                <tr><td>Calendar</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="calendar.html">calendar.html</a></td></tr>
+                <tr><td>Card</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="card.html">card.html</a></td></tr>
+                <tr><td>Carousel</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="carousel.html">carousel.html</a></td></tr>
+                <tr><td>Charts</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="charts.html">charts.html</a></td></tr>
+                <tr><td>Checkbox</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="checkbox.html">checkbox.html</a></td></tr>
+                <tr><td>Chip</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="chip.html">chip.html</a></td></tr>
+                <tr><td>Clipboard</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="clipboard.html">clipboard.html</a></td></tr>
+                <tr><td>Colour swatch</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="swatch.html">swatch.html</a></td></tr>
+                <tr><td>DataTable</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="datatable.html">datatable.html</a></td></tr>
+                <tr><td>Datepicker</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="datepicker.html">datepicker.html</a></td></tr>
+                <tr><td>Drag and drop</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="dragdrop.html">dragdrop.html</a></td></tr>
+                <tr><td>Dropdown</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="dropdown.html">dropdown.html</a></td></tr>
+                <tr><td>Dropzone</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="dropzone.html">dropzone.html</a></td></tr>
+                <tr><td>Editor</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="editor.html">editor.html</a></td></tr>
+                <tr><td>File upload</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="upload.html">upload.html</a></td></tr>
+                <tr><td>Form validation</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="form-validation.html">form-validation.html</a></td></tr>
+                <tr><td>Forms</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="forms.html">forms.html</a></td></tr>
+                <tr><td>Highlight</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="highlight.html">highlight.html</a></td></tr>
+                <tr><td>Image</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="image.html">image.html</a></td></tr>
+                <tr><td>Input group</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="input-group.html">input-group.html</a></td></tr>
+                <tr><td>Input OTP</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="input-otp.html">input-otp.html</a></td></tr>
+                <tr><td>Kanban</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="kanban.html">kanban.html</a></td></tr>
+                <tr><td>Keyboard key</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="kbd.html">kbd.html</a></td></tr>
+                <tr><td>Lightbox</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="lightbox.html">lightbox.html</a></td></tr>
+                <tr><td>List</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="list.html">list.html</a></td></tr>
+                <tr><td>Loader</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="loader.html">loader.html</a></td></tr>
+                <tr><td>Maps</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="maps.html">maps.html</a></td></tr>
+                <tr><td>Modal</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="modal.html">modal.html</a></td></tr>
+                <tr><td>Pagination</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="pagination.html">pagination.html</a></td></tr>
+                <tr><td>Popover</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="popover.html">popover.html</a></td></tr>
+                <tr><td>Progress</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="progress.html">progress.html</a></td></tr>
+                <tr><td>Radio</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="radio.html">radio.html</a></td></tr>
+                <tr><td>Range slider</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="rangeslider.html">rangeslider.html</a></td></tr>
+                <tr><td>Rating</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="rating.html">rating.html</a></td></tr>
+                <tr><td>Searchbox</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="searchbox.html">searchbox.html</a></td></tr>
+                <tr><td>Select</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="select.html">select.html</a></td></tr>
+                <tr><td>Skeleton</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="skeleton.html">skeleton.html</a></td></tr>
+                <tr><td>Slider</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="slider.html">slider.html</a></td></tr>
+                <tr><td>Switch</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="switch.html">switch.html</a></td></tr>
+                <tr><td>Table</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="table.html">table.html</a></td></tr>
+                <tr><td>Tabs</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="tabs.html">tabs.html</a></td></tr>
+                <tr><td>Timeline</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="timeline.html">timeline.html</a></td></tr>
+                <tr><td>Toast</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="toast.html">toast.html</a></td></tr>
+                <tr><td>Tooltip</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="tooltip.html">tooltip.html</a></td></tr>
+                <tr><td>Touchspin</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="touchspin.html">touchspin.html</a></td></tr>
+                <tr><td>Transfer list</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="transfer.html">transfer.html</a></td></tr>
+                <tr><td>Tree view</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="tree-view.html">tree-view.html</a></td></tr>
+                <tr><td>Wizard</td><td><span class="docs-badge docs-badge--ready">Ready</span></td><td><a href="wizard.html">wizard.html</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Adding a component page</p>
+              <ol><li>Copy <code>components/_template.html</code> to <code>components/&lt;name&gt;.html</code> and set its <code>data-docs-page</code> to match.</li><li>Add a <code>{ title, href }</code> entry to the Components group in <code>assets/docs-nav.js</code>, in alphabetical order.</li><li>Add a row to the table above, with a status badge and a link.</li><li>Add an <strong>Added</strong> line under Unreleased in <a href="../help-center/changelog.html">Changelog</a>.</li></ol>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="status-key">Status key</h2>
+
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Badge</th><th scope="col">Means</th></tr></thead>
+              <tbody>
+                <tr><td><span class="docs-badge docs-badge--ready">Ready</span></td><td>Built, documented and safe to use.</td></tr>
+                <tr><td><span class="docs-badge docs-badge--progress">In progress</span></td><td>Being built — the markup may still change.</td></tr>
+                <tr><td><span class="docs-badge docs-badge--planned">Planned</span></td><td>Scheduled, nothing to use yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+/* Table component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:table-cell, ...) on the same elements still win.
+
+   Markup:
+     <div class="table-wrap">
+       <table class="table">
+         <caption class="sr-only">Invoices</caption>
+         <thead>
+           <tr>
+             <th scope="col">Invoice</th>
+             <th scope="col" class="table-num">Amount</th>
+           </tr>
+         </thead>
+         <tbody>
+           <tr>
+             <th scope="row">INV-1024</th>
+             <td class="table-num">1,280.00</td>
+           </tr>
+         </tbody>
+       </table>
+     </div>
+
+   It is a REAL <table>, with real <th scope>, a real <caption> and real row
+   headers — which is the whole point. A grid of <div>s has to re-announce
+   every cell's column by hand; a table tells a screen reader "Amount, row 3"
+   on its own, and says how many rows there are before you start reading.
+
+   Almost nothing here needs a class. The cells are styled through the
+   elements, the way `.docs-table` already is, so the markup you write is the
+   markup the browser wants. The classes that do exist are the ones an element
+   cannot express: how tight the rows are, whether the head stays put, and
+   which column holds a number.
+
+   Sorting and selection are the only parts that need script, and both are
+   optional — see table.js. A table with neither is CSS alone.
+
+   One naming note. Tailwind ships `table`, `table-row`, `table-cell` and
+   `table-caption` as display utilities. The root class here IS `.table`, which
+   is harmless — it sets no `display`, and a <table> is `display: table`
+   already — but it is why every child below is named `table-wrap`,
+   `table-num`, `table-check` and so on, and why nothing is called
+   `table-row` or `table-cell`. */
+
+:root {
+  --table-pad-x: 14px;
+  --table-pad-y: 12px;
+  --table-radius: 12px;
+  /* Every rule in the table is the page's own --line. The head's underline
+     and the foot's overline used to be mixed a third of the way towards
+     --muted, on the theory that the rules bounding the table's structure
+     should read louder than the rules between rows. In practice it only made
+     them look like a mistake: two weights of grey a few pixels apart read as
+     an accident of rendering, not as a hierarchy. The head and foot are
+     already set apart by their --soft background, which is what actually does
+     that job.
+     The second token stays because it is a documented hook — set it to bring
+     the bounding rules back up if a particular table wants them. */
+  --table-line: var(--line);
+  --table-head-line: var(--table-line);
+}
+
+@layer components {
+
+  /* ---- The scroll container --------------------------------------------- */
+  /* A table cannot be made narrow; past a point it can only be scrolled. The
+     wrapper carries the border and the radius so the corners stay round while
+     the table inside them slides.
+
+     The focus ring below is for when the wrapper is a tab stop: a region you
+     can only reach with a mouse wheel is a region a keyboard cannot read.
+     table.js adds the `tabindex` while there is something to scroll and takes
+     it away again when there is not. Without the script, add it yourself —
+     or leave it to Chrome and Firefox, which now focus an overflowing
+     scroller on their own. Safari does not. */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--table-line);
+    border-radius: var(--table-radius);
+    background: var(--surface);
+  }
+
+  .table-wrap:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* ---- The table -------------------------------------------------------- */
+  /* `separate` rather than `collapse`: a collapsed table cannot have a sticky
+     header, because collapsed borders belong to the table and scroll with it.
+     Every rule below is therefore a one-sided border on the cell. */
+  .table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    text-align: start;
+  }
+
+  .table caption {
+    padding: var(--table-pad-y) var(--table-pad-x);
+    color: var(--muted);
+    font-size: 12.5px;
+    text-align: start;
+    caption-side: top;
+  }
+
+  .table th,
+  .table td {
+    padding: var(--table-pad-y) var(--table-pad-x);
+    border-bottom: 1px solid var(--table-line);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  /* ---- The head --------------------------------------------------------- */
+  .table thead th {
+    border-bottom: 1px solid var(--table-head-line);
+    background: var(--soft);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ---- Row headers ------------------------------------------------------ */
+  /* <th scope="row"> is the cell that names the row. It is a heading, so it
+     is weighted like one, but it is not shouted like a column head. */
+  .table tbody th {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* The last row's rule would double the wrapper's own bottom border. */
+  .table tbody tr:last-child > th,
+  .table tbody tr:last-child > td { border-bottom: 0; }
+
+  /* ---- The foot --------------------------------------------------------- */
+  /* Totals. It is set apart by its --soft background and its weight, not by a
+     heavier rule, and is the one place a number is allowed to be heavier than
+     the data. */
+  .table tfoot th,
+  .table tfoot td {
+    border-top: 1px solid var(--table-head-line);
+    border-bottom: 0;
+    background: var(--soft);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* ---- Numbers ---------------------------------------------------------- */
+  /* Right-aligned and lining, so the decimal points stack and 1,000 is
+     visibly wider than 999. `tabular-nums` is what stops the column from
+     shivering when a cell is edited in place. */
+  .table-num {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- Utility columns -------------------------------------------------- */
+  /* The checkbox column: as narrow as its contents and never wrapped. */
+  .table-check {
+    width: 1%;
+    padding-inline-end: 0;
+    white-space: nowrap;
+  }
+
+  /* The trailing column of buttons, pushed to the end of the row. */
+  .table-actions {
+    width: 1%;
+    white-space: nowrap;
+    text-align: end;
+  }
+
+  .table-actions > * + * { margin-inline-start: 4px; }
+
+  /* Long text that should be allowed to run out rather than wrap the row to
+     three lines. The cell needs a width for an ellipsis to have anywhere to
+     go, so one is set on the element. */
+  .table-clip {
+    max-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ---- Sorting ---------------------------------------------------------- */
+  /* The whole head cell is the target, so the button fills it and takes the
+     cell's padding back off the <th>. aria-sort on the <th> is the state:
+     the arrow below is drawn from it, so the thing a screen reader reads and
+     the thing an eye sees cannot disagree. */
+  .table thead th:has(.table-sort) { padding: 0; }
+
+  .table-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: var(--table-pad-y) var(--table-pad-x);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .table-num .table-sort { justify-content: flex-end; }
+
+  .table-sort:hover { color: var(--ink); }
+
+  /* The arrow: two triangles stacked, both faint until the column is sorted.
+     Drawn rather than set in a font, so it cannot go missing, and always both
+     of them — a head that grows an arrow the first time you click it shifts
+     every other head along with it.
+
+     It is two pseudo-elements rather than one rotating triangle because an
+     unsorted column and a descending one must not look alike. */
+  .table-sort__arrow {
+    position: relative;
+    flex: 0 0 auto;
+    width: 8px;
+    height: 13px;
+  }
+
+  .table-sort__arrow::before,
+  .table-sort__arrow::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    width: 0;
+    height: 0;
+    border-inline: 4px solid transparent;
+    opacity: .4;
+    transition: opacity .12s ease;
+  }
+
+  .table-sort__arrow::before {
+    top: 1px;
+    border-bottom: 4.5px solid currentColor;
+  }
+
+  .table-sort__arrow::after {
+    bottom: 1px;
+    border-top: 4.5px solid currentColor;
+  }
+
+  .table-sort:hover .table-sort__arrow::before,
+  .table-sort:hover .table-sort__arrow::after { opacity: .65; }
+
+  /* aria-sort on the <th> is the single source of truth: the arrow is drawn
+     from it, so what is announced and what is seen cannot disagree. */
+  [aria-sort="ascending"] .table-sort,
+  [aria-sort="descending"] .table-sort { color: var(--ink); }
+
+  [aria-sort="ascending"] .table-sort__arrow::before { opacity: 1; }
+  [aria-sort="ascending"] .table-sort__arrow::after { opacity: .2; }
+
+  [aria-sort="descending"] .table-sort__arrow::after { opacity: 1; }
+  [aria-sort="descending"] .table-sort__arrow::before { opacity: .2; }
+
+  /* ---- Row treatments --------------------------------------------------- */
+  /* Hover is a pointer affordance only, so it is kept off touch screens,
+     where every row would light up under a scroll. */
+  @media (hover: hover) {
+    .table--hover tbody tr:hover > th,
+    .table--hover tbody tr:hover > td { background: var(--soft); }
+  }
+
+  /* Zebra stripes earn their keep on wide tables and are noise on narrow
+     ones, which is why they are a modifier and not the default. */
+  .table--zebra tbody tr:nth-child(even) > th,
+  .table--zebra tbody tr:nth-child(even) > td {
+    background: color-mix(in oklab, var(--soft) 55%, var(--surface));
+  }
+
+  /* Selection is read from the checkbox in the row, not from a class, so a
+     row cannot be styled as selected while its box says otherwise. */
+  .table tbody tr:has(.table-check input:checked) > th,
+  .table tbody tr:has(.table-check input:checked) > td {
+    background: color-mix(in oklab, var(--primary) 9%, var(--surface));
+  }
+
+  .dark .table tbody tr:has(.table-check input:checked) > th,
+  .dark .table tbody tr:has(.table-check input:checked) > td {
+    background: color-mix(in oklab, var(--primary) 16%, var(--surface));
+  }
+
+  /* Vertical rules, for a table read down a column rather than across a row. */
+  .table--bordered th + th,
+  .table--bordered td + td { border-inline-start: 1px solid var(--table-line); }
+
+  /* ---- Density ---------------------------------------------------------- */
+  .table--dense {
+    --table-pad-x: 10px;
+    --table-pad-y: 7px;
+    font-size: 13px;
+  }
+
+  .table--roomy {
+    --table-pad-x: 18px;
+    --table-pad-y: 16px;
+  }
+
+  /* ---- Sticky head ------------------------------------------------------ */
+  /* The wrapper needs a height for this to do anything — a header can only
+     stick inside something that scrolls. Set one with a utility:
+     <div class="table-wrap max-h-80">. */
+  .table--sticky thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  /* `separate` borders scroll away with their cell, so the head keeps its own
+     rule as a shadow, which does not.
+     The border has to go with it. The shadow is painted inside the padding
+     box and the border sits just outside it, so leaving both in place stacked
+     two 1px rules into one 2px rule — the head's underline came out twice the
+     weight of every other rule in the table, and only under a sticky head. */
+  .table--sticky thead th {
+    border-bottom: 0;
+    box-shadow: inset 0 -1px 0 var(--table-head-line);
+  }
+
+  /* ---- Empty state ------------------------------------------------------ */
+  /* One cell spanning the table, so the columns stay where they are and the
+     head still explains what is missing. */
+  .table-empty {
+    padding: 36px var(--table-pad-x);
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .table-empty__title {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  .table-sort:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .table-sort__arrow::before,
+    .table-sort__arrow::after { transition: none; }
+  }
+}

@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Select | Cork Admin Docs</title>
+  <meta name="description" content="A native &lt;select&gt; wearing a listbox it can afford: icons, flags, a second line of description, a search box, option groups and a chip per choice - with the real control still underneath carrying the name and the value into a plain form post.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../field/field.css">
+  <link rel="stylesheet" href="../../combo/combo.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/select.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Select</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A native <code>&lt;select&gt;</code> wearing a listbox it can afford: icons, flags, a second line of description, a search box, option groups and a chip per choice &mdash; with the real control still underneath carrying the name and the value into a plain form post.</p>
+      </header>
+
+            <article class="docs-prose">
+        <!-- =====================================================================
+             SELECT
+             Everything on this page is written by combo.js around a <select> that
+             is already in the markup. There is no wrapper to author and no hidden
+             input anywhere: the native control keeps its name and value, so the
+             form posts by itself and the browser's own validation still works.
+             ================================================================== -->
+        <h2 id="anatomy">Anatomy</h2>
+          <p>You write a <code>&lt;select&gt;</code>. combo.js wraps it at load and builds the rest around it, so the markup you keep in your templates is the markup you would have written for a plain select anyway.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">What you write</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;field&quot;&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;country&quot;&gt;Country&lt;/label&gt;
+  &lt;select class=&quot;select&quot; id=&quot;country&quot; name=&quot;country&quot; data-combo
+          data-combo-placeholder=&quot;Choose a country&quot;&gt;
+    &lt;option value=&quot;&quot;&gt;&lt;/option&gt;
+    &lt;optgroup label=&quot;Europe&quot;&gt;
+      &lt;option value=&quot;de&quot; data-icon=&quot;/img/flags/de.svg&quot;
+              data-description=&quot;Berlin&quot;&gt;Germany&lt;/option&gt;
+      &lt;option value=&quot;fr&quot; data-description=&quot;Paris&quot;&gt;France&lt;/option&gt;
+    &lt;/optgroup&gt;
+  &lt;/select&gt;
+&lt;/div&gt;</code></pre></div>
+        </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">What combo.js builds</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;combo&quot;&gt;
+  &lt;select class=&quot;combo-native&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt; ... &lt;/select&gt;
+
+  &lt;button type=&quot;button&quot; class=&quot;combo-toggle&quot; role=&quot;combobox&quot;
+          aria-haspopup=&quot;listbox&quot; aria-expanded=&quot;false&quot;
+          aria-controls=&quot;combo-1-list&quot;
+          aria-labelledby=&quot;combo-1-label combo-1-toggle&quot;&gt;
+    &lt;span class=&quot;combo-value&quot;&gt;
+      &lt;img class=&quot;combo-media&quot; src=&quot;/img/flags/de.svg&quot; alt=&quot;&quot;&gt;&lt;span&gt;Germany&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/button&gt;
+
+  &lt;button type=&quot;button&quot; class=&quot;combo-clear&quot; aria-label=&quot;Clear selection&quot;&gt;&amp;#215;&lt;/button&gt;
+
+  &lt;div class=&quot;combo-menu&quot; hidden&gt;
+    &lt;div class=&quot;combo-search&quot;&gt;
+      &lt;input type=&quot;text&quot; class=&quot;input combo-search__input&quot; aria-autocomplete=&quot;list&quot;&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;combo-list&quot; id=&quot;combo-1-list&quot; role=&quot;listbox&quot;&gt;
+      &lt;div class=&quot;combo-group&quot; role=&quot;group&quot; aria-label=&quot;Europe&quot;&gt;
+        &lt;span class=&quot;combo-group__head&quot; aria-hidden=&quot;true&quot;&gt;Europe&lt;/span&gt;
+        &lt;div class=&quot;combo-option&quot; role=&quot;option&quot; id=&quot;combo-1-o0&quot; aria-selected=&quot;true&quot;&gt;
+          &lt;img class=&quot;combo-media&quot; src=&quot;/img/flags/de.svg&quot; alt=&quot;&quot;&gt;
+          &lt;span class=&quot;combo-option__body&quot;&gt;
+            &lt;span class=&quot;combo-option__label&quot;&gt;Germany&lt;/span&gt;
+            &lt;span class=&quot;combo-option__desc&quot;&gt;Berlin&lt;/span&gt;
+          &lt;/span&gt;
+          &lt;svg class=&quot;combo-option__check&quot; aria-hidden=&quot;true&quot;&gt;...&lt;/svg&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;combo-empty&quot; hidden&gt;No matches&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The prefix is <code>combo</code>, the component is Select</p>
+              <p>field.css already owns <code>.select</code>, <code>.select-wrap</code> and <code>.select--sm|lg|soft|line|error</code> for the native control this one is built on. Two meanings for one class is how a kit ends up with a stylesheet nobody dares delete, so the custom control took the pattern&rsquo;s other name &mdash; combobox. The global is <code>Combo</code>; the file, the page and the nav entry are still Select.</p>
+            </div>
+          </div>
+        <h2 id="basic">A single select</h2>
+          <p><code>data-combo</code> on the select is the whole setup. Five options here, so there is no search box &mdash; combo.js adds one from eight options up.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field">
+              <label class="field-label" for="d-role">Role</label>
+              <select class="select" id="d-role" name="role" data-combo
+                      data-combo-placeholder="Choose a role">
+                <option value=""></option>
+                <option value="owner">Owner</option>
+                <option value="admin">Administrator</option>
+                <option value="editor" selected>Editor</option>
+                <option value="viewer">Viewer</option>
+                <option value="billing" disabled>Billing contact</option>
+              </select>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field&quot;&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;d-role&quot;&gt;Role&lt;/label&gt;
+  &lt;select class=&quot;select&quot; id=&quot;d-role&quot; name=&quot;role&quot; data-combo
+          data-combo-placeholder=&quot;Choose a role&quot;&gt;
+    &lt;option value=&quot;&quot;&gt;&lt;/option&gt;
+    &lt;option value=&quot;owner&quot;&gt;Owner&lt;/option&gt;
+    &lt;option value=&quot;admin&quot;&gt;Administrator&lt;/option&gt;
+    &lt;option value=&quot;editor&quot; selected&gt;Editor&lt;/option&gt;
+    &lt;option value=&quot;viewer&quot;&gt;Viewer&lt;/option&gt;
+    &lt;option value=&quot;billing&quot; disabled&gt;Billing contact&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>The <code>&lt;option value=""&gt;</code> with no words of its own is not a row. It is the slot the clear button selects, and what makes <code>required</code> mean something. Give it words &mdash; &#8220;Any&#8221;, &#8220;None&#8221; &mdash; and it becomes a real choice with a row like the rest.</p>
+        <h2 id="icons">Icons, images and descriptions</h2>
+          <p>Two attributes on an <code>&lt;option&gt;</code>: <code>data-icon</code> is the URL of a small square image, and <code>data-description</code> is a second line under the label. The image travels with the value, so once a country is chosen its flag is in the toggle.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field">
+              <label class="field-label" for="d-flag">Country</label>
+              <select class="select" id="d-flag" name="country" data-combo
+                      data-combo-placeholder="Choose a country" data-combo-search="false">
+                <option value=""></option>
+                <option value="gb" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect width='60' height='40' fill='%23012169'/%3E%3Cg fill='none'%3E%3Cpath d='M0 0 60 40M60 0 0 40' stroke='%23ffffff' stroke-width='8'/%3E%3Cpath d='M0 0 60 40M60 0 0 40' stroke='%23c8102e' stroke-width='4'/%3E%3Cpath d='M30 0V40M0 20H60' stroke='%23ffffff' stroke-width='13'/%3E%3Cpath d='M30 0V40M0 20H60' stroke='%23c8102e' stroke-width='8'/%3E%3C/g%3E%3C/svg%3E"
+                        data-description="London">United Kingdom</option>
+                <option value="de" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect y='0' width='60' height='13.34' fill='%23000000'/%3E%3Crect y='13.33' width='60' height='13.34' fill='%23dd0000'/%3E%3Crect y='26.67' width='60' height='13.34' fill='%23ffce00'/%3E%3C/svg%3E"
+                        data-description="Berlin">Germany</option>
+                <option value="fr" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect x='0' width='20.01' height='40' fill='%23002654'/%3E%3Crect x='20' width='20.01' height='40' fill='%23ffffff'/%3E%3Crect x='40' width='20.01' height='40' fill='%23ce1126'/%3E%3C/svg%3E"
+                        data-description="Paris">France</option>
+                <option value="jp" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect width='60' height='40' fill='%23ffffff'/%3E%3Ccircle cx='30' cy='20' r='11' fill='%23bc002d'/%3E%3C/svg%3E"
+                        data-description="Tokyo">Japan</option>
+                <option value="br" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect width='60' height='40' fill='%23009739'/%3E%3Cpath d='M30 4 56 20 30 36 4 20Z' fill='%23fedd00'/%3E%3Ccircle cx='30' cy='20' r='7' fill='%23002776'/%3E%3C/svg%3E"
+                        data-description="Bras&iacute;lia">Brazil</option>
+                <option value="ng" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect x='0' width='20.01' height='40' fill='%23008751'/%3E%3Crect x='20' width='20.01' height='40' fill='%23ffffff'/%3E%3Crect x='40' width='20.01' height='40' fill='%23008751'/%3E%3C/svg%3E"
+                        data-description="Abuja">Nigeria</option>
+              </select>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field&quot;&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;flag&quot;&gt;Country&lt;/label&gt;
+  &lt;select class=&quot;select&quot; id=&quot;flag&quot; name=&quot;country&quot; data-combo
+          data-combo-placeholder=&quot;Choose a country&quot; data-combo-search=&quot;false&quot;&gt;
+    &lt;option value=&quot;&quot;&gt;&lt;/option&gt;
+    &lt;option value=&quot;gb&quot; data-icon=&quot;/img/flags/gb.svg&quot;
+            data-description=&quot;London&quot;&gt;United Kingdom&lt;/option&gt;
+    &lt;option value=&quot;de&quot; data-icon=&quot;/img/flags/de.svg&quot;
+            data-description=&quot;Berlin&quot;&gt;Germany&lt;/option&gt;
+    &lt;option value=&quot;fr&quot; data-icon=&quot;/img/flags/fr.svg&quot;
+            data-description=&quot;Paris&quot;&gt;France&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">An option&rsquo;s extras are data, never markup</p>
+              <p><code>data-icon</code> is a URL assigned to an <code>img</code> with <code>setAttribute</code>, and <code>data-description</code> is assigned to <code>textContent</code>. Neither is ever parsed as HTML, so a list of options generated from a database cannot carry a <code>&lt;script&gt;</code> into the page. That is the whole reason the component takes a URL rather than the template string most select plugins want.</p>
+            </div>
+          </div>
+          <p>The flags above are inline SVG data URIs, because this kit ships no binary assets &mdash; the same trick <code>--field-caret</code> uses. A normal project points <code>data-icon</code> at <code>/img/flags/de.svg</code> and nothing else changes.</p>
+          <p>Images are drawn with <code>object-fit: contain</code>, because a flag is 4:3 and a cropped flag is a different flag. For faces, add <code>data-combo-class="combo--avatars"</code>, which rounds them and crops to fill:</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field">
+              <label class="field-label" for="d-owner">Owner</label>
+              <select class="select" id="d-owner" name="owner" data-combo
+                      data-combo-class="combo--avatars" data-combo-search="false"
+                      data-combo-placeholder="Unassigned">
+                <option value=""></option>
+                <option value="ada" selected data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23c7d9f2'/%3E%3Ctext x='20' y='26.5' font-family='Inter, Segoe UI, sans-serif' font-size='16' font-weight='700' fill='%232f4f7a' text-anchor='middle'%3EAL%3C/text%3E%3C/svg%3E"
+                        data-description="Research">Ada Lovelace</option>
+                <option value="grace" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23c9e5d2'/%3E%3Ctext x='20' y='26.5' font-family='Inter, Segoe UI, sans-serif' font-size='16' font-weight='700' fill='%232f6344' text-anchor='middle'%3EGH%3C/text%3E%3C/svg%3E"
+                        data-description="Compilers">Grace Hopper</option>
+                <option value="alan" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23f6e2bd'/%3E%3Ctext x='20' y='26.5' font-family='Inter, Segoe UI, sans-serif' font-size='16' font-weight='700' fill='%237a5a22' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E"
+                        data-description="Cryptography">Alan Turing</option>
+                <option value="katherine" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23dcd4f2'/%3E%3Ctext x='20' y='26.5' font-family='Inter, Segoe UI, sans-serif' font-size='16' font-weight='700' fill='%234b3b7a' text-anchor='middle'%3EKJ%3C/text%3E%3C/svg%3E"
+                        data-description="Flight paths">Katherine Johnson</option>
+              </select>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;select class=&quot;select&quot; id=&quot;owner&quot; name=&quot;owner&quot; data-combo
+        data-combo-class=&quot;combo--avatars&quot; data-combo-search=&quot;false&quot;
+        data-combo-placeholder=&quot;Unassigned&quot;&gt;
+  &lt;option value=&quot;&quot;&gt;&lt;/option&gt;
+  &lt;option value=&quot;ada&quot; data-icon=&quot;/img/people/ada.jpg&quot;
+          data-description=&quot;Research&quot; selected&gt;Ada Lovelace&lt;/option&gt;
+  &lt;option value=&quot;grace&quot; data-icon=&quot;/img/people/grace.jpg&quot;
+          data-description=&quot;Compilers&quot;&gt;Grace Hopper&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="groups">Option groups</h2>
+          <p>An <code>&lt;optgroup&gt;</code> becomes a <code>role="group"</code> whose accessible name is the group&rsquo;s label. The heading you can see carries the same words and is <code>aria-hidden</code>, because text sitting between options is announced as an option&rsquo;s own name or not at all. A group whose every row is filtered away is hidden, heading included.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field">
+              <label class="field-label" for="d-plan">Plan</label>
+              <select class="select" id="d-plan" name="plan" data-combo
+                      data-combo-placeholder="Choose a plan" data-combo-search="false">
+                <option value=""></option>
+                <optgroup label="Self-serve">
+                  <option value="free" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%236a6f7a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M4 12h10M4 17h7'/%3E%3C/g%3E%3C/svg%3E"
+                          data-description="One project, community support">Free</option>
+                  <option value="team" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%236a6f7a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 7a3 3 0 1 1 0 6 3 3 0 0 1 0-6'/%3E%3C/g%3E%3C/svg%3E"
+                          data-description="10 seats, shared billing, audit log">Team</option>
+                  <option value="scale" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%236a6f7a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-4Z'/%3E%3C/g%3E%3C/svg%3E"
+                          data-description="Unlimited seats, SSO, 24-hour support">Scale</option>
+                </optgroup>
+                <optgroup label="Talk to us">
+                  <option value="air" disabled data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%236a6f7a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v20M2 12h20M5 5l14 14M19 5 5 19'/%3E%3C/g%3E%3C/svg%3E"
+                          data-description="Talk to sales first">Air-gapped</option>
+                </optgroup>
+              </select>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;select class=&quot;select&quot; id=&quot;plan&quot; name=&quot;plan&quot; data-combo
+        data-combo-placeholder=&quot;Choose a plan&quot; data-combo-search=&quot;false&quot;&gt;
+  &lt;option value=&quot;&quot;&gt;&lt;/option&gt;
+  &lt;optgroup label=&quot;Self-serve&quot;&gt;
+    &lt;option value=&quot;free&quot; data-icon=&quot;/img/plan-free.svg&quot;
+            data-description=&quot;One project, community support&quot;&gt;Free&lt;/option&gt;
+    &lt;option value=&quot;team&quot; data-icon=&quot;/img/plan-team.svg&quot;
+            data-description=&quot;10 seats, shared billing, audit log&quot;&gt;Team&lt;/option&gt;
+  &lt;/optgroup&gt;
+  &lt;optgroup label=&quot;Talk to us&quot;&gt;
+    &lt;option value=&quot;air&quot; disabled data-description=&quot;Talk to sales first&quot;&gt;Air-gapped&lt;/option&gt;
+  &lt;/optgroup&gt;
+&lt;/select&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="search">The search box</h2>
+          <p>From eight options up a search box appears in the menu without being asked for. Force it either way with <code>data-combo-search="true"</code> or <code>"false"</code>. It matches the label <em>and</em> the description, so &#8220;Lisbon&#8221; finds Portugal; <code>data-combo-filter="starts"</code> narrows that to a prefix match on the same text.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field">
+              <label class="field-label" for="d-tz">Time zone</label>
+              <select class="select" id="d-tz" name="tz" data-combo
+                      data-combo-placeholder="Choose a time zone"
+                      data-combo-search-placeholder="Search zones"
+                      data-combo-empty="No zone matches that">
+                <option value=""></option>
+                <option value="utc" data-description="Coordinated Universal Time">UTC</option>
+                <option value="lon" data-description="GMT, BST in summer">Europe/London</option>
+                <option value="par" data-description="CET, CEST in summer">Europe/Paris</option>
+                <option value="ist" data-description="IST, no daylight saving">Asia/Kolkata</option>
+                <option value="tyo" data-description="JST, no daylight saving">Asia/Tokyo</option>
+                <option value="syd" data-description="AEST, AEDT in summer">Australia/Sydney</option>
+                <option value="nyc" data-description="EST, EDT in summer">America/New_York</option>
+                <option value="chi" data-description="CST, CDT in summer">America/Chicago</option>
+                <option value="la" data-description="PST, PDT in summer">America/Los_Angeles</option>
+                <option value="sao" data-description="BRT, no daylight saving">America/Sao_Paulo</option>
+              </select>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field&quot;&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;d-tz&quot;&gt;Time zone&lt;/label&gt;
+  &lt;select class=&quot;select&quot; id=&quot;d-tz&quot; name=&quot;tz&quot; data-combo
+          data-combo-placeholder=&quot;Choose a time zone&quot;
+          data-combo-search-placeholder=&quot;Search zones&quot;
+          data-combo-empty=&quot;No zone matches that&quot;&gt;
+    &lt;option value=&quot;&quot;&gt;&lt;/option&gt;
+    &lt;option value=&quot;utc&quot; data-description=&quot;Coordinated Universal Time&quot;&gt;UTC&lt;/option&gt;
+    &lt;option value=&quot;lon&quot; data-description=&quot;GMT, BST in summer&quot;&gt;Europe/London&lt;/option&gt;
+    &lt;option value=&quot;par&quot; data-description=&quot;CET, CEST in summer&quot;&gt;Europe/Paris&lt;/option&gt;
+    &lt;option value=&quot;ist&quot; data-description=&quot;IST, no daylight saving&quot;&gt;Asia/Kolkata&lt;/option&gt;
+    &lt;option value=&quot;tyo&quot; data-description=&quot;JST, no daylight saving&quot;&gt;Asia/Tokyo&lt;/option&gt;
+    &lt;option value=&quot;syd&quot; data-description=&quot;AEST, AEDT in summer&quot;&gt;Australia/Sydney&lt;/option&gt;
+    &lt;option value=&quot;nyc&quot; data-description=&quot;EST, EDT in summer&quot;&gt;America/New_York&lt;/option&gt;
+    &lt;option value=&quot;chi&quot; data-description=&quot;CST, CDT in summer&quot;&gt;America/Chicago&lt;/option&gt;
+    &lt;option value=&quot;la&quot; data-description=&quot;PST, PDT in summer&quot;&gt;America/Los_Angeles&lt;/option&gt;
+    &lt;option value=&quot;sao&quot; data-description=&quot;BRT, no daylight saving&quot;&gt;America/Sao_Paulo&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>A filter is a view. It hides rows and touches no option&rsquo;s selected state, so searching can never change, clear or submit something you cannot see; the hidden rows leave the accessibility tree too, so the arrow keys cannot walk them. Closing the menu clears the search, because the next open should show the whole list rather than yesterday&rsquo;s.</p>
+        <h2 id="multiple">Multiple, counted</h2>
+          <p>Put <code>multiple</code> on the select and the menu becomes multi-select: rows tick and untick, and the menu stays open, because a multiple select is almost never done after one. One choice shows its own label; two or more become a count, which keeps the control exactly as tall as a single select however much is chosen. That is what makes this the safe mode for a dense form.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field">
+              <label class="field-label" for="d-labels">Labels</label>
+              <select class="select" id="d-labels" name="labels" multiple data-combo
+                      data-combo-mode="count" data-combo-placeholder="Add labels">
+                <option value="bug" selected>Bug</option>
+                <option value="regression" selected>Regression</option>
+                <option value="a11y">Accessibility</option>
+                <option value="perf">Performance</option>
+                <option value="docs">Documentation</option>
+                <option value="design">Design</option>
+                <option value="infra">Infrastructure</option>
+                <option value="security">Security</option>
+                <option value="l10n">Localisation</option>
+              </select>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field&quot;&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;d-labels&quot;&gt;Labels&lt;/label&gt;
+  &lt;select class=&quot;select&quot; id=&quot;d-labels&quot; name=&quot;labels&quot; multiple data-combo
+          data-combo-mode=&quot;count&quot; data-combo-placeholder=&quot;Add labels&quot;&gt;
+    &lt;option value=&quot;bug&quot; selected&gt;Bug&lt;/option&gt;
+    &lt;option value=&quot;regression&quot; selected&gt;Regression&lt;/option&gt;
+    &lt;option value=&quot;a11y&quot;&gt;Accessibility&lt;/option&gt;
+    &lt;option value=&quot;perf&quot;&gt;Performance&lt;/option&gt;
+    &lt;option value=&quot;docs&quot;&gt;Documentation&lt;/option&gt;
+    &lt;option value=&quot;design&quot;&gt;Design&lt;/option&gt;
+    &lt;option value=&quot;infra&quot;&gt;Infrastructure&lt;/option&gt;
+    &lt;option value=&quot;security&quot;&gt;Security&lt;/option&gt;
+    &lt;option value=&quot;l10n&quot;&gt;Localisation&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="tags">Multiple, as tags</h2>
+          <p><code>data-combo-mode="tags"</code> shows a chip per choice instead. Each chip has its own cross, so one can be dropped without opening the menu, and <kbd>Backspace</kbd> on the control removes the last. The cost is that the control grows as the chips wrap, so this wants a layout that can give way &mdash; in a tight grid row, use the counted mode.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field">
+              <label class="field-label" for="d-rev">Reviewers</label>
+              <select class="select" id="d-rev" name="reviewers" multiple data-combo
+                      data-combo-mode="tags" data-combo-class="combo--avatars"
+                      data-combo-placeholder="Add reviewers">
+                <option value="ada" selected data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23c7d9f2'/%3E%3Ctext x='20' y='26.5' font-family='Inter, Segoe UI, sans-serif' font-size='16' font-weight='700' fill='%232f4f7a' text-anchor='middle'%3EAL%3C/text%3E%3C/svg%3E"
+                        data-description="Research">Ada Lovelace</option>
+                <option value="grace" selected data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23c9e5d2'/%3E%3Ctext x='20' y='26.5' font-family='Inter, Segoe UI, sans-serif' font-size='16' font-weight='700' fill='%232f6344' text-anchor='middle'%3EGH%3C/text%3E%3C/svg%3E"
+                        data-description="Compilers">Grace Hopper</option>
+                <option value="alan" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23f6e2bd'/%3E%3Ctext x='20' y='26.5' font-family='Inter, Segoe UI, sans-serif' font-size='16' font-weight='700' fill='%237a5a22' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E"
+                        data-description="Cryptography">Alan Turing</option>
+                <option value="katherine" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23dcd4f2'/%3E%3Ctext x='20' y='26.5' font-family='Inter, Segoe UI, sans-serif' font-size='16' font-weight='700' fill='%234b3b7a' text-anchor='middle'%3EKJ%3C/text%3E%3C/svg%3E"
+                        data-description="Flight paths">Katherine Johnson</option>
+                <option value="margaret" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23c6e3e6'/%3E%3Ctext x='20' y='26.5' font-family='Inter, Segoe UI, sans-serif' font-size='16' font-weight='700' fill='%232a5e63' text-anchor='middle'%3EMH%3C/text%3E%3C/svg%3E"
+                        data-description="Guidance">Margaret Hamilton</option>
+                <option value="barbara" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23f3d3dc'/%3E%3Ctext x='20' y='26.5' font-family='Inter, Segoe UI, sans-serif' font-size='16' font-weight='700' fill='%237a3348' text-anchor='middle'%3EBL%3C/text%3E%3C/svg%3E"
+                        data-description="Languages">Barbara Liskov</option>
+              </select>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;select class=&quot;select&quot; id=&quot;reviewers&quot; name=&quot;reviewers&quot; multiple data-combo
+        data-combo-mode=&quot;tags&quot; data-combo-class=&quot;combo--avatars&quot;
+        data-combo-placeholder=&quot;Add reviewers&quot;&gt;
+  &lt;option value=&quot;ada&quot; selected data-icon=&quot;/img/people/ada.jpg&quot;
+          data-description=&quot;Research&quot;&gt;Ada Lovelace&lt;/option&gt;
+  &lt;option value=&quot;grace&quot; selected data-icon=&quot;/img/people/grace.jpg&quot;
+          data-description=&quot;Compilers&quot;&gt;Grace Hopper&lt;/option&gt;
+  &lt;option value=&quot;alan&quot; data-icon=&quot;/img/people/alan.jpg&quot;
+          data-description=&quot;Cryptography&quot;&gt;Alan Turing&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A chip&rsquo;s cross is a span, not a button</p>
+              <p>The chips live inside the toggle, and a button cannot hold a button. The toggle&rsquo;s own click handler picks the cross out of the event target before it decides to open, so there is no second listener and no pointer-event sleight of hand. By keyboard, a chip comes off with <kbd>Backspace</kbd> on the control, or by unticking its row in the menu.</p>
+            </div>
+          </div>
+        <h2 id="forms">In a form</h2>
+          <p>Nothing is added to make this work. The native select keeps its <code>name</code> and its value, so a single select arrives as <code>country=de</code> and a multiple as one <code>topics=</code> pair per ticked row &mdash; exactly the bytes the plain control would have sent. Submit the example to see what <code>FormData</code> holds.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <form class="space-y-5" id="d-form">
+              <div class="field">
+                <label class="field-label" for="d-f-country">Billing country</label>
+                <span class="field-hint">Required</span>
+                <select class="select" id="d-f-country" name="country" required data-combo
+                        data-combo-placeholder="Choose a country">
+                  <option value=""></option>
+                  <option value="gb" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect width='60' height='40' fill='%23012169'/%3E%3Cg fill='none'%3E%3Cpath d='M0 0 60 40M60 0 0 40' stroke='%23ffffff' stroke-width='8'/%3E%3Cpath d='M0 0 60 40M60 0 0 40' stroke='%23c8102e' stroke-width='4'/%3E%3Cpath d='M30 0V40M0 20H60' stroke='%23ffffff' stroke-width='13'/%3E%3Cpath d='M30 0V40M0 20H60' stroke='%23c8102e' stroke-width='8'/%3E%3C/g%3E%3C/svg%3E">United Kingdom</option>
+                  <option value="de" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect y='0' width='60' height='13.34' fill='%23000000'/%3E%3Crect y='13.33' width='60' height='13.34' fill='%23dd0000'/%3E%3Crect y='26.67' width='60' height='13.34' fill='%23ffce00'/%3E%3C/svg%3E">Germany</option>
+                  <option value="jp" data-icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect width='60' height='40' fill='%23ffffff'/%3E%3Ccircle cx='30' cy='20' r='11' fill='%23bc002d'/%3E%3C/svg%3E">Japan</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="d-f-topics">Send me</label>
+                <select class="select" id="d-f-topics" name="topics" multiple data-combo
+                        data-combo-mode="tags" data-combo-placeholder="Nothing, thanks">
+                  <option value="release">Release notes</option>
+                  <option value="security" selected>Security advisories</option>
+                  <option value="billing">Billing receipts</option>
+                </select>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <button type="reset" class="btn btn-outline">Reset</button>
+                <output class="text-sm" id="d-form-out"></output>
+              </div>
+            </form>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;form id=&quot;account&quot;&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;country&quot;&gt;Billing country&lt;/label&gt;
+    &lt;select class=&quot;select&quot; id=&quot;country&quot; name=&quot;country&quot; required data-combo
+            data-combo-placeholder=&quot;Choose a country&quot;&gt;
+      &lt;option value=&quot;&quot;&gt;&lt;/option&gt;
+      &lt;option value=&quot;gb&quot; data-icon=&quot;/img/flags/gb.svg&quot;&gt;United Kingdom&lt;/option&gt;
+      &lt;option value=&quot;de&quot; data-icon=&quot;/img/flags/de.svg&quot;&gt;Germany&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;topics&quot;&gt;Send me&lt;/label&gt;
+    &lt;select class=&quot;select&quot; id=&quot;topics&quot; name=&quot;topics&quot; multiple data-combo
+            data-combo-mode=&quot;tags&quot; data-combo-placeholder=&quot;Nothing, thanks&quot;&gt;
+      &lt;option value=&quot;release&quot;&gt;Release notes&lt;/option&gt;
+      &lt;option value=&quot;security&quot; selected&gt;Security advisories&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+
+  &lt;button type=&quot;submit&quot; class=&quot;btn btn-primary&quot;&gt;Save&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why the native select is still in the layout</p>
+              <p>It is transparent and <code>pointer-events: none</code>, not <code>display: none</code>, and it sits exactly where the toggle does. A hidden control still submits, but the browser cannot put a validation bubble on it &mdash; &#8220;An invalid form control is not focusable&#8221; &mdash; and that bubble is the point. Submit the example above with the country empty and the browser&rsquo;s own message points at the control you can see.</p>
+            </div>
+          </div>
+          <p>validate.js needs no adapter either. It sets <code>aria-invalid</code> on the select and <code>.field--error</code> on the field; combo.js mirrors the first onto the toggle, and combo.css answers the second. The same goes for <code>disabled</code> and <code>required</code> set from script.</p>
+        <h2 id="sizes">Sizes and style variants</h2>
+          <p>Taken off the select&rsquo;s own classes. <code>.select--sm</code>, <code>--lg</code>, <code>--soft</code>, <code>--line</code> and <code>--error</code> become <code>.combo--sm</code>, <code>--lg</code>, <code>--soft</code>, <code>--line</code> and <code>--error</code> on the wrapper, so the control is restyled the same way whether or not combo.js ever loads &mdash; and a combo and a plain select on the same row stay the same height.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="field">
+                <label class="field-label" for="d-sm">Small</label>
+                <select class="select select--sm" id="d-sm" data-combo data-combo-placeholder="30px">
+                  <option value=""></option>
+                  <option value="a" selected>Thirty pixels tall</option>
+                  <option value="b">Same as .select--sm</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="d-lg">Large</label>
+                <select class="select select--lg" id="d-lg" data-combo data-combo-placeholder="44px">
+                  <option value=""></option>
+                  <option value="a" selected>Forty-four pixels tall</option>
+                  <option value="b">Same as .select--lg</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="d-soft">Filled</label>
+                <select class="select select--soft" id="d-soft" data-combo data-combo-placeholder="Filled">
+                  <option value=""></option>
+                  <option value="a" selected>No edge until hover</option>
+                  <option value="b">For a form on a card</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="d-line">Underlined</label>
+                <select class="select select--line" id="d-line" data-combo data-combo-placeholder="Underlined">
+                  <option value=""></option>
+                  <option value="a" selected>One rule, no box</option>
+                  <option value="b">For a dense table row</option>
+                </select>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;grid gap-5 sm:grid-cols-2&quot;&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-sm&quot;&gt;Small&lt;/label&gt;
+    &lt;select class=&quot;select select--sm&quot; id=&quot;d-sm&quot; data-combo data-combo-placeholder=&quot;30px&quot;&gt;
+      &lt;option value=&quot;&quot;&gt;&lt;/option&gt;
+      &lt;option value=&quot;a&quot; selected&gt;Thirty pixels tall&lt;/option&gt;
+      &lt;option value=&quot;b&quot;&gt;Same as .select--sm&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-lg&quot;&gt;Large&lt;/label&gt;
+    &lt;select class=&quot;select select--lg&quot; id=&quot;d-lg&quot; data-combo data-combo-placeholder=&quot;44px&quot;&gt;
+      &lt;option value=&quot;&quot;&gt;&lt;/option&gt;
+      &lt;option value=&quot;a&quot; selected&gt;Forty-four pixels tall&lt;/option&gt;
+      &lt;option value=&quot;b&quot;&gt;Same as .select--lg&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-soft&quot;&gt;Filled&lt;/label&gt;
+    &lt;select class=&quot;select select--soft&quot; id=&quot;d-soft&quot; data-combo data-combo-placeholder=&quot;Filled&quot;&gt;
+      &lt;option value=&quot;&quot;&gt;&lt;/option&gt;
+      &lt;option value=&quot;a&quot; selected&gt;No edge until hover&lt;/option&gt;
+      &lt;option value=&quot;b&quot;&gt;For a form on a card&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-line&quot;&gt;Underlined&lt;/label&gt;
+    &lt;select class=&quot;select select--line&quot; id=&quot;d-line&quot; data-combo data-combo-placeholder=&quot;Underlined&quot;&gt;
+      &lt;option value=&quot;&quot;&gt;&lt;/option&gt;
+      &lt;option value=&quot;a&quot; selected&gt;One rule, no box&lt;/option&gt;
+      &lt;option value=&quot;b&quot;&gt;For a dense table row&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="disabled">Disabled rows and disabled controls</h2>
+          <p>A disabled <code>&lt;option&gt;</code> becomes a row with <code>aria-disabled="true"</code>: it is read and filtered like any other and can never be chosen, by pointer or by key. A disabled <code>&lt;optgroup&gt;</code> disables every row in it. A disabled select disables the toggle and hides the clear button; disable it from script later and combo.js follows, because it is watching the attribute.</p>
+        <h2 id="no-js">Before the script arrives</h2>
+          <p>The page holds a working native select until combo.js runs: the <code>.select</code> class is on it, field.css styles it, and it submits. combo.js then takes that one class off and puts <code>.combo-native</code> on &mdash; one class each way, so neither stylesheet has to outrank the other. <code>destroy()</code> puts it all back, class included.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The <code>&lt;label for&gt;</code> points at the select</p>
+              <p>which is <code>aria-hidden</code> once the control is built, so the toggle claims the same words with <code>aria-labelledby="&lt;label id&gt; &lt;toggle id&gt;"</code> &mdash; label first, then its own contents, so the name comes out &#8220;Country, Germany&#8221; rather than losing one half or the other. With no label and no <code>aria-label</code> on the select, combo.js warns in the console and the control is announced by its value alone.</p>
+            </div>
+          </div>
+        <h2 id="options">Options</h2>
+          <p>Every option can be set in JavaScript or, for the ones that belong to a single control, as a <code>data-combo-*</code> attribute on the select. The attribute wins.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>placeholder</code></td><td><code>data-combo-placeholder</code></td><td><code>''</code></td><td>What the toggle says when nothing is chosen.</td></tr>
+                <tr><td><code>mode</code></td><td><code>data-combo-mode</code></td><td><code>'count'</code></td><td>Multiple only. <code>'count'</code> for one pill, <code>'tags'</code> for a chip per choice.</td></tr>
+                <tr><td><code>search</code></td><td><code>data-combo-search</code></td><td><code>null</code></td><td>A search box in the menu. <code>null</code> decides from <code>searchFrom</code>.</td></tr>
+                <tr><td><code>searchFrom</code></td><td>&mdash;</td><td><code>8</code></td><td>How many options before a search box appears on its own.</td></tr>
+                <tr><td><code>searchPlaceholder</code></td><td><code>data-combo-search-placeholder</code></td><td><code>'Search'</code></td><td>Placeholder in the search box.</td></tr>
+                <tr><td><code>searchLabel</code></td><td>&mdash;</td><td><code>'Filter options'</code></td><td>The search box&rsquo;s accessible name.</td></tr>
+                <tr><td><code>empty</code></td><td><code>data-combo-empty</code></td><td><code>'No matches'</code></td><td>Shown when the filter matches nothing.</td></tr>
+                <tr><td><code>filter</code></td><td><code>data-combo-filter</code></td><td><code>'contains'</code></td><td><code>'contains'</code>, <code>'starts'</code>, or a function <code>(option, query) &rarr; boolean</code>.</td></tr>
+                <tr><td><code>clear</code></td><td><code>data-combo-clear</code></td><td><code>true</code></td><td>The clear button. <code>false</code> leaves it out entirely.</td></tr>
+                <tr><td><code>clearLabel</code></td><td>&mdash;</td><td><code>'Clear selection'</code></td><td>The clear button&rsquo;s accessible name.</td></tr>
+                <tr><td><code>removeLabel</code></td><td>&mdash;</td><td><code>'Remove'</code></td><td>Prefix for a chip&rsquo;s cross tooltip.</td></tr>
+                <tr><td><code>countText</code></td><td>&mdash;</td><td><code>'{n} selected'</code></td><td>The counted-mode pill. <code>{n}</code> is the number.</td></tr>
+                <tr><td><code>countFrom</code></td><td>&mdash;</td><td><code>2</code></td><td>How many choices before the count replaces the labels.</td></tr>
+                <tr><td><code>closeOnSelect</code></td><td>&mdash;</td><td><code>null</code></td><td>Close after a choice. <code>null</code> means yes for single, no for multiple.</td></tr>
+                <tr><td><code>anchor</code></td><td><code>data-combo-anchor</code></td><td><code>true</code></td><td>Hand the open menu to Anchor. <code>false</code> keeps the CSS placement.</td></tr>
+                <tr><td><code>placement</code></td><td><code>data-combo-placement</code></td><td><code>'bottom-start'</code></td><td>Any Floating UI placement.</td></tr>
+                <tr><td><code>offset</code></td><td>&mdash;</td><td><code>6</code></td><td>Gap in pixels between the toggle and the menu.</td></tr>
+                <tr><td>&mdash;</td><td><code>data-combo-class</code></td><td>&mdash;</td><td>Extra classes for the <code>.combo</code> wrapper, such as <code>combo--avatars</code>.</td></tr>
+                <tr><td><code>root</code></td><td>&mdash;</td><td><code>document</code></td><td>Where <code>Combo()</code> looks for <code>[data-combo]</code>.</td></tr>
+                <tr><td><code>onChange</code> / <code>onOpen</code> / <code>onClose</code></td><td>&mdash;</td><td><code>null</code></td><td>Called with the instance.</td></tr>
+                <tr><td><code>FloatingUIDOM</code></td><td>&mdash;</td><td><code>null</code></td><td>The Floating UI library, for a bundler: <code>import * as FloatingUIDOM from '@floating-ui/dom'</code>. Not given, <code>Anchor.defaults</code> is asked, then <code>window</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="option-attributes">Attributes on an option</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">On</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-icon</code></td><td><code>&lt;option&gt;</code></td><td>URL of a small square image, set on an <code>img</code> with <code>setAttribute</code>. Shown in the row, the toggle and the chip.</td></tr>
+                <tr><td><code>data-description</code></td><td><code>&lt;option&gt;</code></td><td>A second line under the label, set with <code>textContent</code>. The search matches it.</td></tr>
+                <tr><td><code>value</code></td><td><code>&lt;option&gt;</code></td><td>Native. What the form posts and what <code>value()</code> returns.</td></tr>
+                <tr><td><code>selected</code></td><td><code>&lt;option&gt;</code></td><td>Native. The starting selection.</td></tr>
+                <tr><td><code>disabled</code></td><td><code>&lt;option&gt;</code></td><td>Native. Becomes <code>aria-disabled</code> on the row.</td></tr>
+                <tr><td><code>label</code></td><td><code>&lt;optgroup&gt;</code></td><td>Native. The group&rsquo;s accessible name and its visible heading.</td></tr>
+                <tr><td><code>disabled</code></td><td><code>&lt;optgroup&gt;</code></td><td>Native. Disables every row in the group.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="methods">Methods</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Call</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>Combo(options)</code></td><td>Initialise every <code>[data-combo]</code> under <code>root</code>; returns the instances.</td></tr>
+                <tr><td><code>Combo.create(select, options)</code></td><td>One select. Returns the instance, or <code>null</code> with a warning if it is not a select.</td></tr>
+                <tr><td><code>Combo.get(ref)</code></td><td>The instance on a <code>&lt;select&gt;</code>, a <code>.combo</code>, or a selector string.</td></tr>
+                <tr><td><code>value()</code></td><td>The value: a string, or an array of them when the select is <code>multiple</code>.</td></tr>
+                <tr><td><code>options()</code></td><td>The chosen <code>&lt;option&gt;</code> elements, in document order.</td></tr>
+                <tr><td><code>setValue(v)</code></td><td>A value, or an array of them. Fires the events a click would.</td></tr>
+                <tr><td><code>clear()</code></td><td>Deselect everything. A single select lands on the empty option if there is one.</td></tr>
+                <tr><td><code>open()</code> / <code>close()</code> / <code>isOpen()</code></td><td>The menu.</td></tr>
+                <tr><td><code>search(q)</code></td><td>Filter from code, as if it had been typed.</td></tr>
+                <tr><td><code>refresh()</code></td><td>Re-read the select. Rarely needed &mdash; options added or removed are picked up on their own.</td></tr>
+                <tr><td><code>destroy()</code></td><td>Unbind, unwrap, and give the select back its <code>.select</code> class.</td></tr>
+                <tr><td><code>el</code> / <code>select</code> / <code>toggle</code> / <code>menu</code></td><td>The elements, if you need them.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Driving one from code</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Combo } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Combo
+
+const city = Combo.get(&#x27;#country&#x27;);
+
+city.setValue(&#x27;de&#x27;);          // fires input, change and combo:change
+city.value();                 // &quot;de&quot;
+city.options()[0].dataset.description;   // &quot;Berlin&quot;
+
+city.open();
+city.search(&#x27;lis&#x27;);           // filters to Portugal
+city.close();                 // clears the filter with the view
+
+// A multiple one works in arrays
+const topics = Combo.get(document.getElementById(&#x27;topics&#x27;));
+topics.setValue([&#x27;release&#x27;, &#x27;security&#x27;]);
+topics.value();               // [&quot;release&quot;, &quot;security&quot;]
+topics.clear();</code></pre></div>
+        </div>
+        <h2 id="events">Events</h2>
+          <p>All of them fire on the <code>&lt;select&gt;</code> and bubble. The native <code>input</code> and <code>change</code> go first, so anything already listening for a select &mdash; a form library, validate.js, your own handler &mdash; sees the value settled before <code>combo:change</code> arrives.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">detail</th><th scope="col">When</th></tr></thead>
+              <tbody>
+                <tr><td><code>input</code>, <code>change</code></td><td>&mdash;</td><td>Native, dispatched on the select whenever the selection changes.</td></tr>
+                <tr><td><code>combo:change</code></td><td><code>{ value, options, instance }</code></td><td>After those two.</td></tr>
+                <tr><td><code>combo:open</code></td><td><code>{ instance }</code></td><td>The menu opened.</td></tr>
+                <tr><td><code>combo:close</code></td><td><code>{ instance }</code></td><td>The menu closed.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Listening</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">document.getElementById(&#x27;country&#x27;)
+  .addEventListener(&#x27;combo:change&#x27;, (e) =&gt; {
+    console.log(e.detail.value);                       // &quot;de&quot;
+    console.log(e.detail.options[0].textContent);      // &quot;Germany&quot;
+  });
+
+// Or the native one, which needs to know nothing about this component
+document.getElementById(&#x27;country&#x27;)
+  .addEventListener(&#x27;change&#x27;, (e) =&gt; {
+    console.log(e.target.value);
+  });</code></pre></div>
+        </div>
+        <h2 id="keyboard">Keyboard</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Key</th><th scope="col">Closed</th><th scope="col">Open</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>Enter</kbd> / <kbd>Space</kbd></td><td>Open the menu.</td><td>Choose the active row. A multiple select keeps the menu open.</td></tr>
+                <tr><td><kbd>&darr;</kbd> / <kbd>&uarr;</kbd></td><td>Open the menu.</td><td>Move the active row.</td></tr>
+                <tr><td><kbd>Alt</kbd>&#8239;+&#8239;<kbd>&darr;</kbd> / <kbd>&uarr;</kbd></td><td>Open the menu.</td><td>Close it and keep focus on the control.</td></tr>
+                <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>&mdash;</td><td>First and last row. In the search box they move the caret instead.</td></tr>
+                <tr><td><kbd>PageUp</kbd> / <kbd>PageDown</kbd></td><td>&mdash;</td><td>Ten rows at a time.</td></tr>
+                <tr><td><kbd>Esc</kbd></td><td>&mdash;</td><td>Close, clear the filter, focus the control.</td></tr>
+                <tr><td><kbd>Tab</kbd></td><td>Leave the control.</td><td>Close and leave.</td></tr>
+                <tr><td><kbd>Backspace</kbd> / <kbd>Del</kbd></td><td>Tags mode: drop the last chip.</td><td>In the search box, ordinary editing.</td></tr>
+                <tr><td>A letter</td><td>With a search box, open and start searching. Without one, a single select jumps its value the way a native select does, and a multiple select opens first.</td><td>Type into the search box, or jump the active row where there is none.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The control is one tab stop, however many options it holds, and the menu adds one more only when it has a search box in it.</p>
+        <h2 id="accessibility">Accessibility</h2>
+          <ul><li>The toggle is a <code>&lt;button&gt;</code> with <code>role="combobox"</code>, <code>aria-haspopup="listbox"</code>, <code>aria-expanded</code>, <code>aria-controls</code> and <code>aria-activedescendant</code>.</li><li>The menu is a <code>role="listbox"</code> of <code>role="option"</code> rows, with <code>aria-multiselectable</code> when the select is <code>multiple</code> and <code>aria-selected</code> on every row, true or false.</li><li>An <code>&lt;optgroup&gt;</code> is a <code>role="group"</code> labelled by the group&rsquo;s own label; the visible heading is <code>aria-hidden</code> so the words are not announced twice.</li><li>The native select keeps <code>tabindex="-1"</code> rather than losing it: <code>aria-hidden</code> on a <em>tabbable</em> element is the contradiction, and the control still has to be focusable for the browser&rsquo;s validation bubble.</li><li>An option&rsquo;s icon is <code>alt=""</code>, because the label beside it already says what it is. The tick is <code>aria-hidden</code> &mdash; <code>aria-selected</code> is what carries that.</li><li>Keyboard focus never enters the list. <code>aria-activedescendant</code> moves instead, which is why the active row is painted from <code>.is-active</code> rather than <code>:focus</code>.</li><li>A filtered-out row is <code>hidden</code>, so it leaves the accessibility tree rather than merely going unpainted.</li></ul>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">One place this leaves the pattern, on purpose</p>
+              <p>APG&rsquo;s editable combobox would make the search field itself the combobox. But then the chosen value would have to live inside that input, and a toggle that can show a flag, two lines or six chips is the entire reason this component exists. So the search box stays a plain textbox in the popup that filters the list and forwards its arrow keys, and the combobox stays the toggle. The cost is that a screen reader announces a text field rather than a combobox while the menu is open.</p>
+            </div>
+          </div>
+        <h2 id="reduced-motion">Reduced motion</h2>
+          <p>The menu&rsquo;s entrance animation and the hover transitions on the toggle, the rows and the clear button are dropped under <code>prefers-reduced-motion: reduce</code>. Nothing about choosing an option depends on them.</p>
+        <h2 id="custom-properties">Custom properties</h2>
+          <p>Set them on <code>.combo</code>, on an ancestor, or in <code>:root</code>. The first group is aliased to field.css&rsquo;s own tokens, with its values as fallbacks, so the two controls cannot drift apart &mdash; and a page that loads combo.css without field.css still gets a 36px control.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">What it sets</th></tr></thead>
+              <tbody>
+                <tr><td><code>--combo-h</code></td><td><code>var(--field-h, 36px)</code></td><td>Height of the toggle.</td></tr>
+                <tr><td><code>--combo-px</code></td><td><code>var(--field-px, 12px)</code></td><td>Inline padding.</td></tr>
+                <tr><td><code>--combo-radius</code></td><td><code>var(--field-radius, 8px)</code></td><td>Corner radius of the toggle.</td></tr>
+                <tr><td><code>--combo-size</code></td><td><code>var(--field-size, 14px)</code></td><td>Type size.</td></tr>
+                <tr><td><code>--combo-bg</code></td><td><code>var(--field-bg, var(--surface))</code></td><td>Toggle fill.</td></tr>
+                <tr><td><code>--combo-fg</code></td><td><code>var(--field-fg, var(--ink))</code></td><td>Toggle text.</td></tr>
+                <tr><td><code>--combo-line</code></td><td><code>var(--field-line, &hellip;)</code></td><td>Toggle edge.</td></tr>
+                <tr><td><code>--combo-clear-end</code></td><td><code>calc(var(--combo-px) + 20px)</code></td><td>Where the clear button sits, measured from the inline end.</td></tr>
+                <tr><td><code>--combo-menu-h</code></td><td><code>264px</code></td><td>How tall the list may grow before it scrolls.</td></tr>
+                <tr><td><code>--combo-menu-radius</code></td><td><code>12px</code></td><td>Corner radius of the menu.</td></tr>
+                <tr><td><code>--combo-row-h</code></td><td><code>34px</code></td><td>Minimum row height.</td></tr>
+                <tr><td><code>--combo-icon</code></td><td><code>20px</code></td><td>Size of an option&rsquo;s image.</td></tr>
+                <tr><td><code>--combo-accent</code></td><td><code>var(--primary)</code></td><td>The tick and the count pill.</td></tr>
+                <tr><td><code>--combo-caret</code></td><td><code>var(--field-caret, &hellip;)</code></td><td>The chevron, aliased to field.css&rsquo;s so one page draws one shape.</td></tr>
+                <tr><td><code>--combo-menu-w</code></td><td>set by the script</td><td>The toggle&rsquo;s width in pixels, which the menu takes as its minimum.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="classes">Classes</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>.combo</code></td><td>The wrapper combo.js builds around the select.</td></tr>
+                <tr><td><code>.combo-native</code></td><td>The real <code>&lt;select&gt;</code>, transparent and out of the way.</td></tr>
+                <tr><td><code>.combo-toggle</code></td><td>The button that looks like a select and opens the menu.</td></tr>
+                <tr><td><code>.combo-value</code></td><td>What the toggle says: a label, a count pill, or chips.</td></tr>
+                <tr><td><code>.combo-placeholder</code></td><td>The muted text when nothing is chosen.</td></tr>
+                <tr><td><code>.combo-count</code></td><td>The &#8220;3 selected&#8221; pill.</td></tr>
+                <tr><td><code>.combo-tags</code> / <code>.combo-tag</code></td><td>The chips, in tags mode.</td></tr>
+                <tr><td><code>.combo-tag__label</code> / <code>.combo-tag__remove</code></td><td>Inside a chip.</td></tr>
+                <tr><td><code>.combo-clear</code></td><td>The cross that empties the control.</td></tr>
+                <tr><td><code>.combo-media</code></td><td>An option&rsquo;s image, in a row, the toggle or a chip.</td></tr>
+                <tr><td><code>.combo-menu</code></td><td>The popup.</td></tr>
+                <tr><td><code>.combo-search</code> / <code>.combo-search__input</code></td><td>The filter box.</td></tr>
+                <tr><td><code>.combo-list</code></td><td>The scrolling <code>role="listbox"</code>.</td></tr>
+                <tr><td><code>.combo-option</code></td><td>A row. <code>.is-active</code> is the keyboard&rsquo;s.</td></tr>
+                <tr><td><code>.combo-option__body</code> / <code>__label</code> / <code>__desc</code> / <code>__check</code></td><td>Inside a row.</td></tr>
+                <tr><td><code>.combo-group</code> / <code>.combo-group__head</code></td><td>An <code>&lt;optgroup&gt;</code>.</td></tr>
+                <tr><td><code>.combo-empty</code></td><td>The &#8220;no matches&#8221; message.</td></tr>
+                <tr><td><code>.combo--sm</code> / <code>--lg</code></td><td>Sizes, matched to <code>.select--sm</code> and <code>--lg</code>.</td></tr>
+                <tr><td><code>.combo--soft</code> / <code>--line</code> / <code>--error</code></td><td>Style variants, matched to the select&rsquo;s.</td></tr>
+                <tr><td><code>.combo--avatars</code></td><td>Round the images and crop them to fill.</td></tr>
+                <tr><td><code>.is-open</code></td><td>On the wrapper while the menu is open.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="assets">Assets</h2>
+          <p>Floating UI is optional but wanted: without it the menu falls back to a plain CSS placement under the toggle, which a scrolling ancestor or the edge of the window can clip. Tooltip, Popover and Dropdown use the same two files.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">On the page</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/field/field.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/combo/combo.css&quot;&gt;
+
+&lt;script src=&quot;../seadragonui/vendor/floating-ui/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;../seadragonui/vendor/floating-ui/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Combo();&lt;/script&gt;
+
+&lt;!-- With a bundler (npm i @floating-ui/dom), in your own JS instead:
+     import * as FloatingUIDOM from &#x27;@floating-ui/dom&#x27;;
+     import { Anchor, Combo } from &#x27;seadragonui&#x27;;
+     Anchor.defaults.FloatingUIDOM = FloatingUIDOM;   // once, for every component
+     Combo(); --&gt;</code></pre></div>
+        </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script src="../../vendor/floating-ui/floating-ui.core.umd.min.js"></script>
+<script src="../../vendor/floating-ui/floating-ui.dom.umd.min.js"></script>
+<script type="module">
+import { Combo } from '../../combo/combo.js';
+
+Combo();
+(function () {
+  var form = document.getElementById('d-form');
+  if (!form) return;
+  var out = document.getElementById('d-form-out');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pairs = [];
+    new FormData(form).forEach(function (v, k) { pairs.push(k + '=' + v); });
+    out.textContent = pairs.length ? pairs.join('&') : 'nothing';
+  });
+  form.addEventListener('reset', function () { out.textContent = ''; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datepicker | Cork Admin Docs</title>
+  <meta name="description" content="A date, a time, a range or a month, drawn by flatpickr and dressed by the kit. ISO in the form, something readable on screen, and the accessibility an alternate input usually costs you.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../field/field.css">
+  <link rel="stylesheet" href="../../vendor/flatpickr/flatpickr.css">
+  <link rel="stylesheet" href="../../datepicker/datepicker.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/datepicker.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Datepicker</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A date, a time, a range or a month, drawn by flatpickr and dressed by the kit. ISO in the form, something readable on screen, and the accessibility an alternate input usually costs you.</p>
+      </header>
+
+            <article class="docs-prose">
+        <!-- =====================================================================
+             WHAT THIS PAGE IS
+             The documentation for the Datepicker component. The production
+             markup lives in html/components/datepicker.html; this page explains
+             it, demonstrates it and lists every attribute, method and token.
+             ================================================================== -->
+        <h2 id="about">What it is</h2>
+          <p>A date field. <strong>flatpickr</strong> draws the calendar and parses the dates; this component supplies the kit's field markup, the shortcut rail, the clear button, plain-attribute configuration, a live API, and the accessibility wiring that an alternate input otherwise throws away. Six modes come out of one file: a date, a date and time, a time on its own, a range, several separate dates, a month, or a week.</p>
+          <p>flatpickr is 4.6.13, MIT, vendored under <code>seadragonui/vendor/flatpickr/</code> so a page opened from disk still has it. It is 23.6&nbsp;KB over the wire gzipped and has no dependencies of its own.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The calendar is appended to &lt;body&gt;</p>
+              <p>flatpickr puts the panel at the end of the document rather than next to the field, so it is never clipped by an <code>overflow: hidden</code> ancestor and never trapped in a stacking context. That is why nothing on this page styles the panel locally: it is themed globally in <code>datepicker.css</code>, and <code>.dark</code> still reaches it because the class sits on <code>&lt;html&gt;</code>.</p>
+            </div>
+          </div>
+        <h2 id="load">Loading it</h2>
+          <p>Four stylesheets and four scripts, in this order. <code>field.css</code> is not optional &mdash; the picker is an ordinary kit field with a calendar attached, and <code>.field</code>, <code>.field-label</code> and <code>.input</code> all live there.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Head</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/seadragonui.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/field/field.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/vendor/flatpickr/flatpickr.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/datepicker/datepicker.css&quot;&gt;</code></pre></div>
+        </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">End of body</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;script src=&quot;../seadragonui/vendor/flatpickr/flatpickr.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;../seadragonui/vendor/flatpickr/monthSelect.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;../seadragonui/vendor/flatpickr/weekSelect.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Datepicker();&lt;/script&gt;
+
+&lt;!-- With a bundler (npm i flatpickr), in your own JS instead:
+     import flatpickr from &#x27;flatpickr&#x27;;
+     import monthSelectPlugin from &#x27;flatpickr/dist/plugins/monthSelect&#x27;;
+     import weekSelect from &#x27;flatpickr/dist/plugins/weekSelect/weekSelect&#x27;;
+     import { Datepicker } from &#x27;seadragonui&#x27;;
+     Datepicker.defaults.flatpickr = flatpickr;   // once, for every picker
+     Datepicker.defaults.monthSelectPlugin = monthSelectPlugin;   // month mode only
+     Datepicker.defaults.weekSelect = weekSelect;                 // week mode only
+     Datepicker(); --&gt;</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Order matters twice</p>
+              <p><code>datepicker.css</code> must come after <code>flatpickr.css</code>. It overrides flatpickr's own theme, both files are unlayered, and at equal specificity the later file wins.</p>
+              <p><code>flatpickr.js</code> must come before the two plugins. They extend <code>window.flatpickr</code> on execution, so the other way round they throw. <code>datepicker.js</code> reads them when it builds a picker rather than when it loads, so its own tag may come anywhere after <code>flatpickr.js</code>.</p>
+            </div>
+          </div>
+          <p>Both plugins are optional. Leave them out and every picker still draws; only <code>month</code> and <code>week</code> fall back to an ordinary calendar, each with one <code>console.warn</code> naming the file it wanted.</p>
+        <h2 id="date">A date</h2>
+          <p>The whole component in its plainest form. A <code>.field</code> with <code>data-datepicker</code> on it, and an input inside a <code>.datepicker-control</code>.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field datepicker" data-datepicker>
+              <label class="field-label" for="d-1">Invoice date</label>
+              <div class="datepicker-control">
+                <input class="input" id="d-1" name="invoice_date" type="text"
+                       placeholder="Pick a date" data-datepicker-input
+                       aria-describedby="d-1-help">
+              </div>
+              <p class="field-help" id="d-1-help">Shown as 25 Dec 2026, submitted as 2026-12-25.</p>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field datepicker&quot; data-datepicker&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;d-1&quot;&gt;Invoice date&lt;/label&gt;
+  &lt;div class=&quot;datepicker-control&quot;&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-1&quot; name=&quot;invoice_date&quot; type=&quot;text&quot;
+           placeholder=&quot;Pick a date&quot; data-datepicker-input
+           aria-describedby=&quot;d-1-help&quot;&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;field-help&quot; id=&quot;d-1-help&quot;&gt;Shown as 25 Dec 2026, submitted as 2026-12-25.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The form value is not the visible text</p>
+              <p>Every picker here submits an ISO date while showing the reader something friendlier. flatpickr's <em>alternate input</em> does the split: the original input goes <code>type=&quot;hidden&quot;</code> and keeps the <code>name</code> and the machine-readable value, and a second, visible input carries the formatted text.</p>
+              <p>Change what is shown with <code>data-datepicker-format</code>; change what is submitted with <code>data-datepicker-value-format</code>, which you should rarely need.</p>
+            </div>
+          </div>
+        <h2 id="time">A date and a time</h2>
+          <p><code>data-datepicker-time</code> adds a time row under the calendar. <code>data-datepicker-minute-step</code> sets how far each tap of the stepper moves; <code>data-datepicker-24h=&quot;false&quot;</code> switches to a 12-hour clock with an AM/PM toggle.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field datepicker" data-datepicker data-datepicker-time
+                 data-datepicker-minute-step="15">
+              <label class="field-label" for="d-2">Starts at</label>
+              <div class="datepicker-control">
+                <input class="input" id="d-2" name="starts_at" type="text"
+                       placeholder="Pick a date and time" data-datepicker-input>
+              </div>
+              <p class="field-help">Quarter-hour steps, 24-hour clock.</p>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field datepicker&quot; data-datepicker data-datepicker-time
+     data-datepicker-minute-step=&quot;15&quot;&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;d-2&quot;&gt;Starts at&lt;/label&gt;
+  &lt;div class=&quot;datepicker-control&quot;&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-2&quot; name=&quot;starts_at&quot; type=&quot;text&quot;
+           placeholder=&quot;Pick a date and time&quot; data-datepicker-input&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;field-help&quot;&gt;Quarter-hour steps, 24-hour clock.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="range">A range</h2>
+          <p><code>data-datepicker-mode=&quot;range&quot;</code> takes a start and an end in one field. <code>data-datepicker-months=&quot;2&quot;</code> shows two at once, which is what makes a range picker usable; <code>data-datepicker-presets</code> adds the shortcut rail.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field datepicker" data-datepicker data-datepicker-mode="range"
+                 data-datepicker-presets data-datepicker-months="2">
+              <label class="field-label" for="d-3">Reporting period</label>
+              <div class="datepicker-control">
+                <input class="input" id="d-3" name="period" type="text"
+                       placeholder="Pick a start and an end" data-datepicker-input>
+              </div>
+              <p class="field-help">Two months in view, with the usual shortcuts.</p>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field datepicker&quot; data-datepicker data-datepicker-mode=&quot;range&quot;
+     data-datepicker-presets data-datepicker-months=&quot;2&quot;&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;d-3&quot;&gt;Reporting period&lt;/label&gt;
+  &lt;div class=&quot;datepicker-control&quot;&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-3&quot; name=&quot;period&quot; type=&quot;text&quot;
+           placeholder=&quot;Pick a start and an end&quot; data-datepicker-input&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;field-help&quot;&gt;Two months in view, with the usual shortcuts.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h3 id="presets">The shortcut rail</h3>
+          <p>Not a flatpickr feature &mdash; the rail is built in <code>datepicker.js</code> and dropped into the calendar when it is ready. A preset lights up when what is selected matches what it would select, compared by day, so a range that also carries a time still reads as pressed.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Set</th><th scope="col">What you get</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-datepicker-presets</code></td><td>The set that suits the mode: the range six below for a range picker, the single three for anything else.</td></tr>
+                <tr><td><code>data-datepicker-presets=&quot;range&quot;</code></td><td>Today, Yesterday, Last 7 days, Last 30 days, This month, Last month.</td></tr>
+                <tr><td><code>data-datepicker-presets=&quot;single&quot;</code></td><td>Today, Tomorrow, In a week.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Asked for on a <code>month</code>, <code>week</code> or <code>time</code> picker the rail is dropped without comment, because &ldquo;Last 30 days&rdquo; means nothing on any of them.</p>
+          <p>Your own set is an array of <code>{ label, get }</code>, where <code>get</code> returns a <code>Date</code> for a single picker or a pair for a range:</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">A rail of your own</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">Datepicker.create(document.querySelector(&#x27;#period&#x27;), {
+  mode: &#x27;range&#x27;,
+  presets: [
+    { label: &#x27;This quarter&#x27;, get: () =&gt; {
+        const now = new Date(), q = Math.floor(now.getMonth() / 3);
+        return [new Date(now.getFullYear(), q * 3, 1),
+                new Date(now.getFullYear(), q * 3 + 3, 0)];
+      } },
+    { label: &#x27;Year to date&#x27;, get: () =&gt; {
+        return [new Date(new Date().getFullYear(), 0, 1), new Date()];
+      } }
+  ]
+});</code></pre></div>
+        </div>
+        <h3 id="tworange">Two fields instead of one</h3>
+          <p>Core range mode puts both ends in one field. For a separate &ldquo;from&rdquo; and &ldquo;to&rdquo;, flatpickr has a third plugin, <code>rangePlugin.js</code>. It is vendored but no page loads it, so add the tag yourself and pass the plugin through <code>options</code>.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">A range across two fields</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;script src=&quot;../seadragonui/vendor/flatpickr/rangePlugin.js&quot;&gt;&lt;/script&gt;</code></pre></div>
+        </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Wiring it</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">Datepicker.create(document.querySelector(&#x27;#from-field&#x27;), {
+  mode: &#x27;range&#x27;,
+  options: { plugins: [rangePlugin({ input: &#x27;#to-input&#x27; })] }
+});</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The second field is a mirror, not a second value</p>
+              <p><code>rangePlugin</code> writes the end date into the element you name, formatted the way the reader sees it &mdash; <code>12 Jan 2027</code>, not <code>2027-01-12</code>. The whole range stays in the first field's hidden input, as <code>2027-01-05 to 2027-01-12</code>.</p>
+              <p>So submit the first field and parse the pair; do not give the second one a <code>name</code> and expect a date back. That is the plugin's design, not something this component imposes.</p>
+            </div>
+          </div>
+        <h2 id="multiple">Several dates</h2>
+          <p><code>mode=&quot;multiple&quot;</code>. Click a day to add it, click it again to drop it. The submitted value is each date joined with a comma.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field datepicker" data-datepicker data-datepicker-mode="multiple">
+              <label class="field-label" for="d-4">Days off</label>
+              <div class="datepicker-control">
+                <input class="input" id="d-4" name="days_off" type="text"
+                       placeholder="Pick any number of days" data-datepicker-input>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field datepicker&quot; data-datepicker data-datepicker-mode=&quot;multiple&quot;&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;d-4&quot;&gt;Days off&lt;/label&gt;
+  &lt;div class=&quot;datepicker-control&quot;&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-4&quot; name=&quot;days_off&quot; type=&quot;text&quot;
+           placeholder=&quot;Pick any number of days&quot; data-datepicker-input&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="timeonly">A time on its own</h2>
+          <p><code>mode=&quot;time&quot;</code> drops the calendar entirely. The glyph in the field changes to a clock to match.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field datepicker" data-datepicker data-datepicker-mode="time"
+                 data-datepicker-24h="false">
+              <label class="field-label" for="d-5">Daily digest</label>
+              <div class="datepicker-control">
+                <input class="input" id="d-5" name="digest_at" type="text"
+                       placeholder="Pick a time" data-datepicker-input>
+              </div>
+              <p class="field-help">No calendar at all. Shown on a 12-hour clock.</p>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field datepicker&quot; data-datepicker data-datepicker-mode=&quot;time&quot;
+     data-datepicker-24h=&quot;false&quot;&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;d-5&quot;&gt;Daily digest&lt;/label&gt;
+  &lt;div class=&quot;datepicker-control&quot;&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-5&quot; name=&quot;digest_at&quot; type=&quot;text&quot;
+           placeholder=&quot;Pick a time&quot; data-datepicker-input&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;field-help&quot;&gt;No calendar at all. Shown on a 12-hour clock.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="monthweek">A month, or a week</h2>
+          <p>The two modes that need a plugin. <code>month</code> replaces the day grid with twelve months and needs <code>monthSelect.js</code>; <code>week</code> selects a whole week from any day in it and needs <code>weekSelect.js</code>.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field datepicker" data-datepicker data-datepicker-mode="month">
+              <label class="field-label" for="d-6">Billing month</label>
+              <div class="datepicker-control">
+                <input class="input" id="d-6" name="billing_month" type="text"
+                       placeholder="Pick a month" data-datepicker-input>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field datepicker&quot; data-datepicker data-datepicker-mode=&quot;month&quot;&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;d-6&quot;&gt;Billing month&lt;/label&gt;
+  &lt;div class=&quot;datepicker-control&quot;&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-6&quot; name=&quot;billing_month&quot; type=&quot;text&quot;
+           placeholder=&quot;Pick a month&quot; data-datepicker-input&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field datepicker" data-datepicker data-datepicker-mode="week">
+              <label class="field-label" for="d-7">Rota week</label>
+              <div class="datepicker-control">
+                <input class="input" id="d-7" name="rota_week" type="text"
+                       placeholder="Pick a week" data-datepicker-input>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field datepicker&quot; data-datepicker data-datepicker-mode=&quot;week&quot;&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;d-7&quot;&gt;Rota week&lt;/label&gt;
+  &lt;div class=&quot;datepicker-control&quot;&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-7&quot; name=&quot;rota_week&quot; type=&quot;text&quot;
+           placeholder=&quot;Pick a week&quot; data-datepicker-input&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The month plugin ships a stylesheet the kit does not use</p>
+              <p>Strip out its hard-coded <code>#393939</code> and <code>#eee</code>, which <code>datepicker.css</code> overrides anyway, and its own dark theme, which is unnecessary because <code>.dark</code> already reaches the panel &mdash; and what is left is &ldquo;wrap the months three to a row&rdquo;. That is four lines of grid in <code>datepicker.css</code>, so <code>monthSelect/style.css</code> is not vendored.</p>
+            </div>
+          </div>
+        <h2 id="bounds">Bounds and disabled dates</h2>
+          <p><code>data-datepicker-min</code> and <code>-max</code> take an ISO date or the word <code>today</code>. <code>data-datepicker-disable</code> takes rather more.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field datepicker" data-datepicker
+                 data-datepicker-min="today" data-datepicker-disable="weekends">
+              <label class="field-label" for="d-8">Delivery date</label>
+              <div class="datepicker-control">
+                <input class="input" id="d-8" name="delivery" type="text"
+                       placeholder="Weekdays only" data-datepicker-input>
+              </div>
+              <p class="field-help">Nothing in the past, and no weekends.</p>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field datepicker&quot; data-datepicker
+     data-datepicker-min=&quot;today&quot; data-datepicker-disable=&quot;weekends&quot;&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;d-8&quot;&gt;Delivery date&lt;/label&gt;
+  &lt;div class=&quot;datepicker-control&quot;&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-8&quot; name=&quot;delivery&quot; type=&quot;text&quot;
+           placeholder=&quot;Weekdays only&quot; data-datepicker-input&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;field-help&quot;&gt;Nothing in the past, and no weekends.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Written as</th><th scope="col">Means</th></tr></thead>
+              <tbody>
+                <tr><td><code>weekends</code></td><td>Saturday and Sunday.</td></tr>
+                <tr><td><code>weekdays</code></td><td>Monday to Friday.</td></tr>
+                <tr><td><code>past</code></td><td>Everything before today.</td></tr>
+                <tr><td><code>future</code></td><td>Everything after today.</td></tr>
+                <tr><td><code>2026-12-25</code></td><td>One date.</td></tr>
+                <tr><td><code>2026-12-24,2026-12-25</code></td><td>A comma-separated list of them.</td></tr>
+                <tr><td><code>2026-12-24..2027-01-02</code></td><td>A span, ends included.</td></tr>
+                <tr><td>A JSON array</td><td>Any mix of the above: <code>[&quot;2026-12-25&quot;, {&quot;from&quot;: &quot;2027-01-01&quot;, &quot;to&quot;: &quot;2027-01-05&quot;}]</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>data-datepicker-enable</code> takes the same shapes and inverts the sense: everything is disabled except what it lists.</p>
+        <h2 id="inline">Always open</h2>
+          <p><code>data-datepicker-inline</code> renders the calendar into the page instead of a floating panel. The input is still in the DOM, hidden, holding the value for the form &mdash; a <code>display: none</code> input still submits.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field datepicker" data-datepicker data-datepicker-inline>
+              <label class="field-label" for="d-9">Pick a day</label>
+              <div class="datepicker-control">
+                <input class="input" id="d-9" name="day" type="text" data-datepicker-input>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field datepicker&quot; data-datepicker data-datepicker-inline&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;d-9&quot;&gt;Pick a day&lt;/label&gt;
+  &lt;div class=&quot;datepicker-control&quot;&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-9&quot; name=&quot;day&quot; type=&quot;text&quot; data-datepicker-input&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="form">In a form</h2>
+          <p>A picker is a <code>.field</code>, so everything the field component does works unchanged: <code>.field-row</code> to sit two side by side, <code>.field-help</code> under them, <code>.field-error</code> when something is wrong.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field-row">
+              <div class="field datepicker" data-datepicker data-datepicker-max="today">
+                <label class="field-label" for="d-10">From</label>
+                <div class="datepicker-control">
+                  <input class="input" id="d-10" name="from" type="text"
+                         placeholder="Earliest" data-datepicker-input>
+                </div>
+              </div>
+              <div class="field datepicker" data-datepicker data-datepicker-max="today">
+                <label class="field-label" for="d-11">To</label>
+                <div class="datepicker-control">
+                  <input class="input input--error" id="d-11" name="to" type="text"
+                         placeholder="Latest" data-datepicker-input aria-invalid="true"
+                         aria-describedby="d-11-err">
+                </div>
+                <p class="field-error" id="d-11-err">Pick a date on or after the first.</p>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field-row&quot;&gt;
+  &lt;div class=&quot;field datepicker&quot; data-datepicker data-datepicker-max=&quot;today&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-10&quot;&gt;From&lt;/label&gt;
+    &lt;div class=&quot;datepicker-control&quot;&gt;
+      &lt;input class=&quot;input&quot; id=&quot;d-10&quot; name=&quot;from&quot; type=&quot;text&quot;
+             placeholder=&quot;Earliest&quot; data-datepicker-input&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field datepicker&quot; data-datepicker data-datepicker-max=&quot;today&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-11&quot;&gt;To&lt;/label&gt;
+    &lt;div class=&quot;datepicker-control&quot;&gt;
+      &lt;input class=&quot;input input--error&quot; id=&quot;d-11&quot; name=&quot;to&quot; type=&quot;text&quot;
+             placeholder=&quot;Latest&quot; data-datepicker-input aria-invalid=&quot;true&quot;
+             aria-describedby=&quot;d-11-err&quot;&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;field-error&quot; id=&quot;d-11-err&quot;&gt;Pick a date on or after the first.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A picker is not a read-only field, and the kit has to be told</p>
+              <p>flatpickr marks its visible input <code>readonly</code> for one reason: to stop a phone throwing a keyboard over the calendar. <code>field.css</code> reads that attribute the way it means it everywhere else &mdash; the value is yours to copy, not to change &mdash; and takes the fill away to say so.</p>
+              <p>That is right for a genuinely locked box and wrong here, so <code>datepicker.css</code> puts the fill and the hover edge back and leaves only the caret gone. A picker you really do want locked should be <code>disabled</code>, which still looks it.</p>
+            </div>
+          </div>
+          <p>To let people type a date as well as pick one, set <code>data-datepicker-allow-input</code>. flatpickr then drops the <code>readonly</code> attribute and parses what is typed against the value format.</p>
+        <h2 id="attributes">Attributes</h2>
+          <p>Everything the component reads from the markup. Each has a matching key in the options object, named in camelCase.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-datepicker</code></td><td>&mdash;</td><td>Marks the field. Required.</td></tr>
+                <tr><td><code>data-datepicker-input</code></td><td>&mdash;</td><td>Marks the input. Optional &mdash; the first <code>&lt;input&gt;</code> inside is used otherwise.</td></tr>
+                <tr><td><code>data-datepicker-mode</code></td><td><code>single</code></td><td><code>single</code>, <code>multiple</code>, <code>range</code>, <code>time</code>, <code>month</code>, <code>week</code>.</td></tr>
+                <tr><td><code>data-datepicker-time</code></td><td>off</td><td>Adds the time row to a calendar.</td></tr>
+                <tr><td><code>data-datepicker-24h</code></td><td><code>true</code></td><td><code>false</code> for a 12-hour clock with AM/PM.</td></tr>
+                <tr><td><code>data-datepicker-seconds</code></td><td>off</td><td>Adds a seconds column.</td></tr>
+                <tr><td><code>data-datepicker-minute-step</code></td><td><code>5</code></td><td>Minutes per tap of the stepper.</td></tr>
+                <tr><td><code>data-datepicker-format</code></td><td>by mode</td><td>What the reader sees, in flatpickr's format tokens.</td></tr>
+                <tr><td><code>data-datepicker-value-format</code></td><td>ISO</td><td>What the form submits.</td></tr>
+                <tr><td><code>data-datepicker-min</code> / <code>-max</code></td><td>none</td><td>An ISO date, or <code>today</code>.</td></tr>
+                <tr><td><code>data-datepicker-disable</code> / <code>-enable</code></td><td>none</td><td>See the table above.</td></tr>
+                <tr><td><code>data-datepicker-value</code></td><td>empty</td><td>The date to start on.</td></tr>
+                <tr><td><code>data-datepicker-presets</code></td><td>off</td><td>The shortcut rail.</td></tr>
+                <tr><td><code>data-datepicker-months</code></td><td><code>1</code></td><td>Months shown side by side, up to 3.</td></tr>
+                <tr><td><code>data-datepicker-first-day</code></td><td><code>1</code></td><td>0 is Sunday. The kit defaults to Monday; flatpickr defaults to Sunday.</td></tr>
+                <tr><td><code>data-datepicker-week-numbers</code></td><td>off</td><td>A week-number column down the left.</td></tr>
+                <tr><td><code>data-datepicker-inline</code></td><td>off</td><td>Always open, in the page.</td></tr>
+                <tr><td><code>data-datepicker-static</code></td><td>off</td><td>Render in the field's own stacking context rather than <code>&lt;body&gt;</code>. Use only if the panel must scroll with something.</td></tr>
+                <tr><td><code>data-datepicker-position</code></td><td><code>auto</code></td><td><code>above</code>, <code>below</code>, or either with <code>&nbsp;left</code>/<code>&nbsp;right</code>.</td></tr>
+                <tr><td><code>data-datepicker-clear</code></td><td><code>true</code></td><td>The clear button.</td></tr>
+                <tr><td><code>data-datepicker-icon</code></td><td><code>true</code></td><td>The calendar or clock glyph.</td></tr>
+                <tr><td><code>data-datepicker-allow-input</code></td><td>off</td><td>Let the date be typed as well as picked.</td></tr>
+                <tr><td><code>data-datepicker-stay-open</code></td><td>off</td><td>Keep the calendar open after a choice.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="api">The API</h2>
+          <p><code>Datepicker()</code> initialises every <code>[data-datepicker]</code> on the page and returns the instances. It waits for <code>DOMContentLoaded</code> on its own, so where you call it does not matter.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Getting hold of one</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Datepicker } from 'seadragonui';   // from a script tag: SeadragonUI.Datepicker
+
+Datepicker();                               // all of them
+const dp = Datepicker.get(el);                // the instance on an element, or null
+const one = Datepicker.create(el, options);   // one, options beat the attributes</code></pre></div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Member</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.fp</code></td><td>The flatpickr instance, for anything this does not cover.</td></tr>
+                <tr><td><code>.input</code></td><td>The input the form submits.</td></tr>
+                <tr><td><code>.setDate(value, fire)</code></td><td>A date, a pair, or a list. <code>null</code> clears. <code>fire</code> defaults to true.</td></tr>
+                <tr><td><code>.getDate()</code></td><td>A <code>Date</code>, or an array in range and multiple mode.</td></tr>
+                <tr><td><code>.value()</code></td><td>What the form will submit, as a string.</td></tr>
+                <tr><td><code>.text()</code></td><td>What the reader can see, as a string.</td></tr>
+                <tr><td><code>.clear()</code></td><td>Empty it.</td></tr>
+                <tr><td><code>.open()</code> / <code>.close()</code> / <code>.toggle()</code></td><td>The panel.</td></tr>
+                <tr><td><code>.min(date)</code> / <code>.max(date)</code></td><td>No argument reads; <code>null</code> removes.</td></tr>
+                <tr><td><code>.disable(list)</code> / <code>.enable(list)</code></td><td>The same shapes the attributes take.</td></tr>
+                <tr><td><code>.set(key, value)</code></td><td>Any flatpickr option, at runtime.</td></tr>
+                <tr><td><code>.jumpTo(date)</code></td><td>Move the view without selecting.</td></tr>
+                <tr><td><code>.enabled(on)</code></td><td>Disable or re-enable the whole field. No argument toggles.</td></tr>
+                <tr><td><code>.destroy()</code></td><td>Unbind, remove the glyph, the clear button and the calendar, and put the input back.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h3 id="escape">The escape hatch</h3>
+          <p>flatpickr is never bundled with the component. A script tag puts it on <code>window</code>; with a bundler, hand it over once as <code>Datepicker.defaults.flatpickr</code>, or per call as the <code>flatpickr</code> option. The plugins behind the month and week modes have options of their own, <code>monthSelectPlugin</code> and <code>weekSelect</code>. When it is in neither place, <code>Datepicker()</code> and <code>Datepicker.create()</code> throw an error naming the package to install.</p>
+          <p><code>options</code> takes anything flatpickr accepts that this component does not name, merged over everything the attributes set. It is applied before the component's own hooks, which are not optional &mdash; they build the rail, dress the alternate input and fire the events &mdash; so put your own callbacks in <code>onReady</code>, <code>onChange</code>, <code>onOpen</code> and <code>onClose</code> instead.</p>
+          <p><code>plugins</code> is the one key that concatenates rather than replaces, so adding one to a <code>month</code> or <code>week</code> picker does not quietly throw away the plugin that mode already needs.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Anything flatpickr takes</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">Datepicker.create(el, {
+  mode: &#x27;range&#x27;,
+  options: {
+    conjunction: &#x27; \u2192 &#x27;,        // &quot;5 Jan 2027 -&gt; 12 Jan 2027&quot;
+    showMonths: 3,
+    locale: { weekdays: { shorthand: [&#x27;S&#x27;,&#x27;M&#x27;,&#x27;T&#x27;,&#x27;W&#x27;,&#x27;T&#x27;,&#x27;F&#x27;,&#x27;S&#x27;] } }
+  }
+});</code></pre></div>
+        </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Keeping two fields in step</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">const from = Datepicker.get(document.querySelector(&#x27;#from-field&#x27;));
+const to   = Datepicker.get(document.querySelector(&#x27;#to-field&#x27;));
+
+from.el.addEventListener(&#x27;datepicker:change&#x27;, (e) =&gt; {
+  to.min(e.detail.dates[0] || null);        // never let &quot;to&quot; precede &quot;from&quot;
+});</code></pre></div>
+        </div>
+        <h2 id="events">Events</h2>
+          <p>Four, all bubbling, all carrying the same detail: <code>{ dates, value, text }</code>.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Fires</th></tr></thead>
+              <tbody>
+                <tr><td><code>datepicker:ready</code></td><td>Once, after the picker is built. Deferred by a tick so a listener attached right after <code>Datepicker()</code> still catches it.</td></tr>
+                <tr><td><code>datepicker:change</code></td><td>On every selection, and on clear.</td></tr>
+                <tr><td><code>datepicker:open</code></td><td>The panel opened.</td></tr>
+                <tr><td><code>datepicker:close</code></td><td>The panel closed.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Listening</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">document.addEventListener(&#x27;datepicker:change&#x27;, (e) =&gt; {
+  console.log(e.detail.value);   // &quot;2026-12-25&quot;
+  console.log(e.detail.text);    // &quot;25 Dec 2026&quot;
+  console.log(e.detail.dates);   // [Date]
+});</code></pre></div>
+        </div>
+        <h2 id="tokens">Tokens</h2>
+          <p>Set any of these on <code>:root</code>, or on an ancestor to change one picker. The panel is appended to <code>&lt;body&gt;</code>, so a token set on a wrapper around the field will not reach it &mdash; put those on <code>:root</code>.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Token</th><th scope="col">Default</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>--datepicker-day</code></td><td><code>38px</code></td><td>The one number the grid is built from. Seven across.</td></tr>
+                <tr><td><code>--datepicker-day-radius</code></td><td><code>8px</code></td><td>A day cell.</td></tr>
+                <tr><td><code>--datepicker-panel-radius</code></td><td><code>12px</code></td><td>Matched to the combo menu.</td></tr>
+                <tr><td><code>--datepicker-panel-bg</code></td><td><code>var(--surface)</code></td><td>The panel.</td></tr>
+                <tr><td><code>--datepicker-panel-line</code></td><td><code>var(--line)</code></td><td>Its edge.</td></tr>
+                <tr><td><code>--datepicker-panel-shadow</code></td><td>two layers</td><td>The same shadow every floating panel in the kit uses.</td></tr>
+                <tr><td><code>--datepicker-accent</code></td><td><code>var(--primary)</code></td><td>The selected day.</td></tr>
+                <tr><td><code>--datepicker-accent-ink</code></td><td><code>#fff</code></td><td>Text on it. Flips to <code>var(--page)</code> under <code>.dark</code>, the way <code>.badge--solid</code> does.</td></tr>
+                <tr><td><code>--datepicker-range-bg</code></td><td>primary at 14%</td><td>The band between the ends of a range.</td></tr>
+                <tr><td><code>--datepicker-today-ring</code></td><td><code>var(--primary)</code></td><td>Today is a ring, never a fill &mdash; a fill would read as &ldquo;selected&rdquo; on a calendar where nothing is.</td></tr>
+                <tr><td><code>--datepicker-presets-w</code></td><td><code>150px</code></td><td>The rail.</td></tr>
+                <tr><td><code>--datepicker-z</code></td><td><code>99999</code></td><td>flatpickr's own. High so a picker inside a modal clears the modal.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The script never names a colour</p>
+              <p>Everything above is CSS, and the calendar is ordinary DOM, so a theme change needs no listener and no redraw &mdash; unlike <a href="charts.html">Charts</a>, which paints to a canvas and has to read the computed colours back out on every switch.</p>
+            </div>
+          </div>
+        <h2 id="accessibility">Accessibility</h2>
+          <p>The alternate input is the thing that makes a datepicker inaccessible if nobody is watching, and it is worth saying exactly why.</p>
+          <p>flatpickr's alternate input is a <em>second</em> input. It inserts it after the real one, hides the real one, and gives the new one only the class you named. Everything else stays behind on an element nobody can reach: the kit's <code>.input</code> class, the placeholder, the <code>id</code> the <code>&lt;label&gt;</code> points at, the <code>aria-describedby</code> pointing at the help text. Left alone, a picker loses its styling, its label and its description at once.</p>
+          <p>So <code>datepicker.js</code> carries them across. The label is repointed at the visible input rather than the id being moved, which would break anything else referring to it; the hidden input keeps its id and its name for the form, and is taken out of the tab order and hidden from assistive technology so it is not announced twice.</p>
+          <ul><li>The visible input gets <code>aria-haspopup=&quot;dialog&quot;</code> and the panel <code>role=&quot;dialog&quot;</code>.</li><li><kbd>Escape</kbd> closes the panel and puts focus back on the field &mdash; flatpickr closes it but leaves focus in the calendar, which is the difference between carrying on and starting again.</li><li>Arrow keys move day by day, <kbd>PageUp</kbd> and <kbd>PageDown</kbd> move by month, <kbd>Enter</kbd> selects. That is flatpickr's, and it is good.</li><li>The clear button has a real label and is only in the tab order when there is something to clear.</li><li>Every focusable thing in the panel takes the kit's focus ring.</li></ul>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">One thing to check in your own pages</p>
+              <p>The label must point at the input with <code>for</code> and the input must have an <code>id</code>. If it does not, there is nothing to repoint and the visible field ends up unlabelled. Wrapping the input in the label instead works too, but then the second input falls outside it &mdash; use <code>for</code>.</p>
+            </div>
+          </div>
+        <h2 id="division">What flatpickr does, and what this adds</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">flatpickr</th><th scope="col">This component</th></tr></thead>
+              <tbody>
+                <tr><td>Draws the calendar, parses and formats dates, handles the keyboard.</td><td>The kit's field markup, so a picker sits in a form like any other control.</td></tr>
+                <tr><td>Positions the panel and keeps it in the viewport.</td><td>Themes it &mdash; all eighteen of flatpickr's hard-coded colours, plus <code>.dark</code>.</td></tr>
+                <tr><td>Range, multiple and time modes.</td><td>Plain attributes for all of them, and the two plugin modes, with a warning when the plugin is missing.</td></tr>
+                <tr><td><code>minDate</code>, <code>maxDate</code>, <code>disable</code> as an array of dates and predicates.</td><td><code>weekends</code>, <code>past</code>, spans and JSON, parsed from one attribute.</td></tr>
+                <tr><td>An alternate input.</td><td>The label, description, placeholder and classes carried across to it.</td></tr>
+                <tr><td>&mdash;</td><td>The shortcut rail, the clear button, the glyph.</td></tr>
+                <tr><td>Its own hooks.</td><td>Four bubbling DOM events and a small API in the shape every other component here uses.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="related">Related</h2>
+          <p><a href="forms.html">Forms</a> is where the field, label and help text come from, and worth reading first. <a href="select.html">Select</a> and <a href="input-group.html">Input group</a> are the controls a picker most often sits beside. <a href="form-validation.html">Form validation</a> covers the error state used above. <a href="charts.html">Charts</a> is the other third-party component, and the contrast on theming is instructive.</p>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script src="../../vendor/flatpickr/flatpickr.js"></script>
+<script src="../../vendor/flatpickr/monthSelect.js"></script>
+<script src="../../vendor/flatpickr/weekSelect.js"></script>
+<script type="module">
+  import { Datepicker } from '../../datepicker/datepicker.js';
+
+  Datepicker();
+</script>
+</body>
+</html>

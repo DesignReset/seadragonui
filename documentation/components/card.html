@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card | Cork Admin Docs</title>
+  <meta name="description" content="The card component: regions that carry their own padding, full-bleed media, density and treatment modifiers, and a whole card as one link.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../card/card.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/card.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Card</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A box around one thing &mdash; a record, a metric, a form &mdash; where the regions carry the padding, not the card.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/card.html and
+             seadragonui/card/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+        <section>
+          <h2 id="overview">Overview</h2>
+
+          <p>A card is a box around one thing: a record, a metric, a form, a summary. It has no behaviour and no script &mdash; whatever goes inside it brings its own.</p>
+
+          <p>The regions carry the padding, not the card. That is the whole design: a full-bleed image or a table can sit between two padded regions without fighting a padding it never asked for.</p>
+
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The gallery&rsquo;s cards are untouched</p>
+              <p><code>.card</code> already appears in <code>ui-main.css</code>, where it sets <code>scroll-margin-top</code> for the component gallery and nothing else &mdash; that page draws its cards with inline utilities. This component lives in its own file, which the gallery does not link, so nothing there changes. Two rules keep it that way: nothing from <code>card.css</code> goes into <code>ui-main.css</code>, and a page gets the component only by linking <code>card.css</code> itself.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="basic-usage">Basic usage</h2>
+
+          <p>Link the stylesheet and write the regions you need. None of them is required; a card with only a body is a perfectly good card.</p>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Page setup</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;seadragonui/seadragonui.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;seadragonui/card/card.css&quot;&gt;</code></pre></div>
+        </div>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="max-w-sm">
+              <section class="card">
+                <header class="card-head">
+                  <div class="card-head__text">
+                    <h3 class="card-title">Monthly revenue</h3>
+                    <p class="card-subtitle">1 &ndash; 30 November</p>
+                  </div>
+                </header>
+                <div class="card-body">
+                  <p>Up 12% on October, against a target of &pound;45,000.</p>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;max-w-sm&quot;&gt;
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;header class=&quot;card-head&quot;&gt;
+      &lt;div class=&quot;card-head__text&quot;&gt;
+        &lt;h3 class=&quot;card-title&quot;&gt;Monthly revenue&lt;/h3&gt;
+        &lt;p class=&quot;card-subtitle&quot;&gt;1 &amp;ndash; 30 November&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div class=&quot;card-body&quot;&gt;
+      &lt;p&gt;Up 12% on October, against a target of &amp;pound;45,000.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="regions">Regions</h2>
+
+          <p>Head, body, foot. The head splits into <code>card-head__text</code> and <code>card-head__aside</code> so a menu button sits opposite the title instead of under it, and <code>card-foot--split</code> pushes the ends of the footer apart.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="max-w-sm">
+              <section class="card">
+                <header class="card-head">
+                  <div class="card-head__text">
+                    <h3 class="card-title">Monthly revenue</h3>
+                    <p class="card-subtitle">1 &ndash; 30 November</p>
+                  </div>
+                  <div class="card-head__aside">
+                    <button type="button" class="icon-btn" aria-label="Revenue card options"><svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+                  </div>
+                </header>
+
+                <div class="card-body">
+                  <p class="text-2xl font-bold text-ink">&pound;48,210</p>
+                  <p>Up 12% on October, against a target of &pound;45,000.</p>
+                </div>
+
+                <footer class="card-foot card-foot--split">
+                  <span class="text-xs text-muted">Updated 2 hours ago</span>
+                  <a class="btn btn-outline" href="#">View report</a>
+                </footer>
+              </section>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;max-w-sm&quot;&gt;
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;header class=&quot;card-head&quot;&gt;
+      &lt;div class=&quot;card-head__text&quot;&gt;
+        &lt;h3 class=&quot;card-title&quot;&gt;Monthly revenue&lt;/h3&gt;
+        &lt;p class=&quot;card-subtitle&quot;&gt;1 &amp;ndash; 30 November&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;card-head__aside&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;icon-btn&quot; aria-label=&quot;Revenue card options&quot;&gt;&lt;svg class=&quot;size-[18px]&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;5&quot; r=&quot;1&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;1&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;19&quot; r=&quot;1&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;div class=&quot;card-body&quot;&gt;
+      &lt;p class=&quot;text-2xl font-bold text-ink&quot;&gt;&amp;pound;48,210&lt;/p&gt;
+      &lt;p&gt;Up 12% on October, against a target of &amp;pound;45,000.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;footer class=&quot;card-foot card-foot--split&quot;&gt;
+      &lt;span class=&quot;text-xs text-muted&quot;&gt;Updated 2 hours ago&lt;/span&gt;
+      &lt;a class=&quot;btn btn-outline&quot; href=&quot;#&quot;&gt;View report&lt;/a&gt;
+    &lt;/footer&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+          <p>A head directly above a body would otherwise pay the padding twice, so that one join is tightened to 12px. Nothing else in the card has to know about it.</p>
+
+          <h3 id="media">Media</h3>
+
+          <p><code>card-media</code> is the only region with no padding, and it rounds whichever end of the card it happens to sit at. Give it an <code>aspect-ratio</code> so the card does not jump when the image loads.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="max-w-sm">
+              <article class="card">
+                <div class="card-media" style="aspect-ratio: 2 / 1">
+                  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTYwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YzljN2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjUwNGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQyIiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTMybDY0LTQwIDUyIDI2IDYwLTQ0IDcyIDQyIDcyLTMwdjM0eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjY1Ii8+PHBhdGggZD0iTTAgMTQ4bDgwLTI2IDY0IDE4IDY4LTI0IDEwOCAyNHYyMEgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjgiLz48L3N2Zz4=" alt="">
+                </div>
+                <header class="card-head">
+                  <div class="card-head__text">
+                    <h3 class="card-title">Ridgeline, late autumn</h3>
+                    <p class="card-subtitle">Field notes</p>
+                  </div>
+                </header>
+                <div class="card-body">
+                  <p>The one region with no padding of its own, so it reaches the edge and rounds whichever end of the card it sits at.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;max-w-sm&quot;&gt;
+  &lt;article class=&quot;card&quot;&gt;
+    &lt;div class=&quot;card-media&quot; style=&quot;aspect-ratio: 2 / 1&quot;&gt;
+      &lt;img src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTYwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YzljN2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjUwNGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQyIiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTMybDY0LTQwIDUyIDI2IDYwLTQ0IDcyIDQyIDcyLTMwdjM0eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjY1Ii8+PHBhdGggZD0iTTAgMTQ4bDgwLTI2IDY0IDE4IDY4LTI0IDEwOCAyNHYyMEgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjgiLz48L3N2Zz4=&quot; alt=&quot;&quot;&gt;
+    &lt;/div&gt;
+    &lt;header class=&quot;card-head&quot;&gt;
+      &lt;div class=&quot;card-head__text&quot;&gt;
+        &lt;h3 class=&quot;card-title&quot;&gt;Ridgeline, late autumn&lt;/h3&gt;
+        &lt;p class=&quot;card-subtitle&quot;&gt;Field notes&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div class=&quot;card-body&quot;&gt;
+      &lt;p&gt;The one region with no padding of its own, so it reaches the edge and rounds whichever end of the card it sits at.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+          <h3 id="divider">Divider</h3>
+
+          <p>For a card whose regions are genuinely separate things rather than one thought. Edge to edge, because a rule with gaps at the ends looks like a mistake.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="max-w-sm">
+              <section class="card">
+                <header class="card-head">
+                  <div class="card-head__text">
+                    <h3 class="card-title">Plan</h3>
+                    <p class="card-subtitle">Team, billed yearly</p>
+                  </div>
+                </header>
+                <div class="card-body">
+                  <p>Everything in Starter, plus shared projects and audit history.</p>
+                </div>
+                <hr class="card-rule">
+                <div class="card-body">
+                  <p class="text-ink">Next invoice &pound;240 on 1 December.</p>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;max-w-sm&quot;&gt;
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;header class=&quot;card-head&quot;&gt;
+      &lt;div class=&quot;card-head__text&quot;&gt;
+        &lt;h3 class=&quot;card-title&quot;&gt;Plan&lt;/h3&gt;
+        &lt;p class=&quot;card-subtitle&quot;&gt;Team, billed yearly&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div class=&quot;card-body&quot;&gt;
+      &lt;p&gt;Everything in Starter, plus shared projects and audit history.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;hr class=&quot;card-rule&quot;&gt;
+    &lt;div class=&quot;card-body&quot;&gt;
+      &lt;p class=&quot;text-ink&quot;&gt;Next invoice &amp;pound;240 on 1 December.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="density">Density</h2>
+
+          <p>Both modifiers set <code>--card-pad</code>, which every region reads, so the whole card moves together.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="grid gap-4 sm:grid-cols-3">
+              <section class="card card--tight">
+                <div class="card-body"><p class="text-ink">card--tight</p><p>12px</p></div>
+              </section>
+              <section class="card">
+                <div class="card-body"><p class="text-ink">default</p><p>16px</p></div>
+              </section>
+              <section class="card card--roomy">
+                <div class="card-body"><p class="text-ink">card--roomy</p><p>24px</p></div>
+              </section>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;grid gap-4 sm:grid-cols-3&quot;&gt;
+  &lt;section class=&quot;card card--tight&quot;&gt;
+    &lt;div class=&quot;card-body&quot;&gt;&lt;p class=&quot;text-ink&quot;&gt;card--tight&lt;/p&gt;&lt;p&gt;12px&lt;/p&gt;&lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;div class=&quot;card-body&quot;&gt;&lt;p class=&quot;text-ink&quot;&gt;default&lt;/p&gt;&lt;p&gt;16px&lt;/p&gt;&lt;/div&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;card card--roomy&quot;&gt;
+    &lt;div class=&quot;card-body&quot;&gt;&lt;p class=&quot;text-ink&quot;&gt;card--roomy&lt;/p&gt;&lt;p&gt;24px&lt;/p&gt;&lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="flat-and-raised">Flat and raised</h2>
+
+          <p><code>card--flat</code> is for a card inside something that already has an edge.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <section class="card card--roomy max-w-md">
+              <div class="card-body">
+                <p class="text-ink">A card inside a card. The inner one drops its border, because two edges 16px apart read as a mistake.</p>
+              </div>
+              <div class="card-body pt-0">
+                <section class="card card--flat card--tight">
+                  <div class="card-body"><p>card--flat</p></div>
+                </section>
+              </div>
+            </section>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;section class=&quot;card card--roomy max-w-md&quot;&gt;
+  &lt;div class=&quot;card-body&quot;&gt;
+    &lt;p class=&quot;text-ink&quot;&gt;A card inside a card. The inner one drops its border, because two edges 16px apart read as a mistake.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-body pt-0&quot;&gt;
+    &lt;section class=&quot;card card--flat card--tight&quot;&gt;
+      &lt;div class=&quot;card-body&quot;&gt;&lt;p&gt;card--flat&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+          </div>
+        </div>
+
+          <p><code>card--raised</code> takes a shadow instead. It is heavier in dark mode, because the same shadow over a dark surface cannot be seen at all.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="max-w-sm">
+              <section class="card card--raised">
+                <header class="card-head">
+                  <div class="card-head__text">
+                    <h3 class="card-title">Lifted off the page</h3>
+                    <p class="card-subtitle">card--raised</p>
+                  </div>
+                </header>
+                <div class="card-body">
+                  <p>A heavier shadow in dark mode than in light, because the same shadow over a dark surface is invisible.</p>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;max-w-sm&quot;&gt;
+  &lt;section class=&quot;card card--raised&quot;&gt;
+    &lt;header class=&quot;card-head&quot;&gt;
+      &lt;div class=&quot;card-head__text&quot;&gt;
+        &lt;h3 class=&quot;card-title&quot;&gt;Lifted off the page&lt;/h3&gt;
+        &lt;p class=&quot;card-subtitle&quot;&gt;card--raised&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div class=&quot;card-body&quot;&gt;
+      &lt;p&gt;A heavier shadow in dark mode than in light, because the same shadow over a dark surface is invisible.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="card-as-link">A card that is a link</h2>
+
+          <p>When the whole card goes to one place, put the anchor on the title and give it <code>card-cover</code>. The anchor stretches over the card, so the title stays the accessible name while the rest of the box is clickable &mdash; rather than the card becoming a pile of nested links, which is what wrapping the whole thing in an <code>&lt;a&gt;</code> produces.</p>
+
+          <p>Anything that must stay clickable above that cover says so with <code>card-raise</code>.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="max-w-sm">
+              <article class="card card--link">
+                <header class="card-head">
+                  <div class="card-head__text">
+                    <h3 class="card-title"><a class="card-cover" href="#">Design tokens</a></h3>
+                    <p class="card-subtitle">Foundations</p>
+                  </div>
+                </header>
+                <div class="card-body">
+                  <p>How the semantic layer flips between light and dark, and why every component reads from it rather than from a scale.</p>
+                </div>
+                <footer class="card-foot card-foot--split">
+                  <span class="text-xs text-muted">6 min read</span>
+                  <button type="button" class="icon-btn card-raise" aria-label="Bookmark Design tokens">
+                    <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg>
+                  </button>
+                </footer>
+              </article>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;max-w-sm&quot;&gt;
+  &lt;article class=&quot;card card--link&quot;&gt;
+    &lt;header class=&quot;card-head&quot;&gt;
+      &lt;div class=&quot;card-head__text&quot;&gt;
+        &lt;h3 class=&quot;card-title&quot;&gt;&lt;a class=&quot;card-cover&quot; href=&quot;#&quot;&gt;Design tokens&lt;/a&gt;&lt;/h3&gt;
+        &lt;p class=&quot;card-subtitle&quot;&gt;Foundations&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div class=&quot;card-body&quot;&gt;
+      &lt;p&gt;How the semantic layer flips between light and dark, and why every component reads from it rather than from a scale.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;footer class=&quot;card-foot card-foot--split&quot;&gt;
+      &lt;span class=&quot;text-xs text-muted&quot;&gt;6 min read&lt;/span&gt;
+      &lt;button type=&quot;button&quot; class=&quot;icon-btn card-raise&quot; aria-label=&quot;Bookmark Design tokens&quot;&gt;
+        &lt;svg class=&quot;size-[18px]&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 4h12v16l-6-4.5L6 20z&quot;/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">One link, or none</p>
+              <p><code>card--link</code> is only for a card with a single destination. A card holding two links, or a link and a form, is not interactive itself &mdash; leave it as a plain card and let each control be its own target. And never put a click handler on the card to fake it: a <code>div</code> with an <code>onclick</code> cannot be reached by a keyboard and is announced as nothing at all.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="classes">Classes</h2>
+
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.card</code></td><td>The box. A column, so a stretched card pins its footer to the bottom.</td></tr>
+                <tr><td><code>.card-head</code></td><td>Title row. Padded, with no bottom padding of its own.</td></tr>
+                <tr><td><code>.card-head__text</code></td><td>The title and subtitle together, so the aside can sit opposite them.</td></tr>
+                <tr><td><code>.card-title</code></td><td>The heading. Put the right heading level in the markup; this only styles it.</td></tr>
+                <tr><td><code>.card-subtitle</code></td><td>The line under the title, in muted ink.</td></tr>
+                <tr><td><code>.card-head__aside</code></td><td>Whatever sits opposite the title: a menu button, a badge, a switch.</td></tr>
+                <tr><td><code>.card-body</code></td><td>The content. Its first and last children lose their outer margins.</td></tr>
+                <tr><td><code>.card-foot</code></td><td>Actions. Pinned down by <code>margin-top: auto</code> in a stretched row.</td></tr>
+                <tr><td><code>.card-foot--split</code></td><td>Pushes the first and last items of the footer apart.</td></tr>
+                <tr><td><code>.card-media</code></td><td>Full-bleed image or video. The one region with no padding.</td></tr>
+                <tr><td><code>.card-rule</code></td><td>An <code>hr</code> between regions, edge to edge.</td></tr>
+                <tr><td><code>.card--tight</code></td><td>Padding down to 12px.</td></tr>
+                <tr><td><code>.card--roomy</code></td><td>Padding up to 24px.</td></tr>
+                <tr><td><code>.card--flat</code></td><td>No border, soft fill &mdash; for a card inside something that already has an edge.</td></tr>
+                <tr><td><code>.card--raised</code></td><td>A shadow instead of flat on the page.</td></tr>
+                <tr><td><code>.card--link</code></td><td>The whole card is one target: hover, press and the focus ring.</td></tr>
+                <tr><td><code>.card-cover</code></td><td>On the single anchor inside a <code>card--link</code>; stretches it over the card.</td></tr>
+                <tr><td><code>.card-raise</code></td><td>Lifts a control back above that cover so it stays clickable.</td></tr>
+                <tr><td><code>--card-pad</code></td><td>The padding every region reads. 16px.</td></tr>
+                <tr><td><code>--card-radius</code></td><td>The corner. 14px.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>The two custom properties are all a card reads, so a different density is one declaration at the call site rather than a modifier nobody added yet.</p>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">At the call site</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;section class=&quot;card&quot; style=&quot;--card-pad: 20px; --card-radius: 8px&quot;&gt;</code></pre></div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="accessibility">Accessibility</h2>
+
+          <ul>
+            <li>A card with a heading is a <code>&lt;section&gt;</code> or an <code>&lt;article&gt;</code>, not a <code>&lt;div&gt;</code>, so it turns up in a reader&rsquo;s list of regions. <code>card-title</code> styles the heading and takes no view on its level &mdash; that follows the page, so a card in a page whose <code>h1</code> is the page title carries an <code>h2</code> or an <code>h3</code>.</li>
+            <li>Nothing in a card is announced by its border. The title says what the card is about; the box only groups it.</li>
+            <li><code>card--link</code> draws its focus ring on the <strong>card</strong> rather than on the anchor, because the anchor&rsquo;s own box is two words of a target that is the whole card.</li>
+            <li>A stretched cover link makes dragging across the card start a link drag rather than a text selection. That is the cost of the pattern; it is the reason <code>card--link</code> is opt-in and not what every card does.</li>
+            <li>A decorative image in <code>card-media</code> takes <code>alt=""</code>. If the image is the content &mdash; a chart, a screenshot, a product &mdash; it takes a real description, and the card&rsquo;s title is not a substitute for it.</li>
+            <li>Every border and divider here is drawn from <code>--line</code>, which is a deliberately quiet edge &mdash; 1.3:1 against the surface. That is right for a card: its border groups content rather than identifying a control, and what tells a reader the card is there is its heading and its content, both of which are text. A control whose boundary <em>is</em> the only thing marking it out, such as an unchecked <a href="checkbox.html">checkbox</a>, uses a stronger edge for exactly that reason.</li>
+          </ul>
+
+        </section>
+
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+
+</body>
+</html>

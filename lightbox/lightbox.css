@@ -1,0 +1,406 @@
+/* Lightbox component — GLightbox, wearing the kit's clothes
+   Plain CSS. The kit's own classes are in Tailwind's `components` layer so
+   utilities on the same elements still win. The vendor overrides at the
+   bottom are UNLAYERED on purpose — see the note down there.
+
+   This file is back on the kit's usual footing, which is worth saying after
+   Calendar. FullCalendar 7 could not be overridden at all: its class names
+   are hashed build artefacts, so the only surface was a set of custom
+   properties. GLightbox is the opposite and much easier company — the class
+   names are semantic and stable (.goverlay, .gclose, .gslide-title), so this
+   is an ordinary override file in the mould of maps.css and datepicker.css.
+
+   WHAT THERE IS TO OVERRIDE: twenty-seven hard-coded colour literals in
+   glightbox.css. A #000 scrim, #fff panels, black pill buttons at four
+   different alphas, a #0f3d81 focus ring, and — the one that really gives it
+   away — `font-family: arial` on the slide title. None of them has heard of
+   --surface or .dark. Replacing them is most of what this file is for, and
+   it is why dark mode needs no listener and no redraw here.
+
+   Twenty-five of the twenty-seven, to be exact. The two left alone are
+   `.glightbox-clean .gslide-video` and `.gslide-video::before`, which style
+   the Plyr player: lightbox.js rewrites every video trigger so that no slide
+   is ever typed `video`, so those two rules cannot match anything this
+   component builds. Dressing them would be dressing a code path that is
+   deliberately unreachable — see the video section at the top of
+   lightbox.js. If a page forces `type: video` through the escape hatch, it
+   is asking for Plyr and gets Plyr's own look.
+
+   Markup:
+     <link rel="stylesheet" href="../seadragonui/vendor/glightbox/glightbox.css">
+     <link rel="stylesheet" href="../seadragonui/lightbox/lightbox.css">
+
+     <div class="lightbox-grid">
+       <a class="lightbox-item" href="photo-1.jpg"
+          data-lightbox data-lightbox-gallery="tour"
+          data-lightbox-title="The hall"
+          data-lightbox-desc="Looking north from the stair.">
+         <img src="thumb-1.jpg" alt="The hall, looking north">
+       </a>
+     </div>
+
+   LOAD ORDER: glightbox.css, then this. Both are unlayered, so the later
+   file wins — the same arrangement datepicker.css has with flatpickr.css.
+
+   WHY THE OVERRIDES ARE NOT IN @layer components. Tailwind's layers all lose
+   to unlayered CSS, whatever the selector says. glightbox.css is unlayered,
+   so a rule in the layer would never beat it, however specific. The kit's
+   own classes stay in the layer where they belong; everything aimed at a
+   .g-prefixed element sits outside it. Moving one of those rules into the
+   layer silently undoes it. */
+
+:root {
+  /* ---- The kit's own chrome ---------------------------------------------- */
+  --lightbox-grid-min: 160px;
+  --lightbox-grid-gap: 10px;
+  --lightbox-thumb-radius: 10px;
+  --lightbox-panel-radius: 12px;
+
+  /* ---- The scrim ---------------------------------------------------------- */
+
+  /* Not var(--page) at an alpha: a lightbox dims the page to look at one
+     thing, and in light mode a pale scrim does not dim anything. Both themes
+     go dark, the light one slightly less so because it has further to
+     travel. */
+  --lightbox-scrim: rgb(14 16 20 / .88);
+
+  /* ---- Panels ------------------------------------------------------------- */
+  --lightbox-panel: var(--surface);
+  --lightbox-ink: var(--ink);
+  --lightbox-muted: var(--muted);
+  --lightbox-line: var(--line);
+  --lightbox-shadow: 0 18px 48px -12px rgb(0 0 0 / .45), 0 4px 10px rgb(0 0 0 / .12);
+
+  /* ---- Buttons ------------------------------------------------------------ */
+
+  /* The arrows and the close button sit over the scrim, not over the page,
+     so they are the one place in the kit that does not follow --surface.
+     They are the same pale-on-dark in both themes because what is behind
+     them is the same dark in both themes. */
+  --lightbox-btn-bg: rgb(255 255 255 / .12);
+  --lightbox-btn-bg-hover: rgb(255 255 255 / .22);
+  --lightbox-btn-ink: #fff;
+  --lightbox-btn-size: 44px;
+  --lightbox-btn-radius: 10px;
+
+  --lightbox-ring: var(--color-primary-300);
+
+  --lightbox-counter-ink: rgb(255 255 255 / .78);
+}
+
+@layer components {
+
+  /* ---- The thumbnail grid ------------------------------------------------- */
+
+  /* Not required — any link with data-lightbox works on its own. This is
+     here because a gallery almost always wants a grid of squares, and
+     writing that grid from utilities at every call site is how six
+     dashboards end up with six slightly different ones. */
+  .lightbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--lightbox-grid-min), 1fr));
+    gap: var(--lightbox-grid-gap);
+  }
+
+  .lightbox-grid--sm { --lightbox-grid-min: 110px; }
+  .lightbox-grid--lg { --lightbox-grid-min: 230px; }
+
+  .lightbox-item {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--lightbox-thumb-radius);
+    border: 1px solid var(--line);
+    background: var(--soft);
+    /* Square by default. A grid of mixed aspect ratios is a ragged grid, and
+       the lightbox shows the real shape the moment it opens. */
+    aspect-ratio: 1;
+    cursor: pointer;
+  }
+
+  .lightbox-item > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .25s ease;
+  }
+
+  .lightbox-item:hover > img { transform: scale(1.04); }
+
+  .lightbox-item:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* A caption that rides on the thumbnail. Optional; most grids do not want
+     one, because the lightbox carries the real caption. */
+  .lightbox-item__cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 18px 10px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #fff;
+    background: linear-gradient(to top, rgb(0 0 0 / .72), transparent);
+    text-align: left;
+  }
+
+  /* Ratio modifiers, for the grids that do want a shape of their own. */
+  .lightbox-grid--wide .lightbox-item { aspect-ratio: 4 / 3; }
+  .lightbox-grid--tall .lightbox-item { aspect-ratio: 3 / 4; }
+
+  /* ---- A single trigger that is not in a grid ----------------------------- */
+
+  .lightbox-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+}
+
+/* ========================================================================== *
+   GLightbox overrides — UNLAYERED, and they must stay that way.
+   Read the note at the top of this file before moving any of them.
+   ========================================================================== */
+
+/* ---- The scrim ------------------------------------------------------------ */
+
+.goverlay,
+.glightbox-mobile .goverlay {
+  background: var(--lightbox-scrim);
+}
+
+/* glightbox.css drops the scrim to a flat #000 on short viewports. The reason
+   is sound — a translucent scrim over a landscape phone is mostly chrome —
+   but the colour should still be ours. */
+@media screen and (max-height: 420px) {
+  .goverlay { background: var(--lightbox-scrim); }
+}
+
+/* ---- Panels --------------------------------------------------------------- */
+
+/* Inline content and iframes are the two slide types that are a surface
+   rather than a picture, so they are the two that follow the theme. */
+.gslide-inline,
+.gslide-external {
+  background: var(--lightbox-panel);
+  color: var(--lightbox-ink);
+  border-radius: var(--lightbox-panel-radius);
+}
+
+.gslide-external { border: 1px solid var(--lightbox-line); }
+
+/* AN IFRAME OR INLINE SLIDE WITH A CAPTION COLLAPSES WITHOUT THIS.
+   .ginner-container is a flex column holding the media and the description.
+   An image gives the media an intrinsic height, so it wins the space it
+   needs; an iframe does not, and glightbox.css lets the description grow —
+   so the description takes the full 640px of a 640px slide and the media is
+   left with nothing. The symptom is an empty panel with a caption floating
+   at the top of it, and it only shows up on iframe and inline slides that
+   have a title or a description, which is why it is easy to miss.
+
+   The caption should be as tall as its text and the media should have the
+   rest, which is what these two rules say. */
+.ginner-container > .gslide-description { flex: 0 0 auto; }
+
+.ginner-container > .gslide-external,
+.ginner-container > .gslide-inline {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+
+.glightbox-clean .gslide-media {
+  box-shadow: var(--lightbox-shadow);
+  border-radius: var(--lightbox-panel-radius);
+}
+
+/* An image carries its own edges; a rounded corner on the media box clips
+   the picture rather than framing it. */
+.glightbox-clean .gslide-image img { border-radius: var(--lightbox-panel-radius); }
+
+/* ---- Captions -------------------------------------------------------------- */
+
+.glightbox-clean .gslide-description {
+  background: var(--lightbox-panel);
+  border-radius: 0 0 var(--lightbox-panel-radius) var(--lightbox-panel-radius);
+}
+
+.glightbox-clean .gslide-title {
+  /* glightbox.css asks for arial here, which is the only place in a page
+     using this kit that would not be the kit's own face. */
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--lightbox-ink);
+  margin-bottom: 6px;
+}
+
+.glightbox-clean .gslide-desc {
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--lightbox-muted);
+}
+
+.glightbox-clean .gslide-desc a { color: var(--primary); font-weight: 600; }
+
+/* The mobile treatment floats the caption over the picture, so it is light
+   on dark there whatever the theme is. */
+.glightbox-mobile .glightbox-container .gslide-description {
+  background: linear-gradient(to top, rgb(0 0 0 / .78), transparent);
+}
+.glightbox-mobile .glightbox-container .gslide-title { color: #fff; }
+.glightbox-mobile .glightbox-container .gslide-desc { color: rgb(255 255 255 / .82); }
+.glightbox-mobile .glightbox-container .gslide-desc a { color: #fff; }
+.glightbox-mobile .glightbox-container .gslide-desc .desc-more { color: rgb(255 255 255 / .9); opacity: 1; }
+
+/* ---- Self-hosted video ------------------------------------------------------- */
+
+/* lightbox.js parks a <video> in a hidden div and lets GLightbox pull it in
+   as an inline slide, rather than letting it become a `video` slide and drag
+   Plyr down from a CDN. The header of that file explains why. These rules are
+   what make the parked element look like a slide once it arrives. */
+.lightbox-video { display: none; }
+
+.glightbox-container .lightbox-video {
+  display: block;
+  background: none;
+}
+
+.glightbox-container .lightbox-video video {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: var(--lightbox-panel-radius);
+  background: #000;
+}
+
+/* An inline slide is normally a panel; one holding only a video is not —
+   a surface-coloured border around a black rectangle just looks like a
+   mistake. */
+.gslide-inline:has(> .ginlined-content > .lightbox-video),
+.gslide-inline:has(> .lightbox-video) {
+  background: none;
+  box-shadow: none;
+}
+
+/* ---- Buttons ---------------------------------------------------------------- */
+
+.glightbox-clean .gprev,
+.glightbox-clean .gnext,
+.glightbox-clean .gclose {
+  width: var(--lightbox-btn-size);
+  height: var(--lightbox-btn-size);
+  background-color: var(--lightbox-btn-bg);
+  border-radius: var(--lightbox-btn-radius);
+  transition: background-color .15s ease;
+}
+
+.glightbox-clean .gprev:hover,
+.glightbox-clean .gnext:hover,
+.glightbox-clean .gclose:hover {
+  background-color: var(--lightbox-btn-bg-hover);
+}
+
+.glightbox-clean .gprev path,
+.glightbox-clean .gnext path,
+.glightbox-clean .gclose path {
+  fill: var(--lightbox-btn-ink);
+}
+
+.gprev .garrow,
+.gnext .garrow,
+.gclose .garrow {
+  stroke: var(--lightbox-btn-ink);
+}
+
+/* A gallery of one still gets arrows; GLightbox disables them and drops
+   them to opacity .1 rather than removing them. Against its own near-black
+   pill that is invisible, but these buttons are pale, so .1 of pale on a
+   dark scrim is a visible ghost chevron suggesting a slide that is not
+   there. Having made them pale, hiding them properly is this file's job. */
+.glightbox-clean .gbtn.glightbox-button-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* GLightbox puts .focused on the button it has moved focus to, which is not
+   the same as :focus-visible — so both are given the ring rather than
+   trusting one of them. #0f3d81 on a near-black scrim is close to invisible;
+   a pale primary is not. */
+.gbtn.focused,
+.gbtn:focus-visible {
+  outline: 2px solid var(--lightbox-ring);
+  outline-offset: 2px;
+}
+
+/* ---- The spinner -------------------------------------------------------------- */
+
+.gloader {
+  border-color: var(--lightbox-ring);
+  border-right-color: transparent;
+}
+
+/* ---- The counter ------------------------------------------------------------- */
+
+/* GLightbox has no counter; lightbox.js adds this one. It lives here rather
+   than in the layer because it is a child of .glightbox-container, and
+   keeping the whole lightbox interior in one place is worth more than the
+   layer. */
+.lightbox-counter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  padding: 18px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--lightbox-counter-ink);
+  pointer-events: none;
+}
+
+/* ---- Print ------------------------------------------------------------------- */
+
+@media print {
+  /* A lightbox is a thing you open, look at and close. There is no sensible
+     paper form of one, and leaving it in prints a black page. */
+  .glightbox-container { display: none !important; }
+}
+
+/* ---- Reduced motion ----------------------------------------------------------- */
+
+/* GLightbox's open, close and slide effects are all CSS animations, and
+   lightbox.js switches them to 'none' at construction when this matches, so
+   in the ordinary case there is nothing left here to stop. What is listed
+   below is everything else: the thumbnail hover, the button transitions, and
+   the overlay's own fade, which nothing depends on.
+
+   .gslide IS DELIBERATELY NOT IN THAT LIST, and must not be added to it.
+   GLightbox hangs work on the end of a slide's animation — afterSlideChange,
+   which is what fires lightbox:change and re-syncs the counter, and the
+   cleanup that strips the outgoing slide's `prev` class and inline
+   transforms. `animation: none` means the animation never runs, so
+   animationend never fires, so none of that work ever happens: navigation
+   stops reporting and the old slide is left dressed for an animation that
+   was cancelled. A motion preference has to be answered in JavaScript here,
+   by choosing the 'none' effect, and that is what lightbox.js does. */
+@media (prefers-reduced-motion: reduce) {
+  .glightbox-container .goverlay,
+  .lightbox-item > img,
+  .glightbox-clean .gprev,
+  .glightbox-clean .gnext,
+  .glightbox-clean .gclose {
+    transition: none !important;
+    animation: none !important;
+  }
+}

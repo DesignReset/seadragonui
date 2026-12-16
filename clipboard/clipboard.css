@@ -1,0 +1,352 @@
+/* Clipboard component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:w-auto, ...) on the same elements still win.
+
+   Three presentations, one behaviour.
+
+   A button that copies something:
+     <button type="button" class="clip-btn" data-clipboard data-clipboard-text="ck_live_8f2a">
+       <svg class="clip-icon" …></svg>
+       <span class="clip-idle">Copy</span>
+       <span class="clip-done">Copied</span>
+     </button>
+
+   A field holding a value you are meant to take — an API key, a share link:
+     <div class="clip-field">
+       <input class="clip-input" type="text" value="ck_live_8f2a" readonly
+              aria-label="API key">
+       <button type="button" class="clip-btn clip-btn--joined" data-clipboard>
+         …
+       </button>
+     </div>
+
+   A short value inside a sentence:
+     <span class="clip-inline">
+       <code>npm i seadragonui</code>
+       <button type="button" class="clip-mini" data-clipboard
+               data-clipboard-target="previous" aria-label="Copy command">…</button>
+     </span>
+
+   The feedback is two spans, not one span whose text is rewritten: the idle
+   label and the done label both sit in the markup, and the class decides
+   which is shown. That way the done state is translated with the page, and
+   the button's accessible name changes with its visible label instead of
+   drifting from it.
+
+   Both labels are laid in the same grid cell, so the button is already as
+   wide as the longer of the two and does not resize at the moment you press
+   it — the one moment it must not move.
+
+   The writing itself is in clipboard.js, which is not optional here: a
+   stylesheet cannot copy anything. What the CSS owns is the two states.
+
+   One naming note. The global is `Clip`, not `Clipboard`: `window.Clipboard`
+   is already the name of a browser interface — the one `navigator.clipboard`
+   is an instance of — and taking it would shadow a built-in that other code
+   may well be feature-detecting. */
+
+:root {
+  --clip-radius: 10px;
+  --clip-accent: var(--primary);
+  --clip-done: var(--success);
+  /* The edge of the control itself, so it has to clear 3:1 against whatever
+     is behind it. --line does not: at #e4dfd5 on white it is 1.33:1, which
+     is right for dividing a card from a page and far too quiet for the
+     boundary that says a field is a field. The fill cannot stand in for it
+     either, because --surface on --page is about 1.03:1.
+
+     Three quarters of the way to --muted: the same mix the checkbox, the
+     radio and the switch use for their own edges, measured at 3.46:1 on
+     --surface and 3.26:1 on --page in light, 4.33 and 4.70 in dark. A form
+     holding a checkbox, a switch and a field now draws all three in one
+     grey, which is the point of taking it from the same place.
+
+     The touchspin component takes the same mix in --spin-line; move the two
+     together or a copy field and a touchspin in one form stop matching.
+
+     .clip-inline is deliberately NOT drawn in it. That one is a value sitting
+     in a sentence, not a control: the value inside it is text at full
+     contrast, so its box identifies nothing that is not already readable -
+     the same reason the kbd component's cap outline is allowed to be quiet.
+     The copy button inside it has its own edge, and that one does clear 3:1. */
+  --clip-line: color-mix(in oklab, var(--muted) 75%, var(--line));
+}
+
+@layer components {
+
+  /* ---- The button ------------------------------------------------------- */
+  .clip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border: 1px solid var(--clip-line);
+    border-radius: var(--clip-radius);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: border-color .12s ease, background-color .12s ease, color .12s ease;
+  }
+
+  .clip-icon {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Only the outgoing icon is swapped, so a button with no tick in its markup
+     still works and simply keeps the one icon. */
+  .clip-icon--done { display: none; }
+
+  .clip-btn.is-copied .clip-icon--idle { display: none; }
+  .clip-btn.is-copied .clip-icon--done { display: block; }
+
+  /* ---- The two labels --------------------------------------------------- */
+  /* Stacked in one grid cell: the cell is as wide as the wider label, so
+     "Copy" becoming "Copied" does not change the button's width. A button
+     that resizes under the pointer at the instant it is pressed is a button
+     that moves out from under the next click.
+
+     This holds for the two labels that share the cell by visibility. The
+     failure label is display:none until it is needed, so it costs no width
+     while it is away and does change the button when it arrives — measured,
+     88.8px to 118.3px. That is the right trade: a failure is rare, has to
+     say more than one word, and is not a state anyone is about to click
+     through. Keeping it in the cell would widen every copy button on every
+     page for a message almost none of them will ever show. */
+  .clip-label {
+    display: inline-grid;
+    place-items: center start;
+  }
+
+  .clip-idle,
+  .clip-done {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+
+  .clip-done { visibility: hidden; }
+
+  .clip-btn.is-copied .clip-idle { visibility: hidden; }
+  .clip-btn.is-copied .clip-done { visibility: visible; }
+
+  /* ---- States ----------------------------------------------------------- */
+  @media (hover: hover) {
+    .clip-btn:hover {
+      border-color: var(--clip-accent);
+      color: var(--clip-accent);
+    }
+  }
+
+  .clip-btn.is-copied {
+    border-color: var(--clip-done);
+    color: var(--clip-done);
+  }
+
+  /* The clipboard can be refused — a page served over plain http, or a
+     browser that wants a gesture it did not see. Saying so is better than a
+     button that looks like it worked. */
+  .clip-btn.is-failed {
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  .clip-fail { display: none; }
+
+  .clip-btn.is-failed .clip-idle,
+  .clip-btn.is-failed .clip-done { display: none; }
+
+  .clip-btn.is-failed .clip-fail {
+    display: block;
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+
+  .clip-btn:disabled,
+  .clip-btn[aria-disabled="true"] {
+    opacity: .55;
+    cursor: not-allowed;
+  }
+
+  /* ---- Variants --------------------------------------------------------- */
+  .clip-btn--primary {
+    border-color: transparent;
+    background: var(--clip-accent);
+    color: var(--page);
+  }
+
+  @media (hover: hover) {
+    .clip-btn--primary:hover {
+      border-color: transparent;
+      background: color-mix(in oklab, var(--clip-accent) 85%, var(--ink));
+      color: var(--page);
+    }
+  }
+
+  .clip-btn--primary.is-copied {
+    background: var(--clip-done);
+    border-color: transparent;
+    color: var(--page);
+  }
+
+  .clip-btn--quiet {
+    border-color: transparent;
+    background: none;
+    color: var(--muted);
+  }
+
+  /* Icon only. The name has to come from aria-label, so there is no label to
+     lay out and no width to hold still. */
+  .clip-btn--icon {
+    padding: 7px;
+    gap: 0;
+  }
+
+  /* ---- The field -------------------------------------------------------- */
+  /* Input and button as one control. The border lives on the wrapper so the
+     two cannot show a seam or a doubled line between them, and the wrapper
+     takes the focus ring for whichever of its two children has focus. */
+  .clip-field {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+    border: 1px solid var(--clip-line);
+    border-radius: var(--clip-radius);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .clip-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 8px 11px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    text-overflow: ellipsis;
+  }
+
+  .clip-input:focus { outline: none; }
+
+  /* Monospace for a value read character by character — a key, a hash, a
+     hex colour — where l and 1 have to be told apart. */
+  .clip-input--mono,
+  .clip-inline code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+  }
+
+  /* The button inside a field: no border of its own, one rule dividing it
+     from the input, and square where the two meet. */
+  .clip-btn--joined {
+    flex: 0 0 auto;
+    border: 0;
+    border-inline-start: 1px solid var(--clip-line);
+    border-radius: 0;
+    background: var(--soft);
+  }
+
+  @media (hover: hover) {
+    .clip-btn--joined:hover {
+      background: color-mix(in oklab, var(--clip-accent) 10%, var(--soft));
+      color: var(--clip-accent);
+    }
+  }
+
+  .clip-btn--joined.is-copied {
+    background: color-mix(in oklab, var(--clip-done) 12%, var(--soft));
+    color: var(--clip-done);
+  }
+
+  .clip-btn--joined.is-failed {
+    background: color-mix(in oklab, var(--danger) 12%, var(--soft));
+  }
+
+  .clip-field:has(.clip-input:focus-visible),
+  .clip-field:has(.clip-btn:focus-visible) {
+    outline: 2px solid var(--clip-accent);
+    outline-offset: 2px;
+  }
+
+  .clip-field--invalid { border-color: var(--danger); }
+
+  /* ---- Inline ----------------------------------------------------------- */
+  /* A value in the middle of a sentence, with its copy affordance tucked in
+     at the end. The whole thing is one inline box so it wraps as a unit. */
+  .clip-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+    padding: 2px 3px 2px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--soft);
+    vertical-align: baseline;
+  }
+
+  .clip-inline code {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: none;
+    padding: 0;
+  }
+
+  .clip-mini {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color .12s ease, color .12s ease;
+  }
+
+  .clip-mini .clip-icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  @media (hover: hover) {
+    .clip-mini:hover {
+      background: color-mix(in oklab, var(--clip-accent) 12%, transparent);
+      color: var(--clip-accent);
+    }
+  }
+
+  .clip-mini.is-copied { color: var(--clip-done); }
+  .clip-mini.is-failed { color: var(--danger); }
+
+  .clip-mini .clip-icon--done { display: none; }
+  .clip-mini.is-copied .clip-icon--idle { display: none; }
+  .clip-mini.is-copied .clip-icon--done { display: block; }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  .clip-btn:focus-visible,
+  .clip-mini:focus-visible {
+    outline: 2px solid var(--clip-accent);
+    outline-offset: 2px;
+  }
+
+  /* Inside a field the wrapper draws the ring, so the button must not draw a
+     second one inside it. */
+  .clip-field .clip-btn:focus-visible { outline: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .clip-btn,
+    .clip-mini { transition: none; }
+  }
+}

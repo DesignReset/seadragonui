@@ -1,0 +1,199 @@
+/* Keyboard key component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   Markup:
+     One key:
+       <kbd class="kbd">Esc</kbd>
+
+     A combination — the keys held together:
+       <span class="kbd-combo">
+         <kbd class="kbd" data-kbd-key="mod">Ctrl</kbd>
+         <span class="kbd-sep" aria-hidden="true">+</span>
+         <kbd class="kbd">K</kbd>
+       </span>
+
+     A sequence — the keys pressed one after the other:
+       <span class="kbd-combo">
+         <kbd class="kbd">G</kbd>
+         <span class="kbd-sep" aria-hidden="true">then</span>
+         <kbd class="kbd">I</kbd>
+       </span>
+
+     A reference list, for a help panel:
+       <dl class="kbd-list">
+         <div class="kbd-row">
+           <dt class="kbd-keys"> ...a .kbd-combo... </dt>
+           <dd class="kbd-desc">Open the command palette</dd>
+         </div>
+       </dl>
+
+   <kbd> IS THE ELEMENT FOR THIS, so it is the element used. It carries the
+   meaning — this is something the reader types — without a class saying so,
+   and it is the one place a UA stylesheet's monospace default is in the way
+   rather than useful: "Ctrl" and "Esc" are words, not code.
+
+   The separator is a real element rather than generated content. It costs a
+   span, and it buys three things: the markup you copy shows the separator so
+   it is obvious where to change it, "+" and "then" are the same class with
+   different text, and nothing depends on whether a screen reader reads
+   ::before content, which they do not agree on. It is aria-hidden because
+   "Ctrl K" is already how the combination is read aloud.
+
+   A <div> wrapping each <dt>/<dd> pair inside a <dl> is valid HTML, and it
+   is what makes a row a row — without it there is no element to put the
+   divider on, and no way to keep a long description from being cut adrift
+   from its keys.
+
+   CONTRAST. The cap's outline is decoration here: the key's name is written
+   inside it in --ink, so nothing about the outline is needed to read or
+   identify anything, and 1.4.11's 3:1 floor for non-text does not apply to
+   it. That is why --kbd-edge is a lighter mix than the checkbox's box edge,
+   which is load-bearing: an empty checkbox IS its outline. The text keeps
+   the 4.5:1 it needs because it is --ink on --surface.
+
+   The script is optional. It swaps Ctrl for the Apple keys where the reader
+   is on an Apple keyboard — see kbd.js. Without it the markup stands as
+   written. */
+
+:root {
+  --kbd-h: 20px;
+  --kbd-size: 11.5px;
+  --kbd-radius: 5px;
+  --kbd-face: var(--surface);
+  --kbd-edge: color-mix(in oklab, var(--muted) 45%, var(--line));
+}
+
+@layer components {
+
+  /* ---- One key ---------------------------------------------------------- */
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: var(--kbd-h);              /* so "K" is a cap, not a letter */
+    height: var(--kbd-h);
+    padding-inline: 5px;
+    border: 1px solid var(--kbd-edge);
+    /* The thicker bottom edge is the whole of the raised look: one extra
+       pixel of border rather than a shadow, so it stays crisp at any zoom
+       and costs nothing to paint. */
+    border-bottom-width: 2px;
+    border-radius: var(--kbd-radius);
+    background: var(--kbd-face);
+    color: var(--ink);
+    font-family: inherit;                 /* over the UA's monospace */
+    font-size: var(--kbd-size);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  /* ---- Combinations and sequences --------------------------------------- */
+  .kbd-combo {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    vertical-align: middle;
+  }
+
+  .kbd-sep {
+    color: var(--muted);
+    font-size: calc(var(--kbd-size) - .5px);
+    font-weight: 600;
+    user-select: none;
+  }
+
+  /* ---- Reference list --------------------------------------------------- */
+  .kbd-list {
+    margin: 0;
+    display: grid;
+    gap: 0;
+  }
+
+  /* Description first, keys at the trailing edge — the shape every shortcut
+     panel uses. Placed explicitly on a grid rather than reversed with
+     flexbox, so the DOM keeps <dt> before <dd> where it belongs and
+     right-to-left needs no override. */
+  .kbd-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px 16px;
+    padding-block: 9px;
+  }
+
+  .kbd-row + .kbd-row { border-top: 1px solid var(--line); }
+
+  .kbd-keys {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .kbd-desc {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* Under 26rem the two columns stop fitting side by side, so the keys drop
+     under the description instead of squeezing it to one word per line. */
+  @media (max-width: 26rem) {
+    .kbd-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .kbd-keys {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+
+  /* ---- Variants --------------------------------------------------------- */
+  /* Flat: no raised bottom edge. For a key set inside running text, where
+     the extra pixel reads as a baseline wobble. */
+  .kbd--flat { border-bottom-width: 1px; }
+
+  /* Quiet: filled rather than outlined, for a dense list where a dozen
+     outlined caps in a column turn into a grid of boxes. */
+  .kbd--quiet {
+    border-color: transparent;
+    border-bottom-width: 1px;
+    background: var(--soft);
+  }
+
+  /* ---- Sizes ------------------------------------------------------------ */
+  .kbd--sm {
+    --kbd-h: 17px;
+    --kbd-size: 10.5px;
+    --kbd-radius: 4px;
+  }
+
+  .kbd--lg {
+    --kbd-h: 25px;
+    --kbd-size: 13px;
+    --kbd-radius: 6px;
+  }
+
+  /* The size tokens are read by .kbd and .kbd-sep, so putting a size
+     modifier on the wrapper sizes the whole combination at once rather than
+     every cap being given the class. */
+  .kbd-combo--sm {
+    --kbd-h: 17px;
+    --kbd-size: 10.5px;
+    --kbd-radius: 4px;
+  }
+
+  .kbd-combo--lg {
+    --kbd-h: 25px;
+    --kbd-size: 13px;
+    --kbd-radius: 6px;
+  }
+}

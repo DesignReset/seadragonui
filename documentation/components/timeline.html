@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timeline | Cork Admin Docs</title>
+  <meta name="description" content="The timeline component: an ordered list with a connector rail, in one-sided, alternating and horizontal layouts, with done, current and still-to-come states.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../timeline/timeline.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/timeline.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Timeline</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">The one list whose order is its meaning, with a rail each entry draws its own share of.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/timeline.html and
+             seadragonui/timeline/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+          <p>A timeline is the one list whose order is its meaning: swap two entries and it says something different. So it is an <code>&lt;ol&gt;</code>, which is how that is stated &mdash; and which gets the count and the position announced for free, so &ldquo;3 of 6&rdquo; needs no ARIA. There is no script.</p>
+        <h2 id="markup">Markup</h2>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ol class="timeline">
+              <li class="timeline-item timeline-item--done">
+                <span class="timeline-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">28 Nov, 09:14</time></p>
+                  <h3 class="timeline-title">Order placed</h3>
+                  <p class="timeline-text">Paid by card ending 4431.</p>
+                </div>
+              </li>
+              <li class="timeline-item timeline-item--done">
+                <span class="timeline-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">29 Nov, 11:02</time></p>
+                  <h3 class="timeline-title">Packed</h3>
+                  <p class="timeline-text">Two parcels, 3.4 kg.</p>
+                </div>
+              </li>
+              <li class="timeline-item timeline-item--info" aria-current="step">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">30 Nov, 06:40</time></p>
+                  <h3 class="timeline-title">In transit</h3>
+                  <p class="timeline-text">Left the Rotterdam depot.</p>
+                  <p class="timeline-meta">Where it is now</p>
+                </div>
+              </li>
+              <li class="timeline-item timeline-item--todo">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">2 Dec</time></p>
+                  <h3 class="timeline-title">Out for delivery</h3>
+                  <p class="timeline-meta">Not yet</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ol class=&quot;timeline&quot;&gt;
+  &lt;li class=&quot;timeline-item timeline-item--done&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke-width=&quot;3.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;28 Nov, 09:14&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Order placed&lt;/h3&gt;
+      &lt;p class=&quot;timeline-text&quot;&gt;Paid by card ending 4431.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline-item timeline-item--done&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke-width=&quot;3.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;29 Nov, 11:02&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Packed&lt;/h3&gt;
+      &lt;p class=&quot;timeline-text&quot;&gt;Two parcels, 3.4 kg.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline-item timeline-item--info&quot; aria-current=&quot;step&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;30 Nov, 06:40&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;In transit&lt;/h3&gt;
+      &lt;p class=&quot;timeline-text&quot;&gt;Left the Rotterdam depot.&lt;/p&gt;
+      &lt;p class=&quot;timeline-meta&quot;&gt;Where it is now&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline-item timeline-item--todo&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;2 Dec&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Out for delivery&lt;/h3&gt;
+      &lt;p class=&quot;timeline-meta&quot;&gt;Not yet&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The rail is drawn per entry, not once down the container</p>
+              <p>Each entry draws the segment from its own marker to the next one, and the last entry draws nothing. So the line starts at the first marker and stops at the last instead of overshooting both ends &mdash; and it does that however tall the entries are and however many there are. One rail on the container would have to be inset by the first and last entries&rsquo; heights, which nothing in CSS knows.</p>
+            </div>
+          </div>
+        <h2 id="states">States</h2>
+          <p>Done is filled, current is a ring with a halo, still-to-come is hollow. Three shapes, not three colours &mdash; the reason is under <a href="#accessibility">Accessibility</a>. A done entry also colours the segment below it, so the finished stretch reads as one run rather than as dots on a grey thread.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ol class="timeline">
+              <li class="timeline-item timeline-item--done">
+                <span class="timeline-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">Step one</time></p>
+                  <h3 class="timeline-title">Submitted</h3>
+                </div>
+              </li>
+              <li class="timeline-item" aria-current="step">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">Step two</time></p>
+                  <h3 class="timeline-title">In review</h3>
+                  <p class="timeline-meta">Where it is now</p>
+                </div>
+              </li>
+              <li class="timeline-item timeline-item--todo">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">Step three</time></p>
+                  <h3 class="timeline-title">Decision</h3>
+                  <p class="timeline-meta">Not yet</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ol class=&quot;timeline&quot;&gt;
+  &lt;li class=&quot;timeline-item timeline-item--done&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke-width=&quot;3.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;Step one&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Submitted&lt;/h3&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline-item&quot; aria-current=&quot;step&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;Step two&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;In review&lt;/h3&gt;
+      &lt;p class=&quot;timeline-meta&quot;&gt;Where it is now&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline-item timeline-item--todo&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;Step three&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Decision&lt;/h3&gt;
+      &lt;p class=&quot;timeline-meta&quot;&gt;Not yet&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          </div>
+        </div>
+          <p>The marker takes a colour from the entry, so the marker and the segment below it always agree:</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ol class="timeline">
+              <li class="timeline-item timeline-item--success timeline-item--done">
+                <span class="timeline-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">12:04</time></p>
+                  <h3 class="timeline-title">Deployed</h3>
+                </div>
+              </li>
+              <li class="timeline-item timeline-item--warning timeline-item--done">
+                <span class="timeline-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">12:40</time></p>
+                  <h3 class="timeline-title">Latency up</h3>
+                </div>
+              </li>
+              <li class="timeline-item timeline-item--danger" aria-current="step">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">13:02</time></p>
+                  <h3 class="timeline-title">Rolled back</h3>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ol class=&quot;timeline&quot;&gt;
+  &lt;li class=&quot;timeline-item timeline-item--success timeline-item--done&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke-width=&quot;3.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;12:04&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Deployed&lt;/h3&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline-item timeline-item--warning timeline-item--done&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke-width=&quot;3.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;12:40&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Latency up&lt;/h3&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline-item timeline-item--danger&quot; aria-current=&quot;step&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;13:02&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Rolled back&lt;/h3&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="dated">A date beside the rail</h2>
+          <p><code>timeline--dated</code> moves the time into its own column so the times line up, for a feed where they are the thing being scanned. <code>--tl-aside</code> sets that column&rsquo;s width, so the rail stays put however long the longest time is.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ol class="timeline timeline--dated">
+              <li class="timeline-item">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">09:14</time></p>
+                  <h3 class="timeline-title">Signed in</h3>
+                  <p class="timeline-text">From a new device in Lisbon.</p>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">09:20</time></p>
+                  <h3 class="timeline-title">Changed password</h3>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">14:51</time></p>
+                  <h3 class="timeline-title">Exported report</h3>
+                  <p class="timeline-text">Q3 revenue, as CSV.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ol class=&quot;timeline timeline--dated&quot;&gt;
+  &lt;li class=&quot;timeline-item&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;09:14&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Signed in&lt;/h3&gt;
+      &lt;p class=&quot;timeline-text&quot;&gt;From a new device in Lisbon.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline-item&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;09:20&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Changed password&lt;/h3&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline-item&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;14:51&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Exported report&lt;/h3&gt;
+      &lt;p class=&quot;timeline-text&quot;&gt;Q3 revenue, as CSV.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="split">Alternating</h2>
+          <p>The rail runs down the middle and the entries take turns. The markers stay in the middle column; what changes is which side the body sits on.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ol class="timeline timeline--split">
+              <li class="timeline-item timeline-item--done">
+                <span class="timeline-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">2021</time></p>
+                  <h3 class="timeline-title">Founded</h3>
+                  <p class="timeline-text">Three people and one room.</p>
+                </div>
+              </li>
+              <li class="timeline-item timeline-item--done">
+                <span class="timeline-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">2023</time></p>
+                  <h3 class="timeline-title">Series A</h3>
+                  <p class="timeline-text">Fifty people.</p>
+                </div>
+              </li>
+              <li class="timeline-item timeline-item--done">
+                <span class="timeline-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">2024</time></p>
+                  <h3 class="timeline-title">Second office</h3>
+                  <p class="timeline-text">Lisbon.</p>
+                </div>
+              </li>
+              <li class="timeline-item" aria-current="step">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">2026</time></p>
+                  <h3 class="timeline-title">Where we are</h3>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ol class=&quot;timeline timeline--split&quot;&gt;
+  &lt;li class=&quot;timeline-item timeline-item--done&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke-width=&quot;3.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;2021&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Founded&lt;/h3&gt;
+      &lt;p class=&quot;timeline-text&quot;&gt;Three people and one room.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline-item timeline-item--done&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke-width=&quot;3.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;2023&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Series A&lt;/h3&gt;
+      &lt;p class=&quot;timeline-text&quot;&gt;Fifty people.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline-item timeline-item--done&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke-width=&quot;3.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;2024&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Second office&lt;/h3&gt;
+      &lt;p class=&quot;timeline-text&quot;&gt;Lisbon.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline-item&quot; aria-current=&quot;step&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;2026&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Where we are&lt;/h3&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">It folds to one side under 40rem</p>
+              <p>Two columns of prose do not fit on a phone &mdash; an alternating timeline squeezed into 360px is two columns of two-word lines. Under 40rem it becomes the one-sided layout it would have had anyway. The entries keep their order, because the order was never in the layout. Narrow this window to watch the example above fold.</p>
+            </div>
+          </div>
+        <h2 id="across">Across</h2>
+          <p>The rail turns horizontal and the entries become columns. The segment each entry draws turns with it.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <ol class="timeline timeline--across" tabindex="0" aria-label="Company history">
+              <li class="timeline-item timeline-item--done">
+                <span class="timeline-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">2021</time></p>
+                  <h3 class="timeline-title">Founded</h3>
+                </div>
+              </li>
+              <li class="timeline-item timeline-item--done">
+                <span class="timeline-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">2023</time></p>
+                  <h3 class="timeline-title">Series A</h3>
+                </div>
+              </li>
+              <li class="timeline-item timeline-item--done">
+                <span class="timeline-marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">2024</time></p>
+                  <h3 class="timeline-title">Second office</h3>
+                </div>
+              </li>
+              <li class="timeline-item" aria-current="step">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-body">
+                  <p class="timeline-time"><time datetime="2026-11-30">2026</time></p>
+                  <h3 class="timeline-title">Today</h3>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;ol class=&quot;timeline timeline--across&quot; tabindex=&quot;0&quot; aria-label=&quot;Company history&quot;&gt;
+  &lt;li class=&quot;timeline-item timeline-item--done&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke-width=&quot;3.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;2021&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Founded&lt;/h3&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline-item timeline-item--done&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke-width=&quot;3.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;2023&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Series A&lt;/h3&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline-item timeline-item--done&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke-width=&quot;3.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;2024&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Second office&lt;/h3&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;timeline-item&quot; aria-current=&quot;step&quot;&gt;
+    &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;timeline-body&quot;&gt;
+      &lt;p class=&quot;timeline-time&quot;&gt;&lt;time datetime=&quot;2026-11-30&quot;&gt;2026&lt;/time&gt;&lt;/p&gt;
+      &lt;h3 class=&quot;timeline-title&quot;&gt;Today&lt;/h3&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">This one scrolls, so it needs a tab stop you add yourself</p>
+              <p>Where the entries do not fit, a pointer can drag the list sideways and a keyboard cannot. Put <code>tabindex="0"</code> and a label on the <code>&lt;ol&gt;</code>, as the example above does. This component ships no script, so it cannot add that for you &mdash; and it cannot take it away again on a wide screen where the list fits and the extra tab stop is just noise. Both are the page&rsquo;s call.</p>
+            </div>
+          </div>
+        <h2 id="density">Density</h2>
+          <p><code>timeline--compact</code> tightens the spacing and hides the body text, for a feed in a narrow column. <code>timeline--roomy</code> goes the other way.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap gap-10">
+              <ol class="timeline timeline--compact" style="min-width: 12rem">
+                <li class="timeline-item timeline-item--done">
+                  <span class="timeline-marker" aria-hidden="true"></span>
+                  <div class="timeline-body">
+                    <p class="timeline-time">09:14</p>
+                    <h3 class="timeline-title">Signed in</h3>
+                    <p class="timeline-text">Hidden at this density.</p>
+                  </div>
+                </li>
+                <li class="timeline-item timeline-item--done">
+                  <span class="timeline-marker" aria-hidden="true"></span>
+                  <div class="timeline-body">
+                    <p class="timeline-time">09:20</p>
+                    <h3 class="timeline-title">Changed password</h3>
+                  </div>
+                </li>
+                <li class="timeline-item" aria-current="step">
+                  <span class="timeline-marker" aria-hidden="true"></span>
+                  <div class="timeline-body">
+                    <p class="timeline-time">14:51</p>
+                    <h3 class="timeline-title">Exported report</h3>
+                  </div>
+                </li>
+              </ol>
+              <ol class="timeline timeline--roomy" style="min-width: 12rem">
+                <li class="timeline-item timeline-item--done">
+                  <span class="timeline-marker" aria-hidden="true"></span>
+                  <div class="timeline-body">
+                    <p class="timeline-time">09:14</p>
+                    <h3 class="timeline-title">Signed in</h3>
+                    <p class="timeline-text">Room to breathe.</p>
+                  </div>
+                </li>
+                <li class="timeline-item" aria-current="step">
+                  <span class="timeline-marker" aria-hidden="true"></span>
+                  <div class="timeline-body">
+                    <p class="timeline-time">09:20</p>
+                    <h3 class="timeline-title">Changed password</h3>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap gap-10&quot;&gt;
+  &lt;ol class=&quot;timeline timeline--compact&quot; style=&quot;min-width: 12rem&quot;&gt;
+    &lt;li class=&quot;timeline-item timeline-item--done&quot;&gt;
+      &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;div class=&quot;timeline-body&quot;&gt;
+        &lt;p class=&quot;timeline-time&quot;&gt;09:14&lt;/p&gt;
+        &lt;h3 class=&quot;timeline-title&quot;&gt;Signed in&lt;/h3&gt;
+        &lt;p class=&quot;timeline-text&quot;&gt;Hidden at this density.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;timeline-item timeline-item--done&quot;&gt;
+      &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;div class=&quot;timeline-body&quot;&gt;
+        &lt;p class=&quot;timeline-time&quot;&gt;09:20&lt;/p&gt;
+        &lt;h3 class=&quot;timeline-title&quot;&gt;Changed password&lt;/h3&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;timeline-item&quot; aria-current=&quot;step&quot;&gt;
+      &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;div class=&quot;timeline-body&quot;&gt;
+        &lt;p class=&quot;timeline-time&quot;&gt;14:51&lt;/p&gt;
+        &lt;h3 class=&quot;timeline-title&quot;&gt;Exported report&lt;/h3&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;ol class=&quot;timeline timeline--roomy&quot; style=&quot;min-width: 12rem&quot;&gt;
+    &lt;li class=&quot;timeline-item timeline-item--done&quot;&gt;
+      &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;div class=&quot;timeline-body&quot;&gt;
+        &lt;p class=&quot;timeline-time&quot;&gt;09:14&lt;/p&gt;
+        &lt;h3 class=&quot;timeline-title&quot;&gt;Signed in&lt;/h3&gt;
+        &lt;p class=&quot;timeline-text&quot;&gt;Room to breathe.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;timeline-item&quot; aria-current=&quot;step&quot;&gt;
+      &lt;span class=&quot;timeline-marker&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;div class=&quot;timeline-body&quot;&gt;
+        &lt;p class=&quot;timeline-time&quot;&gt;09:20&lt;/p&gt;
+        &lt;h3 class=&quot;timeline-title&quot;&gt;Changed password&lt;/h3&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="parts">Parts</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">Element</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>.timeline</code></td><td><code>&lt;ol&gt;</code></td><td>The list. Ordered, because the order is the meaning.</td></tr>
+                <tr><td><code>.timeline-item</code></td><td><code>&lt;li&gt;</code></td><td>One entry. Draws the segment down to the next one.</td></tr>
+                <tr><td><code>.timeline-marker</code></td><td><code>&lt;span&gt;</code></td><td>The dot. <code>aria-hidden</code> &mdash; it is a picture. May hold an SVG.</td></tr>
+                <tr><td><code>.timeline-body</code></td><td><code>&lt;div&gt;</code></td><td>Everything that is words.</td></tr>
+                <tr><td><code>.timeline-time</code></td><td><code>&lt;p&gt;</code></td><td>The date. Wrap it in <code>&lt;time datetime&gt;</code>.</td></tr>
+                <tr><td><code>.timeline-title</code></td><td><code>&lt;h3&gt;</code></td><td>What happened.</td></tr>
+                <tr><td><code>.timeline-text</code></td><td><code>&lt;p&gt;</code></td><td>The detail. Hidden at compact density.</td></tr>
+                <tr><td><code>.timeline-meta</code></td><td><code>&lt;p&gt;</code></td><td>The status in words, for entries whose own text does not say it.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="modifiers">Modifiers</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">On</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.timeline--dated</code></td><td><code>.timeline</code></td><td>The time gets its own column.</td></tr>
+                <tr><td><code>.timeline--split</code></td><td><code>.timeline</code></td><td>Alternating. Folds to one side under 40rem.</td></tr>
+                <tr><td><code>.timeline--across</code></td><td><code>.timeline</code></td><td>Horizontal. Scrolls, so add <code>tabindex="0"</code>.</td></tr>
+                <tr><td><code>.timeline--compact</code>, <code>.timeline--roomy</code></td><td><code>.timeline</code></td><td>Tighter or looser.</td></tr>
+                <tr><td><code>.timeline-item--done</code></td><td><code>.timeline-item</code></td><td>Filled marker, and the segment below takes the accent.</td></tr>
+                <tr><td><code>.timeline-item--todo</code></td><td><code>.timeline-item</code></td><td>Hollow marker, quieter title.</td></tr>
+                <tr><td><code>[aria-current="step"]</code></td><td><code>.timeline-item</code></td><td>Where things have reached. An attribute, not a class.</td></tr>
+                <tr><td><code>--info</code>, <code>--success</code>, <code>--warning</code>, <code>--danger</code>, <code>--neutral</code></td><td><code>.timeline-item</code></td><td>Sets <code>--tl-accent</code> for the marker and its segment.</td></tr>
+                <tr><td><code>.timeline-marker--icon</code></td><td><code>.timeline-marker</code></td><td>A 26px marker holding an icon.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The variables are <code>--tl-marker</code>, <code>--tl-gap</code>, <code>--tl-col</code>, <code>--tl-w</code>, <code>--tl-accent</code>, <code>--tl-line</code> and <code>--tl-dot</code>.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why there are two line colours</p>
+              <p>The rail and the marker&rsquo;s edge are doing different jobs, and only one of them carries information. <code>--tl-line</code> is the rail: decoration, measured at 2.16:1 in light, because sequence is already carried by the <code>&lt;ol&gt;</code> and the dates. <code>--tl-dot</code> is the marker&rsquo;s edge, and a hollow ring is how a still-to-come entry says so &mdash; it is one of the three state shapes, so it has to clear 3:1 like any other non-text signal. It sits at 3.46:1 in light and 4.33:1 in dark, the same mix the checkbox and radio edges use. A state told in a line at 2.16:1 is a state told to no one.</p>
+            </div>
+          </div>
+        <h2 id="accessibility">Accessibility</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                <tr><td>An <code>&lt;ol&gt;</code></td><td>The order is the meaning, and an ordered list is how that is said. It also gets the count and the position announced without any ARIA.</td></tr>
+                <tr><td><code>&lt;time datetime&gt;</code></td><td>&ldquo;09:14&rdquo; or &ldquo;last Tuesday&rdquo; is not a date a machine can read, and the attribute is.</td></tr>
+                <tr><td>The marker is a shape, not just a colour</td><td>The three states are the component&rsquo;s whole point, and colour alone does not carry them for a reader who cannot separate the hues &mdash; nor on a printout. Filled, ringed and hollow are three shapes.</td></tr>
+                <tr><td>&hellip; and the state still belongs in the text</td><td>The marker is <code>aria-hidden</code>: it is a picture, and nothing in a <code>border-radius</code> is announced. So an entry whose status is not obvious from its own words needs it written down &mdash; a <code>.timeline-meta</code> reading &ldquo;Waiting&rdquo;, or a date plainly in the future. A tracker that says &ldquo;shipped&rdquo; only by painting a dot green says it to no one else.</td></tr>
+                <tr><td><code>aria-current="step"</code>, not a class</td><td>One attribute, announced and drawn, so the two cannot disagree. Done and still-to-come are classes because ARIA has nothing to say about them &mdash; there is no <code>aria-complete</code>.</td></tr>
+                <tr><td>The alternating layout folds, it does not reorder</td><td>Entries keep their DOM order at every width, so the reading order and the visual order never come apart.</td></tr>
+                <tr><td><code>--across</code> needs a tab stop</td><td>It is a scroll region, and a pointer can drag it where a keyboard cannot. The component ships no script, so <code>tabindex="0"</code> and a label are the page&rsquo;s to add &mdash; and to leave off where the list always fits.</td></tr>
+              </tbody>
+            </table>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+
+</body>
+</html>

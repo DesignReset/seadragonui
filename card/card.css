@@ -1,0 +1,182 @@
+/* Card component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   A card is a box around one thing: a record, a metric, a form, a summary.
+   It has no behaviour and no script — what goes inside it does.
+
+   ON THE NAME --------------------------------------------------------------
+   `.card` already exists in ui-main.css, where it sets scroll-margin-top for
+   the component gallery and nothing else; that page draws its 58 cards with
+   inline utilities. This file is NOT loaded by that page, so those cards are
+   untouched. Two rules to keep it that way:
+
+     - nothing here goes into ui-main.css, which every page loads
+     - a page gets this component only by linking card.css itself
+
+   Utilities still beat everything here, so a card that needs a different
+   padding or a flat edge says so at the call site.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --card-pad: 16px;
+  --card-radius: 14px;
+}
+
+@layer components {
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--card-radius);
+    background: var(--surface);
+  }
+
+  /* ---- Regions ---------------------------------------------------------- */
+  /* Each region brings its own padding rather than the card padding itself,
+     so a full-bleed image or a table can sit between two padded regions
+     without fighting a padding it did not ask for. */
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: var(--card-pad);
+    padding-bottom: 0;
+  }
+
+  .card-head__text { flex: 1 1 auto; min-width: 0; }
+
+  .card-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .card-subtitle {
+    margin: 2px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* Whatever sits opposite the title: a menu button, a badge, a switch. */
+  .card-head__aside { flex: 0 0 auto; margin-top: -2px; }
+
+  .card-body {
+    padding: var(--card-pad);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .card-body > :first-child { margin-top: 0; }
+  .card-body > :last-child { margin-bottom: 0; }
+
+  .card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: var(--card-pad);
+    padding-top: 0;
+    margin-top: auto;      /* pins the footer down in a stretched row */
+  }
+  .card-foot--split { justify-content: space-between; }
+
+  /* A head directly above a body would otherwise pay the padding twice. */
+  .card-head + .card-body { padding-top: 12px; }
+
+  /* ---- Media ------------------------------------------------------------ */
+  /* Full bleed: it is the one region with no padding of its own, and it
+     rounds whichever end of the card it happens to sit at. */
+  .card-media {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background: var(--soft);
+  }
+  .card-media img,
+  .card-media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .card > .card-media:first-child {
+    border-start-start-radius: calc(var(--card-radius) - 1px);
+    border-start-end-radius: calc(var(--card-radius) - 1px);
+  }
+  .card > .card-media:last-child {
+    border-end-start-radius: calc(var(--card-radius) - 1px);
+    border-end-end-radius: calc(var(--card-radius) - 1px);
+  }
+
+  /* ---- Divider ---------------------------------------------------------- */
+  /* For a card whose regions are genuinely separate things rather than one
+     thought. Edge to edge, because a rule with gaps looks like a mistake. */
+  .card-rule {
+    height: 1px;
+    margin: 0;
+    border: 0;
+    background: var(--line);
+  }
+
+  /* ---- Density ---------------------------------------------------------- */
+  .card--tight { --card-pad: 12px; }
+  .card--roomy { --card-pad: 24px; }
+
+  /* ---- Flat ------------------------------------------------------------- */
+  /* Inside something that already has an edge — a panel, another card. */
+  .card--flat { border-color: transparent; background: var(--soft); }
+
+  /* ---- Raised ----------------------------------------------------------- */
+  .card--raised { box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 8px 24px -12px rgb(0 0 0 / .18); }
+  .dark .card--raised { box-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px -12px rgb(0 0 0 / .6); }
+
+  /* ---- Interactive ------------------------------------------------------ */
+  /* Only for a card that is ONE link or button. A card holding several
+     links is not interactive itself — see the documentation. */
+  .card--link {
+    cursor: pointer;
+    text-align: inherit;
+    transition: border-color .14s ease, box-shadow .14s ease, transform .14s ease;
+  }
+  .card--link:hover {
+    border-color: color-mix(in oklab, var(--primary) 45%, var(--line));
+    box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 8px 20px -14px rgb(0 0 0 / .3);
+  }
+  .card--link:active { transform: translateY(1px); }
+
+  /* A whole card as one link: the anchor covers the card rather than the
+     title alone, so the title keeps being the accessible name and the rest
+     of the card is not a pile of nested links. */
+  .card--link .card-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  /* Anything that must stay clickable over that cover says so. */
+  .card--link .card-raise { position: relative; z-index: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card--link { transition: none; }
+    .card--link:active { transform: none; }
+  }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  /* The ring is drawn on the CARD, not on the link inside it: the anchor's own
+     box is the title, so a ring there would frame two words of a box the whole
+     of which is the target. */
+  .card--link:focus-visible,
+  .card--link:has(.card-cover:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  .card--link .card-cover:focus-visible { outline: none; }
+}

@@ -1,0 +1,738 @@
+/* Datepicker component — flatpickr, wearing the kit's clothes
+   Plain CSS. The kit's own classes are in Tailwind's `components` layer so
+   utilities on the same elements still win. The `.flatpickr-*` overrides are
+   NOT, and cannot be — see the note on layers below.
+
+   WHAT THIS FILE IS. flatpickr draws a calendar well and has no opinion worth
+   keeping about how it should look. Its stylesheet is one theme with eighteen
+   hard-coded colours in it — #e6e6e6 for every border, #569ff7 for the
+   selection, rgba(0,0,0,.9) for the month header — and not one of them has
+   heard of `--surface` or `.dark`. This file replaces all eighteen with the
+   kit's tokens and sizes the grid to the kit's rhythm. Nothing is patched in
+   JavaScript; `datepicker.js` never names a colour.
+
+   Markup:
+     <link rel="stylesheet" href="../seadragonui/vendor/flatpickr/flatpickr.css">
+     <link rel="stylesheet" href="../seadragonui/datepicker/datepicker.css">
+
+     <div class="field datepicker" data-datepicker>
+       <label class="field-label" for="start">Start date</label>
+       <div class="datepicker-control">
+         <input class="input" id="start" type="text" data-datepicker-input>
+       </div>
+       <p class="field-help">Any day from today.</p>
+     </div>
+
+   THE OVERRIDES ARE OUTSIDE @layer, AND THAT IS NOT AN OVERSIGHT. Tailwind
+   puts `@layer components` below every unlayered rule in the cascade, so a
+   layered rule LOSES to an unlayered one no matter how specific it is.
+   `flatpickr.css` is a plain unlayered file. Anything in here that overrides
+   a `.flatpickr-*` rule therefore has to be unlayered too, or flatpickr's own
+   #e6e6e6 wins. The kit's own classes — `.datepicker`, `.datepicker-control`,
+   `.datepicker-presets` — have no such problem and stay in the layer, where a
+   `hidden` or `md:flex` utility can still beat them. Same split as maps.css.
+
+   LOAD ORDER MATTERS FOR THE SAME REASON. `flatpickr.css` first, this second.
+   Both unlayered, so the later file wins on source order.
+
+   THE CALENDAR IS NOT INSIDE THE COMPONENT. flatpickr appends
+   `.flatpickr-calendar` to <body>, not next to the input, so it escapes any
+   overflow or stacking context the field happens to sit in. That is the right
+   call and it is why every calendar rule here is a bare global selector
+   rather than a descendant of `.datepicker`: there is no `.datepicker`
+   ancestor to hang it off. `.dark` is on <html>, so theming still reaches it.
+
+   THE DAY GRID IS DRIVEN BY ONE NUMBER. flatpickr hard-codes 307.875px in
+   four places — the calendar, the day container, the week wrapper and the
+   days box — which is 39px times seven plus change. Change the day size alone
+   and the grid tears. --datepicker-day is the one number here, and the
+   container widths are computed from it, so a taller or tighter calendar is a
+   single token edit.
+
+   NO POINTER TRIANGLE. flatpickr draws a little arrow joining the panel to
+   the input (.arrowTop:after and friends). The kit's other floating panels —
+   combo, dropdown, pop — have none, so it is hidden rather than recoloured.
+   One less thing that has to track --surface through a theme change. */
+
+:root {
+  /* The one number the grid is built from. Seven of these across. */
+  --datepicker-day: 38px;
+  --datepicker-grid: calc(var(--datepicker-day) * 7);
+  --datepicker-day-radius: 8px;
+
+  /* Matched to .combo's menu, deliberately: a calendar and a listbox are the
+     same kind of object and should not be two different panels. */
+  --datepicker-panel-radius: 12px;
+  --datepicker-panel-bg: var(--surface);
+  --datepicker-panel-line: var(--line);
+  --datepicker-panel-shadow: 0 12px 32px -8px rgb(0 0 0 / .18),
+                             0 2px 6px rgb(0 0 0 / .05);
+  --datepicker-panel-pad: 10px;
+
+  --datepicker-ink: var(--ink);
+  --datepicker-muted: var(--muted);
+  --datepicker-hover: var(--soft);
+
+  --datepicker-accent: var(--primary);
+  /* Light ink on the filled day, the same way .badge--solid and .chip--solid
+     already do it. Flipped under .dark, where --primary is a pale step. */
+  --datepicker-accent-ink: #fff;
+  /* The band between the two ends of a range. Deliberately weak: it sits
+     under text that still has to read at 4.5:1. */
+  --datepicker-range-bg: color-mix(in oklab, var(--primary) 14%, transparent);
+  --datepicker-today-ring: var(--primary);
+
+  --datepicker-outside: .45;
+  --datepicker-disabled: .32;
+
+  --datepicker-presets-w: 150px;
+
+  /* flatpickr's own value. High on purpose: a picker opened inside a modal
+     has to clear the modal, and the modal is the thing with the big z-index.
+     Lower it only if something in your app must sit above an open calendar. */
+  --datepicker-z: 99999;
+}
+
+.dark {
+  --datepicker-accent-ink: var(--page);
+  --datepicker-range-bg: color-mix(in oklab, var(--primary) 20%, transparent);
+  --datepicker-outside: .4;
+  --datepicker-disabled: .28;
+}
+
+@layer components {
+
+  /* ---- The field ---------------------------------------------------------- */
+
+  /* `.field` is a two-column grid and lists the children it stretches by name.
+     Rather than edit that list — field.css is not this component's to change —
+     the control claims the full width from here. */
+  .field > .datepicker-control { grid-column: 1 / -1; }
+
+  /* Holds the input, the calendar glyph and the clear button on one line.
+     The input is the only thing in flow; the other two are laid over it, so
+     the control is exactly as tall as a bare .input and nothing shifts when
+     the clear button appears. */
+  .datepicker-control {
+    position: relative;
+    display: block;
+    min-width: 0;
+  }
+
+  /* Room on the right for whichever affordances are present. The JS counts
+     them and writes data-datepicker-pad, so a picker with neither keeps the
+     ordinary .input padding and nothing is reserved for nothing. */
+  .datepicker-control[data-datepicker-pad="1"] > .input { padding-right: 36px; }
+  .datepicker-control[data-datepicker-pad="2"] > .input { padding-right: 60px; }
+
+  .datepicker-icon,
+  .datepicker-clear {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: var(--datepicker-muted);
+    pointer-events: none;
+  }
+
+  .datepicker-icon { right: 7px; }
+  .datepicker-icon svg,
+  .datepicker-clear svg { width: 16px; height: 16px; }
+
+  .datepicker-control[data-datepicker-pad="2"] .datepicker-clear { right: 31px; }
+  .datepicker-clear {
+    right: 7px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    pointer-events: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .12s ease, background-color .12s ease;
+  }
+
+  /* Only there when there is something to clear. Kept in the layout either
+     way so the text does not reflow as it comes and goes. */
+  .datepicker.is-filled .datepicker-clear { opacity: 1; visibility: visible; }
+  .datepicker-clear:hover {
+    background: var(--datepicker-hover);
+    color: var(--datepicker-ink);
+  }
+  .datepicker-clear:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .datepicker.is-disabled { opacity: var(--field-disabled, .55); }
+  .datepicker.is-disabled .datepicker-clear { display: none; }
+
+  /* ---- The presets rail --------------------------------------------------- */
+
+  /* Not a flatpickr feature. The rail is built in datepicker.js and dropped
+     into the calendar on its ready hook, which is why it is styled here with
+     the panel rather than with the field. */
+  .datepicker-presets {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    /* Never shrink: the rail holds words, and a flex parent would happily
+       squeeze "Last 30 days" onto three lines to make room for the grid. */
+    flex: none;
+    width: var(--datepicker-presets-w);
+    padding: var(--datepicker-panel-pad);
+    border-right: 1px solid var(--datepicker-panel-line);
+    overflow-y: auto;
+  }
+
+  .datepicker-preset {
+    appearance: none;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    padding: 7px 9px;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.3;
+    text-align: left;
+    color: var(--datepicker-ink);
+    cursor: pointer;
+    transition: background-color .12s ease;
+  }
+
+  .datepicker-preset:hover { background: var(--datepicker-hover); }
+  .datepicker-preset:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+  .datepicker-preset[aria-pressed="true"] {
+    background: var(--datepicker-accent);
+    color: var(--datepicker-accent-ink);
+  }
+
+  /* Under a narrow viewport the rail would halve the calendar. It goes above
+     it instead, as a wrapping row. */
+  @media (max-width: 420px) {
+    .datepicker-presets {
+      width: auto;
+      flex-direction: row;
+      flex-wrap: wrap;
+      border-right: 0;
+      border-bottom: 1px solid var(--datepicker-panel-line);
+    }
+  }
+}
+
+/* ========================================================================== */
+/*  flatpickr overrides — unlayered, see the note at the top of the file       */
+/* ========================================================================== */
+
+/* ---- The panel ----------------------------------------------------------- */
+
+.flatpickr-calendar {
+  width: auto;
+  background: var(--datepicker-panel-bg);
+  border: 1px solid var(--datepicker-panel-line);
+  border-radius: var(--datepicker-panel-radius);
+  box-shadow: var(--datepicker-panel-shadow);
+  color: var(--datepicker-ink);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.flatpickr-calendar.open { z-index: var(--datepicker-z); }
+
+/* The pointer triangle, in all four of its states. See the note above. */
+.flatpickr-calendar.arrowTop:before,
+.flatpickr-calendar.arrowTop:after,
+.flatpickr-calendar.arrowBottom:before,
+.flatpickr-calendar.arrowBottom:after { display: none; }
+
+/* An inline calendar is part of the page, not a thing floating over it.
+   fit-content, not auto: a floating panel is absolutely positioned so auto
+   already shrinks to its contents, but an inline one is a static block and
+   auto would stretch it the full width of the field, leaving the day grid
+   adrift in a half-empty box. */
+.flatpickr-calendar.inline {
+  box-shadow: none;
+  top: 0;
+  width: fit-content;
+  margin-top: 6px;
+}
+
+/* flatpickr separates the time row from the grid with its own border. */
+.flatpickr-calendar.hasTime .flatpickr-time,
+.flatpickr-calendar.hasTime.noCalendar .flatpickr-time {
+  border-top: 1px solid var(--datepicker-panel-line);
+  height: auto;
+}
+.flatpickr-calendar.noCalendar.hasTime .flatpickr-time { border-top: 0; }
+
+/* Where a range runs off the end of one month and into the next, the first
+   cell of each row in the second month needs the band drawn to its left or
+   the run breaks at the month boundary. flatpickr does this already; it just
+   does it in #e6e6e6. */
+.flatpickr-calendar.multiMonth
+  .flatpickr-days
+  .dayContainer:nth-child(n+2)
+  .flatpickr-day.inRange:nth-child(7n+1) {
+  box-shadow: -2px 0 0 var(--datepicker-range-bg),
+               5px 0 0 var(--datepicker-range-bg);
+}
+
+/* Laid out as a row once the rail is in: the rail, then one column holding
+   everything flatpickr drew. datepicker.js builds .datepicker-stack for
+   exactly this — see the note there for why the wrapper is not optional. */
+.flatpickr-calendar.has-presets {
+  display: flex;
+  align-items: stretch;
+  /* !important, and it is load-bearing. With showMonths > 1 flatpickr writes
+     an inline width on the panel, computed from its own day-grid maths with
+     no idea the rail is there. The rail then eats into that width and
+     .flatpickr-innerContainer clips the last month with its overflow:hidden.
+     Only !important beats an inline style. The grid itself is untouched —
+     flatpickr's width still sits on .flatpickr-days inside the stack — so
+     all this does is let the panel grow by the width of the rail. */
+  width: auto !important;
+}
+.flatpickr-calendar.has-presets > .datepicker-stack { min-width: 0; }
+
+@media (max-width: 420px) {
+  .flatpickr-calendar.has-presets { flex-direction: column; }
+}
+
+/* ---- The month header ---------------------------------------------------- */
+
+/* The prev/next arrows are position:absolute, and flatpickr leaves this row
+   static — so in stock flatpickr they resolve against .flatpickr-calendar,
+   which is the only positioned ancestor. That is harmless until the preset
+   rail widens the panel, at which point the arrows walk off into the rail.
+   Making the header the containing block pins them to the header. */
+.flatpickr-months {
+  position: relative;
+  padding: 6px 6px 0;
+}
+
+.flatpickr-months .flatpickr-month {
+  background: transparent;
+  color: var(--datepicker-ink);
+  fill: var(--datepicker-ink);
+  height: 38px;
+}
+
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  top: 5px;
+  height: 28px;
+  width: 28px;
+  padding: 0;
+  border-radius: 7px;
+  color: var(--datepicker-muted);
+  fill: var(--datepicker-muted);
+  transition: background-color .12s ease, color .12s ease;
+}
+.flatpickr-months .flatpickr-prev-month { left: 8px; }
+.flatpickr-months .flatpickr-next-month { right: 8px; }
+
+.flatpickr-months .flatpickr-prev-month:hover,
+.flatpickr-months .flatpickr-next-month:hover {
+  background: var(--datepicker-hover);
+  color: var(--datepicker-ink);
+}
+
+/* flatpickr turns the arrow red on hover. It is a month step, not a delete. */
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg {
+  fill: var(--datepicker-ink);
+}
+
+.flatpickr-months .flatpickr-prev-month svg,
+.flatpickr-months .flatpickr-next-month svg { width: 13px; height: 13px; }
+
+.flatpickr-months .flatpickr-prev-month:focus-visible,
+.flatpickr-months .flatpickr-next-month:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.flatpickr-current-month {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 0 0;
+  height: 36px;
+  color: var(--datepicker-ink);
+}
+
+.flatpickr-current-month span.cur-month { font-weight: 600; }
+.flatpickr-current-month span.cur-month:hover { background: var(--datepicker-hover); }
+
+.flatpickr-current-month input.cur-year {
+  font-weight: 600;
+  color: var(--datepicker-ink);
+  padding: 0 0 0 4px;
+}
+.flatpickr-current-month input.cur-year:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+.flatpickr-current-month input.cur-year[disabled],
+.flatpickr-current-month input.cur-year[disabled]:hover {
+  color: var(--datepicker-muted);
+  background: transparent;
+}
+
+/* The month <select>, when monthSelectorType is "dropdown". */
+.flatpickr-current-month .flatpickr-monthDropdown-months {
+  appearance: none;
+  border: 0;
+  border-radius: 6px;
+  padding: 2px 4px;
+  font-weight: 600;
+  background: transparent;
+  color: var(--datepicker-ink);
+}
+.flatpickr-current-month .flatpickr-monthDropdown-months:hover {
+  background: var(--datepicker-hover);
+}
+.flatpickr-current-month .flatpickr-monthDropdown-months:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -1px;
+}
+.flatpickr-current-month .flatpickr-monthDropdown-months .flatpickr-monthDropdown-month {
+  background: var(--datepicker-panel-bg);
+  color: var(--datepicker-ink);
+}
+
+/* ---- The number steppers (year, hours, minutes) -------------------------- */
+
+.numInputWrapper:hover { background: var(--datepicker-hover); }
+.numInputWrapper span {
+  border-color: var(--datepicker-panel-line);
+  opacity: 1;
+}
+.numInputWrapper span:hover { background: color-mix(in oklab, var(--ink) 8%, transparent); }
+.numInputWrapper span:active { background: color-mix(in oklab, var(--ink) 14%, transparent); }
+.numInputWrapper span.arrowUp:after { border-bottom-color: var(--datepicker-muted); }
+.numInputWrapper span.arrowDown:after { border-top-color: var(--datepicker-muted); }
+.numInputWrapper span svg path { fill: var(--datepicker-ink); }
+
+/* ---- The weekday row ----------------------------------------------------- */
+
+.flatpickr-weekdays {
+  height: 28px;
+  background: transparent;
+}
+.flatpickr-weekdays .flatpickr-weekdaycontainer { width: var(--datepicker-grid); }
+
+span.flatpickr-weekday {
+  background: transparent;
+  color: var(--datepicker-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+/* ---- The day grid -------------------------------------------------------- */
+
+/* auto, not one grid's width: with showMonths > 1 this box holds two or
+   three day containers side by side, and pinning it to a single grid clips
+   every month after the first. The containers below carry the real width. */
+.flatpickr-days { width: auto; }
+.dayContainer {
+  width: var(--datepicker-grid);
+  min-width: var(--datepicker-grid);
+  max-width: var(--datepicker-grid);
+  padding: 0 0 2px;
+  justify-content: flex-start;
+}
+
+.flatpickr-rContainer { padding: 0 var(--datepicker-panel-pad) var(--datepicker-panel-pad); }
+.flatpickr-innerContainer { border-bottom: 0; }
+
+.flatpickr-day {
+  max-width: var(--datepicker-day);
+  height: var(--datepicker-day);
+  line-height: calc(var(--datepicker-day) - 2px);
+  border: 0;
+  border-radius: var(--datepicker-day-radius);
+  color: var(--datepicker-ink);
+  font-size: 13px;
+  transition: background-color .12s ease, color .12s ease;
+}
+
+.flatpickr-day:hover,
+.flatpickr-day:focus {
+  background: var(--datepicker-hover);
+  border-color: transparent;
+}
+
+.flatpickr-day:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+/* Today is a ring, never a fill — a fill would read as "selected" on a
+   calendar where nothing is selected yet. */
+.flatpickr-day.today {
+  border: 0;
+  box-shadow: inset 0 0 0 1.5px var(--datepicker-today-ring);
+  font-weight: 600;
+}
+.flatpickr-day.today:hover,
+.flatpickr-day.today:focus {
+  background: var(--datepicker-hover);
+  color: var(--datepicker-ink);
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.selected.inRange,
+.flatpickr-day.startRange.inRange,
+.flatpickr-day.endRange.inRange,
+.flatpickr-day.selected:focus,
+.flatpickr-day.startRange:focus,
+.flatpickr-day.endRange:focus,
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange:hover,
+.flatpickr-day.endRange:hover,
+.flatpickr-day.selected.prevMonthDay,
+.flatpickr-day.startRange.prevMonthDay,
+.flatpickr-day.endRange.prevMonthDay,
+.flatpickr-day.selected.nextMonthDay,
+.flatpickr-day.startRange.nextMonthDay,
+.flatpickr-day.endRange.nextMonthDay {
+  background: var(--datepicker-accent);
+  border-color: var(--datepicker-accent);
+  color: var(--datepicker-accent-ink);
+  box-shadow: none;
+  font-weight: 600;
+  opacity: 1;
+}
+
+/* The two ends of a range keep their outer corner round and square off the
+   edge that meets the band, so the run reads as one shape. */
+.flatpickr-day.startRange { border-radius: var(--datepicker-day-radius) 0 0 var(--datepicker-day-radius); }
+.flatpickr-day.endRange { border-radius: 0 var(--datepicker-day-radius) var(--datepicker-day-radius) 0; }
+.flatpickr-day.startRange.endRange { border-radius: var(--datepicker-day-radius); }
+
+.flatpickr-day.inRange {
+  background: var(--datepicker-range-bg);
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--datepicker-ink);
+}
+
+/* flatpickr draws the band between cells with a 5px side shadow. Recoloured
+   rather than removed: without it the row has gaps at every cell boundary. */
+.flatpickr-day.inRange,
+.flatpickr-day.prevMonthDay.inRange,
+.flatpickr-day.nextMonthDay.inRange,
+.flatpickr-day.today.inRange,
+.flatpickr-day.prevMonthDay.today.inRange,
+.flatpickr-day.nextMonthDay.today.inRange {
+  box-shadow: -5px 0 0 var(--datepicker-range-bg),
+               5px 0 0 var(--datepicker-range-bg);
+}
+
+.flatpickr-day.selected.startRange + .endRange:not(:nth-child(7n+1)),
+.flatpickr-day.startRange.startRange + .endRange:not(:nth-child(7n+1)),
+.flatpickr-day.endRange.startRange + .endRange:not(:nth-child(7n+1)) {
+  box-shadow: -10px 0 0 var(--datepicker-accent);
+}
+
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+  color: var(--datepicker-ink);
+  opacity: var(--datepicker-outside);
+}
+
+.flatpickr-day.flatpickr-disabled,
+.flatpickr-day.flatpickr-disabled:hover,
+.flatpickr-day.notAllowed,
+.flatpickr-day.notAllowed.prevMonthDay,
+.flatpickr-day.notAllowed.nextMonthDay {
+  background: transparent;
+  color: var(--datepicker-ink);
+  opacity: var(--datepicker-disabled);
+  cursor: not-allowed;
+}
+
+.flatpickr-day.hidden { visibility: hidden; }
+
+/* ---- Week numbers -------------------------------------------------------- */
+
+.flatpickr-weekwrapper { border-right: 1px solid var(--datepicker-panel-line); }
+.flatpickr-weekwrapper .flatpickr-weeks { padding: 0 8px 0 0; box-shadow: none; }
+.flatpickr-weekwrapper .flatpickr-weekday { font-size: 11px; }
+.flatpickr-weekwrapper span.flatpickr-day,
+.flatpickr-weekwrapper span.flatpickr-day:hover {
+  background: transparent;
+  color: var(--datepicker-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+}
+
+/* ---- The time row -------------------------------------------------------- */
+
+.flatpickr-time { height: 40px; line-height: 40px; max-height: 40px; }
+.flatpickr-time .numInputWrapper { flex: 1; }
+
+.flatpickr-time input {
+  background: transparent;
+  color: var(--datepicker-ink);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.flatpickr-time input:hover,
+.flatpickr-time input:focus { background: var(--datepicker-hover); }
+.flatpickr-time input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.flatpickr-time .flatpickr-time-separator,
+.flatpickr-time .flatpickr-am-pm { color: var(--datepicker-ink); font-weight: 600; }
+
+.flatpickr-time .flatpickr-am-pm:hover,
+.flatpickr-time .flatpickr-am-pm:focus { background: var(--datepicker-hover); }
+.flatpickr-time .flatpickr-am-pm:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.flatpickr-time .numInputWrapper span.arrowUp:after { border-bottom-color: var(--datepicker-muted); }
+.flatpickr-time .numInputWrapper span.arrowDown:after { border-top-color: var(--datepicker-muted); }
+
+/* ---- The month-picker plugin --------------------------------------------- */
+
+/* monthSelect ships a stylesheet of its own, and it is NOT vendored. Strip
+   out its hard-coded #393939 and #eee, which this file overrides anyway, and
+   its .flatpickr-monthSelect-theme-dark block, which the kit does not use
+   because `.dark` already reaches the panel — and the whole of what is left
+   is "wrap the months three to a row". That is the grid below. Same call the
+   kit made on MarkerCluster.Default.css: one less file in everyone's
+   project, and one less stylesheet whose colours have to be fought.
+
+   The plugin does not set a display mode on this container, so the three
+   columns have to come from here or all twelve months sit on one line. */
+.flatpickr-monthSelect-months {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin: 6px 10px 10px;
+}
+
+.flatpickr-monthSelect-month {
+  border-radius: var(--datepicker-day-radius);
+  color: var(--datepicker-ink);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 0;
+  transition: background-color .12s ease, color .12s ease;
+}
+
+.flatpickr-monthSelect-month:hover { background: var(--datepicker-hover); }
+.flatpickr-monthSelect-month:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.flatpickr-monthSelect-month.today {
+  box-shadow: inset 0 0 0 1.5px var(--datepicker-today-ring);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.flatpickr-monthSelect-month.selected,
+.flatpickr-monthSelect-month.selected:hover,
+.flatpickr-monthSelect-month.startRange,
+.flatpickr-monthSelect-month.endRange {
+  background: var(--datepicker-accent);
+  color: var(--datepicker-accent-ink);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.flatpickr-monthSelect-month.inRange,
+.flatpickr-monthSelect-month.inRange:hover {
+  background: var(--datepicker-range-bg);
+  color: var(--datepicker-ink);
+  box-shadow: none;
+}
+
+.flatpickr-monthSelect-month.flatpickr-disabled {
+  color: var(--datepicker-ink);
+  opacity: var(--datepicker-disabled);
+}
+
+/* ---- The input itself ---------------------------------------------------- */
+
+/* THE PICKER IS NOT A READ-ONLY FIELD, and this is the one place the kit's
+   own conventions and flatpickr's pull in opposite directions.
+
+   flatpickr marks its visible input `readonly` for one reason: to stop a
+   phone throwing up a keyboard over the calendar. field.css reads that
+   attribute the way it means it everywhere else in the kit — "the value is
+   yours to copy, not to change" — and takes the fill away to say so, which
+   is the right call for a genuinely read-only box and the wrong one here. A
+   datepicker is fully editable; it just takes its input from a calendar
+   rather than the keyboard, and painting it like a locked field tells the
+   reader the opposite.
+
+   So the fill and the hover edge come back, and only the caret stays gone.
+   Scoped to [readonly] inside .datepicker, so a picker you deliberately
+   lock with `disabled` still looks locked. */
+.datepicker input.flatpickr-input[readonly]:not(:disabled) {
+  background: var(--field-bg, var(--surface));
+  cursor: pointer;
+}
+.datepicker input.flatpickr-input[readonly]:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+.datepicker input.flatpickr-input[readonly]:disabled { cursor: not-allowed; }
+
+/* An inline picker still has an input in the DOM, holding the value for the
+   form — a display:none input still submits. It just has nothing to show, and
+   the calendar lives in .datepicker-mount beside it rather than inside the
+   control, so hiding the control does not hide the calendar with it. */
+.datepicker.datepicker--inline .datepicker-control { display: none; }
+
+/* ---- Print --------------------------------------------------------------- */
+
+@media print {
+  .flatpickr-calendar { display: none !important; }
+  .datepicker-clear { display: none !important; }
+  /* The value is in the input; printing an empty box loses it. */
+  .datepicker input.flatpickr-input { border-color: var(--line); }
+}
+
+/* ---- Reduced motion ------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .flatpickr-calendar,
+  .flatpickr-day,
+  .flatpickr-months .flatpickr-prev-month,
+  .flatpickr-months .flatpickr-next-month,
+  .flatpickr-monthSelect-month,
+  .datepicker-preset,
+  .datepicker-clear {
+    transition: none !important;
+    animation: none !important;
+  }
+}

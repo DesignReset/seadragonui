@@ -1,0 +1,232 @@
+/* Toast component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   A toast is created by script rather than written into a page, so the only
+   markup an author writes is the trigger. Everything below styles what
+   toast.js builds.
+
+   Regions are position:fixed at six corners, above the modal's stacking
+   range (90 and up) so a toast raised from inside a dialog is still seen.
+   Each region is only as wide as it needs to be and does not take pointer
+   events, so the corner of the page underneath stays clickable; the toasts
+   themselves take them back.
+
+   Colour comes from the kit's own scales, so a toast flips with .dark like
+   everything else. There is no colour option on the plugin on purpose: a
+   hard-coded background would look the same in both themes. */
+
+:root {
+  --toast-width: 22rem;
+  --toast-gap: 10px;
+  --toast-inset: 16px;
+  --toast-accent: var(--muted);
+}
+
+@layer components {
+
+  /* ---- Region ----------------------------------------------------------- */
+  .toast-region {
+    position: fixed;
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    gap: var(--toast-gap);
+    width: max-content;
+    max-width: calc(100vw - var(--toast-inset) * 2);
+    pointer-events: none;
+  }
+
+  .toast-region--top-start,
+  .toast-region--top-center,
+  .toast-region--top-end { top: var(--toast-inset); }
+
+  .toast-region--bottom-start,
+  .toast-region--bottom-center,
+  .toast-region--bottom-end { bottom: var(--toast-inset); }
+
+  .toast-region--top-start,
+  .toast-region--bottom-start { inset-inline-start: var(--toast-inset); align-items: flex-start; }
+
+  .toast-region--top-end,
+  .toast-region--bottom-end { inset-inline-end: var(--toast-inset); align-items: flex-end; }
+
+  .toast-region--top-center,
+  .toast-region--bottom-center {
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    align-items: center;
+  }
+
+  /* The newest toast belongs nearest the edge it is anchored to. Toasts are
+     always appended, so the top regions reverse to put the last one first. */
+  .toast-region--top-start,
+  .toast-region--top-center,
+  .toast-region--top-end { flex-direction: column-reverse; }
+
+  /* ---- The toast -------------------------------------------------------- */
+  .toast {
+    pointer-events: auto;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: var(--toast-width);
+    max-width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 10px 30px -10px rgb(0 0 0 / .3), 0 2px 6px rgb(0 0 0 / .06);
+    animation: toast-in .2s cubic-bezier(.2, .8, .3, 1);
+  }
+
+  .toast.is-leaving {
+    animation: toast-out .16s ease-in forwards;
+  }
+
+  /* ---- Parts ------------------------------------------------------------ */
+  .toast-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    color: var(--toast-accent);
+  }
+  .toast-icon svg { width: 18px; height: 18px; }
+
+  .toast-body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* margin:0 rather than leaning on Tailwind's preflight — this component has
+     to behave the same on a page that only loads toast.css. */
+  .toast-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .toast-text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  /* With a title above it the message is the second line, so it needs air. */
+  .toast-title + .toast-text { margin-top: 2px; }
+  /* On its own the message carries the toast, so it reads as the main text. */
+  .toast-body > .toast-text:only-child { color: var(--ink); }
+
+  .toast-action {
+    flex: 0 0 auto;
+    align-self: center;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color .12s ease;
+  }
+  .toast-action:hover { background: var(--soft); }
+
+  .toast-close {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    margin: -2px -2px 0 0;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color .12s ease, color .12s ease;
+  }
+  .toast-close:hover { background: var(--soft); color: var(--ink); }
+  .toast-close svg { width: 14px; height: 14px; }
+
+  /* ---- Progress --------------------------------------------------------- */
+  /* Runs for exactly the toast's duration, which toast.js writes as an
+     inline animation-duration. Pausing the toast pauses this with it, so the
+     bar always tells the truth about how long is left. */
+  .toast-progress {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    transform-origin: left center;
+    background: var(--toast-accent);
+    opacity: .5;
+    animation: toast-progress linear forwards;
+  }
+  .toast.is-paused .toast-progress { animation-play-state: paused; }
+
+  /* ---- Variants --------------------------------------------------------- */
+  /* A variant is told apart by the colour of its icon and of its progress bar,
+     both of which read --toast-accent. There is no coloured edge: a 3px bar
+     down the inline-start side is a second, redundant signal, and it is the
+     one piece of the toast that cannot say what it means to a screen reader
+     or to anyone who cannot separate the five hues. */
+  .toast--neutral { --toast-accent: var(--muted); }
+  .toast--info { --toast-accent: var(--info); }
+  .toast--success { --toast-accent: var(--success); }
+  .toast--warning { --toast-accent: var(--warning); }
+  .toast--danger { --toast-accent: var(--danger); }
+
+  /* ---- Sizes ------------------------------------------------------------ */
+  .toast--wide { --toast-width: 28rem; }
+  .toast--compact {
+    --toast-width: auto;
+    padding: 9px 12px;
+  }
+  .toast--compact .toast-text { font-size: 12.5px; }
+
+  /* ---- Small screens ---------------------------------------------------- */
+  /* Below 480px a fixed-width toast in a corner is worse than one that spans
+     the screen, so every region becomes a full-width strip. */
+  @media (max-width: 479px) {
+    .toast-region {
+      inset-inline: var(--toast-inset);
+      width: auto;
+      transform: none;
+      align-items: stretch;
+    }
+    .toast { width: auto; }
+  }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes toast-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(4px) scale(.98); }
+}
+
+@keyframes toast-progress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* Movement is decoration here; the toast still appears and still leaves. */
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .toast.is-leaving { animation-duration: .01ms; }
+  .toast-progress { animation: none; display: none; }
+}

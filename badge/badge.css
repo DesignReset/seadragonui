@@ -1,0 +1,122 @@
+/* Badge component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   A badge is a label, not a control: it says what something is, and nothing
+   happens when it is clicked. Three treatments across the same five variants
+   the alert and the toast use:
+
+     .badge                soft    — the variant colour tinted into the surface
+     .badge--solid         solid   — the variant colour itself
+     .badge--outline       outline — the surface, with a coloured edge
+
+   Colour is mixed from the kit's own semantic tokens, so every treatment
+   flips with .dark without a second set of values. --badge-accent is the one
+   thing a variant changes.
+
+   Solid is the exception that needs its own ink: the variant colour is dark
+   in light mode and light in dark mode, so the text on it has to go the
+   other way. That is the same flip .btn-primary already makes. */
+
+:root {
+  --badge-accent: var(--muted);
+}
+
+@layer components {
+
+  .badge {
+    /* Declared here rather than on :root on purpose. A custom property is
+       substituted against the element it is read on, so --badge-ink written
+       at :root would resolve --badge-accent to the root's value and no
+       variant would ever reach it. On .badge it resolves against the badge,
+       where the variant class has already set --badge-accent.
+
+       The soft tint darkens what sits on it, so the label is pulled part of
+       the way towards --ink. Badge text is small and bold, so it is pulled
+       further than the alert's body copy. */
+    --badge-ink: color-mix(in oklab, var(--badge-accent) 55%, var(--ink));
+
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-sizing: border-box;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+    vertical-align: middle;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--badge-ink);
+    background: color-mix(in oklab, var(--badge-accent) 14%, var(--surface));
+  }
+
+  /* ---- Solid ------------------------------------------------------------ */
+  /* The one treatment that does not sit on the surface, so its text flips
+     the opposite way to everything else — the same trade .btn-primary makes. */
+  .badge--solid {
+    color: #fff;
+    background: var(--badge-accent);
+    border-color: transparent;
+  }
+  .dark .badge--solid { color: var(--page); }
+
+  /* ---- Outline ---------------------------------------------------------- */
+  /* The edge is the only thing making this read as a badge rather than as
+     loose text, so it is mixed far enough to stay visible: 80% clears 3:1
+     against the surface in both themes, where 45% sat at about 2:1 and all
+     but disappeared. The word still carries the meaning either way. */
+  .badge--outline {
+    background: transparent;
+    border-color: color-mix(in oklab, var(--badge-accent) 80%, var(--surface));
+  }
+
+  /* ---- Dot -------------------------------------------------------------- */
+  /* For status rather than for a label: the dot carries the variant, the
+     text stays in the page's own ink so a row of them reads as a column of
+     words rather than a column of colour. */
+  .badge--dot { color: var(--ink); background: transparent; border-color: transparent; padding-inline: 0; }
+  .badge--dot::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--badge-accent);
+  }
+
+  /* ---- Size ------------------------------------------------------------- */
+  .badge--sm {
+    padding: 1px 6px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .badge--sm.badge--dot::before { width: 6px; height: 6px; }
+
+  /* A badge holding only a number is round rather than oblong. */
+  .badge--count {
+    justify-content: center;
+    min-width: 20px;
+    padding-inline: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .badge--sm.badge--count { min-width: 17px; }
+
+  /* ---- Icons ------------------------------------------------------------ */
+  .badge svg {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 auto;
+  }
+  .badge--sm svg { width: 11px; height: 11px; }
+
+  /* ---- Variants --------------------------------------------------------- */
+  /* Neutral's accent is also its text, so it takes --ink rather than the
+     muted grey: a label mixed from grey into grey stops being readable. */
+  .badge--neutral { --badge-accent: var(--muted); --badge-ink: var(--ink); }
+  .badge--info { --badge-accent: var(--info); }
+  .badge--success { --badge-accent: var(--success); }
+  .badge--warning { --badge-accent: var(--warning); }
+  .badge--danger { --badge-accent: var(--danger); }
+}

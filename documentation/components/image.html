@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image | Cork Admin Docs</title>
+  <meta name="description" content="The image component: a frame that holds a picture at a known shape, with the placeholder, the fade and the fallback that go with it.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../image/image.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/image.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Image</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">The image component: a frame that holds a picture at a known shape, with the placeholder, the fade and the fallback that go with it.</p>
+      </header>
+
+            <article class="docs-prose">
+        <!-- =====================================================================
+             IMAGE
+             Generated by scratchpad/doc_image.py. The Code panel of every example is the
+             preview markup itself, escaped, so the two cannot drift apart. Every src is
+             an inline SVG data URI -- the kit keeps no binary assets.
+             ================================================================== -->
+        <h2 id="anatomy">Anatomy</h2>
+          <p>A frame and a picture. The frame owns the shape and the picture is fitted into it &mdash; not the other way round, which is the whole reason the component exists.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="image image--16x9">
+              <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTYwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YzljN2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjUwNGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQyIiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTMybDY0LTQwIDUyIDI2IDYwLTQ0IDcyIDQyIDcyLTMwdjM0eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjY1Ii8+PHBhdGggZD0iTTAgMTQ4bDgwLTI2IDY0IDE4IDY4LTI0IDEwOCAyNHYyMEgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjgiLz48L3N2Zz4="
+                   alt="Morning light over the ridge" width="320" height="160">
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;image image--16x9&quot;&gt;
+  &lt;img class=&quot;image-el&quot; src=&quot;hero.jpg&quot;
+       alt=&quot;Morning light over the ridge&quot; width=&quot;1600&quot; height=&quot;900&quot;&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>An <code>&lt;img&gt;</code> told to be 100% wide is as tall as the picture happens to be. That means the page reflows the moment it arrives, and every card in a row ends up a different height. A frame with an <code>aspect-ratio</code> has its height before anything has loaded, so the layout is final from the first paint.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Element</th><th scope="col">Class</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>&lt;div&gt;</code></td><td><code>.image</code></td><td>The frame. Holds the ratio, the radius, the background and the overflow that does the cropping.</td></tr>
+                <tr><td><code>&lt;img&gt;</code></td><td><code>.image-el</code></td><td>The picture. Fills the frame and is fitted by <code>object-fit</code>; a <code>&lt;video&gt;</code> works here too.</td></tr>
+                <tr><td><code>&lt;span&gt;</code></td><td><code>.image-fallback</code></td><td>What shows instead when the picture fails. Optional, and needs the script &mdash; see <a href="#failed">When it fails</a>.</td></tr>
+                <tr><td><code>&lt;figure&gt;</code></td><td><code>.image-figure</code></td><td>A frame with a caption. See <a href="#caption">Captions</a>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The background belongs to the frame</p>
+              <p>It is the colour of reserved space: what you see before the picture arrives, behind a transparent PNG, and down the sides of anything set to <code>contain</code>. <code>--soft</code>, because it has to read as &ldquo;nothing here yet&rdquo; rather than as a block of colour in its own right.</p>
+            </div>
+          </div>
+        <h2 id="ratios">Ratios</h2>
+          <p>Seven named, and the list is not closed &mdash; the ratio is a custom property, so a value with no name goes through exactly the same code path.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <div>
+                <div class="image image--square">
+                  <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWEyNGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YjRhMWYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgZmlsbD0idXJsKCNzKSIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZWZlNiIgc3Ryb2tlLXdpZHRoPSIxMCIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iMTIwIiBjeT0iMTIwIiByPSIxOCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjkiLz48L3N2Zz4=" alt="" width="240" height="240">
+                </div>
+                <p class="mt-2 text-center text-xs text-muted">--square</p>
+              </div>
+              <div>
+                <div class="image image--4x3">
+                  <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTYwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YzljN2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjUwNGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQyIiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTMybDY0LTQwIDUyIDI2IDYwLTQ0IDcyIDQyIDcyLTMwdjM0eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjY1Ii8+PHBhdGggZD0iTTAgMTQ4bDgwLTI2IDY0IDE4IDY4LTI0IDEwOCAyNHYyMEgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjgiLz48L3N2Zz4=" alt="" width="320" height="160">
+                </div>
+                <p class="mt-2 text-center text-xs text-muted">--4x3</p>
+              </div>
+              <div>
+                <div class="image image--16x9">
+                  <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTYwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YzljN2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjUwNGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQyIiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTMybDY0LTQwIDUyIDI2IDYwLTQ0IDcyIDQyIDcyLTMwdjM0eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjY1Ii8+PHBhdGggZD0iTTAgMTQ4bDgwLTI2IDY0IDE4IDY4LTI0IDEwOCAyNHYyMEgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjgiLz48L3N2Zz4=" alt="" width="320" height="160">
+                </div>
+                <p class="mt-2 text-center text-xs text-muted">--16x9</p>
+              </div>
+              <div>
+                <div class="image image--4x5">
+                  <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMjQwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InAiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5YzdhOGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTM2NTAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjI0MCIgZmlsbD0idXJsKCNwKSIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iODYiIHI9IjM0IiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik04MCAxMjhjMzQgMCA1OCAyMiA1OCA1MHY2MkgyMnYtNjJjMC0yOCAyNC01MCA1OC01MHoiIGZpbGw9IiNmM2VmZTYiIG9wYWNpdHk9Ii43MiIvPjwvc3ZnPg==" alt="" width="160" height="240">
+                </div>
+                <p class="mt-2 text-center text-xs text-muted">--4x5</p>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;image image--square&quot;&gt;&amp;hellip;&lt;/div&gt;
+&lt;div class=&quot;image image--4x3&quot;&gt;&amp;hellip;&lt;/div&gt;
+&lt;div class=&quot;image image--16x9&quot;&gt;&amp;hellip;&lt;/div&gt;
+&lt;div class=&quot;image image--4x5&quot;&gt;&amp;hellip;&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">Ratio</th><th scope="col">Typically</th></tr></thead>
+              <tbody>
+                <tr><td><code>.image--square</code></td><td>1 / 1</td><td>Thumbnails, grids, product tiles.</td></tr>
+                <tr><td><code>.image--4x3</code></td><td>4 / 3</td><td>Photography, the older camera shape.</td></tr>
+                <tr><td><code>.image--3x2</code></td><td>3 / 2</td><td>Photography, the 35mm shape.</td></tr>
+                <tr><td><code>.image--16x9</code></td><td>16 / 9</td><td>Video stills, hero images, screenshots of a screen.</td></tr>
+                <tr><td><code>.image--21x9</code></td><td>21 / 9</td><td>A banner across the top of a page.</td></tr>
+                <tr><td><code>.image--4x5</code></td><td>4 / 5</td><td>Portrait. The shape a phone camera holds upright.</td></tr>
+                <tr><td><code>.image--9x16</code></td><td>9 / 16</td><td>A full phone screen &mdash; a story, a reel.</td></tr>
+                <tr><td><em>none</em></td><td><code>auto</code></td><td>The picture&rsquo;s own shape. The frame still crops, rounds and holds a background; it just does not impose a height.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Any ratio</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;image&quot; style=&quot;--image-ratio: 5 / 4&quot;&gt;
+  &lt;img class=&quot;image-el&quot; src=&quot;plate.jpg&quot; alt=&quot;&quot;&gt;
+&lt;/div&gt;</code></pre></div>
+        </div>
+        <h2 id="fit">Fit and crop</h2>
+          <p><code>cover</code> is the default and it crops. That is the trade: a known shape costs you the edges of the picture. The two modifiers are for the cases where the edges matter more than the shape does.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="grid gap-4 sm:grid-cols-3">
+              <div>
+                <div class="image image--3x2">
+                  <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMjQwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InAiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5YzdhOGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTM2NTAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjI0MCIgZmlsbD0idXJsKCNwKSIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iODYiIHI9IjM0IiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik04MCAxMjhjMzQgMCA1OCAyMiA1OCA1MHY2MkgyMnYtNjJjMC0yOCAyNC01MCA1OC01MHoiIGZpbGw9IiNmM2VmZTYiIG9wYWNpdHk9Ii43MiIvPjwvc3ZnPg==" alt="" width="160" height="240">
+                </div>
+                <p class="mt-2 text-center text-xs text-muted">cover &mdash; the default</p>
+              </div>
+              <div>
+                <div class="image image--3x2 image--contain">
+                  <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMjQwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InAiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5YzdhOGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTM2NTAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjI0MCIgZmlsbD0idXJsKCNwKSIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iODYiIHI9IjM0IiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik04MCAxMjhjMzQgMCA1OCAyMiA1OCA1MHY2MkgyMnYtNjJjMC0yOCAyNC01MCA1OC01MHoiIGZpbGw9IiNmM2VmZTYiIG9wYWNpdHk9Ii43MiIvPjwvc3ZnPg==" alt="" width="160" height="240">
+                </div>
+                <p class="mt-2 text-center text-xs text-muted">--contain</p>
+              </div>
+              <div>
+                <div class="image image--3x2 image--none">
+                  <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzM2NTA0YSIvPjxwYXRoIGQ9Ik0yMiAzMmgyME0zMiAyMnYyMCIgc3Ryb2tlPSIjZjNlZmU2IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==" alt="" width="64" height="64">
+                </div>
+                <p class="mt-2 text-center text-xs text-muted">--none</p>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;image image--3x2&quot;&gt;&amp;hellip;&lt;/div&gt;
+&lt;div class=&quot;image image--3x2 image--contain&quot;&gt;&amp;hellip;&lt;/div&gt;
+&lt;div class=&quot;image image--3x2 image--none&quot;&gt;&amp;hellip;&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col"><code>object-fit</code></th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><em>none</em></td><td><code>cover</code></td><td>Fills the frame and crops whatever will not fit. For photographs, where the subject is in the middle and the edges are scenery.</td></tr>
+                <tr><td><code>.image--contain</code></td><td><code>contain</code></td><td>Fits the whole picture in, letterboxed against the frame&rsquo;s background. For a logo, a screenshot, a chart &mdash; anything whose edges carry meaning. It scales up as well as down.</td></tr>
+                <tr><td><code>.image--none</code></td><td><code>none</code></td><td>The picture at its natural size, centred, never scaled. For small assets &mdash; an icon, a stamp, a signature &mdash; where <code>contain</code> would blow a 48px file up to the width of the frame.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Where the subject is off-centre, move the crop rather than reaching for <code>contain</code>. <code>--image-pos</code> is <code>object-position</code>, and it takes everything that property takes:</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Moving the crop</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;!-- keep the top of the picture, crop from the bottom --&gt;
+&lt;div class=&quot;image image--16x9&quot; style=&quot;--image-pos: 50% 0%&quot;&gt;
+  &lt;img class=&quot;image-el&quot; src=&quot;team.jpg&quot; alt=&quot;&quot;&gt;
+&lt;/div&gt;</code></pre></div>
+        </div>
+        <h2 id="frames">Frames</h2>
+          <p>Three modifiers for the edge of the frame, and they combine with everything above.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="grid gap-4 sm:grid-cols-4">
+              <div class="image image--square">
+                <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWEyNGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YjRhMWYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgZmlsbD0idXJsKCNzKSIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZWZlNiIgc3Ryb2tlLXdpZHRoPSIxMCIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iMTIwIiBjeT0iMTIwIiByPSIxOCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjkiLz48L3N2Zz4=" alt="" width="240" height="240">
+              </div>
+              <div class="image image--square image--flush">
+                <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWEyNGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YjRhMWYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgZmlsbD0idXJsKCNzKSIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZWZlNiIgc3Ryb2tlLXdpZHRoPSIxMCIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iMTIwIiBjeT0iMTIwIiByPSIxOCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjkiLz48L3N2Zz4=" alt="" width="240" height="240">
+              </div>
+              <div class="image image--square image--circle">
+                <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWEyNGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YjRhMWYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgZmlsbD0idXJsKCNzKSIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZWZlNiIgc3Ryb2tlLXdpZHRoPSIxMCIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iMTIwIiBjeT0iMTIwIiByPSIxOCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjkiLz48L3N2Zz4=" alt="" width="240" height="240">
+              </div>
+              <div class="image image--square image--contain image--bordered">
+                <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzM2NTA0YSIvPjxwYXRoIGQ9Ik0yMiAzMmgyME0zMiAyMnYyMCIgc3Ryb2tlPSIjZjNlZmU2IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==" alt="" width="64" height="64">
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;image image--square&quot;&gt;&amp;hellip;&lt;/div&gt;
+&lt;div class=&quot;image image--square image--flush&quot;&gt;&amp;hellip;&lt;/div&gt;
+&lt;div class=&quot;image image--square image--circle&quot;&gt;&amp;hellip;&lt;/div&gt;
+&lt;div class=&quot;image image--square image--contain image--bordered&quot;&gt;&amp;hellip;&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">What it does</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><td><em>none</em></td><td>12px corners</td><td><code>--image-radius</code>, which any value overrides.</td></tr>
+                <tr><td><code>.image--flush</code></td><td>Square corners</td><td>For a picture that runs to the edge of something that is already rounded &mdash; a card&rsquo;s own media region, for instance.</td></tr>
+                <tr><td><code>.image--circle</code></td><td>A circle</td><td>Pair it with <code>--square</code>. On any other ratio it is an ellipse, which is almost never what was meant.</td></tr>
+                <tr><td><code>.image--bordered</code></td><td>A hairline in <code>--line</code></td><td>For a picture that would otherwise bleed into the page &mdash; a screenshot on <code>--page</code>, a chart with a white background on <code>--surface</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why the border is <code>--line</code> and not the control mix</p>
+              <p>The rest of the kit draws the edge of anything you operate &mdash; a field, a checkbox, a switch &mdash; in a mix three quarters of the way to <code>--muted</code>, so it clears 3:1. A picture frame is not a control. It is a boundary between two areas, which is what <code>--line</code> is for, and holding it to a contrast rule meant for controls would put a grey box round every photograph on the page.</p>
+            </div>
+          </div>
+        <h2 id="caption">Captions</h2>
+          <p>A caption makes it a <code>&lt;figure&gt;</code>, because a caption is a caption: it belongs to the picture in the document, not merely underneath it on the screen. Screen readers announce the two together, and a reader jumping between figures gets the caption as the figure&rsquo;s name.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <figure class="image-figure">
+              <div class="image image--3x2">
+                <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWEyNGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YjRhMWYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgZmlsbD0idXJsKCNzKSIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZWZlNiIgc3Ryb2tlLXdpZHRoPSIxMCIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iMTIwIiBjeT0iMTIwIiByPSIxOCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjkiLz48L3N2Zz4="
+                     alt="The brass dial on the roaster, set to 214&deg;C" width="240" height="240">
+              </div>
+              <figcaption class="image-caption">The roaster at 214&deg;C &mdash; the setting the Vollebekk batch is cut at.</figcaption>
+            </figure>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;figure class=&quot;image-figure&quot;&gt;
+  &lt;div class=&quot;image image--3x2&quot;&gt;
+    &lt;img class=&quot;image-el&quot; src=&quot;roaster.jpg&quot;
+         alt=&quot;The brass dial on the roaster, set to 214&amp;deg;C&quot;&gt;
+  &lt;/div&gt;
+  &lt;figcaption class=&quot;image-caption&quot;&gt;The roaster at 214&amp;deg;C &amp;mdash; the setting the Vollebekk batch is cut at.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The caption is not the alt text</p>
+              <p>They answer different questions. The alt says what the picture <em>is</em>, for someone who cannot see it. The caption says what it <em>means</em>, for everyone &mdash; and a reader who cannot see the picture gets both, one after the other.</p>
+              <p>Writing the same sentence twice is the common mistake, and it is worse than it sounds: it is read out twice in a row. If the caption genuinely says everything the picture does, write <code>alt=""</code> and let the caption do the work.</p>
+            </div>
+          </div>
+        <h2 id="rows">Rows</h2>
+          <p><code>.image-row</code> is a grid of frames that share one ratio. Each frame is a cell, so they divide the row evenly and the pictures inside them crop to match &mdash; which is the thing a row of bare <code>&lt;img&gt;</code>s cannot do, whatever shapes you feed it.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="image-row">
+              <div class="image image--square">
+                <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWEyNGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YjRhMWYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgZmlsbD0idXJsKCNzKSIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEyMCIgcj0iNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzZWZlNiIgc3Ryb2tlLXdpZHRoPSIxMCIgb3BhY2l0eT0iLjg1Ii8+PGNpcmNsZSBjeD0iMTIwIiBjeT0iMTIwIiByPSIxOCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjkiLz48L3N2Zz4=" alt="" width="240" height="240">
+              </div>
+              <div class="image image--square">
+                <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMjQwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InAiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5YzdhOGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTM2NTAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjI0MCIgZmlsbD0idXJsKCNwKSIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iODYiIHI9IjM0IiBmaWxsPSIjZjNlZmU2IiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik04MCAxMjhjMzQgMCA1OCAyMiA1OCA1MHY2MkgyMnYtNjJjMC0yOCAyNC01MCA1OC01MHoiIGZpbGw9IiNmM2VmZTYiIG9wYWNpdHk9Ii43MiIvPjwvc3ZnPg==" alt="" width="160" height="240">
+              </div>
+              <div class="image image--square">
+                <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTYwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YzljN2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjUwNGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQyIiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTMybDY0LTQwIDUyIDI2IDYwLTQ0IDcyIDQyIDcyLTMwdjM0eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjY1Ii8+PHBhdGggZD0iTTAgMTQ4bDgwLTI2IDY0IDE4IDY4LTI0IDEwOCAyNHYyMEgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjgiLz48L3N2Zz4=" alt="" width="320" height="160">
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;image-row&quot;&gt;
+  &lt;div class=&quot;image image--square&quot;&gt;&amp;hellip;&lt;/div&gt;
+  &lt;div class=&quot;image image--square&quot;&gt;&amp;hellip;&lt;/div&gt;
+  &lt;div class=&quot;image image--square&quot;&gt;&amp;hellip;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>Three pictures of three different shapes, and one row. The column count and the gap are properties, so a four-up row needs no second class:</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Four up, tighter</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;image-row&quot; style=&quot;--image-row-cols: 4; --image-row-gap: 8px&quot;&gt;
+  &amp;hellip;
+&lt;/div&gt;</code></pre></div>
+        </div>
+        <h2 id="loading">While it loads</h2>
+          <p>The frame reserves the space on its own. What <code>image.js</code> adds is the three things that have to know <em>when</em> the picture arrived, or whether it did: a shimmer in the reserved space, the fade it hands over to, and the fallback below.</p>
+          <p>Add <code>data-image</code> to the frame and run the script:</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Setup</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;image image--16x9&quot; data-image&gt;
+  &lt;img class=&quot;image-el&quot; src=&quot;hero.jpg&quot; alt=&quot;Morning light over the ridge&quot;&gt;
+&lt;/div&gt;
+
+&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Image();&lt;/script&gt;
+
+&lt;!-- With a bundler (npm i seadragonui), in your own JS instead:
+     import { Image } from &#x27;seadragonui&#x27;;
+     Image(); --&gt;</code></pre></div>
+        </div>
+          <p>The shimmer is what fills the frame until the picture is decoded. It is written out by hand in the example below, because every picture on this page is an inline data URI and arrives before the script can see it &mdash; which is exactly what should happen, and leaves nothing to look at. In real use nothing writes <code>is-pending</code>: the script adds it and takes it away again.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="image image--16x9 is-pending">
+              <img class="image-el" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTYwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YzljN2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjUwNGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQyIiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTMybDY0LTQwIDUyIDI2IDYwLTQ0IDcyIDQyIDcyLTMwdjM0eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjY1Ii8+PHBhdGggZD0iTTAgMTQ4bDgwLTI2IDY0IDE4IDY4LTI0IDEwOCAyNHYyMEgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjgiLz48L3N2Zz4=" alt="Morning light over the ridge">
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;!-- the script does this; it is written out here so the state is visible --&gt;
+&lt;div class=&quot;image image--16x9 is-pending&quot;&gt;
+  &lt;img class=&quot;image-el&quot; src=&quot;hero.jpg&quot; alt=&quot;Morning light over the ridge&quot;&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The script adds the class that hides the picture, never the other way round</p>
+              <p>Nothing in the stylesheet hides <code>.image-el</code> on its own. The hiding hangs off <code>.is-pending</code>, which only the script can set.</p>
+              <p>Hide-by-default and reveal-on-load is the obvious way round, and it is a trap: the first time the script fails to load, every picture on the site is a grey box. Here a missing script costs you the shimmer and the fade and nothing else &mdash; the pictures are simply there.</p>
+            </div>
+          </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">Set by</th><th scope="col">Means</th></tr></thead>
+              <tbody>
+                <tr><td><code>.is-pending</code></td><td>The script</td><td>The request has not finished. The picture is at <code>opacity: 0</code> and the frame is running the shimmer.</td></tr>
+                <tr><td><code>.is-loaded</code></td><td>The script</td><td>Decoded. The picture fades in &mdash; or, if it was already in the cache when the script ran, it was never hidden and there is nothing to fade.</td></tr>
+                <tr><td><code>.is-failed</code></td><td>The script</td><td>The browser finished trying and there is no picture. See <a href="#failed">below</a>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A cached picture never goes pending</p>
+              <p><code>img.complete</code> is already true by the time the script runs for anything in the HTTP cache, so those are marked loaded on the spot &mdash; no class, no shimmer, no fade from nothing. A placeholder that flashes for 20ms is worse than no placeholder, and this is the common case on every page after the first.</p>
+              <p>Where a flash is still possible on a fast connection, <code>minShow</code> holds the placeholder for a minimum time <em>once it is up</em> &mdash; measured from when it appeared, not from when the request started, so a picture that takes 10ms still shows no placeholder at all.</p>
+            </div>
+          </div>
+        <h2 id="failed">When it fails</h2>
+          <p>A broken <code>&lt;img&gt;</code> draws the browser&rsquo;s own torn-page glyph and, in some browsers, the alt text in whatever font it likes. Taking it out of the picture and putting something of the kit&rsquo;s own in its place is the only way to control what a 404 looks like.</p>
+          <p>This one is live: the <code>src</code> below is a valid URI and not a valid picture, so the <code>&lt;img&gt;</code> really does fire <code>error</code> and the script really does swap in the fallback.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="image image--16x9" data-image>
+              <img class="image-el" src="data:image/png;base64,SW52YWxpZA==" alt="Morning light over the ridge">
+              <span class="image-fallback" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m4 16 4.5-4.5 3 3"/><circle cx="15.5" cy="9.5" r="1.5"/><path d="m14 20 6-6"/></svg>
+              </span>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;image image--16x9&quot; data-image&gt;
+  &lt;img class=&quot;image-el&quot; src=&quot;hero.jpg&quot; alt=&quot;Morning light over the ridge&quot;&gt;
+  &lt;span class=&quot;image-fallback&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;
+         stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;rect x=&quot;3&quot; y=&quot;4&quot; width=&quot;18&quot; height=&quot;16&quot; rx=&quot;2&quot;/&gt;
+      &lt;path d=&quot;m4 16 4.5-4.5 3 3&quot;/&gt;&lt;circle cx=&quot;15.5&quot; cy=&quot;9.5&quot; r=&quot;1.5&quot;/&gt;
+      &lt;path d=&quot;m14 20 6-6&quot;/&gt;
+    &lt;/svg&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The fallback is <code>aria-hidden</code> and the picture keeps its alt</p>
+              <p>The alt is still the picture&rsquo;s text alternative when the picture is gone &mdash; it is the <code>&lt;img&gt;</code> that should carry it, and the browser goes on exposing it. A second copy of the same meaning inside the fallback would be read twice.</p>
+              <p>Which also means a decorative picture that fails stays silent, as it should: <code>alt=""</code> plus an <code>aria-hidden</code> mark announces nothing at all.</p>
+            </div>
+          </div>
+        <h2 id="performance">Four attributes worth writing</h2>
+          <p>None of these belong to this component &mdash; they are the <code>&lt;img&gt;</code>&rsquo;s own, and they are here because the frame only solves half of what they solve.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Write</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                <tr><td><code>width</code> and <code>height</code></td><td>The file&rsquo;s real pixel dimensions</td><td>They give the picture an aspect ratio of its own, which is what holds the space on a frame with no named ratio. On a frame that has one they are belt and braces &mdash; and they cost nothing.</td></tr>
+                <tr><td><code>loading</code></td><td><code>lazy</code> for anything below the fold</td><td>Never on the first picture on the page: a lazy hero is a hero that starts loading later than it had to.</td></tr>
+                <tr><td><code>decoding</code></td><td><code>async</code></td><td>Lets the browser decode off the main thread, so a large picture does not hold up the rest of the page while it is being drawn.</td></tr>
+                <tr><td><code>srcset</code> and <code>sizes</code></td><td>A set of widths, and the width the frame will actually be</td><td>The frame knows its shape but not its size, so <code>sizes</code> is the one thing it cannot work out for you.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">All four</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;image image--16x9&quot;&gt;
+  &lt;img class=&quot;image-el&quot;
+       src=&quot;hero-800.jpg&quot;
+       srcset=&quot;hero-400.jpg 400w, hero-800.jpg 800w, hero-1600.jpg 1600w&quot;
+       sizes=&quot;(min-width: 64rem) 640px, 100vw&quot;
+       alt=&quot;Morning light over the ridge&quot;
+       width=&quot;1600&quot; height=&quot;900&quot;
+       loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;
+&lt;/div&gt;</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Lazy frames stay pending until they are scrolled to</p>
+              <p>That is what <code>loading="lazy"</code> means &mdash; the request has not been made yet &mdash; and it is usually what you want, the placeholder being exactly the thing to show in a space that has not been filled.</p>
+              <p>It does mean a long list of lazy frames runs a shimmer each, off screen, for as long as the list is unscrolled. On a page with dozens of them, leave <code>data-image</code> off and let the frames sit in <code>--soft</code>.</p>
+            </div>
+          </div>
+        <h2 id="options">Options</h2>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Defaults</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Image } from 'seadragonui';   // from a script tag: SeadragonUI.Image
+
+Image({
+  root:     document,  // where to look for [data-image]
+  minShow:  0,         // ms to hold the placeholder for once it is up
+  onLoad:   (instance) =&gt; {},
+  onError:  (instance) =&gt; {}
+});</code></pre></div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>root</code></td><td><code>document</code></td><td>Where to look for <code>[data-image]</code>. Pass a container to wire up one region, which is what newly inserted markup needs.</td></tr>
+                <tr><td><code>minShow</code></td><td><code>0</code></td><td>Milliseconds to hold the placeholder once it is up. Measured from when it appeared, not from when the request started: a picture that arrives before the placeholder does still shows no placeholder.</td></tr>
+                <tr><td><code>onLoad</code></td><td><code>null</code></td><td>Called with the instance when the picture is decoded, including the cached case.</td></tr>
+                <tr><td><code>onError</code></td><td><code>null</code></td><td>Called with the instance when it is not.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The returned instances, and <code>Image.get()</code>, carry four members:</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Member</th><th scope="col">Returns</th><th scope="col">What it is for</th></tr></thead>
+              <tbody>
+                <tr><td><code>.el</code>, <code>.img</code></td><td>Elements</td><td>The frame and the picture inside it.</td></tr>
+                <tr><td><code>.state()</code></td><td><code>'pending' | 'loaded' | 'failed'</code></td><td>Where it has got to.</td></tr>
+                <tr><td><code>.refresh()</code></td><td>The new state</td><td>Re-reads the picture&rsquo;s own state. Call it after swapping <code>src</code>: the <code>&lt;img&gt;</code> fires <code>load</code> again on its own, but a frame already marked <code>.is-loaded</code> would never go back to pending, and the new picture would appear with no placeholder.</td></tr>
+                <tr><td><code>.destroy()</code></td><td><code>null</code></td><td>Unbinds, and takes <code>.is-pending</code> off on the way out so the picture cannot be left hidden by a frame nothing is watching any more.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="events">Events</h2>
+          <p>Both bubble from the frame, and neither is cancelable &mdash; by the time either fires the browser has already done the thing they are reporting.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col"><code>detail</code></th><th scope="col">Fires when</th></tr></thead>
+              <tbody>
+                <tr><td><code>image:load</code></td><td><code>{ image, cached }</code></td><td>The picture is decoded. <code>cached</code> is <code>true</code> when it was already complete before the script looked &mdash; which is how you tell a real load from a page revisit.</td></tr>
+                <tr><td><code>image:error</code></td><td><code>{ image, src }</code></td><td>The browser finished trying and there is no picture. <code>src</code> is <code>currentSrc</code> where there is one, so a <code>srcset</code> tells you which candidate actually failed.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Counting what did not arrive</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">document.addEventListener(&#x27;image:error&#x27;, (e) =&gt; {
+  console.warn(&#x27;missing picture&#x27;, e.detail.src);
+});</code></pre></div>
+        </div>
+        <h2 id="accessibility">Accessibility</h2>
+          <p>Almost all of it is one attribute, written on purpose.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Case</th><th scope="col">Write</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                <tr><td>The picture carries information the text does not</td><td><code>alt</code>, describing what it shows</td><td>A sentence, not a filename. What it <em>is</em> &mdash; the caption, if there is one, says what it means.</td></tr>
+                <tr><td>The picture repeats what is already written beside it</td><td><code>alt=""</code></td><td>A decision, and the right one. The picture leaves the accessible tree instead of being read out a second time.</td></tr>
+                <tr><td>No <code>alt</code> at all</td><td>&mdash;</td><td>Not a case. Some screen readers fall back to reading the filename aloud, which is how a reader ends up hearing &ldquo;I-M-G underscore 4 0 2 1 dot J P G&rdquo;. The script warns about this in the console.</td></tr>
+                <tr><td>A picture that is a link or a button</td><td><code>alt</code> describing the <em>destination</em></td><td>The alt is the link&rsquo;s accessible name, so it has to say where the link goes rather than what the picture shows.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">alt="" and no alt are not the same thing</p>
+              <p><code>alt=""</code> says &ldquo;this picture says nothing the text does not already say&rdquo;. No <code>alt</code> says nothing at all, and leaves every reader to guess differently. They are different, and only one of them is a bug &mdash; which is why <code>image.js</code> checks for the attribute&rsquo;s presence rather than for its value.</p>
+            </div>
+          </div>
+          <p>Two things this component does not do, deliberately. It does not put text over pictures, so there is no contrast rule to meet. And it does not open anything on click &mdash; a picture that enlarges is a dialog, with everything a dialog needs, and that is the <a href="modal.html">modal</a> component&rsquo;s job.</p>
+        <h2 id="custom-properties">Custom properties</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>--image-ratio</code></td><td><code>auto</code></td><td>The frame&rsquo;s shape. <code>auto</code> means the picture&rsquo;s own.</td></tr>
+                <tr><td><code>--image-fit</code></td><td><code>cover</code></td><td><code>object-fit</code> for the picture inside.</td></tr>
+                <tr><td><code>--image-pos</code></td><td><code>50% 50%</code></td><td><code>object-position</code> &mdash; where the crop is taken from.</td></tr>
+                <tr><td><code>--image-radius</code></td><td><code>12px</code></td><td>The corners.</td></tr>
+                <tr><td><code>--image-bg</code></td><td><code>var(--soft)</code></td><td>The colour of reserved space.</td></tr>
+                <tr><td><code>--image-sheen</code></td><td><code>var(--surface)</code></td><td>The band the shimmer sweeps across that space. It has to be lighter than <code>--image-bg</code>, and no single token is &mdash; in light <code>--surface</code> is lighter than <code>--soft</code>, in dark it is darker &mdash; so <code>.dark</code> overrides it to <code>--line</code>. The <a href="skeleton.html">skeleton</a> flips its own sheen the same way, and runs the same sweep over the same 1.4s.</td></tr>
+                <tr><td><code>--image-row-cols</code></td><td><code>3</code></td><td>Columns in an <code>.image-row</code>.</td></tr>
+                <tr><td><code>--image-row-gap</code></td><td><code>12px</code></td><td>The gap between them.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="classes">Classes</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">Applies to</th><th scope="col">Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>.image</code></td><td>The frame</td><td>Ratio, radius, background and the overflow that crops.</td></tr>
+                <tr><td><code>.image-el</code></td><td>The picture</td><td>The <code>&lt;img&gt;</code> or <code>&lt;video&gt;</code> inside.</td></tr>
+                <tr><td><code>.image-fallback</code></td><td>Child</td><td>What shows when the picture fails. Needs the script.</td></tr>
+                <tr><td><code>.image-figure</code></td><td>Wrapper</td><td>A frame with a caption. Use on a <code>&lt;figure&gt;</code>.</td></tr>
+                <tr><td><code>.image-caption</code></td><td>Child</td><td>Use on the <code>&lt;figcaption&gt;</code>.</td></tr>
+                <tr><td><code>.image-row</code></td><td>Wrapper</td><td>A grid of frames sharing one ratio.</td></tr>
+                <tr><td><code>.image--square</code></td><td>Modifier</td><td>1 / 1.</td></tr>
+                <tr><td><code>.image--4x3</code></td><td>Modifier</td><td>4 / 3.</td></tr>
+                <tr><td><code>.image--3x2</code></td><td>Modifier</td><td>3 / 2.</td></tr>
+                <tr><td><code>.image--16x9</code></td><td>Modifier</td><td>16 / 9.</td></tr>
+                <tr><td><code>.image--21x9</code></td><td>Modifier</td><td>21 / 9.</td></tr>
+                <tr><td><code>.image--4x5</code></td><td>Modifier</td><td>4 / 5, portrait.</td></tr>
+                <tr><td><code>.image--9x16</code></td><td>Modifier</td><td>9 / 16, a phone screen.</td></tr>
+                <tr><td><code>.image--contain</code></td><td>Modifier</td><td>Fit the whole picture in, letterboxed.</td></tr>
+                <tr><td><code>.image--none</code></td><td>Modifier</td><td>Natural size, centred, never scaled.</td></tr>
+                <tr><td><code>.image--flush</code></td><td>Modifier</td><td>Square corners.</td></tr>
+                <tr><td><code>.image--circle</code></td><td>Modifier</td><td>A circle. Pair with <code>--square</code>.</td></tr>
+                <tr><td><code>.image--bordered</code></td><td>Modifier</td><td>A hairline in <code>--line</code>.</td></tr>
+                <tr><td><code>.is-pending</code></td><td>State</td><td>Set by the script while the request is in flight.</td></tr>
+                <tr><td><code>.is-loaded</code></td><td>State</td><td>Set by the script when the picture is decoded.</td></tr>
+                <tr><td><code>.is-failed</code></td><td>State</td><td>Set by the script when it is not.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="assets">Assets</h2>
+          <p>The stylesheet on its own is a working component. The script is what adds the placeholder, the fade and the fallback.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Page head and foot</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/seadragonui.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/image/image.css&quot;&gt;
+
+&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Image();&lt;/script&gt;
+
+&lt;!-- With a bundler (npm i seadragonui), in your own JS instead:
+     import { Image } from &#x27;seadragonui&#x27;;
+     Image(); --&gt;</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title"><code>window.Image</code> is still the browser&rsquo;s</p>
+              <p><code>window.Image</code> is the <code>HTMLImageElement</code> constructor &mdash; the thing <code>new Image()</code> returns &mdash; and the kit never assigns to it. From a script tag the component is <code>SeadragonUI.Image</code>.</p>
+              <p>An import is different: <code>import { Image } from 'seadragonui'</code> hides the constructor inside that one file. Where you also preload pictures with <code>new Image()</code>, rename it: <code>import { Image as ImageFrame } from 'seadragonui'</code>.</p>
+            </div>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { Image } from '../../image/image.js';
+
+  Image();
+</script>
+</body>
+</html>

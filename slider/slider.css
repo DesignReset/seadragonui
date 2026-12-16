@@ -1,0 +1,296 @@
+/* Slider component — a value picked along a range
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:flex, ...) on the same elements still win.
+
+   Markup:
+     <div class="slider" data-slider>
+       <div class="slider-head">
+         <label class="slider-label" for="s-volume">Volume</label>
+         <output class="slider-output" for="s-volume" aria-hidden="true">60</output>
+       </div>
+       <input class="slider-input" id="s-volume" type="range"
+              min="0" max="100" step="1" value="60">
+       <div class="slider-bounds" aria-hidden="true">
+         <span class="slider-min">0</span>
+         <span class="slider-max">100</span>
+       </div>
+     </div>
+
+   It is a REAL <input type="range">, restyled rather than replaced — the same
+   call the checkbox makes. That is what keeps the arrow keys, Home and End,
+   Page Up and Page Down, the drag, the click-anywhere-on-the-track jump, the
+   form value, `min`, `max`, `step`, `disabled` and the announcement of
+   "slider, 60, minimum 0, maximum 100" all working with nothing written to
+   re-implement any of them. A div with a draggable handle gets none of that
+   and has to fake all of it.
+
+   THE FILL NEEDS THE SCRIPT, and this is the one thing about a styled range
+   input that cannot be done in CSS alone. There is no way for CSS to read an
+   input's value, so the coloured portion is a gradient whose stop sits at
+   --slider-pct, which slider.js writes on every input event. Firefox would
+   give it away free through ::-moz-range-progress — that is deliberately not
+   used, because then a page without the script would show a filled slider in
+   Firefox and an unfilled one everywhere else, and a component that looks
+   different per engine is worse than one that looks plain in all of them.
+   Without the script the rail is one even grey and the thumb still sits at
+   the value, which is a slider, just a quieter one.
+
+   THE TARGET IS THE INPUT, NOT THE THUMB. The thumb is drawn at 18px, which
+   is under the 24px square WCAG 2.2 asks for — but the thing you press to set
+   a value is the input, which is the full width of its row and is floored at
+   24px tall, because a click anywhere on the track jumps the value there. The
+   thumb is a marker on a target, not the target. Drawing it at 24px would put
+   a knob the size of a checkbox on a 4px wire.
+
+   THE VALUE READOUT IS aria-hidden, and has to be: <output> maps to
+   role="status", which is a live region, so an unhidden one announces the
+   value a second time on every arrow key while the input is already
+   announcing it. The relationship is kept in the markup with `for`, for
+   anything reading the document rather than listening to it. */
+
+:root {
+  --slider-h: 4px;                         /* the rail's thickness */
+  --slider-thumb: 18px;
+  --slider-accent: var(--primary);
+  /* The rail is the control, not a divider: at the minimum it is the only
+     thing on screen that says a slider is there, so it has to clear 3:1
+     against the page behind it. --line does not — 1.33:1 on white — so this
+     takes the same mix the checkbox, radio, switch and touchspin edges take,
+     measured at 3.46:1 on --surface and 3.26:1 on --page in light, 4.33 and
+     4.70 in dark. One grey for every control boundary in the kit. */
+  --slider-rail: color-mix(in oklab, var(--muted) 75%, var(--line));
+}
+
+@layer components {
+
+  /* ---- The row ---------------------------------------------------------- */
+  /* Full width by default, because a slider is a form field and a form field
+     fills its column. Nothing to opt into. */
+  .slider {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .slider-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .slider-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .slider-output {
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;    /* so the row does not jitter */
+    color: var(--slider-accent);
+  }
+
+  /* ---- The input -------------------------------------------------------- */
+  /* The gradient lives on the track pseudo-elements rather than here, but the
+     stop is computed once, in a variable, so the two engines cannot drift
+     apart. --slider-pct is a number from 0 to 1; unset, it falls back to 0 and
+     the rail is one flat grey. */
+  .slider-input {
+    --slider-fill: linear-gradient(
+      90deg,
+      var(--slider-accent) 0 calc(var(--slider-pct, 0) * 100%),
+      var(--slider-rail) calc(var(--slider-pct, 0) * 100%) 100%
+    );
+
+    display: block;
+    width: 100%;
+    /* The hit area, floored at 24px: pressing the track sets the value, so
+       the track is the target that has to be reachable. */
+    height: max(24px, calc(var(--slider-thumb) + 6px));
+    margin: 0;
+    padding: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;               /* the track draws itself */
+    cursor: pointer;
+    touch-action: pan-y;                   /* drag the thumb, scroll the page */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* In RTL the browser flips the input itself, so the gradient has to turn
+     round with it or the fill ends up on the wrong side of the thumb. */
+  [dir="rtl"] .slider-input {
+    --slider-fill: linear-gradient(
+      270deg,
+      var(--slider-accent) 0 calc(var(--slider-pct, 0) * 100%),
+      var(--slider-rail) calc(var(--slider-pct, 0) * 100%) 100%
+    );
+  }
+
+  /* ---- The track -------------------------------------------------------- */
+  /* Two engines, two pseudo-elements, and they cannot be grouped in one rule:
+     a selector list containing a pseudo-element one engine does not know is
+     dropped whole by that engine. So each gets its own rule, with the same
+     declarations. */
+  .slider-input::-webkit-slider-runnable-track {
+    height: var(--slider-h);
+    border-radius: 999px;
+    background: var(--slider-fill);
+  }
+  .slider-input::-moz-range-track {
+    height: var(--slider-h);
+    border-radius: 999px;
+    background: var(--slider-fill);
+  }
+
+  /* ---- The thumb -------------------------------------------------------- */
+  /* A disc of the accent with a ring of the surface around it, so it stays
+     visible where it sits on top of its own fill. */
+  .slider-input::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    box-sizing: border-box;
+    width: var(--slider-thumb);
+    height: var(--slider-thumb);
+    /* WebKit lays the thumb out from the top of the track, so it has to be
+       pulled back by half the difference to sit centred on it. Firefox
+       centres its own. */
+    margin-top: calc((var(--slider-h) - var(--slider-thumb)) / 2);
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+    background: var(--slider-accent);
+    box-shadow: 0 1px 3px rgb(0 0 0 / .25);
+    cursor: grab;
+    transition: scale .12s ease, box-shadow .12s ease;
+  }
+  .slider-input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--slider-thumb);
+    height: var(--slider-thumb);
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+    background: var(--slider-accent);
+    box-shadow: 0 1px 3px rgb(0 0 0 / .25);
+    cursor: grab;
+    transition: scale .12s ease, box-shadow .12s ease;
+  }
+
+  .slider-input:hover:not(:disabled)::-webkit-slider-thumb { scale: 1.12; }
+  .slider-input:hover:not(:disabled)::-moz-range-thumb { scale: 1.12; }
+
+  /* Held: the thumb grows and takes a halo, which is the only feedback that
+     the drag has been picked up rather than missed. */
+  .slider-input:active:not(:disabled)::-webkit-slider-thumb {
+    scale: 1.12;
+    cursor: grabbing;
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--slider-accent) 20%, transparent);
+  }
+  .slider-input:active:not(:disabled)::-moz-range-thumb {
+    scale: 1.12;
+    cursor: grabbing;
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--slider-accent) 20%, transparent);
+  }
+
+  /* ---- Bounds ----------------------------------------------------------- */
+  /* The two ends written out. aria-hidden, because the input already
+     announces its own minimum and maximum. */
+  .slider-bounds {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  /* ---- Ticks ------------------------------------------------------------ */
+  /* Evenly spaced marks under the track, each optionally labelled. A row of
+     equal columns rather than absolute percentages, so the first and last
+     marks line up with the ends of the rail instead of hanging half off them.
+
+     <datalist> would get native marks in Chrome for free and is deliberately
+     not used: it cannot be styled at all, Firefox and Safari draw nothing,
+     and the one engine that does draw them would then show two sets. */
+  .slider-ticks {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    margin-top: 2px;
+    /* Half a thumb of padding each side, because the thumb's centre — which
+       is what the value actually is — can only travel between those two
+       points, so that is where the first and last ticks belong. */
+    padding-inline: calc(var(--slider-thumb) / 2);
+  }
+
+  .slider-tick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  /* The mark itself, drawn rather than written, so it scales with nothing and
+     cannot go missing with a font. */
+  .slider-tick::before {
+    content: "";
+    width: 1px;
+    height: 5px;
+    border-radius: 1px;
+    background: var(--slider-rail);
+  }
+  /* First and last sit on the ends, so their labels are pulled inwards to
+     stop them overhanging the row. */
+  .slider-tick:first-child { align-items: flex-start; }
+  .slider-tick:last-child { align-items: flex-end; }
+
+  /* ---- Disabled --------------------------------------------------------- */
+  /* The whole row dims, not just the input: a bright label over a grey track
+     reads as a label you can still use. */
+  .slider:has(.slider-input:disabled) { opacity: .55; }
+  .slider-input:disabled { cursor: not-allowed; }
+  .slider-input:disabled::-webkit-slider-thumb { background: var(--muted); cursor: not-allowed; }
+  .slider-input:disabled::-moz-range-thumb { background: var(--muted); cursor: not-allowed; }
+
+  /* ---- Sizes ------------------------------------------------------------ */
+  .slider--sm {
+    --slider-h: 3px;
+    --slider-thumb: 14px;
+  }
+  .slider--sm .slider-label,
+  .slider--sm .slider-output { font-size: 12.5px; }
+
+  .slider--lg {
+    --slider-h: 6px;
+    --slider-thumb: 22px;
+  }
+  .slider--lg .slider-label,
+  .slider--lg .slider-output { font-size: 14px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slider-input::-webkit-slider-thumb { transition: none; }
+    .slider-input::-moz-range-thumb { transition: none; }
+  }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  /* On the thumb, because the thumb is the part that moves and a ring round
+     the whole row would not say where along the rail the keyboard is. The
+     input's own ring has to go, or both are drawn and the row wears two. */
+  .slider-input:focus-visible { outline: none; }
+
+  .slider-input:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--slider-accent);
+    outline-offset: 2px;
+  }
+  .slider-input:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--slider-accent);
+    outline-offset: 2px;
+  }
+}

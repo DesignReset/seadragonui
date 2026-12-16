@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skeleton | Cork Admin Docs</title>
+  <meta name="description" content="The skeleton component: a picture of the content that has not arrived, laid out to the space it will take.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../skeleton/skeleton.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/skeleton.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Skeleton</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">The skeleton component: a picture of the content that has not arrived, laid out to the space it will take.</p>
+      </header>
+
+            <article class="docs-prose">
+        <!-- =====================================================================
+             SKELETON
+             Generated by scratchpad/doc_skeleton.py. The Code panel of every example is
+             the preview markup itself, escaped, so the two cannot drift apart.
+             ================================================================== -->
+        <h2 id="anatomy">Anatomy</h2>
+          <p>A skeleton is a picture of the content, and that is the whole difference between it and a <a href="loader.html">loader</a>. A spinner says something is happening. A skeleton says a heading, an avatar and three lines of text are happening, and it says it in the space they will occupy.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <span class="skeleton skeleton--text" style="width: 40%"></span>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;span class=&quot;skeleton skeleton--text&quot; style=&quot;width: 40%&quot;&gt;&lt;/span&gt;</code></pre>
+            </div>
+        </div>
+          <p>One bar, one class, and the width given by the caller. Every other dimension here has a sensible default; how wide a line of text is depends entirely on what it is standing in for, so a named set of widths would be seven arbitrary numbers. Use a utility (<code>w-full</code>, <code>w-1/2</code>) or <code>style="width: 40%"</code>.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Element</th><th scope="col">Class</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>&lt;span&gt;</code></td><td><code>.skeleton</code></td><td>One bar. On its own it is a 16px block; the shape modifiers change its height and its corners.</td></tr>
+                <tr><td><code>&lt;p&gt;</code></td><td><code>.skeleton-lines</code></td><td>A paragraph of bars. Does the line maths &mdash; see <a href="#lines">Paragraphs</a>.</td></tr>
+                <tr><td><code>&lt;div&gt;</code></td><td><code>.skeleton-group</code></td><td>A whole skeleton layout. Carries the animation and the ARIA for everything inside it &mdash; see <a href="#groups">Groups</a>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Only where the shape is known in advance</p>
+              <p>A list of cards, a profile, a table: the layout is fixed, so a skeleton of it is a promise the page can keep.</p>
+              <p>Where the shape is not known, a skeleton guessing at a layout it gets wrong is worse than none &mdash; it makes the page appear to change its mind. Use a loader in a <a href="loader.html#placing-box"><code>.loader-box</code></a> instead, which promises nothing about what is coming.</p>
+            </div>
+          </div>
+        <h2 id="shapes">Shapes</h2>
+          <p>Five, and they exist so that a skeleton layout reads as the thing it stands for rather than as a pile of rectangles with hand-written heights.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex items-center gap-6">
+              <span class="skeleton skeleton--circle"></span>
+              <span class="skeleton skeleton--heading" style="width: 140px"></span>
+              <span class="skeleton skeleton--text" style="width: 120px"></span>
+              <span class="skeleton skeleton--button" style="width: 96px"></span>
+              <span class="skeleton skeleton--pill" style="width: 64px"></span>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;flex items-center gap-6&quot;&gt;
+  &lt;span class=&quot;skeleton skeleton--circle&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;skeleton skeleton--heading&quot; style=&quot;width: 140px&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;skeleton skeleton--text&quot; style=&quot;width: 120px&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;skeleton skeleton--button&quot; style=&quot;width: 96px&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;skeleton skeleton--pill&quot; style=&quot;width: 64px&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">Height</th><th scope="col">Corners</th><th scope="col">Stands in for</th></tr></thead>
+              <tbody>
+                <tr><td><em>none</em></td><td><code>--skeleton-h</code>, 16px</td><td>6px</td><td>Anything with no shape of its own. Give it a height and it is a media block, a chart, a map.</td></tr>
+                <tr><td><code>.skeleton--text</code></td><td><code>0.62em</code></td><td>Round</td><td>One line of text. Sized in <code>em</code>, so it sits at the height of the words it replaces whatever the font size is.</td></tr>
+                <tr><td><code>.skeleton--heading</code></td><td><code>1.1em</code></td><td>4px</td><td>A heading &mdash; taller, and squarer, because a heading is a block of ink rather than a thin run of it.</td></tr>
+                <tr><td><code>.skeleton--circle</code></td><td><code>--skeleton-size</code>, 40px</td><td>Round</td><td>An avatar, a status dot, an icon.</td></tr>
+                <tr><td><code>.skeleton--button</code></td><td>36px</td><td>8px</td><td>A button &mdash; exactly the <code>.btn</code>&rsquo;s own 36px and 8px, so a toolbar does not resize when the real ones arrive. Width still has to be given: a button is as wide as its label.</td></tr>
+                <tr><td><code>.skeleton--pill</code></td><td>24px</td><td>Round</td><td>A chip, a badge, a tag.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A picture of a picture is the image component&rsquo;s job</p>
+              <p>Where the thing loading is an actual <code>&lt;img&gt;</code>, use <a href="image.html#loading"><code>.image</code> with <code>data-image</code></a> rather than a skeleton block. The frame already reserves the right shape, already runs the same sweep, and swaps itself for the picture when it decodes &mdash; where a skeleton has to be removed by whoever put it there.</p>
+            </div>
+          </div>
+        <h2 id="lines">Paragraphs</h2>
+          <p><code>.skeleton-lines</code> is the one piece of this component that does arithmetic, and it is the reason it exists. Three skeleton lines occupy <em>exactly</em> the height three real lines will, so nothing on the page moves when the text lands.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <p class="skeleton-lines">
+              <span class="skeleton"></span>
+              <span class="skeleton"></span>
+              <span class="skeleton"></span>
+            </p>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;p class=&quot;skeleton-lines&quot;&gt;
+  &lt;span class=&quot;skeleton&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;skeleton&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;skeleton&quot;&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+            </div>
+        </div>
+          <p>The bar is <code>0.62em</code> and the leading is whatever is left of the line box &mdash; half of it above the first bar and half below the last:</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">What the stylesheet works out</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-css">padding-block: calc((1lh - var(--skeleton-text-h)) / 2);
+gap:           calc(1lh - var(--skeleton-text-h));
+
+/*  total = (1lh - h) + n*h + (n-1)*(1lh - h)
+          = n * 1lh        for any n, and any line-height  */</code></pre></div>
+        </div>
+          <p>Written by hand with a fixed gap, that total is right for one value of <em>n</em> and wrong for every other &mdash; which is why a skeleton paragraph nearly always jumps by a few pixels when it resolves. <code>1lh</code> is the element&rsquo;s own line height, so a paragraph set looser or tighter than the body still comes out exact.</p>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">And the last line is short</p>
+              <p>Because the last line of a real paragraph is. That rule lives in the stylesheet rather than in the markup, so nobody has to remember it and a paragraph that gains a line does not need its widths redone.</p>
+              <p>A single bar is the exception: one short bar on its own reads as a label that has been cut off rather than as text, so an <code>:only-child</code> runs full width. Override either with <code>--skeleton-last</code>.</p>
+            </div>
+          </div>
+        <h2 id="groups">Groups</h2>
+          <p>A lone bar sweeps: a band of light crossing it. Put six together and that falls apart &mdash; the band travels the width of each bar in the same time, so a narrow one is crossed quickly and a wide one slowly, and six of them side by side look like static.</p>
+          <p><code>.skeleton-group</code> takes the sweep off its children and pulses the whole thing as one instead, which is the only way a group stays in step. It is also where the ARIA goes.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="skeleton-group rounded-xl border border-line bg-surface p-5"
+                 role="status" aria-busy="true">
+              <span class="sr-only">Loading the customer&rsquo;s details&hellip;</span>
+
+              <div class="flex items-center gap-4">
+                <span class="skeleton skeleton--circle" style="--skeleton-size: 48px"></span>
+                <div class="w-full space-y-2">
+                  <span class="skeleton skeleton--heading" style="width: 45%"></span>
+                  <span class="skeleton skeleton--text" style="width: 30%"></span>
+                </div>
+              </div>
+
+              <p class="skeleton-lines mt-5">
+                <span class="skeleton"></span>
+                <span class="skeleton"></span>
+                <span class="skeleton"></span>
+                <span class="skeleton"></span>
+              </p>
+
+              <div class="mt-6 flex gap-3">
+                <span class="skeleton skeleton--button" style="width: 104px"></span>
+                <span class="skeleton skeleton--button" style="width: 88px"></span>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;skeleton-group rounded-xl border border-line bg-surface p-5&quot;
+     role=&quot;status&quot; aria-busy=&quot;true&quot;&gt;
+  &lt;span class=&quot;sr-only&quot;&gt;Loading the customer&amp;rsquo;s details&amp;hellip;&lt;/span&gt;
+
+  &lt;div class=&quot;flex items-center gap-4&quot;&gt;
+    &lt;span class=&quot;skeleton skeleton--circle&quot; style=&quot;--skeleton-size: 48px&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;w-full space-y-2&quot;&gt;
+      &lt;span class=&quot;skeleton skeleton--heading&quot; style=&quot;width: 45%&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;skeleton skeleton--text&quot; style=&quot;width: 30%&quot;&gt;&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;p class=&quot;skeleton-lines mt-5&quot;&gt;
+    &lt;span class=&quot;skeleton&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;skeleton&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;skeleton&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;skeleton&quot;&gt;&lt;/span&gt;
+  &lt;/p&gt;
+
+  &lt;div class=&quot;mt-6 flex gap-3&quot;&gt;
+    &lt;span class=&quot;skeleton skeleton--button&quot; style=&quot;width: 104px&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;skeleton skeleton--button&quot; style=&quot;width: 88px&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>A row of them, for a list whose shape is known and whose length is not. Three rows is the usual answer: enough to read as a list, few enough that it is not a claim about how many are coming.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="skeleton-group divide-y divide-line rounded-xl border border-line bg-surface"
+                 role="status" aria-busy="true">
+              <span class="sr-only">Loading orders&hellip;</span>
+              <div class="flex items-center gap-4 p-4">
+                <span class="skeleton skeleton--circle" style="--skeleton-size: 36px"></span>
+                <span class="skeleton skeleton--text" style="width: 35%"></span>
+                <span class="skeleton skeleton--pill ml-auto" style="width: 56px"></span>
+              </div>
+              <div class="flex items-center gap-4 p-4">
+                <span class="skeleton skeleton--circle" style="--skeleton-size: 36px"></span>
+                <span class="skeleton skeleton--text" style="width: 52%"></span>
+                <span class="skeleton skeleton--pill ml-auto" style="width: 56px"></span>
+              </div>
+              <div class="flex items-center gap-4 p-4">
+                <span class="skeleton skeleton--circle" style="--skeleton-size: 36px"></span>
+                <span class="skeleton skeleton--text" style="width: 44%"></span>
+                <span class="skeleton skeleton--pill ml-auto" style="width: 56px"></span>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;skeleton-group divide-y divide-line rounded-xl border border-line bg-surface&quot;
+     role=&quot;status&quot; aria-busy=&quot;true&quot;&gt;
+  &lt;span class=&quot;sr-only&quot;&gt;Loading orders&amp;hellip;&lt;/span&gt;
+  &lt;div class=&quot;flex items-center gap-4 p-4&quot;&gt;
+    &lt;span class=&quot;skeleton skeleton--circle&quot; style=&quot;--skeleton-size: 36px&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;skeleton skeleton--text&quot; style=&quot;width: 35%&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;skeleton skeleton--pill ml-auto&quot; style=&quot;width: 56px&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;flex items-center gap-4 p-4&quot;&gt;
+    &lt;span class=&quot;skeleton skeleton--circle&quot; style=&quot;--skeleton-size: 36px&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;skeleton skeleton--text&quot; style=&quot;width: 52%&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;skeleton skeleton--pill ml-auto&quot; style=&quot;width: 56px&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;flex items-center gap-4 p-4&quot;&gt;
+    &lt;span class=&quot;skeleton skeleton--circle&quot; style=&quot;--skeleton-size: 36px&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;skeleton skeleton--text&quot; style=&quot;width: 44%&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;skeleton skeleton--pill ml-auto&quot; style=&quot;width: 56px&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The skeleton is not the content&rsquo;s markup</p>
+              <p>Those rows are <code>&lt;div&gt;</code>s, not an <code>&lt;ul&gt;</code> of <code>&lt;li&gt;</code>s, and deliberately: there is no list yet, and announcing &ldquo;list, three items&rdquo; over three empty bars is a claim the page cannot support.</p>
+              <p>The exception is <code>.skeleton-lines</code>, which goes on the <code>&lt;p&gt;</code> it stands in for &mdash; not for the semantics but for the metrics, since <code>1lh</code> has to resolve against the paragraph&rsquo;s own line height.</p>
+            </div>
+          </div>
+        <h2 id="or-loader">Skeleton, loader, or neither</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Situation</th><th scope="col">Reach for</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                <tr><td>A region whose layout is fixed and known &mdash; a card, a profile, a list</td><td><code>.skeleton-group</code></td><td>The shape is a promise the page can keep, and the content lands into a space that is already the right size.</td></tr>
+                <tr><td>A region whose shape is not known until the data arrives</td><td><a href="loader.html#placing-box"><code>.loader-box</code></a></td><td>A loader promises nothing about what is coming, which is the honest answer when nothing is known.</td></tr>
+                <tr><td>A region already showing content, being replaced</td><td><a href="loader.html#placing-overlay"><code>.loader-overlay</code></a></td><td>The old content is better than a grey copy of its shape. Mute it, do not replace it.</td></tr>
+                <tr><td>A picture that has not decoded</td><td><a href="image.html#loading"><code>.image</code> + <code>data-image</code></a></td><td>The frame already reserves the shape and swaps itself out on load, which a skeleton cannot do on its own.</td></tr>
+                <tr><td>Text that is present but still settling</td><td><a href="loader.html#text"><code>.loader-shimmer</code></a></td><td>The words are there. They do not need a grey bar standing in for them.</td></tr>
+                <tr><td>Anything that resolves in under about 300ms</td><td>Nothing at all</td><td>A skeleton that appears and vanishes inside a third of a second is a flash of grey, and reads as a fault rather than as loading.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="accessibility">Accessibility</h2>
+          <p>This is the part a skeleton most easily gets wrong, and the part most skeletons leave out altogether: a layout made of twelve grey bars can be announced twelve times, or not at all, and both are bad.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Goes on</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                <tr><td><code>role="status"</code></td><td>The <code>.skeleton-group</code> &mdash; once</td><td>One announcement for the whole region. Never on the individual bars.</td></tr>
+                <tr><td><code>aria-busy="true"</code></td><td>The same element</td><td>It says the region is not finished, so whatever is in it is not read as current. Take it off when the content lands.</td></tr>
+                <tr><td>One <code>.sr-only</code> line</td><td>Inside the group</td><td>What is loading, in words. This is the whole accessible output of the component &mdash; everything else in it is empty.</td></tr>
+                <tr><td><code>aria-hidden</code></td><td>Nothing</td><td>The bars are empty <code>&lt;span&gt;</code>s: no role, no text, nothing exposed, so there is nothing to hide. Same as the loader&rsquo;s shapes.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Remove the skeleton when the content arrives</p>
+              <p>Do not leave it in the page under <code>aria-hidden</code> or <code>display: none</code>. It is a second copy of the layout for every future reader of the markup to wonder about, it goes stale the first time the real layout changes, and the two drift apart silently because nothing renders the dead one.</p>
+              <p>The skeleton is markup you render <em>instead of</em> the content, not alongside it. That is also why there is no script here: nothing about a skeleton needs to know when the content arrived, because by then it is gone.</p>
+            </div>
+          </div>
+          <p>Say what is loading rather than that something is. &ldquo;Loading&rdquo; on its own is better than silence; &ldquo;Loading the customer&rsquo;s details&rdquo; is the one worth writing, particularly on a page with more than one region waiting.</p>
+        <h2 id="motion">Reduced motion</h2>
+          <p>The animation comes off entirely, and that is the opposite of what the <a href="loader.html#motion">loader</a> does. The difference is which part carries the message.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Component</th><th scope="col">Under <code>prefers-reduced-motion</code></th><th scope="col">Because</th></tr></thead>
+              <tbody>
+                <tr><td>Loader</td><td>Slowed, not stopped</td><td>Its motion <em>is</em> the message. A still spinner reads as stalled, which is worse than no spinner.</td></tr>
+                <tr><td>Skeleton</td><td>Stopped &mdash; sweep and pulse both</td><td>Its <em>shape</em> is the message. A still grey paragraph in the space a paragraph will occupy says everything the moving one said; the sweep is decoration on top of that.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="custom-properties">Custom properties</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>--skeleton-bg</code></td><td><code>var(--line)</code></td><td>The bar. <code>--line</code> and not <code>--soft</code>: a bar is a small area and has to hold its own on <code>--page</code> as well as <code>--surface</code>, and <code>--soft</code> against <code>--page</code> is about half the step.</td></tr>
+                <tr><td><code>--skeleton-sheen</code></td><td><code>color-mix(in oklab, var(--surface) 50%, transparent)</code></td><td>The band that crosses the bar. Overridden under <code>.dark</code> to a step toward <code>--muted</code> &mdash; see the note below.</td></tr>
+                <tr><td><code>--skeleton-radius</code></td><td><code>6px</code></td><td>The base bar&rsquo;s corners. The shape modifiers set their own.</td></tr>
+                <tr><td><code>--skeleton-speed</code></td><td><code>1.4s</code></td><td>One sweep. The group&rsquo;s pulse runs at 1.15 times it, so the two move together.</td></tr>
+                <tr><td><code>--skeleton-h</code></td><td><code>16px</code></td><td>The base bar&rsquo;s height.</td></tr>
+                <tr><td><code>--skeleton-size</code></td><td><code>40px</code></td><td>The circle.</td></tr>
+                <tr><td><code>--skeleton-text-h</code></td><td><code>0.62em</code></td><td>One text bar. Changing it changes the line maths with it, because the leading is worked out from whatever is left.</td></tr>
+                <tr><td><code>--skeleton-last</code></td><td><code>62%</code></td><td>How far the last line of a paragraph reaches.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The sheen cannot be one value</p>
+              <p>It has to be lighter than the bar. In light that is <code>--surface</code>; in dark <code>--surface</code> is <em>darker</em> than the bar, so the same declaration would sweep a shadow across instead of a light. Two tokens, one per theme, set the way the kit sets its own.</p>
+              <p><a href="image.html#loading"><code>.image</code></a> runs the same sweep in the same direction over the same 1.4s, and flips its own sheen the same way &mdash; though its base is <code>--soft</code> rather than <code>--line</code>, because a 16:9 area of <code>--line</code> is a grey slab where a 16px bar is a bar.</p>
+            </div>
+          </div>
+        <h2 id="classes">Classes</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">Applies to</th><th scope="col">Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>.skeleton</code></td><td>The bar</td><td>One placeholder block. Sweeps, unless it is in a group.</td></tr>
+                <tr><td><code>.skeleton--text</code></td><td>Modifier</td><td>One line of text, <code>0.62em</code> and round.</td></tr>
+                <tr><td><code>.skeleton--heading</code></td><td>Modifier</td><td>A heading line, <code>1.1em</code> and squarer.</td></tr>
+                <tr><td><code>.skeleton--circle</code></td><td>Modifier</td><td>An avatar or icon, <code>--skeleton-size</code> square.</td></tr>
+                <tr><td><code>.skeleton--button</code></td><td>Modifier</td><td>36px and 8px, matching <code>.btn</code>.</td></tr>
+                <tr><td><code>.skeleton--pill</code></td><td>Modifier</td><td>A chip or badge, 24px and round.</td></tr>
+                <tr><td><code>.skeleton-lines</code></td><td>Wrapper</td><td>A paragraph of bars, laid out to the real line height.</td></tr>
+                <tr><td><code>.skeleton-group</code></td><td>Wrapper</td><td>A whole layout. Pulses as one, stops its children sweeping, and carries <code>role="status"</code> and <code>aria-busy</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="assets">Assets</h2>
+          <p>One stylesheet, and no script &mdash; a skeleton is markup you render instead of the content and remove when it arrives.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Page head</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/seadragonui.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/skeleton/skeleton.css&quot;&gt;</code></pre></div>
+        </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+</body>
+</html>

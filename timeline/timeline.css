@@ -1,0 +1,364 @@
+/* Timeline component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   Markup:
+     <ol class="timeline">
+       <li class="timeline-item timeline-item--done">
+         <span class="timeline-marker" aria-hidden="true"></span>
+         <div class="timeline-body">
+           <p class="timeline-time"><time datetime="2026-11-30T09:14">09:14</time></p>
+           <h3 class="timeline-title">Order placed</h3>
+           <p class="timeline-text">Paid by card ending 4431.</p>
+         </div>
+       </li>
+       ...
+     </ol>
+
+   AN <ol>, not a <ul> and not a stack of divs. A timeline is the one list
+   whose order is its meaning — swap two entries and it says something
+   different — and <ol> is how that is stated. It also gets the count and the
+   position announced for free, so "3 of 6" needs no ARIA.
+
+   A <time datetime> on each entry, because "09:14" or "last Tuesday" is not
+   a date a machine can read and the attribute is.
+
+   THE RAIL IS DRAWN PER ITEM, not once down the container. Each entry draws
+   the segment from its own marker to the next one, and the last entry draws
+   nothing — so the line starts at the first marker and stops at the last
+   instead of overshooting both ends, and it does that however tall the
+   entries are and however many there are. One rail on the container would
+   have to be inset by the first and last entries' heights, which nothing in
+   CSS knows.
+
+   THE MARKER IS A SHAPE AS WELL AS A COLOUR. Done is filled, current is a
+   ring with a halo, still-to-come is hollow. That matters because the three
+   states are the component's whole point, and colour alone does not carry
+   them for a reader who cannot separate the hues — nor on a printout.
+
+   AND THE STATE STILL BELONGS IN THE TEXT. .timeline-marker is aria-hidden:
+   it is a picture, and nothing in a border-radius is announced. So an entry
+   whose status is not obvious from its own words needs that status written
+   down — a .timeline-meta reading "Done" or "Waiting", or a date that is
+   plainly in the future. A tracker that says "shipped" only by painting a
+   dot green says it to no one else.
+
+   aria-current="step" MARKS WHERE THINGS HAVE REACHED, and the styling hangs
+   off the attribute rather than a class, the way the pager's current page
+   does. One attribute, announced and drawn, so the two cannot disagree.
+   Done and still-to-come are classes, because ARIA has nothing to say about
+   them — there is no aria-complete.
+
+   THREE LAYOUTS, one markup. Down one side is the default. --split
+   alternates left and right. --across turns the rail horizontal. Only the
+   class on the <ol> changes.
+
+   --across SCROLLS, AND A SCROLL REGION NEEDS A TAB STOP. A pointer can drag
+   it and a keyboard cannot, so put tabindex="0" and a label on the <ol>
+   where the entries may not fit:
+     <ol class="timeline timeline--across" tabindex="0" aria-label="Release history">
+   This component ships no script, so it cannot add that for you, and it
+   cannot take it away again on a wide screen where the list fits and the
+   extra tab stop is just noise. Both are the page's call. */
+
+:root {
+  --tl-marker: 14px;
+  --tl-gap: 22px;
+  --tl-col: 16px;
+  --tl-w: 1.5px;
+  --tl-accent: var(--primary);
+  /* TWO LINE COLOURS, because the rail and the marker's edge are doing
+     different jobs and only one of them carries information.
+
+     The rail is decoration. Sequence is already carried by the <ol> and by
+     the dates, so the line is not the only thing saying what follows what,
+     and it is not held to 3:1. Measured at 2.16:1 in light and 2.93:1 in
+     dark against --page: enough to read as a connector, quiet enough not to
+     look like a table divider. */
+  --tl-line: color-mix(in oklab, var(--muted) 45%, var(--line));
+  /* The marker's edge is NOT decoration. A hollow ring is how a
+     still-to-come entry says so — it is one of the three state shapes — so
+     it has to clear 3:1 like any other non-text signal. The rail's colour
+     does not: at 45% it is 2.16:1, and a state told in a line that faint is
+     a state told to no one. This is the mix the checkbox and radio edges
+     use, measured here at 3.46:1 in light and 4.33:1 in dark on --surface,
+     and 3.26:1 / 4.70:1 on --page. */
+  --tl-dot: color-mix(in oklab, var(--muted) 75%, var(--line));
+}
+
+@layer components {
+
+  .timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-width: 0;
+  }
+
+  /* ---- An entry --------------------------------------------------------- */
+  .timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--tl-marker) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--tl-col);
+    padding-bottom: var(--tl-gap);
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  /* The segment down to the next marker. It starts below this marker and
+     ends at the item's own bottom edge, which is where the next marker
+     begins — so the gap closes exactly whatever --tl-gap is set to. */
+  .timeline-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: var(--tl-marker);
+    bottom: 0;
+    inset-inline-start: calc((var(--tl-marker) - var(--tl-w)) / 2);
+    border-inline-start: var(--tl-w) solid var(--tl-line);
+  }
+
+  /* ---- The marker ------------------------------------------------------- */
+  .timeline-marker {
+    position: relative;
+    z-index: 1;                            /* over the rail, not under it */
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--tl-marker);
+    height: var(--tl-marker);
+    /* Optical: a 14px dot beside a 13px line of text sits a shade high if
+       its box is aligned to the text box's top. */
+    margin-top: 2px;
+    border: var(--tl-w) solid var(--tl-dot);
+    border-radius: 50%;
+    background: var(--surface);
+  }
+
+  /* An icon marker. The box grows to hold it and stops being a dot. */
+  .timeline-marker svg {
+    width: 60%;
+    height: 60%;
+    stroke: currentColor;
+  }
+
+  .timeline-marker--icon {
+    --tl-marker: 26px;
+    color: var(--muted);
+  }
+
+  /* ---- Body ------------------------------------------------------------- */
+  .timeline-body {
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .timeline-time {
+    margin: 0;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .01em;
+    color: var(--muted);
+  }
+
+  .timeline-title {
+    margin: 2px 0 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .timeline-text {
+    margin: 4px 0 0;
+    color: var(--muted);
+  }
+
+  /* The status in words, for the entries whose own text does not say it. */
+  .timeline-meta {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--soft);
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* ---- States ----------------------------------------------------------- */
+  /* Done: filled. The rail above a done entry is filled too, so the finished
+     stretch of the line reads as one run rather than as dots on a grey
+     thread. */
+  .timeline-item--done > .timeline-marker {
+    border-color: var(--tl-accent);
+    background: var(--tl-accent);
+    color: var(--surface);
+  }
+  .dark .timeline-item--done > .timeline-marker { color: var(--page); }
+  .timeline-item--done:not(:last-child)::before { border-color: var(--tl-accent); }
+
+  /* Where things have reached. A ring with a halo, so it differs from done
+     in shape and not only in fill. */
+  .timeline-item[aria-current] > .timeline-marker {
+    border-color: var(--tl-accent);
+    background: var(--surface);
+    box-shadow:
+      inset 0 0 0 2px var(--tl-accent),
+      0 0 0 3px color-mix(in oklab, var(--tl-accent) 22%, transparent);
+  }
+
+  /* Still to come: hollow, and quieter. */
+  .timeline-item--todo > .timeline-marker {
+    border-color: var(--tl-dot);
+    background: var(--surface);
+  }
+  .timeline-item--todo .timeline-title { color: var(--muted); }
+
+  /* ---- Marker colours --------------------------------------------------- */
+  /* Set on the entry, so the marker and the segment below it agree. */
+  .timeline-item--info { --tl-accent: var(--info); }
+  .timeline-item--success { --tl-accent: var(--success); }
+  .timeline-item--warning { --tl-accent: var(--warning); }
+  .timeline-item--danger { --tl-accent: var(--danger); }
+  .timeline-item--neutral { --tl-accent: var(--muted); }
+
+  /* ---- Density ---------------------------------------------------------- */
+  .timeline--compact {
+    --tl-gap: 14px;
+    --tl-col: 12px;
+    --tl-marker: 11px;
+  }
+  .timeline--compact .timeline-text { display: none; }
+
+  .timeline--roomy { --tl-gap: 32px; --tl-col: 20px; }
+
+  /* ---- A date beside the rail ------------------------------------------- */
+  /* Three columns: the time, the marker, the entry. For a feed where the
+     times are the thing being scanned and should line up. --tl-aside is the
+     width of that first column, so the rail stays put however long the
+     longest time is. */
+  .timeline--dated {
+    --tl-aside: 4.5rem;
+  }
+
+  .timeline--dated .timeline-item {
+    grid-template-columns: var(--tl-aside) var(--tl-marker) minmax(0, 1fr);
+  }
+
+  .timeline--dated .timeline-item:not(:last-child)::before {
+    inset-inline-start: calc(var(--tl-aside) + var(--tl-col) + (var(--tl-marker) - var(--tl-w)) / 2);
+  }
+
+  /* The time moves out of the body and into its own column, so it is taken
+     out of the flow of the body text rather than restyled in place. */
+  .timeline--dated .timeline-time {
+    grid-column: 1;
+    grid-row: 1;
+    padding-top: 1px;
+    text-align: end;
+  }
+
+  .timeline--dated .timeline-marker { grid-column: 2; }
+  .timeline--dated .timeline-body { grid-column: 3; }
+  .timeline--dated .timeline-body .timeline-time { display: none; }
+
+  /* ---- Alternating ------------------------------------------------------ */
+  /* The rail runs down the middle and the entries take turns. The marker is
+     the middle column in both cases; what changes is which side the body
+     sits on, and odd entries are also aligned to the rail rather than away
+     from it so the two columns read as one conversation. */
+  .timeline--split .timeline-item {
+    grid-template-columns: minmax(0, 1fr) var(--tl-marker) minmax(0, 1fr);
+  }
+
+  .timeline--split .timeline-item:not(:last-child)::before {
+    inset-inline-start: 50%;
+    translate: calc(var(--tl-w) / -2);
+  }
+
+  .timeline--split .timeline-marker { grid-column: 2; }
+
+  .timeline--split .timeline-item:nth-child(odd) .timeline-body {
+    grid-column: 1;
+    padding-inline-end: var(--tl-col);
+    text-align: end;
+  }
+
+  .timeline--split .timeline-item:nth-child(even) .timeline-body {
+    grid-column: 3;
+    padding-inline-start: var(--tl-col);
+  }
+
+  /* Two columns of prose do not fit on a phone, and an alternating timeline
+     squeezed into 360px is two columns of two-word lines. It folds back to
+     one side, which is the layout it would have had anyway. The entries keep
+     their order, because the order was never in the layout. */
+  @media (max-width: 40rem) {
+    .timeline--split .timeline-item {
+      grid-template-columns: var(--tl-marker) minmax(0, 1fr);
+    }
+    .timeline--split .timeline-item:not(:last-child)::before {
+      inset-inline-start: calc((var(--tl-marker) - var(--tl-w)) / 2);
+      translate: none;
+    }
+    .timeline--split .timeline-marker { grid-column: 1; }
+    .timeline--split .timeline-item:nth-child(odd) .timeline-body,
+    .timeline--split .timeline-item:nth-child(even) .timeline-body {
+      grid-column: 2;
+      padding-inline: 0;
+      text-align: start;
+    }
+  }
+
+  /* ---- Across ----------------------------------------------------------- */
+  /* The rail turns horizontal and the entries become columns. The segment
+     each entry draws turns with it: from the marker's trailing edge across
+     to the next marker.
+
+     overflow-x on the list itself, so the page does not gain a sideways
+     scrollbar because of one component. See the note at the top — a scroll
+     region wants tabindex="0", and this component has no script to add it. */
+  .timeline--across {
+    display: flex;
+    overflow-x: auto;
+    gap: 0;
+    padding-bottom: 4px;
+  }
+
+  .timeline--across .timeline-item {
+    flex: 1 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 8.5rem;
+    max-width: 14rem;
+    padding-bottom: 0;
+    padding-inline-end: var(--tl-gap);
+  }
+
+  .timeline--across .timeline-item:last-child { padding-inline-end: 0; }
+
+  .timeline--across .timeline-item:not(:last-child)::before {
+    top: calc((var(--tl-marker) - var(--tl-w)) / 2 + 2px);
+    bottom: auto;
+    inset-inline-start: var(--tl-marker);
+    inset-inline-end: 0;
+    border-inline-start: 0;
+    border-top: var(--tl-w) solid var(--tl-line);
+  }
+
+  .timeline--across .timeline-item--done:not(:last-child)::before {
+    border-top-color: var(--tl-accent);
+  }
+
+  .timeline--across .timeline-body { margin-top: 10px; }
+
+  .timeline--across:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}

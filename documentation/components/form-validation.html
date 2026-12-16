@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form validation | Cork Admin Docs</title>
+  <meta name="description" content="The browser already knows what is wrong. This puts it into words that stay on the page, and nothing is red before it has been answered.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../field/field.css">
+  <link rel="stylesheet" href="../../validate/validate.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/form-validation.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Form validation</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">The browser already knows what is wrong. This puts it into words that stay on the page, and nothing is red before it has been answered.</p>
+      </header>
+
+            <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/form-validation.html and
+             seadragonui/validate/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+        <h2 id="overview">What this is, and is not</h2>
+          <p>It does not implement validation. <code>required</code>, <code>type=&quot;email&quot;</code>, <code>minlength</code>, <code>pattern</code>, <code>min</code>, <code>max</code> and <code>step</code> are already implemented &mdash; in the browser, in every language it ships, tested far harder than anything written here would be, and still working when this file fails to load. What the browser does badly is <em>say</em> so: the message arrives in a bubble that vanishes on the next keystroke, shows one field at a time, and is not reliably reachable by assistive technology.</p>
+          <p>So there are two layers, and you can stop after the first. The CSS marks a field that has been answered wrongly and needs no script at all. The plugin adds the words: it reads the browser&rsquo;s own <code>validationMessage</code>, puts it in the page where it stays, wires it to the field, and on a failed submit lists everything that is wrong at the top of the form.</p>
+        <h2 id="baseline">The CSS-only baseline</h2>
+          <p>One selector does it, and it is the reason this stylesheet is short:</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">The whole baseline</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-css">.input:user-invalid,
+.textarea:user-invalid,
+.select:user-invalid { border-color: var(--danger); }</code></pre></div>
+        </div>
+          <p><code>:invalid</code> matches the moment the page loads &mdash; an empty required field is invalid before anyone has touched it &mdash; so a form styled with <code>:invalid</code> is red before it has been read. <code>:user-invalid</code> matches only after someone has interacted with the field and left it, which is exactly the rule a person would state: do not tell me I am wrong about a question I have not answered yet. It is in every current engine.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field">
+              <label class="field-label" for="d-v-base">Work email</label>
+              <input class="input" id="d-v-base" type="email" required
+                     placeholder="Type something that is not an email, then Tab away">
+              <p class="field-help">No script on this one &mdash; the edge turns red on its own.</p>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field&quot;&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;d-v-base&quot;&gt;Work email&lt;/label&gt;
+  &lt;input class=&quot;input&quot; id=&quot;d-v-base&quot; type=&quot;email&quot; required
+         placeholder=&quot;Type something that is not an email, then Tab away&quot;&gt;
+  &lt;p class=&quot;field-help&quot;&gt;No script on this one &amp;mdash; the edge turns red on its own.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The group controls are covered too</p>
+              <p><code>.otp-input:user-invalid</code> inside an <a href="input-otp.html">OTP group</a> takes the same edge, so a code that does not match its pattern marks the box it was typed into rather than the group around it.</p>
+            </div>
+          </div>
+        <h2 id="plugin">Adding the words</h2>
+          <p>Put a <code>.field-error</code> in the field, mark the form, and call <code>Validate()</code>. The paragraph can be left empty permanently &mdash; <code>.field-error:empty</code> is <code>display: none</code>, so the field carries no blank line waiting for a mistake.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <form class="field-grid" data-validate id="d-v-form">
+              <div class="form-summary" hidden></div>
+
+              <div class="field field--wide">
+                <label class="field-label" for="d-v-email">Work email</label>
+                <input class="input" id="d-v-email" type="email" name="email" required
+                       aria-describedby="d-v-email-help"
+                       data-validate-required="We need an email address to set the account up."
+                       data-validate-message="That does not look like an email address.">
+                <p class="field-help" id="d-v-email-help">Use the address your team already uses.</p>
+                <p class="field-error"></p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="d-v-pass">Password</label>
+                <input class="input" id="d-v-pass" type="password" name="password" required minlength="8"
+                       data-validate-message="Passwords are at least eight characters.">
+                <p class="field-error"></p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="d-v-team">Team size</label>
+                <select class="select" id="d-v-team" name="team" required
+                        data-validate-required="Pick the size that fits best.">
+                  <option value="">Choose&hellip;</option>
+                  <option>Just me</option>
+                  <option>2&ndash;10</option>
+                  <option>More than 10</option>
+                </select>
+                <p class="field-error"></p>
+              </div>
+
+              <div class="field field--wide">
+                <button class="btn btn-primary" type="submit">Create account</button>
+              </div>
+            </form>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;form class=&quot;field-grid&quot; data-validate id=&quot;d-v-form&quot;&gt;
+  &lt;div class=&quot;form-summary&quot; hidden&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;field field--wide&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-v-email&quot;&gt;Work email&lt;/label&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-v-email&quot; type=&quot;email&quot; name=&quot;email&quot; required
+           aria-describedby=&quot;d-v-email-help&quot;
+           data-validate-required=&quot;We need an email address to set the account up.&quot;
+           data-validate-message=&quot;That does not look like an email address.&quot;&gt;
+    &lt;p class=&quot;field-help&quot; id=&quot;d-v-email-help&quot;&gt;Use the address your team already uses.&lt;/p&gt;
+    &lt;p class=&quot;field-error&quot;&gt;&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-v-pass&quot;&gt;Password&lt;/label&gt;
+    &lt;input class=&quot;input&quot; id=&quot;d-v-pass&quot; type=&quot;password&quot; name=&quot;password&quot; required minlength=&quot;8&quot;
+           data-validate-message=&quot;Passwords are at least eight characters.&quot;&gt;
+    &lt;p class=&quot;field-error&quot;&gt;&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-v-team&quot;&gt;Team size&lt;/label&gt;
+    &lt;select class=&quot;select&quot; id=&quot;d-v-team&quot; name=&quot;team&quot; required
+            data-validate-required=&quot;Pick the size that fits best.&quot;&gt;
+      &lt;option value=&quot;&quot;&gt;Choose&amp;hellip;&lt;/option&gt;
+      &lt;option&gt;Just me&lt;/option&gt;
+      &lt;option&gt;2&amp;ndash;10&lt;/option&gt;
+      &lt;option&gt;More than 10&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;p class=&quot;field-error&quot;&gt;&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;field field--wide&quot;&gt;
+    &lt;button class=&quot;btn btn-primary&quot; type=&quot;submit&quot;&gt;Create account&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+        </div>
+          <p>Submit it empty. Nothing was marked before that; three fields are marked after it, each with its own sentence, and the summary at the top says how many there are and links to each one.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title"><code>novalidate</code> is required, and is added for you</p>
+              <p>Without it the browser shows its own bubble as well as the inline message, and jumps to the first bad field itself. The plugin sets the attribute on initialise if the markup forgot. It turns off the bubbles and the browser&rsquo;s own focus handling &mdash; <em>not</em> the constraints: <code>checkValidity()</code> and <code>validationMessage</code> work exactly as before, which is the whole basis of this component.</p>
+            </div>
+          </div>
+        <h2 id="messages">Writing your own messages</h2>
+          <p>The browser&rsquo;s message is correct, localised, and generic: &ldquo;Please fill out this field.&rdquo; Two attributes replace it, and they are separate because the two failures are different questions.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Used when</th><th scope="col">Example</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-validate-required</code></td><td>The field is empty.</td><td>&ldquo;We need an email address to set the account up.&rdquo;</td></tr>
+                <tr><td><code>data-validate-message</code></td><td>The field has something in it that does not pass.</td><td>&ldquo;That does not look like an email address.&rdquo;</td></tr>
+                <tr><td><code>data-validate-error</code></td><td>Points at the element to write into, by id, when the message does not live in the same field.</td><td>&mdash;</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Set neither and you get the browser&rsquo;s own wording, in the browser&rsquo;s own language, which is the right default for anything you have not thought about. Set one and it is used verbatim, so it is now yours to translate.</p>
+        <h2 id="summary">The summary</h2>
+          <p>An empty <code>.form-summary</code> at the top of the form is filled on a failed submit with a count and a list of links, each one jumping to the field it names. It exists because the first invalid field may be three screens down, and because &ldquo;4 things need fixing&rdquo; is information no single field has.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="form-summary">
+              <p class="form-summary-title">3 things need fixing</p>
+              <ul class="form-summary-list">
+                <li><a href="#d-v-email">We need an email address to set the account up.</a></li>
+                <li><a href="#d-v-pass">Passwords are at least eight characters.</a></li>
+                <li><a href="#d-v-team">Pick the size that fits best.</a></li>
+              </ul>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;form-summary&quot;&gt;
+  &lt;p class=&quot;form-summary-title&quot;&gt;3 things need fixing&lt;/p&gt;
+  &lt;ul class=&quot;form-summary-list&quot;&gt;
+    &lt;li&gt;&lt;a href=&quot;#d-v-email&quot;&gt;We need an email address to set the account up.&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#d-v-pass&quot;&gt;Passwords are at least eight characters.&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#d-v-team&quot;&gt;Pick the size that fits best.&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>That is the rendered shape, shown here as static markup so it is visible on the page; in a real form you write <code>&lt;div class=&quot;form-summary&quot; hidden&gt;&lt;/div&gt;</code> and the plugin fills and unhides it. Override the heading with <code>data-validate-title</code> or the <code>summaryTitle</code> option, and turn the whole thing off with <code>data-validate-summary=&quot;false&quot;</code>.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The summary takes focus, not the first bad field</p>
+              <p>Being dropped into the first of four problems tells you about one of them. Being dropped onto a list of four tells you the size of what is left, and every entry is a link into the field that needs it. The summary is focusable for exactly this reason and takes a visible ring when it receives focus.</p>
+            </div>
+          </div>
+        <h2 id="valid">The valid state is opt-in</h2>
+          <p>There is no green tick on every field as it is filled in. A form that turns green as you type is making a claim it cannot support &mdash; a well-formed email address is not a correct one &mdash; and it spends the strongest colour in the palette on the case that needs no attention. The state exists for where the check is real: a username that has actually been looked up, a coupon the server has confirmed.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field field--valid">
+              <label class="field-label" for="d-v-user">Username</label>
+              <input class="input" id="d-v-user" type="text" value="ada-lovelace"
+                     aria-describedby="d-v-user-ok">
+              <p class="field-valid" id="d-v-user-ok">Available.</p>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field field--valid&quot;&gt;
+  &lt;label class=&quot;field-label&quot; for=&quot;d-v-user&quot;&gt;Username&lt;/label&gt;
+  &lt;input class=&quot;input&quot; id=&quot;d-v-user&quot; type=&quot;text&quot; value=&quot;ada-lovelace&quot;
+         aria-describedby=&quot;d-v-user-ok&quot;&gt;
+  &lt;p class=&quot;field-valid&quot; id=&quot;d-v-user-ok&quot;&gt;Available.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p><code>.field--valid</code> on the wrapper or <code>.input--valid</code> on the control colours the edge; <code>.field-valid</code> is the message, and like <code>.field-error</code> it disappears when empty.</p>
+        <h2 id="options">Options</h2>
+          <p>Every option can also be set on one form with a data attribute, which wins over the value passed to the factory.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>root</code></td><td>&mdash;</td><td><code>document</code></td><td>Where to look for <code>[data-validate]</code>.</td></tr>
+                <tr><td><code>summary</code></td><td><code>data-validate-summary</code></td><td><code>true</code></td><td>Fill <code>.form-summary</code> on a failed submit.</td></tr>
+                <tr><td><code>focusFirst</code></td><td><code>data-validate-focus</code></td><td><code>true</code></td><td>Move focus on a failed submit &mdash; to the summary when there is one, otherwise to the first field that failed.</td></tr>
+                <tr><td><code>revalidate</code></td><td><code>data-validate-revalidate</code></td><td><code>'blur'</code></td><td>When a field that has already failed is checked again: <code>'blur'</code>, <code>'input'</code> or <code>'none'</code>.</td></tr>
+                <tr><td><code>summaryTitle</code></td><td><code>data-validate-title</code></td><td><code>null</code></td><td>Replaces &ldquo;N things need fixing&rdquo;.</td></tr>
+                <tr><td><code>onInvalid</code></td><td>&mdash;</td><td><code>null</code></td><td><code>(fields, instance) =&gt; {}</code>, after the fields are marked.</td></tr>
+                <tr><td><code>onValid</code></td><td>&mdash;</td><td><code>null</code></td><td><code>(instance) =&gt; {}</code>, with the form about to submit.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why <code>revalidate</code> defaults to <code>'blur'</code></p>
+              <p>On <code>'blur'</code>, typing still <em>clears</em> a message as soon as the value becomes valid &mdash; being told you are right as soon as you are right is never unwelcome. What it will not do is <em>add</em> one while someone is still typing. Half an email address is not a mistake, it is an email address so far, and marking it on the third keystroke is the single most irritating thing a form can do.</p>
+              <p><code>'input'</code> checks on every keystroke, both directions &mdash; use it only where the rule is checkable character by character, such as a length counter. <code>'none'</code> does neither: a message set by a submit stays until the next submit.</p>
+            </div>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Initialising</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Validate } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Validate
+
+Validate();                              // every [data-validate] form on the page
+
+Validate({ revalidate: &#x27;input&#x27; });
+
+Validate({
+  summaryTitle: &#x27;Check these before continuing&#x27;,
+  onValid: (instance) =&gt; {
+    instance.form.querySelector(&#x27;[type=submit]&#x27;).disabled = true;
+  }
+});
+
+const v = Validate.get(document.querySelector(&#x27;#signup&#x27;));
+v.check();                               // run every field, mark, return the ones that failed
+v.checkField(emailInput);                // run one
+v.clear();                               // unmark everything, empty the summary
+v.destroy();</code></pre></div>
+        </div>
+        <h2 id="events">Events</h2>
+          <p>Both on the form, bubbling and cancelable.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">detail</th><th scope="col">When</th></tr></thead>
+              <tbody>
+                <tr><td><code>validate:invalid</code></td><td><code>{ validate, fields }</code></td><td>A submit failed. <code>fields</code> is the controls that failed, in document order. The submit is already prevented.</td></tr>
+                <tr><td><code>validate:valid</code></td><td><code>{ validate }</code></td><td>A submit passed every constraint, immediately before the form submits. Cancel it to take over.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="accessibility">Accessibility</h2>
+        <h3 id="a11y-wired">The message is wired, not just shown</h3>
+          <p>A field that fails gets <code>aria-invalid=&quot;true&quot;</code> and has its error paragraph&rsquo;s id <em>appended</em> to <code>aria-describedby</code>. Appended, not replaced &mdash; so a field that was already describing a <code>.field-help</code> keeps describing it, and a screen reader reads the help and the error. Clearing the field removes that one id and leaves the rest of the attribute as it was.</p>
+        <h3 id="a11y-colour">Not colour alone</h3>
+          <p><code>.field-error</code> and <code>.field-valid</code> each carry a masked icon in a <code>::before</code> &mdash; a warning mark and a tick. That is WCAG&nbsp;1.4.1: a red border and red text say &ldquo;wrong&rdquo; only to someone who can tell red from grey. The icon is not decoration and is not optional, which is why it is in the stylesheet rather than left to the markup.</p>
+        <h3 id="a11y-nothing-early">Nothing is red before it has been answered</h3>
+          <p>Both layers agree on this. The CSS uses <code>:user-invalid</code>; the plugin keeps its own list of fields that have actually failed a check and marks nothing else. An empty required input looks like an empty input, because that is what it is.</p>
+        <h3 id="a11y-summary">The summary is reachable</h3>
+          <p>It is focusable, it is given focus on a failed submit, and each entry is a real link to the field&rsquo;s id &mdash; minting one if the control had none &mdash; so it works with the keyboard, with a screen reader and with a mouse. It is also an <code>aria-live=&quot;polite&quot;</code> region, which is safe here precisely because it is only ever written on submit: there is no moment at which it can interrupt someone mid-answer.</p>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Already handled for you</p>
+              <p>The constraints, the messages, the languages and the clamping are the browser&rsquo;s. Turn this script off and the form still validates on submit &mdash; it just does it with bubbles. That is the fallback, and it is why there is no &ldquo;validation engine&rdquo; in this kit.</p>
+            </div>
+          </div>
+        <h2 id="classes">Class reference</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class / attribute</th><th scope="col">Type</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-validate</code></td><td>Attribute</td><td>On the <code>&lt;form&gt;</code>. Marks it for the plugin and gets <code>novalidate</code> added.</td></tr>
+                <tr><td><code>.form-summary</code></td><td>Class</td><td>The list at the top. Write it empty and <code>hidden</code>.</td></tr>
+                <tr><td><code>.form-summary-title</code></td><td>Class</td><td>The count. Written by the plugin.</td></tr>
+                <tr><td><code>.form-summary-list</code></td><td>Class</td><td>The links. Written by the plugin.</td></tr>
+                <tr><td><code>.field-error</code></td><td>Class</td><td>Where the message goes. Hidden while empty. Defined in <a href="forms.html">field.css</a>.</td></tr>
+                <tr><td><code>.field-valid</code></td><td>Class</td><td>The confirmation. Hidden while empty.</td></tr>
+                <tr><td><code>.field--valid</code></td><td>Class</td><td>Green edge on the control inside.</td></tr>
+                <tr><td><code>.input--valid</code></td><td>Class</td><td>Green edge, set on the control itself.</td></tr>
+                <tr><td><code>data-validate-message</code></td><td>Attribute</td><td>Your wording for a value that does not pass.</td></tr>
+                <tr><td><code>data-validate-required</code></td><td>Attribute</td><td>Your wording for an empty field.</td></tr>
+                <tr><td><code>data-validate-error</code></td><td>Attribute</td><td>The id of the element to write the message into.</td></tr>
+              </tbody>
+            </table>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { Validate } from '../../validate/validate.js';
+
+  Validate();
+</script>
+</body>
+</html>

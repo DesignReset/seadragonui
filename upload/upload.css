@@ -1,0 +1,357 @@
+/* File upload component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:flex, ...) on the same elements still win.
+
+   Markup:
+     <div class="upload" data-upload>
+       <label class="upload-zone">
+         <input class="upload-input" type="file" name="files" multiple accept="image/*">
+         <span class="upload-icon" aria-hidden="true"><svg>…</svg></span>
+         <span class="upload-copy">
+           <span class="upload-title">Drop files here, or <span class="upload-browse">browse</span></span>
+           <span class="upload-hint">PNG or JPG, up to 5 MB each</span>
+         </span>
+       </label>
+
+       <p class="upload-error" data-upload-error role="alert" hidden></p>
+       <ul class="upload-list" data-upload-list></ul>
+     </div>
+
+   It is a REAL <input type="file"> inside a <label>, restyled rather than
+   replaced — which is what keeps the keyboard, the file picker, the form
+   submission, `accept`, `required` and the operating system's own
+   drag-and-drop working without a line of code to re-implement any of them.
+   The input is made transparent and stretched over the zone it draws, so what
+   you click, tab to and drop on is the control itself.
+
+   That last one is the part worth knowing: a file input accepts a dropped
+   file on its own. The script does not implement dropping. It paints the zone
+   while something is held over it, checks what arrived against accept and a
+   size limit, and writes the survivors back into the input — see upload.js.
+
+   The component never talks to a server. It collects files and tells the page
+   what it has; sending them is the page's job, and the progress bar below is
+   driven from whatever the page uses to send them. A UI kit that owned the
+   request would own the endpoint, the headers and the error shape with it. */
+
+:root {
+  --upload-radius: 12px;
+  --upload-accent: var(--primary);
+  /* The dashed edge is the whole affordance — it is what says "put something
+     here" before anything is dropped — so it has to clear 3:1 against the
+     surface. --line does not: at #e4dfd5 on white it is 1.33:1, which is
+     right for dividing a card from a page and far too quiet for a target.
+     The same reasoning as the checkbox's unchecked box, and a little further
+     along it — 80% rather than 75% — because a dashed line puts down roughly
+     half the ink of a solid one at the same colour. Measured, against the
+     zone's own surface: 3.74:1 in light and 4.69:1 in dark. */
+  --upload-line: color-mix(in oklab, var(--muted) 80%, var(--line));
+}
+
+@layer components {
+
+  .upload {
+    min-width: 0;
+    color: var(--ink);
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  /* ---- The zone --------------------------------------------------------- */
+  .upload-zone {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 18px;
+    border: 1.5px dashed var(--upload-line);
+    border-radius: var(--upload-radius);
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color .14s ease, background-color .14s ease;
+  }
+
+  /* ---- The input -------------------------------------------------------- */
+  /* Transparent and laid over the zone, rather than hidden: a control that is
+     display:none or visibility:hidden is not focusable and is skipped by some
+     assistive technology. Stretched to the full zone so the whole panel is
+     the drop target, not just a button inside it. */
+  .upload-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  /* ---- Zone contents ---------------------------------------------------- */
+  .upload-icon {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: var(--soft);
+    color: var(--muted);
+    transition: background-color .14s ease, color .14s ease;
+  }
+
+  .upload-icon > svg { width: 20px; height: 20px; }
+
+  /* Something standing where .upload-icon normally stands, showing what was
+     picked rather than a cloud: an .avatar for a profile picture, a thumbnail
+     for a cover image.
+
+     IT HAS TO BE OUT OF HIT-TESTING. .upload-input is absolutely positioned
+     across the whole zone so the whole panel is the drop target, and it beats
+     .upload-icon only because the icon is not positioned. A preview that is —
+     and .avatar is position: relative — paints over the input instead and
+     swallows any drop aimed at the middle of it, which is exactly where a
+     person aims when the preview is a face. It is decoration, and the label
+     around it already handles the click, so it takes itself out entirely. */
+  .upload-preview {
+    flex: 0 0 auto;
+    pointer-events: none;
+  }
+
+  .upload-copy { min-width: 0; }
+
+  .upload-title {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Underlined rather than coloured: inside a <label> it is not a link and
+     cannot be tabbed to on its own, so giving it the link colour would
+     promise a control that is not there. The underline says "this is the
+     wording for the thing you are standing on". */
+  .upload-browse {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .upload-hint {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  /* ---- Hover and drag --------------------------------------------------- */
+  @media (hover: hover) {
+    .upload-zone:hover {
+      border-color: var(--upload-accent);
+      background: color-mix(in oklab, var(--upload-accent) 4%, var(--surface));
+    }
+    .upload-zone:hover .upload-icon {
+      background: color-mix(in oklab, var(--upload-accent) 14%, var(--soft));
+      color: var(--upload-accent);
+    }
+  }
+
+  /* While something is held over the zone. Solid rather than dashed: the
+     dashes say "empty", and at the moment of the drop it is not. */
+  .upload-zone.is-dragover {
+    border-style: solid;
+    border-color: var(--upload-accent);
+    background: color-mix(in oklab, var(--upload-accent) 8%, var(--surface));
+  }
+
+  .upload-zone.is-dragover .upload-icon {
+    background: color-mix(in oklab, var(--upload-accent) 18%, var(--soft));
+    color: var(--upload-accent);
+  }
+
+  /* ---- Disabled --------------------------------------------------------- */
+  .upload-zone:has(.upload-input:disabled) {
+    cursor: not-allowed;
+    opacity: .55;
+    background: var(--soft);
+  }
+
+  /* ---- Error ------------------------------------------------------------ */
+  .upload--invalid .upload-zone { border-color: var(--danger); }
+
+  .upload-error {
+    margin: 8px 0 0;
+    color: var(--danger);
+    font-size: 12.5px;
+  }
+
+  .upload-error[hidden] { display: none; }
+
+  /* ---- The file list ---------------------------------------------------- */
+  .upload-list {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .upload-list:empty { display: none; }
+
+  .upload-file {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    min-width: 0;
+  }
+
+  /* ---- Thumbnail -------------------------------------------------------- */
+  .upload-thumb {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    overflow: hidden;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: var(--soft);
+    color: var(--muted);
+  }
+
+  .upload-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .upload-thumb > svg { width: 18px; height: 18px; }
+
+  /* The extension, for anything that is not an image. Three or four
+     characters in a box beats a generic page icon that says nothing. */
+  .upload-thumb__ext {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  /* ---- File text -------------------------------------------------------- */
+  .upload-info {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .upload-name {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .upload-size {
+    display: block;
+    margin-top: 1px;
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- Progress --------------------------------------------------------- */
+  /* Driven by the page, not by this component: set --upload-pct on the file
+     row, or hand a number to the instance's progress() and it sets it for
+     you. The track is hidden until there is something to show. */
+  .upload-progress {
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    height: 4px;
+    margin-top: 6px;
+    border-radius: 999px;
+    background: var(--soft);
+  }
+
+  .upload-bar {
+    display: block;
+    height: 100%;
+    width: var(--upload-pct, 0%);
+    border-radius: inherit;
+    background: var(--upload-accent);
+    transition: width .2s ease;
+  }
+
+  .upload-file--done .upload-bar { background: var(--success); }
+  .upload-file--failed .upload-bar { background: var(--danger); }
+
+  .upload-file--failed { border-color: var(--danger); }
+
+  .upload-file__note {
+    display: block;
+    margin-top: 2px;
+    color: var(--danger);
+    font-size: 12px;
+  }
+
+  /* ---- Remove ----------------------------------------------------------- */
+  .upload-remove {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color .12s ease, color .12s ease;
+  }
+
+  .upload-remove > svg { width: 15px; height: 15px; }
+
+  .upload-remove:hover {
+    background: color-mix(in oklab, var(--danger) 12%, transparent);
+    color: var(--danger);
+  }
+
+  /* ---- Compact ---------------------------------------------------------- */
+  /* A single row rather than a panel, for a form where the upload is one
+     field among many rather than the point of the page. */
+  .upload--compact .upload-zone {
+    padding: 11px 14px;
+    gap: 11px;
+  }
+
+  .upload--compact .upload-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .upload--compact .upload-icon > svg { width: 16px; height: 16px; }
+  .upload--compact .upload-hint { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .upload-zone,
+    .upload-icon,
+    .upload-bar,
+    .upload-remove { transition: none; }
+  }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  /* Drawn on the zone, not on the transparent input lying over it, which
+     would ring the same box twice. */
+  .upload-input:focus-visible { outline: none; }
+
+  .upload-zone:has(.upload-input:focus-visible) {
+    outline: 2px solid var(--upload-accent);
+    outline-offset: 2px;
+  }
+
+  .upload-remove:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}

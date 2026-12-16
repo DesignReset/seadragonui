@@ -1,0 +1,197 @@
+/* Colour swatch component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   This is a FORM CONTROL — the colour you pick when you are choosing a
+   dress, next to the size you pick. It is not the palette on the
+   Foundations colours page, which documents the kit's own scales and has
+   its own `.swatch` in _base/_colors-structure/. Different job, different
+   file; this one is never loaded by that page.
+
+   Markup:
+     <fieldset class="swatch-group">
+       <legend class="swatch-group__legend">Colour</legend>
+       <div class="swatch-set">
+         <label class="swatch" style="--swatch-color: #1d4ed8">
+           <input class="swatch-input" type="checkbox" name="colour" value="navy">
+           <span class="swatch-chip" aria-hidden="true"></span>
+           <span class="sr-only">Navy</span>
+         </label>
+         ...
+       </div>
+     </fieldset>
+
+   It is a real <input> under a <label>, like the checkbox component, so the
+   keyboard, the form and the label association all come from the browser.
+   Swap type="checkbox" for type="radio" when only one colour may be chosen
+   — nothing else changes, because the styling hangs off :checked either way.
+
+   THE NAME IS NOT OPTIONAL. A swatch is a square of colour and nothing
+   else; without the .sr-only name it is unusable to anyone not looking at
+   it, and ambiguous to anyone who is — "navy" and "midnight" are the same
+   square. Every example in the documentation carries one. */
+
+:root {
+  --swatch-size: 32px;
+  --swatch-color: var(--soft);
+}
+
+@layer components {
+
+  .swatch {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Transparent and laid over the chip rather than hidden: a control that is
+     display:none is not focusable and is skipped by some assistive tech. */
+  .swatch-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  /* ---- The square ------------------------------------------------------- */
+  /* The border is a colour mixed from the swatch itself rather than a fixed
+     grey, so a white swatch still has an edge and a black one is not ringed
+     in something lighter than it.
+
+     The mix is 40/60 towards --ink rather than something gentler because the
+     edge is the only thing that marks the control out when the swatch and the
+     page are near the same colour. Measured across the extremes — pure white
+     and pure black swatches — 40% clears 3:1 against the surface in both
+     modes (4.9:1 light, 3.6:1 dark). At 72%, a white swatch on a white
+     surface came to 1.9:1, which is no edge at all. */
+  .swatch-chip {
+    box-sizing: border-box;
+    width: var(--swatch-size);
+    height: var(--swatch-size);
+    border: 1px solid color-mix(in oklab, var(--swatch-color) 40%, var(--ink));
+    border-radius: 9px;
+    background: var(--swatch-color);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+
+  .swatch:hover .swatch-chip { transform: scale(1.06); }
+
+  /* ---- Selected --------------------------------------------------------- */
+  /* A ring OUTSIDE the square, in the page's ink rather than in the colour,
+     so the mark is visible whatever the swatch is — including white, and
+     including a swatch the same hue as the accent. */
+  .swatch-input:checked + .swatch-chip {
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink);
+  }
+
+  /* ---- Tick ------------------------------------------------------------- */
+  /* Optional second signal, for a set where the ring alone is doing too
+     much work. Drawn in the colour's own contrast partner. */
+  .swatch--tick .swatch-chip::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--swatch-size) * .22);
+    height: calc(var(--swatch-size) * .42);
+    border: solid var(--swatch-ink, #fff);
+    border-width: 0 2px 2px 0;
+    transform: translate(-50%, -58%) rotate(45deg) scale(.5);
+    opacity: 0;
+    transition: opacity .1s ease, transform .1s ease;
+  }
+  .swatch--tick .swatch-input:checked + .swatch-chip::after {
+    opacity: 1;
+    transform: translate(-50%, -58%) rotate(45deg) scale(1);
+  }
+
+  /* ---- Unavailable ------------------------------------------------------ */
+  /* Out of stock, rather than merely unchosen: struck through, dimmed, and
+     disabled on the input so it cannot be picked or tabbed to. */
+  .swatch:has(.swatch-input:disabled) { cursor: not-allowed; }
+  .swatch-input:disabled + .swatch-chip { opacity: .4; }
+  .swatch-input:disabled + .swatch-chip::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -2px;
+    right: -2px;
+    height: 1px;
+    background: var(--ink);
+    transform: rotate(-45deg);
+  }
+  .swatch:has(.swatch-input:disabled):hover .swatch-chip { transform: none; }
+
+  /* ---- Sizes ------------------------------------------------------------ */
+  .swatch--sm { --swatch-size: 24px; }
+  .swatch--sm .swatch-chip { border-radius: 7px; }
+  .swatch--lg { --swatch-size: 44px; }
+  .swatch--lg .swatch-chip { border-radius: 12px; }
+
+  /* ---- Round ------------------------------------------------------------ */
+  .swatch--round .swatch-chip { border-radius: 999px; }
+
+  /* ---- Two-tone --------------------------------------------------------- */
+  /* For a product that is two colours. --swatch-color is the first half and
+     --swatch-color-2 the second. */
+  .swatch--duo .swatch-chip {
+    background: linear-gradient(135deg,
+                var(--swatch-color) 0 50%,
+                var(--swatch-color-2, var(--swatch-color)) 50% 100%);
+  }
+
+  /* ---- Set and group ---------------------------------------------------- */
+  .swatch-set {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .swatch-group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .swatch-group__legend {
+    padding: 0;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* The chosen colour's name, written out beside the legend — a swatch set
+     with no visible name makes the reader hover each square to find out.
+     There is no plugin behind it: the page writes the text, because what
+     belongs there is the product's own wording ("Navy", "Navy / Ecru",
+     "2 selected") and no component can guess that. The documentation page
+     shows the four lines of script that do it. */
+  .swatch-group__value {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .swatch-chip,
+    .swatch--tick .swatch-chip::after { transition: none; }
+    .swatch:hover .swatch-chip { transform: none; }
+  }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  /* Drawn on the square, not on the transparent input lying over it, and offset
+     far enough to clear the selected ring rather than merging with it. */
+  .swatch-input:focus-visible { outline: none; }
+  .swatch-input:focus-visible + .swatch-chip {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}

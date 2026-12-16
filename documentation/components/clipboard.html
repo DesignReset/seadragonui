@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clipboard | Cork Admin Docs</title>
+  <meta name="description" content="The clipboard component: a copy button that reads its value from the markup, a copy field for keys and share links, an inline variant, and feedback that is announced as well as shown.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../clipboard/clipboard.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/clipboard.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Clipboard</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A button that copies something, and says so &mdash; on the button for whoever can see it, and in a live region for whoever cannot.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/clipboard.html and
+             seadragonui/clipboard/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+        <h2 id="basic">Basic usage</h2>
+          <p>Any button with <code>data-clipboard</code> becomes a copy button. What it copies comes from the markup, so the same behaviour serves a literal value, another element&rsquo;s text, and the input sitting beside it.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <button type="button" class="clip-btn" data-clipboard
+                    data-clipboard-text="ck_live_8f2a46d1c90b4e7fa3">
+              <svg class="clip-icon clip-icon--idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15V5a2 2 0 0 1 2-2h8"/>
+              </svg>
+              <svg class="clip-icon clip-icon--done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 13 4 4L19 7"/>
+              </svg>
+              <span class="clip-label">
+                <span class="clip-idle">Copy</span>
+                <span class="clip-done" aria-hidden="true">Copied</span>
+                <span class="clip-fail" aria-hidden="true">Press Ctrl C</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;button type=&quot;button&quot; class=&quot;clip-btn&quot; data-clipboard
+        data-clipboard-text=&quot;ck_live_8f2a46d1c90b4e7fa3&quot;&gt;
+  &lt;svg class=&quot;clip-icon clip-icon--idle&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;rect x=&quot;9&quot; y=&quot;9&quot; width=&quot;11&quot; height=&quot;11&quot; rx=&quot;2&quot;/&gt;
+    &lt;path d=&quot;M5 15V5a2 2 0 0 1 2-2h8&quot;/&gt;
+  &lt;/svg&gt;
+  &lt;svg class=&quot;clip-icon clip-icon--done&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;
+  &lt;/svg&gt;
+  &lt;span class=&quot;clip-label&quot;&gt;
+    &lt;span class=&quot;clip-idle&quot;&gt;Copy&lt;/span&gt;
+    &lt;span class=&quot;clip-done&quot; aria-hidden=&quot;true&quot;&gt;Copied&lt;/span&gt;
+    &lt;span class=&quot;clip-fail&quot; aria-hidden=&quot;true&quot;&gt;Press Ctrl C&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/button&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The script is not optional here</p>
+              <p>Most of this kit works with CSS alone and treats its script as an extra. This one does not: a stylesheet cannot copy anything. What the CSS owns is the two states.</p>
+            </div>
+          </div>
+        <h2 id="field">The field</h2>
+          <p>For a value someone is meant to take away &mdash; an API key, a share link, an invite code. The border lives on the wrapper so the input and the button cannot show a seam between them, and the button needs no attribute of its own: it finds the <code>.clip-input</code> beside it.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="clip-field">
+              <input class="clip-input clip-input--mono" type="text" aria-label="API key"
+                     value="ck_live_8f2a46d1c90b4e7fa3" readonly>
+              <button type="button" class="clip-btn clip-btn--joined" data-clipboard>
+                <svg class="clip-icon clip-icon--idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15V5a2 2 0 0 1 2-2h8"/>
+              </svg>
+              <svg class="clip-icon clip-icon--done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 13 4 4L19 7"/>
+              </svg>
+                <span class="clip-label">
+                <span class="clip-idle">Copy</span>
+                <span class="clip-done" aria-hidden="true">Copied</span>
+                <span class="clip-fail" aria-hidden="true">Press Ctrl C</span>
+              </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;clip-field&quot;&gt;
+  &lt;input class=&quot;clip-input clip-input--mono&quot; type=&quot;text&quot; aria-label=&quot;API key&quot;
+         value=&quot;ck_live_8f2a46d1c90b4e7fa3&quot; readonly&gt;
+  &lt;button type=&quot;button&quot; class=&quot;clip-btn clip-btn--joined&quot; data-clipboard&gt;
+    &lt;svg class=&quot;clip-icon clip-icon--idle&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;rect x=&quot;9&quot; y=&quot;9&quot; width=&quot;11&quot; height=&quot;11&quot; rx=&quot;2&quot;/&gt;
+    &lt;path d=&quot;M5 15V5a2 2 0 0 1 2-2h8&quot;/&gt;
+  &lt;/svg&gt;
+  &lt;svg class=&quot;clip-icon clip-icon--done&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;
+  &lt;/svg&gt;
+    &lt;span class=&quot;clip-label&quot;&gt;
+    &lt;span class=&quot;clip-idle&quot;&gt;Copy&lt;/span&gt;
+    &lt;span class=&quot;clip-done&quot; aria-hidden=&quot;true&quot;&gt;Copied&lt;/span&gt;
+    &lt;span class=&quot;clip-fail&quot; aria-hidden=&quot;true&quot;&gt;Press Ctrl C&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <p><code>readonly</code>, not <code>disabled</code>. A disabled input cannot be focused or selected, so someone who wanted to take the value by hand could not. <code>.clip-input--mono</code> is for a value read character by character, where <code>l</code> and <code>1</code> have to be told apart.</p>
+        <h2 id="inline">Inline</h2>
+          <p>A short value in the middle of a sentence, with its copy tucked in at the end. <code>data-clipboard-target="previous"</code> saves giving every one of them an id.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <p>
+              Install it with
+              <span class="clip-inline">
+                <code>npm i seadragonui</code>
+                <button type="button" class="clip-mini" data-clipboard
+                        data-clipboard-target="previous" aria-label="Copy the install command">
+                  <svg class="clip-icon clip-icon--idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15V5a2 2 0 0 1 2-2h8"/>
+              </svg>
+              <svg class="clip-icon clip-icon--done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 13 4 4L19 7"/>
+              </svg>
+                </button>
+              </span>
+              and link the stylesheet you need.
+            </p>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;p&gt;
+  Install it with
+  &lt;span class=&quot;clip-inline&quot;&gt;
+    &lt;code&gt;npm i seadragonui&lt;/code&gt;
+    &lt;button type=&quot;button&quot; class=&quot;clip-mini&quot; data-clipboard
+            data-clipboard-target=&quot;previous&quot; aria-label=&quot;Copy the install command&quot;&gt;
+      &lt;svg class=&quot;clip-icon clip-icon--idle&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;rect x=&quot;9&quot; y=&quot;9&quot; width=&quot;11&quot; height=&quot;11&quot; rx=&quot;2&quot;/&gt;
+    &lt;path d=&quot;M5 15V5a2 2 0 0 1 2-2h8&quot;/&gt;
+  &lt;/svg&gt;
+  &lt;svg class=&quot;clip-icon clip-icon--done&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;
+  &lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/span&gt;
+  and link the stylesheet you need.
+&lt;/p&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="variants">Button variants</h2>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="clip-btn" data-clipboard data-clipboard-text="plain">
+                <svg class="clip-icon clip-icon--idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15V5a2 2 0 0 1 2-2h8"/>
+              </svg>
+              <svg class="clip-icon clip-icon--done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 13 4 4L19 7"/>
+              </svg>
+                <span class="clip-label">
+                <span class="clip-idle">Copy</span>
+                <span class="clip-done" aria-hidden="true">Copied</span>
+                <span class="clip-fail" aria-hidden="true">Press Ctrl C</span>
+              </span>
+              </button>
+
+              <button type="button" class="clip-btn clip-btn--primary" data-clipboard data-clipboard-text="primary">
+                <svg class="clip-icon clip-icon--idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15V5a2 2 0 0 1 2-2h8"/>
+              </svg>
+              <svg class="clip-icon clip-icon--done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 13 4 4L19 7"/>
+              </svg>
+                <span class="clip-label">
+                <span class="clip-idle">Copy</span>
+                <span class="clip-done" aria-hidden="true">Copied</span>
+                <span class="clip-fail" aria-hidden="true">Press Ctrl C</span>
+              </span>
+              </button>
+
+              <button type="button" class="clip-btn clip-btn--quiet" data-clipboard data-clipboard-text="quiet">
+                <svg class="clip-icon clip-icon--idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15V5a2 2 0 0 1 2-2h8"/>
+              </svg>
+              <svg class="clip-icon clip-icon--done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 13 4 4L19 7"/>
+              </svg>
+                <span class="clip-label">
+                <span class="clip-idle">Copy</span>
+                <span class="clip-done" aria-hidden="true">Copied</span>
+                <span class="clip-fail" aria-hidden="true">Press Ctrl C</span>
+              </span>
+              </button>
+
+              <button type="button" class="clip-btn clip-btn--icon" data-clipboard
+                      data-clipboard-text="icon only" aria-label="Copy the value">
+                <svg class="clip-icon clip-icon--idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15V5a2 2 0 0 1 2-2h8"/>
+              </svg>
+              <svg class="clip-icon clip-icon--done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 13 4 4L19 7"/>
+              </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap items-center gap-2&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;clip-btn&quot; data-clipboard data-clipboard-text=&quot;plain&quot;&gt;
+    &lt;svg class=&quot;clip-icon clip-icon--idle&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;rect x=&quot;9&quot; y=&quot;9&quot; width=&quot;11&quot; height=&quot;11&quot; rx=&quot;2&quot;/&gt;
+    &lt;path d=&quot;M5 15V5a2 2 0 0 1 2-2h8&quot;/&gt;
+  &lt;/svg&gt;
+  &lt;svg class=&quot;clip-icon clip-icon--done&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;
+  &lt;/svg&gt;
+    &lt;span class=&quot;clip-label&quot;&gt;
+    &lt;span class=&quot;clip-idle&quot;&gt;Copy&lt;/span&gt;
+    &lt;span class=&quot;clip-done&quot; aria-hidden=&quot;true&quot;&gt;Copied&lt;/span&gt;
+    &lt;span class=&quot;clip-fail&quot; aria-hidden=&quot;true&quot;&gt;Press Ctrl C&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;/button&gt;
+
+  &lt;button type=&quot;button&quot; class=&quot;clip-btn clip-btn--primary&quot; data-clipboard data-clipboard-text=&quot;primary&quot;&gt;
+    &lt;svg class=&quot;clip-icon clip-icon--idle&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;rect x=&quot;9&quot; y=&quot;9&quot; width=&quot;11&quot; height=&quot;11&quot; rx=&quot;2&quot;/&gt;
+    &lt;path d=&quot;M5 15V5a2 2 0 0 1 2-2h8&quot;/&gt;
+  &lt;/svg&gt;
+  &lt;svg class=&quot;clip-icon clip-icon--done&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;
+  &lt;/svg&gt;
+    &lt;span class=&quot;clip-label&quot;&gt;
+    &lt;span class=&quot;clip-idle&quot;&gt;Copy&lt;/span&gt;
+    &lt;span class=&quot;clip-done&quot; aria-hidden=&quot;true&quot;&gt;Copied&lt;/span&gt;
+    &lt;span class=&quot;clip-fail&quot; aria-hidden=&quot;true&quot;&gt;Press Ctrl C&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;/button&gt;
+
+  &lt;button type=&quot;button&quot; class=&quot;clip-btn clip-btn--quiet&quot; data-clipboard data-clipboard-text=&quot;quiet&quot;&gt;
+    &lt;svg class=&quot;clip-icon clip-icon--idle&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;rect x=&quot;9&quot; y=&quot;9&quot; width=&quot;11&quot; height=&quot;11&quot; rx=&quot;2&quot;/&gt;
+    &lt;path d=&quot;M5 15V5a2 2 0 0 1 2-2h8&quot;/&gt;
+  &lt;/svg&gt;
+  &lt;svg class=&quot;clip-icon clip-icon--done&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;
+  &lt;/svg&gt;
+    &lt;span class=&quot;clip-label&quot;&gt;
+    &lt;span class=&quot;clip-idle&quot;&gt;Copy&lt;/span&gt;
+    &lt;span class=&quot;clip-done&quot; aria-hidden=&quot;true&quot;&gt;Copied&lt;/span&gt;
+    &lt;span class=&quot;clip-fail&quot; aria-hidden=&quot;true&quot;&gt;Press Ctrl C&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;/button&gt;
+
+  &lt;button type=&quot;button&quot; class=&quot;clip-btn clip-btn--icon&quot; data-clipboard
+          data-clipboard-text=&quot;icon only&quot; aria-label=&quot;Copy the value&quot;&gt;
+    &lt;svg class=&quot;clip-icon clip-icon--idle&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;rect x=&quot;9&quot; y=&quot;9&quot; width=&quot;11&quot; height=&quot;11&quot; rx=&quot;2&quot;/&gt;
+    &lt;path d=&quot;M5 15V5a2 2 0 0 1 2-2h8&quot;/&gt;
+  &lt;/svg&gt;
+  &lt;svg class=&quot;clip-icon clip-icon--done&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;path d=&quot;m5 13 4 4L19 7&quot;/&gt;
+  &lt;/svg&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">An icon-only button needs a name</p>
+              <p>The done and fail labels are <code>aria-hidden</code>, so a button with no visible label and no <code>aria-label</code> has no accessible name at all &mdash; and nothing on screen shows that. Give it one. The script checks, and says so in the console if it is missing.</p>
+            </div>
+          </div>
+        <h2 id="source">Where the value comes from</h2>
+          <p>The first of these that produces a non-empty string wins.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">#</th><th scope="col">Source</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><code>data-clipboard-text</code></td><td>A literal value on the button.</td></tr>
+                <tr><td>2</td><td><code>data-clipboard-target</code></td><td>A CSS selector, or the word <code>previous</code> for the element just before the button.</td></tr>
+                <tr><td>3</td><td>the enclosing <code>.clip-field</code></td><td>Its <code>.clip-input</code>. This is why the joined button needs no attribute.</td></tr>
+                <tr><td>4</td><td>the <code>text</code> option</td><td>A string, or a function given the instance.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A target that is an <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code> or <code>&lt;select&gt;</code> is read from its <code>value</code>; anything else from its <code>textContent</code>. That distinction matters: an input holds nothing between its tags, so reading text from one always gives the empty string.</p>
+        <h2 id="feedback">Feedback, and failure</h2>
+          <p>The two labels sit in one grid cell, so the cell is already as wide as the longer of them and the button does not resize at the moment it is pressed &mdash; measured, it holds at 88.8px through the swap. A button that moves under the pointer as it is clicked is a button that moves out from under the next click.</p>
+          <p>The failure label is kept out of that cell, so it does change the width when it arrives: 88.8px to 118.3px. That is the right trade. A failure is rare, it has to say more than one word, and nobody is about to click through it &mdash; whereas keeping it in the cell would widen every copy button on every page for a message almost none of them will show.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The name stays "Copy"</p>
+              <p>The done and fail labels are <code>aria-hidden</code> on purpose: a control&rsquo;s name should say what it does, not what just happened, and a button that renames itself to &ldquo;Copied&rdquo; is a button whose name is briefly a lie. What happened is announced instead, through a <code>role="status"</code> region the script owns &mdash; so the two never compete to say it. <code>data-clipboard-said</code> and <code>data-clipboard-failed</code> change the wording.</p>
+            </div>
+          </div>
+          <p>Copying can be refused: a page served over plain <code>http</code>, a browser that wants a gesture it did not see. The button says so rather than flashing a tick it has not earned, and if the value came from a field, that field is selected and focused so <kbd class="docs-kbd">Ctrl C</kbd> still finishes the job by hand.</p>
+        <h2 id="secure">Two ways to write</h2>
+          <p><code>navigator.clipboard.writeText</code> needs a secure context, which this kit is often not in: a page opened straight from the file system is not secure, and neither is a plain-http staging box. So there is a fallback over a temporary textarea and <code>document.execCommand('copy')</code> &mdash; deprecated, and still the only thing that works there.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">The two paths</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">function write(text) {
+  if (window.isSecureContext &amp;&amp; navigator.clipboard &amp;&amp; navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(
+      function () { return true; },
+      function () { return byTextarea(text); }   /* refused, not unavailable */
+    );
+  }
+  return Promise.resolve(byTextarea(text));
+}</code></pre></div>
+        </div>
+          <p>The fallback borrows the selection and the focus, and gives both back. Not doing so is the standard bug in this pattern: copy a share link while the reader is halfway through selecting a paragraph, and the paragraph loses its selection to a textarea that was never on screen.</p>
+        <h2 id="javascript">JavaScript</h2>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Starting it</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Clipboard();&lt;/script&gt;   &lt;!-- every [data-clipboard] on the page --&gt;
+
+&lt;!-- With a bundler, in your own JS instead:
+     import { Clipboard } from &#x27;seadragonui&#x27;;   // or &#x27;seadragonui/clipboard&#x27;
+     Clipboard(); --&gt;</code></pre></div>
+        </div>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">One button at a time</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Clipboard } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Clipboard
+
+Clipboard.create(button, options);    // or one button
+Clipboard.get(button);                // the instance on a button
+Clipboard.write(text);                // just the two-path write</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">It is no longer the global <code>Clip</code></p>
+              <p>As a script-tag plugin this was <code>window.Clip</code>, because <code>window.Clipboard</code> is already the name of a browser interface &mdash; the one <code>navigator.clipboard</code> is an instance of &mdash; and taking it would shadow a built-in that other scripts may well be feature-detecting. The package never writes to <code>window</code>: it is <code>Clipboard</code> when imported and <code>SeadragonUI.Clipboard</code> in the script-tag build, so the built-in is left alone.</p>
+            </div>
+          </div>
+        <h3 id="clip-options">Options</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>root</code></td><td><code>document</code></td><td>Where to look for <code>[data-clipboard]</code>.</td></tr>
+                <tr><td><code>timeout</code></td><td><code>1600</code></td><td>How long the copied state is held, in ms.</td></tr>
+                <tr><td><code>text</code></td><td><code>null</code></td><td>A literal value, or a function given the instance. The last source tried.</td></tr>
+                <tr><td><code>copiedText</code></td><td><code>'Copied'</code></td><td>What the live region says. <code>data-clipboard-said</code> wins.</td></tr>
+                <tr><td><code>errorText</code></td><td>a sentence</td><td>And when it could not. <code>data-clipboard-failed</code> wins.</td></tr>
+                <tr><td><code>onCopy</code></td><td><code>null</code></td><td>Called as <code>(instance, detail)</code> on success.</td></tr>
+                <tr><td><code>onError</code></td><td><code>null</code></td><td>And on failure.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h3 id="clip-instance">The instance</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Member</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>el</code></td><td>The button.</td></tr>
+                <tr><td><code>text()</code></td><td>What would be copied right now, resolved through the four sources.</td></tr>
+                <tr><td><code>copy()</code></td><td>Copies. Returns a promise for <code>true</code> or <code>false</code>.</td></tr>
+                <tr><td><code>refresh()</code></td><td>Cancels a held state.</td></tr>
+                <tr><td><code>destroy()</code></td><td>Removes the handler and any state.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>copy()</code> goes down the same path a click does, so a host app can drive it from its own control. Browsers refuse a clipboard write that no user gesture led to, and the component reports that as a failure rather than pretending it worked.</p>
+        <h3 id="clip-events">Events</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Detail</th><th scope="col">When</th></tr></thead>
+              <tbody>
+                <tr><td><code>clipboard:copy</code></td><td><code>{ clipboard, text }</code></td><td>The value reached the clipboard.</td></tr>
+                <tr><td><code>clipboard:error</code></td><td><code>{ clipboard, text, error }</code></td><td>It did not. <code>error</code> may be null.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="accessibility">Accessibility</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Concern</th><th scope="col">How it is handled</th></tr></thead>
+              <tbody>
+                <tr><td>The button&rsquo;s name</td><td>Stays &ldquo;Copy&rdquo; in every state. The done and fail labels are <code>aria-hidden</code>, so they never leak into it.</td></tr>
+                <tr><td>Confirmation</td><td>A single <code>role="status"</code> region, created once per page. Its text is cleared and re-set on a later tick, so copying twice in a row is announced twice.</td></tr>
+                <tr><td>Failure</td><td>Announced, shown on the button, and the source field is selected and focused so the value can still be taken by hand.</td></tr>
+                <tr><td>Icon-only buttons</td><td>Need an <code>aria-label</code>. The script warns in the console when one has no name at all.</td></tr>
+                <tr><td>Focus</td><td>On a field the ring is drawn on the wrapper, for whichever of the two children has focus, so the joined control rings once rather than twice.</td></tr>
+                <tr><td>Motion</td><td>The state transitions are dropped under <code>prefers-reduced-motion</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="classes">Class reference</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.clip-btn</code></td><td>The copy button.</td></tr>
+                <tr><td><code>.clip-btn--primary</code> / <code>.clip-btn--quiet</code></td><td>Filled, or borderless.</td></tr>
+                <tr><td><code>.clip-btn--icon</code></td><td>Icon only. Needs an <code>aria-label</code>.</td></tr>
+                <tr><td><code>.clip-btn--joined</code></td><td>The button inside a field.</td></tr>
+                <tr><td><code>.clip-icon--idle</code> / <code>.clip-icon--done</code></td><td>The two icons. Only the outgoing one is swapped.</td></tr>
+                <tr><td><code>.clip-label</code></td><td>The grid cell both labels share.</td></tr>
+                <tr><td><code>.clip-idle</code>, <code>.clip-done</code>, <code>.clip-fail</code></td><td>The three labels. The last two are <code>aria-hidden</code>.</td></tr>
+                <tr><td><code>.clip-field</code></td><td>Input and button as one control.</td></tr>
+                <tr><td><code>.clip-input</code></td><td>The value. Use <code>readonly</code>, never <code>disabled</code>.</td></tr>
+                <tr><td><code>.clip-input--mono</code></td><td>Monospace, for a value read character by character.</td></tr>
+                <tr><td><code>.clip-field--invalid</code></td><td>The field in an error state.</td></tr>
+                <tr><td><code>.clip-inline</code> / <code>.clip-mini</code></td><td>A value in a sentence, and its copy affordance.</td></tr>
+                <tr><td><code>.is-copied</code> / <code>.is-failed</code></td><td>Set by the script and cleared after the timeout.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h3 id="clip-tokens">Custom properties</h3>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">What it sets</th></tr></thead>
+              <tbody>
+                <tr><td><code>--clip-radius</code></td><td><code>10px</code></td><td>Button and field corners.</td></tr>
+                <tr><td><code>--clip-accent</code></td><td><code>var(--primary)</code></td><td>Hover and focus colour.</td></tr>
+                <tr><td><code>--clip-done</code></td><td><code>var(--success)</code></td><td>The copied state.</td></tr>
+                <tr><td><code>--clip-line</code></td><td><code>color-mix(in oklab, var(--muted) 75%, var(--line))</code></td><td>The edge of the button and of the field. Clears 3:1 &mdash; see below. <code>.clip-inline</code> is deliberately not drawn in it.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why the edge is not just <code>--line</code></p>
+              <p>It is the boundary of the control, so it has to clear 3:1 against what is
+              behind it. <code>--line</code> does not: 1.33:1 on white, which is right for
+              dividing a card from a page and far too quiet here &mdash; and the fill cannot
+              stand in for it, because <code>--surface</code> on <code>--page</code> is about
+              1.03:1. <code>--clip-line</code> measures 3.46:1 on <code>--surface</code> and
+              3.26:1 on <code>--page</code> in light, 4.33 and 4.70 in dark, and is the same
+              mix the checkbox, radio and switch use for their edges. The touchspin component
+              takes it as <code>--spin-line</code>; move the two together.</p>
+              <p><code>.clip-inline</code> keeps the quiet <code>--line</code> on purpose. It
+              is a value sitting in a sentence rather than a control: the value inside it is
+              text at full contrast, so its box identifies nothing that is not already
+              readable. The copy button inside it has its own edge, and that one does clear
+              3:1.</p>
+            </div>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { Clipboard } from '../../clipboard/clipboard.js';
+
+  Clipboard();
+</script>
+</body>
+</html>

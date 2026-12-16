@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Range slider | Cork Admin Docs</title>
+  <meta name="description" content="Two handles, a filled bar, non-linear scales and pips - built on noUiSlider, wearing the kit's clothes.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../vendor/nouislider/nouislider.css">
+  <link rel="stylesheet" href="../../rangeslider/rangeslider.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/rangeslider.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Range slider</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">Two handles, a filled bar, non-linear scales and pips &mdash; built on noUiSlider, wearing the kit&rsquo;s clothes.</p>
+      </header>
+
+            <article class="docs-prose">
+        <!-- =====================================================================
+             RANGE SLIDER - generated by scratchpad/doc_rangeslider.py
+             The chrome comes from _template.html, so the sidebar, topbar and footer
+             scripts cannot drift from the house template. Edit the generator, not
+             this file.
+             ================================================================== -->
+        <h2 id="overview">Overview</h2>
+          <p>Two handles on one track, a bar between them, a least distance the handles may be apart, a scale where half the width covers 0&ndash;1,000 and the other half covers 1,000&ndash;100,000. None of that is something an <code>&lt;input type=&quot;range&quot;&gt;</code> can do, and all of it is what this component is for.</p>
+          <p>It wraps <a href="https://refreshless.com/nouislider/" rel="noreferrer">noUiSlider</a> 15.8.1, which is vendored under <code>seadragonui/vendor/nouislider/</code>. The wrapper reads the kit&rsquo;s attributes, supplies a number formatter, writes the readout, keeps hidden inputs in step so the thing posts with a form, and then stands aside: <code>.slider</code> on an instance is the noUiSlider object, with its whole API intact.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">There are two sliders in this kit, and they are not rivals</p>
+              <p><a href="slider.html">Slider</a> is a restyled <code>&lt;input type=&quot;range&quot;&gt;</code>. It is a real form field, it needs no JavaScript to work, it is keyboard- and screen-reader-complete because the browser implements all of it, and it weighs nothing. Reach for it whenever one value on a straight scale is what you want &mdash; a volume, a zoom, an opacity.</p>
+              <p>Reach for this one when that is not enough. Everything below is something the native input cannot do.</p>
+            </div>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The name is <code>RangeSlider</code>, not <code>Slider</code></p>
+              <p><code>Slider</code> is already taken by the kit&rsquo;s native-input component, and <code>NoUiSlider</code> would differ from the library&rsquo;s own <code>window.noUiSlider</code> by a single capital letter &mdash; a typo that would fail at a distance from its cause. So the wrapper is <code>RangeSlider</code>, and <code>RangeSlider.library</code> returns the library itself.</p>
+            </div>
+          </div>
+        <h2 id="setup">Setup</h2>
+          <p>Three files, in this order. Both stylesheets are required.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Page head and foot</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/vendor/nouislider/nouislider.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/rangeslider/rangeslider.css&quot;&gt;
+
+&lt;script src=&quot;../seadragonui/vendor/nouislider/nouislider.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.RangeSlider();&lt;/script&gt;
+
+&lt;!-- With a bundler (npm i nouislider), in your own JS instead:
+     import noUiSlider from &#x27;nouislider&#x27;;
+     import { RangeSlider } from &#x27;seadragonui&#x27;;
+     RangeSlider.defaults.noUiSlider = noUiSlider;   // once, for every slider
+     RangeSlider(); --&gt;</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--danger">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title"><code>nouislider.css</code> is not a theme you can drop</p>
+              <p>Everywhere else the kit skips the vendor stylesheet and paints the look itself &mdash; it does that with MarkerCluster, with flatpickr&rsquo;s month-select plugin, with both of Dropzone&rsquo;s. Not here. noUiSlider&rsquo;s first forty-odd rules are not decoration, they are the geometry that makes a slider a slider: the absolutely positioned origins, the transform that moves them along the track, the direction and orientation handling, the <code>touch-action</code> and <code>user-select</code> that stop a drag from selecting the page.</p>
+              <p>Leave it out and the handles stack in the top-left corner. <code>rangeslider.css</code> then replaces every colour, border, shadow and size on top of it.</p>
+            </div>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Which is why this file is split in two</p>
+              <p>Tailwind&rsquo;s <code>@layer components</code> loses to unlayered CSS, and a vendor stylesheet is unlayered. So the kit&rsquo;s own <code>.rangeslider-*</code> classes sit inside the layer, where a utility class on the same element still beats them, while every <code>.noUi-*</code> override sits outside it, where it can beat the vendor. Writing a <code>.noUi-handle</code> rule inside the layer looks right and does nothing. <code>lightbox.css</code> is split the same way and for the same reason.</p>
+            </div>
+          </div>
+        <h2 id="anatomy">Anatomy</h2>
+          <p>The root carries the attributes. <code>[data-rangeslider-track]</code> is the element noUiSlider is built on &mdash; it must be empty, and it is the only required child. Everything else is optional furniture.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Structure</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;rangeslider&quot; data-rangeslider data-rangeslider-start=&quot;40&quot;&gt;
+
+  &lt;div class=&quot;rangeslider-head&quot;&gt;            &lt;!-- optional --&gt;
+    &lt;span class=&quot;rangeslider-label&quot;&gt;Opacity&lt;/span&gt;
+    &lt;output class=&quot;rangeslider-output&quot; data-rangeslider-output
+            aria-hidden=&quot;true&quot;&gt;&lt;/output&gt;    &lt;!-- filled by the component --&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;rangeslider-track&quot; data-rangeslider-track&gt;&lt;/div&gt;   &lt;!-- required --&gt;
+
+  &lt;div class=&quot;rangeslider-bounds&quot;&gt;          &lt;!-- optional --&gt;
+    &lt;span&gt;0%&lt;/span&gt;&lt;span&gt;100%&lt;/span&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;</code></pre></div>
+        </div>
+          <p>A root with no <code>[data-rangeslider-track]</code> gets one <code>console.warn</code> naming the missing element and is left alone. That is almost always a copy-paste that lost a line, and the warning says so rather than letting noUiSlider throw its own &ldquo;create requires a single element&rdquo; three frames away.</p>
+        <h2 id="single">One handle</h2>
+          <p>The bar fills from the minimum. Note what is <em>not</em> in the markup: no <code>connect</code>.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="rangeslider" data-rangeslider data-rangeslider-min="0" data-rangeslider-max="100"
+                 data-rangeslider-start="40" data-rangeslider-suffix="%">
+              <div class="rangeslider-head">
+                <span class="rangeslider-label">Opacity</span>
+                <output class="rangeslider-output" data-rangeslider-output aria-hidden="true"></output>
+              </div>
+              <div class="rangeslider-track" data-rangeslider-track></div>
+              <div class="rangeslider-bounds"><span>0%</span><span>100%</span></div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;rangeslider&quot; data-rangeslider data-rangeslider-min=&quot;0&quot; data-rangeslider-max=&quot;100&quot;
+     data-rangeslider-start=&quot;40&quot; data-rangeslider-suffix=&quot;%&quot;&gt;
+  &lt;div class=&quot;rangeslider-head&quot;&gt;
+    &lt;span class=&quot;rangeslider-label&quot;&gt;Opacity&lt;/span&gt;
+    &lt;output class=&quot;rangeslider-output&quot; data-rangeslider-output aria-hidden=&quot;true&quot;&gt;&lt;/output&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;rangeslider-track&quot; data-rangeslider-track&gt;&lt;/div&gt;
+  &lt;div class=&quot;rangeslider-bounds&quot;&gt;&lt;span&gt;0%&lt;/span&gt;&lt;span&gt;100%&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title"><code>connect=&quot;true&quot;</code> on one handle paints nothing</p>
+              <p>To noUiSlider, <code>connect</code> means &ldquo;join every pair of adjacent handles&rdquo;, and one handle has no pair &mdash; so <code>true</code> produces an empty track. That is the library behaving exactly as documented, and it is a surprising half-hour if you have not read that sentence. What a one-handle slider wants is <code>&quot;lower&quot;</code>, the bar from the minimum up to the handle.</p>
+              <p>So this component picks for you: leave <code>connect</code> off and it uses <code>&quot;lower&quot;</code> for one handle and <code>true</code> for two or more. Set it yourself and your value is passed through untouched.</p>
+            </div>
+          </div>
+        <h2 id="range">Two handles</h2>
+          <p>Give <code>start</code> a comma-separated list and you get one handle per value. The handle count is read from that list and nothing else.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="rangeslider" data-rangeslider data-rangeslider-min="0" data-rangeslider-max="5000"
+                 data-rangeslider-start="1200,3800" data-rangeslider-step="50"
+                 data-rangeslider-prefix="&pound;" data-rangeslider-thousand=",">
+              <div class="rangeslider-head">
+                <span class="rangeslider-label">Price range</span>
+                <output class="rangeslider-output" data-rangeslider-output aria-hidden="true"></output>
+              </div>
+              <div class="rangeslider-track" data-rangeslider-track></div>
+              <div class="rangeslider-bounds"><span>&pound;0</span><span>&pound;5,000</span></div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;rangeslider&quot; data-rangeslider data-rangeslider-min=&quot;0&quot; data-rangeslider-max=&quot;5000&quot;
+     data-rangeslider-start=&quot;1200,3800&quot; data-rangeslider-step=&quot;50&quot;
+     data-rangeslider-prefix=&quot;&amp;pound;&quot; data-rangeslider-thousand=&quot;,&quot;&gt;
+  &lt;div class=&quot;rangeslider-head&quot;&gt;
+    &lt;span class=&quot;rangeslider-label&quot;&gt;Price range&lt;/span&gt;
+    &lt;output class=&quot;rangeslider-output&quot; data-rangeslider-output aria-hidden=&quot;true&quot;&gt;&lt;/output&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;rangeslider-track&quot; data-rangeslider-track&gt;&lt;/div&gt;
+  &lt;div class=&quot;rangeslider-bounds&quot;&gt;&lt;span&gt;&amp;pound;0&lt;/span&gt;&lt;span&gt;&amp;pound;5,000&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>Three or more handles work the same way (<code>data-rangeslider-start=&quot;10,40,70&quot;</code>), and <code>connect</code> then takes a list of booleans one longer than the handle count if you want to choose which gaps are filled.</p>
+        <h2 id="format">Formatting numbers</h2>
+          <p>Four attributes cover what a slider actually needs. They apply to the readout, to the tooltips, to the pip labels and to the handles&rsquo; <code>aria-valuetext</code> &mdash; set once, correct everywhere.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Does</th><th scope="col">Example</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-rangeslider-decimals</code></td><td>Fixed decimal places</td><td><code>2</code> &rarr; <code>12.50</code></td></tr>
+                <tr><td><code>data-rangeslider-prefix</code></td><td>Written in front</td><td><code>&pound;</code> &rarr; <code>&pound;12</code></td></tr>
+                <tr><td><code>data-rangeslider-suffix</code></td><td>Written after</td><td><code> kg</code> &rarr; <code>12 kg</code></td></tr>
+                <tr><td><code>data-rangeslider-thousand</code></td><td>Thousands separator</td><td><code>,</code> &rarr; <code>12,500</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">This replaces wNumb, and that is deliberate</p>
+              <p>noUiSlider&rsquo;s own documentation reaches for wNumb, a separate 4&nbsp;KB library by the same author, to do exactly the four things in that table. The component does them in about fifteen lines instead, so the kit does not take on another dependency for a currency symbol.</p>
+              <p>If you need more than the four &mdash; a locale-aware format, words instead of numbers, a logarithmic label &mdash; pass a <code>format</code> object of your own through <a href="#escape">the escape hatch</a>. wNumb produces exactly such an object, so vendoring it later is a drop-in.</p>
+            </div>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A custom <code>format</code> needs <code>from</code>, not just <code>to</code></p>
+              <p>noUiSlider round-trips values through <code>format.from</code> whenever one is set as a string, so a formatter that cannot read its own output does not merely display oddly &mdash; it silently clamps every value to the minimum. If you write a <code>to</code> that adds a symbol, write the <code>from</code> that strips it.</p>
+            </div>
+          </div>
+        <h2 id="tooltips">Tooltips</h2>
+          <p>A bare <code>data-rangeslider-tooltips</code> puts a bubble above every handle, formatted the same way as everything else.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="rangeslider" data-rangeslider data-rangeslider-min="12" data-rangeslider-max="72"
+                 data-rangeslider-start="24,48" data-rangeslider-step="1"
+                 data-rangeslider-suffix="h" data-rangeslider-tooltips>
+              <div class="rangeslider-head">
+                <span class="rangeslider-label">Delivery window</span>
+
+              </div>
+              <div class="rangeslider-track" data-rangeslider-track></div>
+              <div class="rangeslider-bounds"><span>12h</span><span>72h</span></div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;rangeslider&quot; data-rangeslider data-rangeslider-min=&quot;12&quot; data-rangeslider-max=&quot;72&quot;
+     data-rangeslider-start=&quot;24,48&quot; data-rangeslider-step=&quot;1&quot;
+     data-rangeslider-suffix=&quot;h&quot; data-rangeslider-tooltips&gt;
+  &lt;div class=&quot;rangeslider-head&quot;&gt;
+    &lt;span class=&quot;rangeslider-label&quot;&gt;Delivery window&lt;/span&gt;
+
+  &lt;/div&gt;
+  &lt;div class=&quot;rangeslider-track&quot; data-rangeslider-track&gt;&lt;/div&gt;
+  &lt;div class=&quot;rangeslider-bounds&quot;&gt;&lt;span&gt;12h&lt;/span&gt;&lt;span&gt;72h&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>The component adds <code>.rangeslider--tooltips</code>, and the stylesheet keeps a 40px band clear above the track off that class. Without it a tooltip is drawn straight through the label and the readout &mdash; which looks fine in a demo where the handles happen to sit far to the right, and goes wrong the moment one is dragged to the minimum.</p>
+        <h2 id="pips">Pips and scales</h2>
+          <p><code>data-rangeslider-pips</code> takes one of five forms.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Value</th><th scope="col">Means</th></tr></thead>
+              <tbody>
+                <tr><td><code>range</code></td><td>A pip at every point named in the range</td></tr>
+                <tr><td><code>steps</code></td><td>A pip at every step</td></tr>
+                <tr><td><code>count:5</code></td><td>Five pips, evenly spaced</td></tr>
+                <tr><td><code>positions:0,25,50,100</code></td><td>Pips at those percentages along the track</td></tr>
+                <tr><td><code>values:0,250,900</code></td><td>Pips at those values</td></tr>
+                <tr><td><code>{&hellip;}</code></td><td>JSON, passed to noUiSlider as-is</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="rangeslider" data-rangeslider data-rangeslider-min="0" data-rangeslider-max="1000"
+                 data-rangeslider-start="250,750" data-rangeslider-step="10"
+                 data-rangeslider-pips="count:5">
+              <div class="rangeslider-head">
+                <span class="rangeslider-label">Budget</span>
+                <output class="rangeslider-output" data-rangeslider-output aria-hidden="true"></output>
+              </div>
+              <div class="rangeslider-track" data-rangeslider-track></div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;rangeslider&quot; data-rangeslider data-rangeslider-min=&quot;0&quot; data-rangeslider-max=&quot;1000&quot;
+     data-rangeslider-start=&quot;250,750&quot; data-rangeslider-step=&quot;10&quot;
+     data-rangeslider-pips=&quot;count:5&quot;&gt;
+  &lt;div class=&quot;rangeslider-head&quot;&gt;
+    &lt;span class=&quot;rangeslider-label&quot;&gt;Budget&lt;/span&gt;
+    &lt;output class=&quot;rangeslider-output&quot; data-rangeslider-output aria-hidden=&quot;true&quot;&gt;&lt;/output&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;rangeslider-track&quot; data-rangeslider-track&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>Pips are absolutely positioned below the track by the library, so the component adds <code>.rangeslider--pips</code> &mdash; and <code>.rangeslider--labels</code> when the pips carry numbers &mdash; and the stylesheet reserves the strip. Without that they overlap whatever follows the slider on the page.</p>
+        <h2 id="scales">Non-linear scales and snapping</h2>
+          <p><code>data-rangeslider-range</code> takes JSON and replaces <code>min</code>/<code>max</code>. The keys are percentages along the track, so the scale need not be linear. Here the first half of the width covers 0&ndash;1,000 and the second half covers 1,000&ndash;100,000.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="rangeslider" data-rangeslider data-rangeslider-range='{"min":[0,100],"50%":[1000,500],"max":[100000]}'
+                 data-rangeslider-start="2500" data-rangeslider-thousand=","
+                 data-rangeslider-pips="range">
+              <div class="rangeslider-head">
+                <span class="rangeslider-label">Monthly reach</span>
+                <output class="rangeslider-output" data-rangeslider-output aria-hidden="true"></output>
+              </div>
+              <div class="rangeslider-track" data-rangeslider-track></div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;rangeslider&quot; data-rangeslider data-rangeslider-range=&#x27;{&quot;min&quot;:[0,100],&quot;50%&quot;:[1000,500],&quot;max&quot;:[100000]}&#x27;
+     data-rangeslider-start=&quot;2500&quot; data-rangeslider-thousand=&quot;,&quot;
+     data-rangeslider-pips=&quot;range&quot;&gt;
+  &lt;div class=&quot;rangeslider-head&quot;&gt;
+    &lt;span class=&quot;rangeslider-label&quot;&gt;Monthly reach&lt;/span&gt;
+    &lt;output class=&quot;rangeslider-output&quot; data-rangeslider-output aria-hidden=&quot;true&quot;&gt;&lt;/output&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;rangeslider-track&quot; data-rangeslider-track&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>Each entry is either a bare value or a <code>[value, step]</code> pair, where the step applies from that point onwards. <code>data-rangeslider-snap</code> goes further: the handle may then come to rest only on a named point, which is how a slider gets a handful of uneven stops.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="rangeslider" data-rangeslider data-rangeslider-range='{"min":[0],"25%":[1],"50%":[2],"75%":[3],"max":[4]}'
+                 data-rangeslider-start="2" data-rangeslider-snap
+                 data-rangeslider-pips="range">
+              <div class="rangeslider-head">
+                <span class="rangeslider-label">Compression level</span>
+                <output class="rangeslider-output" data-rangeslider-output aria-hidden="true"></output>
+              </div>
+              <div class="rangeslider-track" data-rangeslider-track></div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;rangeslider&quot; data-rangeslider data-rangeslider-range=&#x27;{&quot;min&quot;:[0],&quot;25%&quot;:[1],&quot;50%&quot;:[2],&quot;75%&quot;:[3],&quot;max&quot;:[4]}&#x27;
+     data-rangeslider-start=&quot;2&quot; data-rangeslider-snap
+     data-rangeslider-pips=&quot;range&quot;&gt;
+  &lt;div class=&quot;rangeslider-head&quot;&gt;
+    &lt;span class=&quot;rangeslider-label&quot;&gt;Compression level&lt;/span&gt;
+    &lt;output class=&quot;rangeslider-output&quot; data-rangeslider-output aria-hidden=&quot;true&quot;&gt;&lt;/output&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;rangeslider-track&quot; data-rangeslider-track&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A start value that is not on a step is moved, quietly</p>
+              <p>Give a slider <code>start=&quot;2500&quot;</code> on a scale whose step at that point is 1,000 and it opens on 3,000, because the library snaps it. Nothing warns. If a slider opens on a number you did not write, look at the step before you look at anything else.</p>
+            </div>
+          </div>
+        <h2 id="constraints">Keeping handles apart</h2>
+          <p><code>margin</code> is the least distance the handles may be apart and <code>limit</code> is the most, both in range units rather than pixels or percent. This shift may be no shorter than four hours and no longer than twelve.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="rangeslider" data-rangeslider data-rangeslider-min="0" data-rangeslider-max="24"
+                 data-rangeslider-start="9,17" data-rangeslider-step="1"
+                 data-rangeslider-margin="4" data-rangeslider-limit="12"
+                 data-rangeslider-suffix=":00" data-rangeslider-tooltips>
+              <div class="rangeslider-head">
+                <span class="rangeslider-label">Shift</span>
+                <output class="rangeslider-output" data-rangeslider-output aria-hidden="true"></output>
+              </div>
+              <div class="rangeslider-track" data-rangeslider-track></div>
+              <div class="rangeslider-bounds"><span>at least 4h, at most 12h</span></div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;rangeslider&quot; data-rangeslider data-rangeslider-min=&quot;0&quot; data-rangeslider-max=&quot;24&quot;
+     data-rangeslider-start=&quot;9,17&quot; data-rangeslider-step=&quot;1&quot;
+     data-rangeslider-margin=&quot;4&quot; data-rangeslider-limit=&quot;12&quot;
+     data-rangeslider-suffix=&quot;:00&quot; data-rangeslider-tooltips&gt;
+  &lt;div class=&quot;rangeslider-head&quot;&gt;
+    &lt;span class=&quot;rangeslider-label&quot;&gt;Shift&lt;/span&gt;
+    &lt;output class=&quot;rangeslider-output&quot; data-rangeslider-output aria-hidden=&quot;true&quot;&gt;&lt;/output&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;rangeslider-track&quot; data-rangeslider-track&gt;&lt;/div&gt;
+  &lt;div class=&quot;rangeslider-bounds&quot;&gt;&lt;span&gt;at least 4h, at most 12h&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>This is the strongest single argument for the component over two separate number inputs: the constraint is enforced <em>while dragging</em>, by moving the other handle, rather than validated afterwards and reported as an error. <code>padding</code> does the same job at the ends of the track, keeping handles away from the extremes.</p>
+        <h2 id="vertical">Vertical</h2>
+          <p><code>data-rangeslider-orientation=&quot;vertical&quot;</code>, plus a height, because a vertical slider has no content to get one from. <code>--rangeslider-height</code> supplies it and defaults to 180px.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex gap-10">
+            <div class="rangeslider rangeslider--vertical" data-rangeslider data-rangeslider-orientation="vertical" data-rangeslider-direction="rtl"
+                 data-rangeslider-min="-12" data-rangeslider-max="12"
+                 data-rangeslider-start="-3,5" data-rangeslider-step="1"
+                 data-rangeslider-suffix=" dB" data-rangeslider-pips="count:5">
+              <div class="rangeslider-track" data-rangeslider-track></div>
+            </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;flex gap-10&quot;&gt;
+&lt;div class=&quot;rangeslider rangeslider--vertical&quot; data-rangeslider data-rangeslider-orientation=&quot;vertical&quot; data-rangeslider-direction=&quot;rtl&quot;
+     data-rangeslider-min=&quot;-12&quot; data-rangeslider-max=&quot;12&quot;
+     data-rangeslider-start=&quot;-3,5&quot; data-rangeslider-step=&quot;1&quot;
+     data-rangeslider-suffix=&quot; dB&quot; data-rangeslider-pips=&quot;count:5&quot;&gt;
+  &lt;div class=&quot;rangeslider-track&quot; data-rangeslider-track&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A vertical slider puts its minimum at the top by default</p>
+              <p>That is noUiSlider&rsquo;s choice, not a bug, and it is right for something like a ranking. It is wrong for a level, a volume or a gain, where up should mean more. <code>data-rangeslider-direction=&quot;rtl&quot;</code> flips it, which is why both sliders above carry it.</p>
+            </div>
+          </div>
+        <h2 id="forms">Posting with a form</h2>
+          <p>A noUiSlider is a <code>&lt;div&gt;</code> and submits nothing. Give the root <code>data-rangeslider-name</code> and the component appends one hidden input per handle and keeps them in step.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Handles</th><th scope="col">Attribute</th><th scope="col">Posts as</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><code>data-rangeslider-name=&quot;weight&quot;</code></td><td><code>weight</code></td></tr>
+                <tr><td>2</td><td><code>data-rangeslider-name=&quot;price&quot;</code></td><td><code>price-0</code>, <code>price-1</code></td></tr>
+                <tr><td>2</td><td><code>data-rangeslider-names=&quot;from,to&quot;</code></td><td><code>from</code>, <code>to</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The inputs carry the <strong>raw</strong> number, never the formatted one. The reader sees <code>&pound;1,200</code> and the server gets <code>1200</code> &mdash; a server that has to strip currency symbols out of a number has been handed the wrong thing.</p>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Reset is handled, and it is the part that would have bitten</p>
+              <p>A form reset restores form fields and says nothing at all to anything that is not one. Left alone, the hidden inputs would spring back to their initial values while the handles stayed exactly where they had been dragged &mdash; the one way this component could end up lying about what it is going to post, and invisible from the screen because the handles look authoritative.</p>
+              <p>So the component listens for the owning form&rsquo;s <code>reset</code> and calls noUiSlider&rsquo;s own <code>.reset()</code> on the next tick. <a href="slider.html">Slider</a> carries the same listener for the same reason.</p>
+            </div>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Float noise is cleaned off on the way out</p>
+              <p>noUiSlider stores a handle as a percentage of the track and converts back on the way out, so its raw getter hands back the arithmetic as it fell: a step-1 slider sitting on 17 reports <code>17.000000000000004</code>. The formatted getter hides it, which is exactly why it is easy to ship &mdash; the readout says <code>17:00</code> and looks right while the hidden input carries the noise.</p>
+              <p>Every value this component hands you &mdash; <code>.get()</code>, the event detail, the hidden inputs &mdash; is rounded to twelve significant digits first. That is far more precision than any slider means, so a real value passes through untouched while the noise, which lives sixteen digits down, is rounded away.</p>
+            </div>
+          </div>
+        <h2 id="attributes">Attributes</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-rangeslider</code></td><td>&mdash;</td><td>Marks the root. Required</td></tr>
+                <tr><td><code>data-rangeslider-track</code></td><td>&mdash;</td><td>Marks the element to build on. Required</td></tr>
+                <tr><td><code>data-rangeslider-output</code></td><td>&mdash;</td><td>On a child, the readout to fill. On the root, <code>false</code> switches the readout off</td></tr>
+                <tr><td><code>data-rangeslider-min</code></td><td><code>0</code></td><td>Bottom of the scale</td></tr>
+                <tr><td><code>data-rangeslider-max</code></td><td><code>100</code></td><td>Top of the scale</td></tr>
+                <tr><td><code>data-rangeslider-range</code></td><td>&mdash;</td><td>JSON scale; replaces min/max</td></tr>
+                <tr><td><code>data-rangeslider-start</code></td><td>the minimum</td><td>Value, or comma-separated list. Sets the handle count</td></tr>
+                <tr><td><code>data-rangeslider-step</code></td><td>&mdash;</td><td>Increment</td></tr>
+                <tr><td><code>data-rangeslider-snap</code></td><td><code>false</code></td><td>Handles rest only on named range points</td></tr>
+                <tr><td><code>data-rangeslider-connect</code></td><td>by handle count</td><td><code>true</code>, <code>false</code>, <code>lower</code>, <code>upper</code>, or a comma-separated list of booleans</td></tr>
+                <tr><td><code>data-rangeslider-margin</code></td><td>&mdash;</td><td>Least distance between handles</td></tr>
+                <tr><td><code>data-rangeslider-limit</code></td><td>&mdash;</td><td>Most distance between handles</td></tr>
+                <tr><td><code>data-rangeslider-padding</code></td><td>&mdash;</td><td>Dead space at the ends; one value or two</td></tr>
+                <tr><td><code>data-rangeslider-behaviour</code></td><td><code>tap</code></td><td><code>tap</code>, <code>drag</code>, <code>snap</code>, <code>hover</code>, <code>unconstrained-tap</code>, joined with <code>-</code></td></tr>
+                <tr><td><code>data-rangeslider-orientation</code></td><td><code>horizontal</code></td><td><code>horizontal</code> or <code>vertical</code></td></tr>
+                <tr><td><code>data-rangeslider-direction</code></td><td><code>ltr</code></td><td><code>rtl</code> reverses the scale</td></tr>
+                <tr><td><code>data-rangeslider-keyboard</code></td><td><code>true</code></td><td>Arrow-key control</td></tr>
+                <tr><td><code>data-rangeslider-tooltips</code></td><td><code>false</code></td><td>A bubble above every handle</td></tr>
+                <tr><td><code>data-rangeslider-pips</code></td><td>&mdash;</td><td>See <a href="#pips">Pips</a></td></tr>
+                <tr><td><code>data-rangeslider-decimals</code></td><td><code>0</code></td><td>Decimal places</td></tr>
+                <tr><td><code>data-rangeslider-prefix</code></td><td>&mdash;</td><td>Written in front of every number</td></tr>
+                <tr><td><code>data-rangeslider-suffix</code></td><td>&mdash;</td><td>Written after every number</td></tr>
+                <tr><td><code>data-rangeslider-thousand</code></td><td>&mdash;</td><td>Thousands separator</td></tr>
+                <tr><td><code>data-rangeslider-template</code></td><td>&mdash;</td><td>Readout template; <code>{0}</code>, <code>{1}</code> are the handles</td></tr>
+                <tr><td><code>data-rangeslider-name</code></td><td>&mdash;</td><td>Appends hidden inputs under this name</td></tr>
+                <tr><td><code>data-rangeslider-names</code></td><td>&mdash;</td><td>Comma-separated names, one per handle</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Attributes are read after any options passed to <code>RangeSlider.create()</code>, so markup wins over script. That is the same precedence every other component in the kit uses.</p>
+        <h2 id="options">Options</h2>
+          <p><code>RangeSlider.create(el, options)</code> takes the same names without the prefix, plus five that have no attribute form.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>names</code></td><td>array</td><td>Hidden-input names, one per handle</td></tr>
+                <tr><td><code>onUpdate</code></td><td>function</td><td><code>(slider, values)</code> on any change</td></tr>
+                <tr><td><code>onChange</code></td><td>function</td><td><code>(slider, values)</code> when the user lets go</td></tr>
+                <tr><td><code>options</code></td><td>object</td><td>Raw noUiSlider options, merged over ours. See <a href="#escape">the escape hatch</a></td></tr>
+                <tr><td><code>noUiSlider</code></td><td>object</td><td>The library itself, for a bundler: <code>import noUiSlider from 'nouislider'</code>. Not given, <code>RangeSlider.defaults.noUiSlider</code> is used, then <code>window.noUiSlider</code>; with neither, an error names the package to install</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Building one by hand</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { RangeSlider } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.RangeSlider
+
+const slider = RangeSlider.create(&#x27;#budget&#x27;, {
+  min: 0,
+  max: 10000,
+  start: [2000, 7500],
+  step: 100,
+  prefix: &#x27;$&#x27;,
+  thousand: &#x27;,&#x27;,
+  margin: 500,
+  onChange: (s, values) =&gt; {
+    console.log(&#x27;committed&#x27;, values);   // [2000, 7500]
+  }
+});</code></pre></div>
+        </div>
+        <h2 id="api">API</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Call</th><th scope="col">Returns</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>RangeSlider()</code></td><td>array</td><td>Builds every <code>[data-rangeslider]</code> on the page</td></tr>
+                <tr><td><code>RangeSlider.create(el, options)</code></td><td>instance</td><td>Builds one; takes an element or a selector</td></tr>
+                <tr><td><code>RangeSlider.get(el)</code></td><td>instance</td><td>The instance on <code>el</code>, or the one around it</td></tr>
+                <tr><td><code>RangeSlider.all()</code></td><td>array</td><td>Every instance on the page</td></tr>
+                <tr><td><code>RangeSlider.defaults</code></td><td>object</td><td>The live defaults</td></tr>
+                <tr><td><code>RangeSlider.library</code></td><td>object</td><td>The library: <code>RangeSlider.defaults.noUiSlider</code> when set, otherwise <code>window.noUiSlider</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Instance</th><th scope="col">Returns</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.get()</code></td><td>number or array</td><td>A number for one handle, an array for several</td></tr>
+                <tr><td><code>.set(value)</code></td><td>self</td><td>A number, or an array</td></tr>
+                <tr><td><code>.reset()</code></td><td>self</td><td>Back to <code>start</code></td></tr>
+                <tr><td><code>.enable()</code> / <code>.disable()</code></td><td>self</td><td>Also adds and removes the handles&rsquo; <code>tabindex</code></td></tr>
+                <tr><td><code>.format(n)</code></td><td>string</td><td>One number through this slider&rsquo;s formatter</td></tr>
+                <tr><td><code>.destroy()</code></td><td><code>null</code></td><td>Unbinds, removes the hidden inputs, restores the markup</td></tr>
+                <tr><td><code>.slider</code></td><td>object</td><td>The noUiSlider instance</td></tr>
+                <tr><td><code>.el</code> / <code>.track</code> / <code>.output</code> / <code>.fields</code></td><td>elements</td><td>The parts</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Do not disable by setting the attribute yourself</p>
+              <p><code>.disable()</code> calls noUiSlider&rsquo;s own, which sets <code>disabled</code> on the track <em>and</em> strips <code>tabindex</code> from every handle. Setting the attribute by hand does only the first: the slider greys out while its handles stay in the tab order, doing nothing when they are focused. That is a keyboard trap that looks perfectly fine on screen.</p>
+              <p>The reverse is worth knowing too. <code>.enable()</code> puts <code>tabindex=&quot;0&quot;</code> back on every handle, including on a slider built with <code>keyboard: false</code>, which never had one. Disabling and re-enabling such a slider hands it keyboard control it was built without.</p>
+            </div>
+          </div>
+        <h2 id="events">Events</h2>
+          <p>All four bubble from the root, so one listener on a container catches every slider inside it.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Detail</th><th scope="col">When</th></tr></thead>
+              <tbody>
+                <tr><td><code>rangeslider:update</code></td><td><code>{ slider, values, raw, formatted }</code></td><td>Any change, including programmatic</td></tr>
+                <tr><td><code>rangeslider:change</code></td><td><code>{ slider, values, raw, formatted }</code></td><td>The user let go</td></tr>
+                <tr><td><code>rangeslider:start</code></td><td><code>{ slider, handle }</code></td><td>A drag began</td></tr>
+                <tr><td><code>rangeslider:end</code></td><td><code>{ slider, handle }</code></td><td>A drag ended</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>values</code> is always an array of numbers, whatever the handle count, because a listener cannot know how many handles the slider it caught has. <code>.get()</code> is the other way round and matches noUiSlider&rsquo;s own shape.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">One <code>update</code> per change, not one per handle</p>
+              <p>noUiSlider&rsquo;s own <code>update</code> is a per-handle event: <code>set([35, 65])</code> on a two-handle slider fires it twice, and each firing carries the slider&rsquo;s whole value array, already final. The extra firings are therefore exact duplicates, and left alone they make every listener run twice &mdash; at best wasted work, at worst a double-counted analytics call.</p>
+              <p><code>rangeslider:update</code> drops a firing whose values match the one before it. Nothing is debounced and no event is delayed: a duplicate is identical by construction, and a real move always differs.</p>
+              <p><code>change</code> does not fire for a programmatic <code>.set()</code>. That is noUiSlider&rsquo;s rule and the right one &mdash; <code>change</code> means a person committed to a value.</p>
+            </div>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Filtering by slider</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">const slider = RangeSlider.get(&#x27;#budget&#x27;);
+
+document.addEventListener(&#x27;rangeslider:change&#x27;, (e) =&gt; {
+  if (e.detail.slider !== slider) return;
+  fetch(&#x27;/search?min=&#x27; + e.detail.values[0] + &#x27;&amp;max=&#x27; + e.detail.values[1]);
+});</code></pre></div>
+        </div>
+        <h2 id="theming">Theming</h2>
+          <p>Custom properties on <code>:root</code>, or on any <code>.rangeslider</code> to change one slider.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">Is</th></tr></thead>
+              <tbody>
+                <tr><td><code>--rangeslider-h</code></td><td><code>4px</code></td><td>Rail thickness</td></tr>
+                <tr><td><code>--rangeslider-thumb</code></td><td><code>18px</code></td><td>Handle diameter</td></tr>
+                <tr><td><code>--rangeslider-accent</code></td><td><code>var(--primary)</code></td><td>Handle and filled bar</td></tr>
+                <tr><td><code>--rangeslider-rail</code></td><td>mix of muted and line</td><td>Unfilled track</td></tr>
+                <tr><td><code>--rangeslider-radius</code></td><td><code>999px</code></td><td>Rail and handle rounding</td></tr>
+                <tr><td><code>--rangeslider-gap</code></td><td><code>10px</code></td><td>Head-to-track and track-to-bounds gap</td></tr>
+                <tr><td><code>--rangeslider-tooltip-bg</code></td><td><code>var(--ink)</code></td><td>Tooltip background</td></tr>
+                <tr><td><code>--rangeslider-tooltip-ink</code></td><td><code>var(--page)</code></td><td>Tooltip text</td></tr>
+                <tr><td><code>--rangeslider-tooltip-room</code></td><td><code>40px</code></td><td>Band kept clear above the track for tooltips</td></tr>
+                <tr><td><code>--rangeslider-pip-ink</code></td><td><code>var(--muted)</code></td><td>Pip labels</td></tr>
+                <tr><td><code>--rangeslider-pip-mark</code></td><td>mix of muted and line</td><td>Pip tick marks</td></tr>
+                <tr><td><code>--rangeslider-height</code></td><td><code>180px</code></td><td>Length of a vertical slider</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Three modifier classes change size and orientation: <code>.rangeslider--sm</code>, <code>.rangeslider--lg</code> and <code>.rangeslider--vertical</code>. The component adds <code>--vertical</code>, <code>--tooltips</code>, <code>--pips</code> and <code>--labels</code> itself where they are needed, and <code>.destroy()</code> removes only the ones it added.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The first four numbers are shared with the other slider on purpose</p>
+              <p><code>--rangeslider-h</code>, <code>--rangeslider-thumb</code>, <code>--rangeslider-accent</code> and <code>--rangeslider-rail</code> are deliberately identical to <code>slider.css</code>&rsquo;s. A range slider and a volume slider sitting in the same form must not disagree about how thick a rail is or how big a thumb is. If you change one, change the other.</p>
+            </div>
+          </div>
+        <h2 id="accessibility">Accessibility</h2>
+          <p>noUiSlider gives every handle <code>role=&quot;slider&quot;</code> with <code>aria-valuemin</code>, <code>aria-valuemax</code>, <code>aria-valuenow</code> and <code>aria-valuetext</code>, kept current on every move. On a two-handle slider the bounds narrow to the neighbouring handle, so a screen reader is told the real range each handle can reach, not the nominal one.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Key</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd> <kbd>&uarr;</kbd> <kbd>&darr;</kbd></td><td>One step</td></tr>
+                <tr><td><kbd>Page Up</kbd> <kbd>Page Down</kbd></td><td>A larger jump</td></tr>
+                <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>To the minimum or maximum</td></tr>
+                <tr><td><kbd>Tab</kbd></td><td>Between handles</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title"><code>aria-valuetext</code> carries the unit, and the readout is hidden</p>
+              <p>The component passes no <code>ariaFormat</code>, so noUiSlider falls back to the display formatter and every handle announces <code>&pound;1,200</code>, <code>12.0 kg</code> or <code>40%</code>. Stripping the decoration here looks like a kindness &mdash; nobody wants &ldquo;pound sign&rdquo; read on every nudge &mdash; but it takes the unit away and leaves a screen reader announcing <code>12</code> with nothing to hang it on. <code>aria-valuenow</code> already holds the bare number; <code>aria-valuetext</code> is the attribute that exists to carry the unit.</p>
+              <p>Which is why <code>.rangeslider-output</code> should be <code>aria-hidden</code>, as it is on every example here. An <code>&lt;output&gt;</code> has an implicit role of <code>status</code> &mdash; a live region &mdash; so leaving it exposed announces every value twice, once from the focused handle and once from the region. Hiding it loses nothing.</p>
+            </div>
+          </div>
+        <h2 id="motion">Reduced motion</h2>
+          <p>Two things animate: the handle&rsquo;s hover and active scale, and the 0.3s slide noUiSlider runs when the track is tapped. Both are switched off inside <code>@media (prefers-reduced-motion: reduce)</code>, in CSS, where the preference keeps being answered if the reader changes the setting mid-visit.</p>
+          <p>Nothing hangs off the end of either transition, so switching them off costs only the slide. That is worth stating because it is not always true &mdash; <a href="lightbox.html#motion">Lightbox</a> is the case where killing an animation also kills the event that carries the component&rsquo;s own bookkeeping, and that file has to be read before its reduced-motion block is touched.</p>
+        <h2 id="escape">The escape hatch</h2>
+          <p><code>options</code> is merged over everything the component built, last, so any noUiSlider option can be set directly &mdash; including ones with no attribute form.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Reaching the library directly</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">RangeSlider.create(&#x27;#chart-window&#x27;, {
+  start: [20, 80],
+  options: {
+    // raw noUiSlider options, merged over ours
+    behaviour: &#x27;drag-tap&#x27;,
+    format: wNumb({ decimals: 2, prefix: &#x27;$&#x27; }),
+    pips: {
+      mode: &#x27;positions&#x27;,
+      values: [0, 25, 50, 75, 100],
+      density: 2,
+      filter: (value) =&gt; value % 25 ? 2 : 1
+    }
+  }
+});
+
+// and afterwards, the library object itself
+const api = RangeSlider.get(&#x27;#chart-window&#x27;);
+api.slider.updateOptions({ margin: 10 }, false);</code></pre></div>
+        </div>
+          <p><code>api.slider</code> is the noUiSlider instance with nothing wrapped or hidden, so <code>updateOptions</code>, <code>setHandle</code>, <code>getPositions</code> and the rest of <a href="https://refreshless.com/nouislider/slider-read-write/" rel="noreferrer">the library&rsquo;s API</a> are all available. Reach for it when the wrapper is in the way; everything it does is a convenience, not a gate.</p>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script src="../../vendor/nouislider/nouislider.js"></script>
+<script type="module">
+  import { RangeSlider } from '../../rangeslider/rangeslider.js';
+
+  RangeSlider();
+</script>
+</body>
+</html>

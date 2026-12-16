@@ -1,0 +1,1666 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charts | Cork Admin Docs</title>
+  <meta name="description" content="Line, area, bar, pie, gauge and sparkline, drawn by Chart.js and coloured by the kit. Three sources, a toolbar, live updates, and a table of the same numbers under every canvas.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../card/card.css">
+  <link rel="stylesheet" href="../../loader/loader.css">
+  <link rel="stylesheet" href="../../charts/charts.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/charts.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Charts</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">Line, area, bar, pie, gauge and sparkline, drawn by Chart.js and coloured by the kit. Three sources, a toolbar, live updates, and a table of the same numbers under every canvas.</p>
+      </header>
+
+            <article class="docs-prose">
+        <h2 id="anatomy">Anatomy</h2>
+          <p>A wrapper, an optional header, and a frame with a canvas in it. The frame is the only part that is not optional: Chart.js sizes a canvas to its parent, and a canvas whose parent is sized by the canvas grows a little on every frame until the page is a mile long.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">What you write</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;charts&quot; data-charts data-charts-type=&quot;area&quot; data-charts-height=&quot;320&quot;&gt;
+  &lt;div class=&quot;charts-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;charts-title&quot;&gt;Revenue&lt;/p&gt;
+      &lt;p class=&quot;charts-sub&quot;&gt;Twelve months&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;charts-tools&quot; data-charts-toolbar&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;charts-frame&quot;&gt;
+    &lt;canvas data-charts-canvas&gt;&lt;/canvas&gt;
+  &lt;/div&gt;
+
+  &lt;script type=&quot;application/json&quot; data-charts-data&gt;
+    { &quot;labels&quot;: [&quot;Jan&quot;, &quot;Feb&quot;], &quot;series&quot;: [{ &quot;name&quot;: &quot;Revenue&quot;, &quot;data&quot;: [12, 18] }] }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre></div>
+        </div>
+        <h2 id="made-of">What it is made of</h2>
+          <p>Charts is a wrapper, not a renderer. Every line on the screen is drawn by Chart.js; everything around it, and every colour in it, comes from the kit.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Piece</th><th scope="col">Comes from</th><th scope="col">What it does here</th></tr></thead>
+              <tbody>
+                <tr><td>The drawing</td><td><code>vendor/chartjs/chart.umd.js</code></td><td>Chart.js 4.6.2, vendored. 207.6&nbsp;KB, 70.2&nbsp;KB gzipped, MIT.</td></tr>
+                <tr><td>Zoom and pan</td><td><code>vendor/chartjs/chartjs-plugin-zoom.min.js</code></td><td>21.1&nbsp;KB, MIT, no dependencies. Optional: only <code>data-charts-zoom</code> needs it.</td></tr>
+                <tr><td>The palette</td><td><code>charts.css</code></td><td><code>--charts-series-1</code> to <code>-8</code>, read off the element at draw time.</td></tr>
+                <tr><td>The spinner</td><td><a href="loader.html">loader.css</a></td><td><code>.loader</code> inside the veil while a request is out.</td></tr>
+                <tr><td>The buttons</td><td>the kit&#8217;s button styles</td><td><code>.btn .btn-outline .btn-sm</code> in the toolbar.</td></tr>
+                <tr><td>Everything else</td><td><code>charts.css</code></td><td>The frame, the header, the veil, the empty state, the HTML legend.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why the global is Charts and not Chart</p>
+              <p><code>window.Chart</code> is Chart.js itself. A component called <code>Chart</code> would overwrite the library it depends on, so the kit&#8217;s global is <code>Charts</code> &#8212; plural, and never in doubt.</p>
+            </div>
+          </div>
+        <h2 id="sources">Three ways to give it data</h2>
+          <p>All three end at the same place: a list of labels and a list of series. Pick whichever suits where the numbers are.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Source</th><th scope="col">How</th><th scope="col">When</th></tr></thead>
+              <tbody>
+                <tr><td>Inline JSON</td><td><code>&lt;script type="application/json" data-charts-data&gt;</code> inside the wrapper</td><td>The page already knows the numbers. Not executed by the browser, and <code>JSON.parse</code>&#8217;d rather than eval&#8217;d here.</td></tr>
+                <tr><td>JavaScript</td><td><code>Charts.create(el, { labels, series })</code></td><td>The numbers are computed, or they come from a framework.</td></tr>
+                <tr><td>An endpoint</td><td><code>data-charts-url="/api/revenue"</code></td><td>The server has them. Same reply shape as the inline island.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h3 id="series-shape">The shape of a series</h3>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Every field a series takes</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-json">{
+  &quot;labels&quot;: [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;],
+  &quot;series&quot;: [
+    {
+      &quot;name&quot;:   &quot;Revenue&quot;,     // the legend and tooltip label
+      &quot;data&quot;:   [12, 18, 15],  // one number per label
+      &quot;type&quot;:   &quot;line&quot;,        // overrides the chart&#x27;s type, for a mixed chart
+      &quot;axis&quot;:   &quot;y1&quot;,          // measure against the right-hand scale
+      &quot;colour&quot;: &quot;var(--danger)&quot;, // anything CSS understands; &quot;color&quot; works too
+      &quot;fill&quot;:   true,          // area under the line
+      &quot;dashed&quot;: true
+    }
+  ]
+}</code></pre></div>
+        </div>
+          <p>Only <code>data</code> is required. A bare array of numbers is accepted as a single unnamed series, and so is an array of arrays.</p>
+        <h2 id="line-area">Line and area</h2>
+          <p><code>line</code> draws the line; <code>area</code> is the same chart with the space under it filled. Two series or more get a legend without asking.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="charts" data-charts data-charts-type="area" data-charts-height="280">
+              <div class="charts-head">
+                <div>
+                  <p class="charts-title">Revenue and cost</p>
+                  <p class="charts-sub">Twelve months</p>
+                </div>
+              </div>
+              <div class="charts-frame">
+                <canvas data-charts-canvas></canvas>
+              </div>
+              <script type="application/json" data-charts-data>
+                {
+                  "labels": [
+                    "Jan",
+                    "Feb",
+                    "Mar",
+                    "Apr",
+                    "May",
+                    "Jun",
+                    "Jul",
+                    "Aug",
+                    "Sep",
+                    "Oct",
+                    "Nov",
+                    "Dec"
+                  ],
+                  "series": [
+                    {
+                      "name": "Revenue",
+                      "data": [
+                        48200,
+                        51400,
+                        49800,
+                        56100,
+                        61250,
+                        59900,
+                        64300,
+                        68100,
+                        66400,
+                        71800,
+                        76200,
+                        81050
+                      ]
+                    },
+                    {
+                      "name": "Cost",
+                      "data": [
+                        31100,
+                        32400,
+                        33050,
+                        34900,
+                        36200,
+                        36800,
+                        38400,
+                        39900,
+                        40100,
+                        42300,
+                        44050,
+                        45600
+                      ]
+                    }
+                  ]
+                }
+              </script>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;charts&quot; data-charts data-charts-type=&quot;area&quot; data-charts-height=&quot;280&quot;&gt;
+  &lt;div class=&quot;charts-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;charts-title&quot;&gt;Revenue and cost&lt;/p&gt;
+      &lt;p class=&quot;charts-sub&quot;&gt;Twelve months&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;charts-frame&quot;&gt;
+    &lt;canvas data-charts-canvas&gt;&lt;/canvas&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-charts-data&gt;
+    {
+      &quot;labels&quot;: [
+        &quot;Jan&quot;,
+        &quot;Feb&quot;,
+        &quot;Mar&quot;,
+        &quot;Apr&quot;,
+        &quot;May&quot;,
+        &quot;Jun&quot;,
+        &quot;Jul&quot;,
+        &quot;Aug&quot;,
+        &quot;Sep&quot;,
+        &quot;Oct&quot;,
+        &quot;Nov&quot;,
+        &quot;Dec&quot;
+      ],
+      &quot;series&quot;: [
+        {
+          &quot;name&quot;: &quot;Revenue&quot;,
+          &quot;data&quot;: [
+            48200,
+            51400,
+            49800,
+            56100,
+            61250,
+            59900,
+            64300,
+            68100,
+            66400,
+            71800,
+            76200,
+            81050
+          ]
+        },
+        {
+          &quot;name&quot;: &quot;Cost&quot;,
+          &quot;data&quot;: [
+            31100,
+            32400,
+            33050,
+            34900,
+            36200,
+            36800,
+            38400,
+            39900,
+            40100,
+            42300,
+            44050,
+            45600
+          ]
+        }
+      ]
+    }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h3 id="curve">Curves</h3>
+          <p><code>data-charts-curve</code> takes <code>smooth</code> (the default), <code>straight</code> or <code>stepped</code>. Smooth is a 0.35 tension, which reads as a curve without inventing peaks between the points that were measured.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="charts" data-charts data-charts-type="line" data-charts-curve="stepped" data-charts-height="240">
+              <div class="charts-head">
+                <div>
+                  <p class="charts-title">Plan changes</p>
+                  <p class="charts-sub">Stepped, because a plan changes on a day and not between two</p>
+                </div>
+              </div>
+              <div class="charts-frame">
+                <canvas data-charts-canvas></canvas>
+              </div>
+              <script type="application/json" data-charts-data>
+                {
+                  "labels": [
+                    "Jan",
+                    "Feb",
+                    "Mar",
+                    "Apr",
+                    "May",
+                    "Jun",
+                    "Jul",
+                    "Aug",
+                    "Sep",
+                    "Oct",
+                    "Nov",
+                    "Dec"
+                  ],
+                  "series": [
+                    {
+                      "name": "Seats",
+                      "data": [
+                        320,
+                        412,
+                        388,
+                        465,
+                        510,
+                        486,
+                        552,
+                        601,
+                        578,
+                        640,
+                        702,
+                        755
+                      ]
+                    }
+                  ]
+                }
+              </script>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;charts&quot; data-charts data-charts-type=&quot;line&quot; data-charts-curve=&quot;stepped&quot; data-charts-height=&quot;240&quot;&gt;
+  &lt;div class=&quot;charts-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;charts-title&quot;&gt;Plan changes&lt;/p&gt;
+      &lt;p class=&quot;charts-sub&quot;&gt;Stepped, because a plan changes on a day and not between two&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;charts-frame&quot;&gt;
+    &lt;canvas data-charts-canvas&gt;&lt;/canvas&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-charts-data&gt;
+    {
+      &quot;labels&quot;: [
+        &quot;Jan&quot;,
+        &quot;Feb&quot;,
+        &quot;Mar&quot;,
+        &quot;Apr&quot;,
+        &quot;May&quot;,
+        &quot;Jun&quot;,
+        &quot;Jul&quot;,
+        &quot;Aug&quot;,
+        &quot;Sep&quot;,
+        &quot;Oct&quot;,
+        &quot;Nov&quot;,
+        &quot;Dec&quot;
+      ],
+      &quot;series&quot;: [
+        {
+          &quot;name&quot;: &quot;Seats&quot;,
+          &quot;data&quot;: [
+            320,
+            412,
+            388,
+            465,
+            510,
+            486,
+            552,
+            601,
+            578,
+            640,
+            702,
+            755
+          ]
+        }
+      ]
+    }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="bar-column">Column and bar</h2>
+          <p><code>column</code> stands the bars up and <code>bar</code> lays them down. Chart.js calls both of them <code>bar</code> and flips <code>indexAxis</code>; the two names are here because that is how people ask for them, and the translation is the component&#8217;s job rather than yours.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="charts" data-charts data-charts-type="bar" data-charts-height="240">
+              <div class="charts-head">
+                <div>
+                  <p class="charts-title">Revenue by region</p>
+                  <p class="charts-sub">Long labels are what horizontal bars are for</p>
+                </div>
+              </div>
+              <div class="charts-frame">
+                <canvas data-charts-canvas></canvas>
+              </div>
+              <script type="application/json" data-charts-data>
+                {
+                  "labels": [
+                    "North America",
+                    "Europe",
+                    "Asia Pacific",
+                    "Latin America",
+                    "Africa"
+                  ],
+                  "series": [
+                    {
+                      "name": "Revenue",
+                      "data": [
+                        412000,
+                        318500,
+                        196400,
+                        84200,
+                        39600
+                      ]
+                    }
+                  ]
+                }
+              </script>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;charts&quot; data-charts data-charts-type=&quot;bar&quot; data-charts-height=&quot;240&quot;&gt;
+  &lt;div class=&quot;charts-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;charts-title&quot;&gt;Revenue by region&lt;/p&gt;
+      &lt;p class=&quot;charts-sub&quot;&gt;Long labels are what horizontal bars are for&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;charts-frame&quot;&gt;
+    &lt;canvas data-charts-canvas&gt;&lt;/canvas&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-charts-data&gt;
+    {
+      &quot;labels&quot;: [
+        &quot;North America&quot;,
+        &quot;Europe&quot;,
+        &quot;Asia Pacific&quot;,
+        &quot;Latin America&quot;,
+        &quot;Africa&quot;
+      ],
+      &quot;series&quot;: [
+        {
+          &quot;name&quot;: &quot;Revenue&quot;,
+          &quot;data&quot;: [
+            412000,
+            318500,
+            196400,
+            84200,
+            39600
+          ]
+        }
+      ]
+    }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h3 id="stacked">Stacked</h3>
+          <p><code>data-charts-stacked</code> stacks whatever the chart draws, so the same attribute works on an area chart. For 100% stacking, pass Chart.js its own option through <a href="#raw">the escape hatch</a>.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="charts" data-charts data-charts-type="column" data-charts-stacked data-charts-height="260">
+              <div class="charts-head">
+                <div>
+                  <p class="charts-title">Accounts opened and closed</p>
+                </div>
+              </div>
+              <div class="charts-frame">
+                <canvas data-charts-canvas></canvas>
+              </div>
+              <script type="application/json" data-charts-data>
+                {
+                  "labels": [
+                    "Jan",
+                    "Feb",
+                    "Mar",
+                    "Apr",
+                    "May",
+                    "Jun",
+                    "Jul",
+                    "Aug",
+                    "Sep",
+                    "Oct",
+                    "Nov",
+                    "Dec"
+                  ],
+                  "series": [
+                    {
+                      "name": "Opened",
+                      "data": [
+                        320,
+                        412,
+                        388,
+                        465,
+                        510,
+                        486,
+                        552,
+                        601,
+                        578,
+                        640,
+                        702,
+                        755
+                      ]
+                    },
+                    {
+                      "name": "Closed",
+                      "data": [
+                        88,
+                        96,
+                        104,
+                        92,
+                        110,
+                        121,
+                        115,
+                        128,
+                        134,
+                        126,
+                        140,
+                        148
+                      ]
+                    }
+                  ]
+                }
+              </script>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;charts&quot; data-charts data-charts-type=&quot;column&quot; data-charts-stacked data-charts-height=&quot;260&quot;&gt;
+  &lt;div class=&quot;charts-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;charts-title&quot;&gt;Accounts opened and closed&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;charts-frame&quot;&gt;
+    &lt;canvas data-charts-canvas&gt;&lt;/canvas&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-charts-data&gt;
+    {
+      &quot;labels&quot;: [
+        &quot;Jan&quot;,
+        &quot;Feb&quot;,
+        &quot;Mar&quot;,
+        &quot;Apr&quot;,
+        &quot;May&quot;,
+        &quot;Jun&quot;,
+        &quot;Jul&quot;,
+        &quot;Aug&quot;,
+        &quot;Sep&quot;,
+        &quot;Oct&quot;,
+        &quot;Nov&quot;,
+        &quot;Dec&quot;
+      ],
+      &quot;series&quot;: [
+        {
+          &quot;name&quot;: &quot;Opened&quot;,
+          &quot;data&quot;: [
+            320,
+            412,
+            388,
+            465,
+            510,
+            486,
+            552,
+            601,
+            578,
+            640,
+            702,
+            755
+          ]
+        },
+        {
+          &quot;name&quot;: &quot;Closed&quot;,
+          &quot;data&quot;: [
+            88,
+            96,
+            104,
+            92,
+            110,
+            121,
+            115,
+            128,
+            134,
+            126,
+            140,
+            148
+          ]
+        }
+      ]
+    }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="pie-donut">Pie, donut and gauge</h2>
+          <p>One series spread over several labels colours its <em>slices</em> from the palette rather than painting the whole ring one colour. That is the one place the palette runs across points instead of across series, and it is what makes a pie chart look like a pie chart.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="charts" data-charts data-charts-type="donut" data-charts-height="260" data-charts-legend="html" data-charts-centre="6,150|seats in use">
+              <div class="charts-head">
+                <div>
+                  <p class="charts-title">Seats by plan</p>
+                </div>
+              </div>
+              <ul class="charts-legend" data-charts-legend-list></ul>
+              <div class="charts-frame">
+                <canvas data-charts-canvas></canvas>
+              </div>
+              <script type="application/json" data-charts-data>
+                {
+                  "labels": [
+                    "Starter",
+                    "Team",
+                    "Scale",
+                    "Enterprise"
+                  ],
+                  "series": [
+                    {
+                      "name": "Seats",
+                      "data": [
+                        1840,
+                        2610,
+                        1290,
+                        410
+                      ]
+                    }
+                  ]
+                }
+              </script>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;charts&quot; data-charts data-charts-type=&quot;donut&quot; data-charts-height=&quot;260&quot; data-charts-legend=&quot;html&quot; data-charts-centre=&quot;6,150|seats in use&quot;&gt;
+  &lt;div class=&quot;charts-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;charts-title&quot;&gt;Seats by plan&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;ul class=&quot;charts-legend&quot; data-charts-legend-list&gt;&lt;/ul&gt;
+  &lt;div class=&quot;charts-frame&quot;&gt;
+    &lt;canvas data-charts-canvas&gt;&lt;/canvas&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-charts-data&gt;
+    {
+      &quot;labels&quot;: [
+        &quot;Starter&quot;,
+        &quot;Team&quot;,
+        &quot;Scale&quot;,
+        &quot;Enterprise&quot;
+      ],
+      &quot;series&quot;: [
+        {
+          &quot;name&quot;: &quot;Seats&quot;,
+          &quot;data&quot;: [
+            1840,
+            2610,
+            1290,
+            410
+          ]
+        }
+      ]
+    }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h3 id="centre">The centre label</h3>
+          <p><code>data-charts-centre</code> writes text into the hole. A pipe splits it into a big line and a small one. It is drawn onto the canvas by a plugin rather than laid over it in a <code>&lt;div&gt;</code>, which means it is inside the exported PNG as well as on the screen.</p>
+        <h3 id="gauge">Gauge</h3>
+          <p>A gauge is a donut with half a circumference, turned a quarter turn, and a thinner ring. The <code>gauge</code> type sets those three so the markup does not have to; give it two slices, the part used and the part left.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="charts" data-charts data-charts-type="gauge" data-charts-height="190" data-charts-legend="none" data-charts-centre="68%|of the storage plan">
+              <div class="charts-frame">
+                <canvas data-charts-canvas></canvas>
+              </div>
+              <script type="application/json" data-charts-data>
+                {
+                  "labels": [
+                    "Used",
+                    "Free"
+                  ],
+                  "series": [
+                    {
+                      "name": "Storage",
+                      "data": [
+                        68,
+                        32
+                      ]
+                    }
+                  ]
+                }
+              </script>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;charts&quot; data-charts data-charts-type=&quot;gauge&quot; data-charts-height=&quot;190&quot; data-charts-legend=&quot;none&quot; data-charts-centre=&quot;68%|of the storage plan&quot;&gt;
+  &lt;div class=&quot;charts-frame&quot;&gt;
+    &lt;canvas data-charts-canvas&gt;&lt;/canvas&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-charts-data&gt;
+    {
+      &quot;labels&quot;: [
+        &quot;Used&quot;,
+        &quot;Free&quot;
+      ],
+      &quot;series&quot;: [
+        {
+          &quot;name&quot;: &quot;Storage&quot;,
+          &quot;data&quot;: [
+            68,
+            32
+          ]
+        }
+      ]
+    }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h3 id="radar-polar">Radar and polar</h3>
+          <p>Both are passed to Chart.js as they are. A radar chart fills by default, because an unfilled one is hard to read against its own grid.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="charts" data-charts data-charts-type="radar" data-charts-height="280">
+              <div class="charts-head">
+                <div>
+                  <p class="charts-title">Score by area</p>
+                </div>
+              </div>
+              <div class="charts-frame">
+                <canvas data-charts-canvas></canvas>
+              </div>
+              <script type="application/json" data-charts-data>
+                {
+                  "labels": [
+                    "Speed",
+                    "Support",
+                    "Price",
+                    "Features",
+                    "Docs"
+                  ],
+                  "series": [
+                    {
+                      "name": "Us",
+                      "data": [
+                        86,
+                        92,
+                        71,
+                        88,
+                        79
+                      ]
+                    },
+                    {
+                      "name": "Them",
+                      "data": [
+                        74,
+                        68,
+                        85,
+                        72,
+                        64
+                      ]
+                    }
+                  ]
+                }
+              </script>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;charts&quot; data-charts data-charts-type=&quot;radar&quot; data-charts-height=&quot;280&quot;&gt;
+  &lt;div class=&quot;charts-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;charts-title&quot;&gt;Score by area&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;charts-frame&quot;&gt;
+    &lt;canvas data-charts-canvas&gt;&lt;/canvas&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-charts-data&gt;
+    {
+      &quot;labels&quot;: [
+        &quot;Speed&quot;,
+        &quot;Support&quot;,
+        &quot;Price&quot;,
+        &quot;Features&quot;,
+        &quot;Docs&quot;
+      ],
+      &quot;series&quot;: [
+        {
+          &quot;name&quot;: &quot;Us&quot;,
+          &quot;data&quot;: [
+            86,
+            92,
+            71,
+            88,
+            79
+          ]
+        },
+        {
+          &quot;name&quot;: &quot;Them&quot;,
+          &quot;data&quot;: [
+            74,
+            68,
+            85,
+            72,
+            64
+          ]
+        }
+      ]
+    }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="sparklines">Sparklines</h2>
+          <p><code>.charts--spark</code> is the whole difference: no axes, no legend, no tooltip, no points, and a height of 56px instead of 320. There is no header either, because the card around it already says what the number is.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="grid gap-4 sm:grid-cols-3">
+              <div class="card p-4">
+                <p class="text-[13px] font-medium text-muted">Monthly revenue</p>
+                <p class="mt-1 font-display text-2xl font-bold">$81,050</p>
+                <p class="mt-0.5 text-xs text-muted">+6.4%</p>
+                <div class="charts charts--spark mt-3" data-charts data-charts-type="area" data-charts-legend="none">
+                  <div class="charts-frame"><canvas data-charts-canvas></canvas></div>
+                  <script type="application/json" data-charts-data>
+                    {
+                      "labels": [
+                        "",
+                        "",
+                        "",
+                        "",
+                        "",
+                        "",
+                        "",
+                        ""
+                      ],
+                      "series": [
+                        {
+                          "name": "Monthly revenue",
+                          "data": [
+                            61.2,
+                            59.9,
+                            64.3,
+                            68.1,
+                            66.4,
+                            71.8,
+                            76.2,
+                            81.0
+                          ]
+                        }
+                      ]
+                    }
+                  </script>
+                </div>
+              </div>
+              <div class="card p-4">
+                <p class="text-[13px] font-medium text-muted">Active seats</p>
+                <p class="mt-1 font-display text-2xl font-bold">6,150</p>
+                <p class="mt-0.5 text-xs text-muted">+2.1%</p>
+                <div class="charts charts--spark mt-3" data-charts data-charts-type="area" data-charts-legend="none">
+                  <div class="charts-frame"><canvas data-charts-canvas></canvas></div>
+                  <script type="application/json" data-charts-data>
+                    {
+                      "labels": [
+                        "",
+                        "",
+                        "",
+                        "",
+                        "",
+                        "",
+                        "",
+                        ""
+                      ],
+                      "series": [
+                        {
+                          "name": "Active seats",
+                          "data": [
+                            5.4,
+                            5.5,
+                            5.6,
+                            5.6,
+                            5.8,
+                            5.9,
+                            6.0,
+                            6.15
+                          ]
+                        }
+                      ]
+                    }
+                  </script>
+                </div>
+              </div>
+              <div class="card p-4">
+                <p class="text-[13px] font-medium text-muted">Open tickets</p>
+                <p class="mt-1 font-display text-2xl font-bold">38</p>
+                <p class="mt-0.5 text-xs text-muted">&#8722;9 this week</p>
+                <div class="charts charts--spark mt-3" data-charts data-charts-type="area" data-charts-legend="none">
+                  <div class="charts-frame"><canvas data-charts-canvas></canvas></div>
+                  <script type="application/json" data-charts-data>
+                    {
+                      "labels": [
+                        "",
+                        "",
+                        "",
+                        "",
+                        "",
+                        "",
+                        "",
+                        ""
+                      ],
+                      "series": [
+                        {
+                          "name": "Open tickets",
+                          "data": [
+                            71,
+                            64,
+                            58,
+                            61,
+                            52,
+                            47,
+                            44,
+                            38
+                          ]
+                        }
+                      ]
+                    }
+                  </script>
+                </div>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;grid gap-4 sm:grid-cols-3&quot;&gt;
+  &lt;div class=&quot;card p-4&quot;&gt;
+    &lt;p class=&quot;text-[13px] font-medium text-muted&quot;&gt;Monthly revenue&lt;/p&gt;
+    &lt;p class=&quot;mt-1 font-display text-2xl font-bold&quot;&gt;$81,050&lt;/p&gt;
+    &lt;p class=&quot;mt-0.5 text-xs text-muted&quot;&gt;+6.4%&lt;/p&gt;
+    &lt;div class=&quot;charts charts--spark mt-3&quot; data-charts data-charts-type=&quot;area&quot; data-charts-legend=&quot;none&quot;&gt;
+      &lt;div class=&quot;charts-frame&quot;&gt;&lt;canvas data-charts-canvas&gt;&lt;/canvas&gt;&lt;/div&gt;
+      &lt;script type=&quot;application/json&quot; data-charts-data&gt;
+        {
+          &quot;labels&quot;: [
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;
+          ],
+          &quot;series&quot;: [
+            {
+              &quot;name&quot;: &quot;Monthly revenue&quot;,
+              &quot;data&quot;: [
+                61.2,
+                59.9,
+                64.3,
+                68.1,
+                66.4,
+                71.8,
+                76.2,
+                81.0
+              ]
+            }
+          ]
+        }
+      &lt;/script&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card p-4&quot;&gt;
+    &lt;p class=&quot;text-[13px] font-medium text-muted&quot;&gt;Active seats&lt;/p&gt;
+    &lt;p class=&quot;mt-1 font-display text-2xl font-bold&quot;&gt;6,150&lt;/p&gt;
+    &lt;p class=&quot;mt-0.5 text-xs text-muted&quot;&gt;+2.1%&lt;/p&gt;
+    &lt;div class=&quot;charts charts--spark mt-3&quot; data-charts data-charts-type=&quot;area&quot; data-charts-legend=&quot;none&quot;&gt;
+      &lt;div class=&quot;charts-frame&quot;&gt;&lt;canvas data-charts-canvas&gt;&lt;/canvas&gt;&lt;/div&gt;
+      &lt;script type=&quot;application/json&quot; data-charts-data&gt;
+        {
+          &quot;labels&quot;: [
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;
+          ],
+          &quot;series&quot;: [
+            {
+              &quot;name&quot;: &quot;Active seats&quot;,
+              &quot;data&quot;: [
+                5.4,
+                5.5,
+                5.6,
+                5.6,
+                5.8,
+                5.9,
+                6.0,
+                6.15
+              ]
+            }
+          ]
+        }
+      &lt;/script&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card p-4&quot;&gt;
+    &lt;p class=&quot;text-[13px] font-medium text-muted&quot;&gt;Open tickets&lt;/p&gt;
+    &lt;p class=&quot;mt-1 font-display text-2xl font-bold&quot;&gt;38&lt;/p&gt;
+    &lt;p class=&quot;mt-0.5 text-xs text-muted&quot;&gt;&amp;#8722;9 this week&lt;/p&gt;
+    &lt;div class=&quot;charts charts--spark mt-3&quot; data-charts data-charts-type=&quot;area&quot; data-charts-legend=&quot;none&quot;&gt;
+      &lt;div class=&quot;charts-frame&quot;&gt;&lt;canvas data-charts-canvas&gt;&lt;/canvas&gt;&lt;/div&gt;
+      &lt;script type=&quot;application/json&quot; data-charts-data&gt;
+        {
+          &quot;labels&quot;: [
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;,
+            &quot;&quot;
+          ],
+          &quot;series&quot;: [
+            {
+              &quot;name&quot;: &quot;Open tickets&quot;,
+              &quot;data&quot;: [
+                71,
+                64,
+                58,
+                61,
+                52,
+                47,
+                44,
+                38
+              ]
+            }
+          ]
+        }
+      &lt;/script&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="mixed">Mixed types and a second axis</h2>
+          <p>A series carries its own <code>type</code> to break away from the chart&#8217;s, and its own <code>axis</code> to be measured against a right-hand scale instead of the left. Dollars and seats share an x axis and nothing else; one scale for both flattens the smaller of them onto the floor.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="charts" data-charts data-charts-type="column" data-charts-height="300" data-charts-zoom data-charts-tools="reset,png">
+              <div class="charts-head">
+                <div>
+                  <p class="charts-title">Revenue against seats</p>
+                  <p class="charts-sub">Wheel to zoom, drag to pan</p>
+                </div>
+                <div class="charts-tools" data-charts-toolbar></div>
+              </div>
+              <div class="charts-frame">
+                <canvas data-charts-canvas></canvas>
+              </div>
+              <script type="application/json" data-charts-data>
+                {
+                  "labels": [
+                    "Jan",
+                    "Feb",
+                    "Mar",
+                    "Apr",
+                    "May",
+                    "Jun",
+                    "Jul",
+                    "Aug",
+                    "Sep",
+                    "Oct",
+                    "Nov",
+                    "Dec"
+                  ],
+                  "series": [
+                    {
+                      "name": "Revenue",
+                      "data": [
+                        48200,
+                        51400,
+                        49800,
+                        56100,
+                        61250,
+                        59900,
+                        64300,
+                        68100,
+                        66400,
+                        71800,
+                        76200,
+                        81050
+                      ]
+                    },
+                    {
+                      "name": "Seats added",
+                      "data": [
+                        320,
+                        412,
+                        388,
+                        465,
+                        510,
+                        486,
+                        552,
+                        601,
+                        578,
+                        640,
+                        702,
+                        755
+                      ],
+                      "type": "line",
+                      "axis": "y1"
+                    }
+                  ]
+                }
+              </script>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;charts&quot; data-charts data-charts-type=&quot;column&quot; data-charts-height=&quot;300&quot; data-charts-zoom data-charts-tools=&quot;reset,png&quot;&gt;
+  &lt;div class=&quot;charts-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;charts-title&quot;&gt;Revenue against seats&lt;/p&gt;
+      &lt;p class=&quot;charts-sub&quot;&gt;Wheel to zoom, drag to pan&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;charts-tools&quot; data-charts-toolbar&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;charts-frame&quot;&gt;
+    &lt;canvas data-charts-canvas&gt;&lt;/canvas&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-charts-data&gt;
+    {
+      &quot;labels&quot;: [
+        &quot;Jan&quot;,
+        &quot;Feb&quot;,
+        &quot;Mar&quot;,
+        &quot;Apr&quot;,
+        &quot;May&quot;,
+        &quot;Jun&quot;,
+        &quot;Jul&quot;,
+        &quot;Aug&quot;,
+        &quot;Sep&quot;,
+        &quot;Oct&quot;,
+        &quot;Nov&quot;,
+        &quot;Dec&quot;
+      ],
+      &quot;series&quot;: [
+        {
+          &quot;name&quot;: &quot;Revenue&quot;,
+          &quot;data&quot;: [
+            48200,
+            51400,
+            49800,
+            56100,
+            61250,
+            59900,
+            64300,
+            68100,
+            66400,
+            71800,
+            76200,
+            81050
+          ]
+        },
+        {
+          &quot;name&quot;: &quot;Seats added&quot;,
+          &quot;data&quot;: [
+            320,
+            412,
+            388,
+            465,
+            510,
+            486,
+            552,
+            601,
+            578,
+            640,
+            702,
+            755
+          ],
+          &quot;type&quot;: &quot;line&quot;,
+          &quot;axis&quot;: &quot;y1&quot;
+        }
+      ]
+    }
+  &lt;/script&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <!-- =====================================================================
+             The second axis appears on its own: any series with <code>"axis": "y1"</code> brings it. Its grid is off, so two sets of rules never cross-hatch the plot.
+             ================================================================== -->
+        <h2 id="palette">The palette</h2>
+          <p>A canvas cannot read a custom property, and Chart.js has never heard of <code>.dark</code>. So the palette lives in CSS, where the rest of the kit&#8217;s colour lives, and charts.js reads it off the element through the browser &#8212; which resolves the <code>var()</code> chain, the <code>color-mix()</code> and the <code>oklch()</code> on the way. Nothing in the script carries a hex literal.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">Paints</th></tr></thead>
+              <tbody>
+                <tr><td><code>--charts-series-1</code> &#8230; <code>-8</code></td><td>primary, info, warning, secondary, success, danger, and two lighter steps</td><td>The series, in order. A ninth series wraps back to the first.</td></tr>
+                <tr><td><code>--charts-ink</code></td><td><code>var(--ink)</code></td><td>The centre label.</td></tr>
+                <tr><td><code>--charts-muted</code></td><td><code>var(--muted)</code></td><td>Axis ticks and legend text.</td></tr>
+                <tr><td><code>--charts-grid</code></td><td><code>var(--line)</code>, softened</td><td>The horizontal rules.</td></tr>
+                <tr><td><code>--charts-surface</code></td><td><code>var(--surface)</code></td><td>The gap between pie slices, and the background painted behind an exported PNG.</td></tr>
+                <tr><td><code>--charts-point</code></td><td><code>var(--surface)</code></td><td>The middle of a hovered point.</td></tr>
+                <tr><td><code>--charts-tooltip-bg</code> / <code>-ink</code></td><td><code>var(--ink)</code> / <code>var(--surface)</code></td><td>The tooltip.</td></tr>
+                <tr><td><code>--charts-height</code></td><td><code>320px</code></td><td>The frame. <code>data-charts-height</code> sets it per chart.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">One chart in different colours</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-css">/* on the element, for one chart */
+&lt;div class=&quot;charts&quot; data-charts style=&quot;--charts-series-1: var(--danger)&quot;&gt;
+
+/* in your own stylesheet, for all of them */
+:root {
+  --charts-series-1: #7c3aed;
+  --charts-series-2: #06b6d4;
+}</code></pre></div>
+        </div>
+        <h2 id="dark-mode">Dark mode</h2>
+          <p>Nothing to do. The tokens are read when a chart draws, and a <code>MutationObserver</code> on <code>&lt;html&gt;</code> redraws every chart when the class changes &#8212; which is how a chart hears about the theme, since <a href="../foundations/colors.html">the mode toggle</a> flips a class and dispatches no event.</p>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Try it</p>
+              <p>Switch the theme with the toggle in the header. Every chart on this page repaints: ticks, grid, tooltip and series.</p>
+            </div>
+          </div>
+        <h2 id="toolbar">The toolbar and export</h2>
+          <p><code>data-charts-tools</code> lists the buttons you want; an empty <code>&lt;div data-charts-toolbar&gt;</code> is where they go. Leave either out and there is no toolbar.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Name</th><th scope="col">Button</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>png</code></td><td>PNG</td><td>Downloads the canvas. The surface colour is painted behind it first, because a transparent PNG looks right until someone drops it on a dark slide.</td></tr>
+                <tr><td><code>csv</code></td><td>CSV</td><td>Downloads the numbers, with a UTF-8 BOM so Excel reads the accents.</td></tr>
+                <tr><td><code>copy</code></td><td>Copy</td><td>The same CSV, to the clipboard.</td></tr>
+                <tr><td><code>reset</code></td><td>Reset zoom</td><td>Back to the full range.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">There is no SVG export</p>
+              <p>Chart.js draws onto a <code>&lt;canvas&gt;</code>, which is pixels. PNG and CSV come out of it; SVG cannot, at any resolution, because there are no shapes left to export by the time the chart is on screen. If a vector is the requirement, the chart has to be drawn in SVG by something else &#8212; that is a different library, not an option here.</p>
+            </div>
+          </div>
+        <!-- =====================================================================
+             A cell that starts with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> is prefixed with an apostrophe on the way out, so a label someone else typed does not open as a formula in their spreadsheet.
+             ================================================================== -->
+        <h2 id="zoom">Zoom and pan</h2>
+          <p><code>data-charts-zoom</code> turns on wheel zoom, pinch zoom and drag pan along the x axis. It needs the plugin&#8217;s script tag; without it the attribute does nothing and the console says so once, by name.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Both tags, in this order</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;script src=&quot;../seadragonui/vendor/chartjs/chart.umd.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;../seadragonui/vendor/chartjs/chartjs-plugin-zoom.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Charts();&lt;/script&gt;
+
+&lt;!-- With a bundler (npm i chart.js chartjs-plugin-zoom), in your own JS instead:
+     import Chart from &#x27;chart.js/auto&#x27;;
+     import zoomPlugin from &#x27;chartjs-plugin-zoom&#x27;;
+     import { Charts } from &#x27;seadragonui&#x27;;
+     Chart.register(zoomPlugin);      // only for data-charts-zoom
+     Charts.defaults.Chart = Chart;   // once, for every chart
+     Charts(); --&gt;</code></pre></div>
+        </div>
+        <!-- =====================================================================
+             The plugin registers itself against <code>window.Chart</code> as it runs, so Chart.js has to be there first. The component looks for <code>window.Chart</code> when it builds a chart, not when it loads, so its own tag can come in any order after those two.
+             ================================================================== -->
+        <h2 id="states">Loading, empty and error</h2>
+          <p>A chart with an endpoint puts a veil and a spinner over the frame while the request is out, sets <code>aria-busy</code> on it, and aborts a request still in flight when another starts. A reply with no points, or no reply at all, puts a message in the frame rather than leaving an empty rectangle and a line in the console.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="charts" data-charts data-charts-type="line" data-charts-height="240" data-charts-url="../../../html/components/charts-data.json" data-charts-curve="straight">
+              <div class="charts-head">
+                <div>
+                  <p class="charts-title">Response time</p>
+                  <p class="charts-sub">Loaded from an endpoint, p95 in milliseconds</p>
+                </div>
+              </div>
+              <div class="charts-frame">
+                <canvas data-charts-canvas></canvas>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;charts&quot; data-charts data-charts-type=&quot;line&quot; data-charts-height=&quot;240&quot; data-charts-url=&quot;../../../html/components/charts-data.json&quot; data-charts-curve=&quot;straight&quot;&gt;
+  &lt;div class=&quot;charts-head&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;charts-title&quot;&gt;Response time&lt;/p&gt;
+      &lt;p class=&quot;charts-sub&quot;&gt;Loaded from an endpoint, p95 in milliseconds&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;charts-frame&quot;&gt;
+    &lt;canvas data-charts-canvas&gt;&lt;/canvas&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">Shown when</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-charts-empty</code></td><td>Nothing to chart.</td><td>Every series is empty.</td></tr>
+                <tr><td><code>data-charts-hint</code></td><td>No series carried any points.</td><td>The second line under it.</td></tr>
+                <tr><td><code>errorText</code> (JS only)</td><td>Could not load the chart data.</td><td>The fetch failed. The hint carries the reason, e.g. HTTP 404.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="data-table">The table under every chart</h2>
+          <p>Every chart writes its numbers into a real <code>&lt;table class="sr-only"&gt;</code> right after the canvas, and labels the canvas as an image that points at it. A canvas is one picture to a screen reader however many ARIA attributes it is given, and a one-sentence summary is not the data. It costs a few hundred bytes of DOM. Turn it off with <code>data-charts-table="false"</code> only when the same figures are already in the page.</p>
+        <h2 id="live">Live updates</h2>
+          <p>For a dashboard that polls. Every one of these redraws and keeps the hidden table in step.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">A chart that follows a feed</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Charts } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Charts
+
+const cpu = Charts.get(document.getElementById(&#x27;cpu&#x27;));
+
+setInterval(() =&gt; {
+  fetch(&#x27;/api/cpu&#x27;).then((r) =&gt; r.json()).then((point) =&gt; {
+    cpu.push(point.at, [point.value]);   // append to every series
+    if (cpu.data().labels.length &gt; 60) cpu.shift();
+  });
+}, 5000);
+
+cpu.setSeries(&#x27;Load&#x27;, [12, 18, 14]);     // replace one series by name
+cpu.setData(labels, series);             // replace everything
+cpu.toggle(1);                           // mute the second series</code></pre></div>
+        </div>
+        <h2 id="attributes">Attributes</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Values</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-charts</code></td><td>&#8212;</td><td>&#8212;</td><td>Marks the element. <code>Charts()</code> picks up every one.</td></tr>
+                <tr><td><code>data-charts-type</code></td><td>line, area, column, bar, pie, donut, gauge, radar, polar, scatter, bubble</td><td>line</td><td>Anything else is handed to Chart.js as-is.</td></tr>
+                <tr><td><code>data-charts-height</code></td><td>a number or any CSS length</td><td>320px</td><td>Sets <code>--charts-height</code> on the element.</td></tr>
+                <tr><td><code>data-charts-url</code></td><td>a URL</td><td>&#8212;</td><td>Fetched on init; the reply is <code>{ labels, series }</code>.</td></tr>
+                <tr><td><code>data-charts-stacked</code></td><td>boolean</td><td>false</td><td>Stacks the series.</td></tr>
+                <tr><td><code>data-charts-horizontal</code></td><td>boolean</td><td>false</td><td>Flips the index axis. <code>bar</code> already does this.</td></tr>
+                <tr><td><code>data-charts-curve</code></td><td>smooth, straight, stepped</td><td>smooth</td><td>Line shape.</td></tr>
+                <tr><td><code>data-charts-fill</code></td><td>boolean</td><td>by type</td><td>Area under the line. <code>area</code> and <code>radar</code> fill already.</td></tr>
+                <tr><td><code>data-charts-legend</code></td><td>auto, html, none</td><td>auto</td><td><code>auto</code> is the one Chart.js paints; <code>html</code> fills a <code>&lt;ul data-charts-legend-list&gt;</code> with real buttons.</td></tr>
+                <tr><td><code>data-charts-grid</code></td><td>boolean</td><td>true</td><td>The horizontal rules.</td></tr>
+                <tr><td><code>data-charts-axes</code></td><td>boolean</td><td>true</td><td>Both axes and their ticks.</td></tr>
+                <tr><td><code>data-charts-min</code> / <code>-max</code></td><td>a number</td><td>&#8212;</td><td>Pins the value axis.</td></tr>
+                <tr><td><code>data-charts-cutout</code></td><td>a percentage</td><td>62% / 74%</td><td>The hole in a donut or gauge.</td></tr>
+                <tr><td><code>data-charts-centre</code></td><td>text, <code>|</code> splits the lines</td><td>&#8212;</td><td>Written into the hole. <code>-center</code> works too.</td></tr>
+                <tr><td><code>data-charts-zoom</code></td><td>boolean</td><td>false</td><td>Wheel, pinch and drag on the x axis. Needs the plugin.</td></tr>
+                <tr><td><code>data-charts-tools</code></td><td>png, csv, copy, reset</td><td>&#8212;</td><td>Which buttons to build into the toolbar.</td></tr>
+                <tr><td><code>data-charts-filename</code></td><td>a name</td><td>chart</td><td>Used for the downloads, without the extension.</td></tr>
+                <tr><td><code>data-charts-table</code></td><td>boolean</td><td>true</td><td>The screen-reader table.</td></tr>
+                <tr><td><code>data-charts-animate</code></td><td>boolean</td><td>true</td><td>Off also when the reader asks for reduced motion.</td></tr>
+                <tr><td><code>data-charts-empty</code> / <code>-hint</code></td><td>text</td><td>see above</td><td>The empty state.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="hooks">Hooks inside the wrapper</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Hook</th><th scope="col">On</th><th scope="col">Needed</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-charts-canvas</code></td><td>the <code>&lt;canvas&gt;</code></td><td>No &#8212; the first canvas is used, and one is created if there is none.</td></tr>
+                <tr><td><code>data-charts-frame</code></td><td>the sized box</td><td>No &#8212; <code>.charts-frame</code> is found by class too, but one of the two must exist.</td></tr>
+                <tr><td><code>data-charts-data</code></td><td>a <code>&lt;script type="application/json"&gt;</code></td><td>Only for the inline source.</td></tr>
+                <tr><td><code>data-charts-toolbar</code></td><td>an empty element</td><td>Only with <code>data-charts-tools</code>.</td></tr>
+                <tr><td><code>data-charts-legend-list</code></td><td>a <code>&lt;ul&gt;</code></td><td>Only with <code>data-charts-legend="html"</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="methods">Methods</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Call</th><th scope="col">Returns</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>Charts()</code></td><td>an array of instances</td><td>Initialises every <code>[data-charts]</code>, deferred to DOMContentLoaded.</td></tr>
+                <tr><td><code>Charts.create(el, options)</code></td><td>the instance</td><td>One element, with options that beat its attributes.</td></tr>
+                <tr><td><code>Charts.get(el)</code></td><td>the instance or null</td><td>Looks one up.</td></tr>
+                <tr><td><code>.chart</code></td><td>the Chart.js instance</td><td>The escape hatch for anything here does not cover.</td></tr>
+                <tr><td><code>.data()</code></td><td><code>{ labels, series }</code></td><td>A copy of what is drawn.</td></tr>
+                <tr><td><code>.setData(labels, series)</code></td><td>the instance</td><td>Replaces everything.</td></tr>
+                <tr><td><code>.setSeries(name, data)</code></td><td>the instance</td><td>Replaces one series by name, or adds it.</td></tr>
+                <tr><td><code>.push(label, values)</code></td><td>the instance</td><td>Appends one point to every series.</td></tr>
+                <tr><td><code>.shift()</code></td><td>the instance</td><td>Drops the oldest point.</td></tr>
+                <tr><td><code>.toggle(i, on)</code></td><td>the instance</td><td>Mutes a series &#8212; or a slice, on a one-series pie.</td></tr>
+                <tr><td><code>.load(url)</code></td><td>undefined</td><td>Fetches and redraws.</td></tr>
+                <tr><td><code>.busy(on)</code></td><td>the instance</td><td>The veil, by hand.</td></tr>
+                <tr><td><code>.empty(on, title, hint)</code></td><td>the instance</td><td>The empty state, by hand.</td></tr>
+                <tr><td><code>.csv()</code></td><td>a string</td><td>What the CSV button would download.</td></tr>
+                <tr><td><code>.png()</code></td><td>a data URL</td><td>What the PNG button would download.</td></tr>
+                <tr><td><code>.resetZoom()</code></td><td>the instance</td><td>Back to the full range.</td></tr>
+                <tr><td><code>.refresh()</code></td><td>the instance</td><td>Re-reads the tokens and redraws. Call it after changing a property by hand.</td></tr>
+                <tr><td><code>.destroy()</code></td><td>null</td><td>Destroys the Chart.js instance, unbinds everything, removes the table.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="events">Events</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Fires when</th><th scope="col"><code>detail</code></th></tr></thead>
+              <tbody>
+                <tr><td><code>charts:ready</code></td><td>The first draw is done, or a fetch resolved.</td><td><code>{ charts, chart }</code></td></tr>
+                <tr><td><code>charts:update</code></td><td>Any redraw.</td><td><code>{ charts, chart }</code></td></tr>
+                <tr><td><code>charts:select</code></td><td>A point or slice is clicked.</td><td><code>{ charts, seriesIndex, pointIndex, label, value }</code></td></tr>
+                <tr><td><code>charts:error</code></td><td>A fetch failed.</td><td><code>{ charts, error }</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Listening</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">document.getElementById(&#x27;revenue&#x27;).addEventListener(&#x27;charts:select&#x27;, (e) =&gt; {
+  console.log(e.detail.label, e.detail.value);
+});</code></pre></div>
+        </div>
+        <h2 id="raw">The escape hatch</h2>
+          <p>Chart.js is never bundled with the component. A script tag puts it on <code>window</code>; with a bundler, hand it over once as <code>Charts.defaults.Chart</code>, or per call as the <code>Chart</code> option. When it is in neither place, <code>Charts()</code> and <code>Charts.create()</code> throw an error naming the package to install.</p>
+          <p>Chart.js has several hundred options and this component names about twenty. The rest are not walled off: an <code>options</code> object passed to <code>Charts.create</code> is merged over everything the component built, so the kit&#8217;s palette and frame stay and the option you came for wins.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">100% stacking, which has no attribute</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">Charts.create(document.getElementById(&#x27;share&#x27;), {
+  type: &#x27;column&#x27;,
+  stacked: true,
+  options: {
+    scales: {
+      y: { stacked: true, max: 100, ticks: { callback: (v) =&gt; v + &#x27;%&#x27; } }
+    }
+  }
+});</code></pre></div>
+        </div>
+        <!-- =====================================================================
+             For anything the merge cannot express, <code>.chart</code> is the Chart.js instance itself. Change it and call <code>.chart.update()</code>; just know that the next <code>.refresh()</code> rebuilds from the component&#8217;s own config.
+             ================================================================== -->
+        <h2 id="accessibility">Accessibility</h2>
+          <ul><li>Every canvas is <code>role="img"</code> with a label taken from the chart&#8217;s title, and the same numbers follow it as a visually hidden table.</li><li>The HTML legend is made of real <code>&lt;button&gt;</code>s with <code>aria-pressed</code>, so a series can be muted from the keyboard. Toggling one does not move focus.</li><li>The veil sets <code>aria-busy</code> on the frame and its spinner is <code>role="status"</code>.</li><li>Colour is never the only carrier: the legend, the tooltip and the table all name the series.</li><li>Reduced motion turns the draw animation off &#8212; see below.</li></ul>
+        <h2 id="reduced-motion">Reduced motion</h2>
+          <p><code>prefers-reduced-motion</code> sets <code>--charts-animate: 0</code> in charts.css, and the script reads that property rather than the media query. One place expresses the preference, and a project that wants to opt a particular chart out can set the property itself.</p>
+        <h2 id="printing">Printing</h2>
+          <p>A canvas prints at the resolution it was drawn at, which on paper is a blur. charts.js listens for <code>beforeprint</code>, redraws at three times the pixel ratio and puts it back afterwards; charts.css hides the toolbar and the veil and keeps a frame from breaking across a page.</p>
+        <h2 id="classes">Classes</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">On</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>.charts</code></td><td>the wrapper</td><td>The component root.</td></tr>
+                <tr><td><code>.charts--spark</code></td><td>the wrapper</td><td>Sparkline: 56px, no chrome.</td></tr>
+                <tr><td><code>.charts--inline</code></td><td>the wrapper</td><td>Frame beside its label rather than under it.</td></tr>
+                <tr><td><code>.charts-head</code></td><td>a div</td><td>Title block and toolbar, spaced apart.</td></tr>
+                <tr><td><code>.charts-title</code> / <code>.charts-sub</code></td><td>a p</td><td>The two lines of the header.</td></tr>
+                <tr><td><code>.charts-tools</code></td><td>a div</td><td>Where the buttons are put.</td></tr>
+                <tr><td><code>.charts-frame</code></td><td>a div</td><td>The sized box. Required.</td></tr>
+                <tr><td><code>.charts-canvas</code></td><td>the canvas</td><td>Added by the script; fills the frame.</td></tr>
+                <tr><td><code>.charts-veil</code></td><td>a div</td><td>The loading overlay.</td></tr>
+                <tr><td><code>.charts-empty</code></td><td>a div</td><td>The empty and error state.</td></tr>
+                <tr><td><code>.charts-legend</code></td><td>a ul</td><td>The HTML legend.</td></tr>
+                <tr><td><code>.charts-legend__item</code></td><td>a button</td><td>One entry; <code>aria-pressed</code> carries its state.</td></tr>
+                <tr><td><code>.charts-legend__swatch</code></td><td>a span</td><td>Its colour chip.</td></tr>
+              </tbody>
+            </table>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script src="../../vendor/chartjs/chart.umd.js"></script>
+<script src="../../vendor/chartjs/chartjs-plugin-zoom.min.js"></script>
+<script type="module">
+  import { Charts } from '../../charts/charts.js';
+
+  Charts();
+</script>
+</body>
+</html>

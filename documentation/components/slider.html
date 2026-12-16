@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slider | Cork Admin Docs</title>
+  <meta name="description" content="The slider component: a real range input with a filled track, ticks, bounds and a value readout, in three sizes.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../slider/slider.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/slider.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Slider</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A real range input, restyled &mdash; and the one thing about that which CSS cannot do on its own.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/slider.html and
+             seadragonui/slider/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+        <div class="docs-callout docs-callout--info">
+          <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <div class="docs-callout__body">
+            <p class="docs-callout__title">When one handle is not enough</p>
+            <p>This page is the restyled <code>&lt;input type=&quot;range&quot;&gt;</code>: one value on a straight scale, a real form field, no JavaScript needed to make it work, and the whole of it implemented by the browser. That is the right choice most of the time.</p>
+            <p>It cannot do two handles on one track, a bar drawn between them, a least or greatest distance the handles may be apart, a scale that is not linear, pips, or a tooltip that follows the thumb. <a href="rangeslider.html">Range slider</a> does all of those, on noUiSlider. The two share their rail thickness, thumb size and colours on purpose, so they can sit in the same form without disagreeing.</p>
+          </div>
+        </div>
+
+        <h2 id="anatomy">Anatomy</h2>
+          <p>A slider is a real <code>&lt;input type="range"&gt;</code>, restyled rather than replaced &mdash; the same call the <a href="checkbox.html">checkbox</a> makes. The arrow keys, Home and End, Page Up and Page Down, the drag, the jump when you click the track, the form value, <code>min</code>, <code>max</code>, <code>step</code>, <code>disabled</code> and the announcement of &ldquo;slider, 60, minimum 0, maximum 100&rdquo; all come with the element. A <code>&lt;div&gt;</code> with a draggable handle gets none of it and has to fake every part.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="slider" data-slider data-slider-format="{v}%">
+              <div class="slider-head">
+                <label class="slider-label" for="d-sl-volume">Volume</label>
+                <output class="slider-output" for="d-sl-volume" aria-hidden="true">60%</output>
+              </div>
+              <input class="slider-input" id="d-sl-volume" type="range"
+                     name="volume" min="0" max="100" step="1" value="60">
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;slider&quot; data-slider data-slider-format=&quot;{v}%&quot;&gt;
+  &lt;div class=&quot;slider-head&quot;&gt;
+    &lt;label class=&quot;slider-label&quot; for=&quot;d-sl-volume&quot;&gt;Volume&lt;/label&gt;
+    &lt;output class=&quot;slider-output&quot; for=&quot;d-sl-volume&quot; aria-hidden=&quot;true&quot;&gt;60%&lt;/output&gt;
+  &lt;/div&gt;
+  &lt;input class=&quot;slider-input&quot; id=&quot;d-sl-volume&quot; type=&quot;range&quot;
+         name=&quot;volume&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;1&quot; value=&quot;60&quot;&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <p>The three parts are the head, the input and an optional row under it. Only the input is required &mdash; everything else is labelling.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">Element</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>.slider</code></td><td>div</td><td>The row. Full width, because a slider is a form field.</td></tr>
+                <tr><td><code>.slider-head</code></td><td>div</td><td>Label on one side, value on the other.</td></tr>
+                <tr><td><code>.slider-label</code></td><td>label</td><td>A real label, pointing at the input with <code>for</code>.</td></tr>
+                <tr><td><code>.slider-output</code></td><td>output</td><td>The value, written out. Always <code>aria-hidden</code> &mdash; see below.</td></tr>
+                <tr><td><code>.slider-input</code></td><td>input</td><td>The control. <code>type="range"</code>, nothing else.</td></tr>
+                <tr><td><code>.slider-bounds</code></td><td>div</td><td>The two ends, written out.</td></tr>
+                <tr><td><code>.slider-ticks</code></td><td>div</td><td>Evenly spaced marks under the track.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="the-fill">The fill needs the script</h2>
+          <p>This is the one thing about a styled range input that cannot be done in CSS. There is no way for CSS to read an input&rsquo;s value, so the coloured part of the track is a gradient whose stop sits at <code>--slider-pct</code>, which <code>slider.js</code> writes on every <code>input</code> event. Without the script the rail is one even grey and the thumb still sits at the value: a working slider, just a quieter one. Nothing else on this page depends on the script.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why Firefox does not get it free</p>
+              <p>Firefox would draw the filled portion on its own through <code>::-moz-range-progress</code>. That is deliberately not used. If it were, a page without the script would show a filled slider in Firefox and an unfilled one everywhere else &mdash; and a component that looks different per engine is worse than one that looks plain in all of them.</p>
+            </div>
+          </div>
+        <h2 id="bounds-and-ticks">Bounds and ticks</h2>
+          <p>Two ways to write down the scale. Bounds name the ends; ticks mark every step. Both are <code>aria-hidden</code>, because the input already announces its own minimum and maximum and repeating them would say everything twice.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="slider" data-slider>
+              <div class="slider-head">
+                <label class="slider-label" for="d-sl-budget">Monthly budget</label>
+                <output class="slider-output" for="d-sl-budget" aria-hidden="true">1200</output>
+              </div>
+              <input class="slider-input" id="d-sl-budget" type="range"
+                     name="budget" min="200" max="5000" step="100" value="1200">
+              <div class="slider-bounds" aria-hidden="true">
+                <span class="slider-min">200</span>
+                <span class="slider-max">5000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;slider&quot; data-slider&gt;
+  &lt;div class=&quot;slider-head&quot;&gt;
+    &lt;label class=&quot;slider-label&quot; for=&quot;d-sl-budget&quot;&gt;Monthly budget&lt;/label&gt;
+    &lt;output class=&quot;slider-output&quot; for=&quot;d-sl-budget&quot; aria-hidden=&quot;true&quot;&gt;1200&lt;/output&gt;
+  &lt;/div&gt;
+  &lt;input class=&quot;slider-input&quot; id=&quot;d-sl-budget&quot; type=&quot;range&quot;
+         name=&quot;budget&quot; min=&quot;200&quot; max=&quot;5000&quot; step=&quot;100&quot; value=&quot;1200&quot;&gt;
+  &lt;div class=&quot;slider-bounds&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;span class=&quot;slider-min&quot;&gt;200&lt;/span&gt;
+    &lt;span class=&quot;slider-max&quot;&gt;5000&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="slider" data-slider>
+              <div class="slider-head">
+                <label class="slider-label" for="d-sl-rooms">Rooms</label>
+                <output class="slider-output" for="d-sl-rooms" aria-hidden="true">3</output>
+              </div>
+              <input class="slider-input" id="d-sl-rooms" type="range"
+                     name="rooms" min="1" max="5" step="1" value="3">
+              <div class="slider-ticks" aria-hidden="true">
+                <span class="slider-tick">1</span>
+                <span class="slider-tick">2</span>
+                <span class="slider-tick">3</span>
+                <span class="slider-tick">4</span>
+                <span class="slider-tick">5</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;slider&quot; data-slider&gt;
+  &lt;div class=&quot;slider-head&quot;&gt;
+    &lt;label class=&quot;slider-label&quot; for=&quot;d-sl-rooms&quot;&gt;Rooms&lt;/label&gt;
+    &lt;output class=&quot;slider-output&quot; for=&quot;d-sl-rooms&quot; aria-hidden=&quot;true&quot;&gt;3&lt;/output&gt;
+  &lt;/div&gt;
+  &lt;input class=&quot;slider-input&quot; id=&quot;d-sl-rooms&quot; type=&quot;range&quot;
+         name=&quot;rooms&quot; min=&quot;1&quot; max=&quot;5&quot; step=&quot;1&quot; value=&quot;3&quot;&gt;
+  &lt;div class=&quot;slider-ticks&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;span class=&quot;slider-tick&quot;&gt;1&lt;/span&gt;
+    &lt;span class=&quot;slider-tick&quot;&gt;2&lt;/span&gt;
+    &lt;span class=&quot;slider-tick&quot;&gt;3&lt;/span&gt;
+    &lt;span class=&quot;slider-tick&quot;&gt;4&lt;/span&gt;
+    &lt;span class=&quot;slider-tick&quot;&gt;5&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <p>The tick row is padded by half a thumb at each end, because the thumb&rsquo;s centre &mdash; which is what the value actually is &mdash; can only travel between those two points. Write one tick per step and they line up with the thumb; write a different number and they will not.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why not <code>&lt;datalist&gt;</code></p>
+              <p>A <code>list</code> attribute pointing at a <code>&lt;datalist&gt;</code> gets native tick marks in Chrome for nothing. It is not used here because the marks cannot be styled at all, Firefox and Safari draw none, and the one engine that does draw them would then be drawing two sets.</p>
+            </div>
+          </div>
+        <h2 id="sizes">Sizes</h2>
+          <p>Three, set on the wrapper. They move the rail, the thumb and the text together.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="space-y-8">
+              <div class="slider slider--sm" data-slider data-slider-format="{v} s">
+                <div class="slider-head">
+                  <label class="slider-label" for="d-sl-sm">Small</label>
+                  <output class="slider-output" for="d-sl-sm" aria-hidden="true">30 s</output>
+                </div>
+                <input class="slider-input" id="d-sl-sm" type="range" min="5" max="120" step="5" value="30">
+              </div>
+
+              <div class="slider" data-slider data-slider-format="{v} s">
+                <div class="slider-head">
+                  <label class="slider-label" for="d-sl-md">Default</label>
+                  <output class="slider-output" for="d-sl-md" aria-hidden="true">30 s</output>
+                </div>
+                <input class="slider-input" id="d-sl-md" type="range" min="5" max="120" step="5" value="30">
+              </div>
+
+              <div class="slider slider--lg" data-slider data-slider-format="{v} s">
+                <div class="slider-head">
+                  <label class="slider-label" for="d-sl-lg">Large</label>
+                  <output class="slider-output" for="d-sl-lg" aria-hidden="true">30 s</output>
+                </div>
+                <input class="slider-input" id="d-sl-lg" type="range" min="5" max="120" step="5" value="30">
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;space-y-8&quot;&gt;
+  &lt;div class=&quot;slider slider--sm&quot; data-slider data-slider-format=&quot;{v} s&quot;&gt;
+    &lt;div class=&quot;slider-head&quot;&gt;
+      &lt;label class=&quot;slider-label&quot; for=&quot;d-sl-sm&quot;&gt;Small&lt;/label&gt;
+      &lt;output class=&quot;slider-output&quot; for=&quot;d-sl-sm&quot; aria-hidden=&quot;true&quot;&gt;30 s&lt;/output&gt;
+    &lt;/div&gt;
+    &lt;input class=&quot;slider-input&quot; id=&quot;d-sl-sm&quot; type=&quot;range&quot; min=&quot;5&quot; max=&quot;120&quot; step=&quot;5&quot; value=&quot;30&quot;&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;slider&quot; data-slider data-slider-format=&quot;{v} s&quot;&gt;
+    &lt;div class=&quot;slider-head&quot;&gt;
+      &lt;label class=&quot;slider-label&quot; for=&quot;d-sl-md&quot;&gt;Default&lt;/label&gt;
+      &lt;output class=&quot;slider-output&quot; for=&quot;d-sl-md&quot; aria-hidden=&quot;true&quot;&gt;30 s&lt;/output&gt;
+    &lt;/div&gt;
+    &lt;input class=&quot;slider-input&quot; id=&quot;d-sl-md&quot; type=&quot;range&quot; min=&quot;5&quot; max=&quot;120&quot; step=&quot;5&quot; value=&quot;30&quot;&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;slider slider--lg&quot; data-slider data-slider-format=&quot;{v} s&quot;&gt;
+    &lt;div class=&quot;slider-head&quot;&gt;
+      &lt;label class=&quot;slider-label&quot; for=&quot;d-sl-lg&quot;&gt;Large&lt;/label&gt;
+      &lt;output class=&quot;slider-output&quot; for=&quot;d-sl-lg&quot; aria-hidden=&quot;true&quot;&gt;30 s&lt;/output&gt;
+    &lt;/div&gt;
+    &lt;input class=&quot;slider-input&quot; id=&quot;d-sl-lg&quot; type=&quot;range&quot; min=&quot;5&quot; max=&quot;120&quot; step=&quot;5&quot; value=&quot;30&quot;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="disabled">Disabled</h2>
+          <p><code>disabled</code> goes on the input. The whole row dims, not just the track: a bright label over a grey rail reads as a label you can still use.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="slider" data-slider data-slider-format="{v}%">
+              <div class="slider-head">
+                <label class="slider-label" for="d-sl-locked">Sampling rate (set by plan)</label>
+                <output class="slider-output" for="d-sl-locked" aria-hidden="true">25%</output>
+              </div>
+              <input class="slider-input" id="d-sl-locked" type="range"
+                     min="0" max="100" step="5" value="25" disabled>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;slider&quot; data-slider data-slider-format=&quot;{v}%&quot;&gt;
+  &lt;div class=&quot;slider-head&quot;&gt;
+    &lt;label class=&quot;slider-label&quot; for=&quot;d-sl-locked&quot;&gt;Sampling rate (set by plan)&lt;/label&gt;
+    &lt;output class=&quot;slider-output&quot; for=&quot;d-sl-locked&quot; aria-hidden=&quot;true&quot;&gt;25%&lt;/output&gt;
+  &lt;/div&gt;
+  &lt;input class=&quot;slider-input&quot; id=&quot;d-sl-locked&quot; type=&quot;range&quot;
+         min=&quot;0&quot; max=&quot;100&quot; step=&quot;5&quot; value=&quot;25&quot; disabled&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="accessibility">Accessibility</h2>
+          <p>Most of it is the element&rsquo;s, not this component&rsquo;s. Three things are worth knowing.</p>
+        <h3 id="a11y-output">The readout is <code>aria-hidden</code>, and has to be</h3>
+          <p><code>&lt;output&gt;</code> maps to <code>role="status"</code>, which is a live region. Leave it exposed and it announces the value a second time on every arrow key, while the input is already announcing it &mdash; so the reader hears &ldquo;61&hellip; 61&hellip; 62&hellip; 62&rdquo;. Hiding it costs nothing, because the input says the same number; the <code>for</code> attribute keeps the relationship in the markup for anything reading the document rather than listening to it.</p>
+        <h3 id="a11y-target">The target is the input, not the thumb</h3>
+          <p>The thumb is drawn at 18px, which is under the 24px square WCAG&nbsp;2.2 asks of a target. What you press to set a value is the input: it is the width of its row and is floored at 24px tall, because clicking anywhere on the track jumps the value there. The thumb is a marker on a target, not the target. Drawing it at 24px would put a knob the size of a checkbox on a 4px wire.</p>
+        <h3 id="a11y-rail">The rail clears 3:1</h3>
+          <p>At the minimum the rail is the only thing on screen saying a slider is there, so it is a boundary and takes the kit&rsquo;s control grey &mdash; <code>color-mix(in oklab, var(--muted) 75%, var(--line))</code>, the same mix the checkbox, radio, switch and touchspin edges take. 3.46:1 on <code>--surface</code> and 3.26:1 on <code>--page</code> in light, 4.33 and 4.70 in dark. <code>--line</code> on its own is 1.33:1, which is right for dividing a card from a page and far too quiet for a control.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Put <code>min</code>, <code>max</code> and <code>step</code> on the input</p>
+              <p>Not in the script. That is where the browser clamps, where form validation reads them, and where a screen reader reads them from. A slider whose bounds live in JavaScript announces &ldquo;minimum 0, maximum 100&rdquo; whatever you told the script.</p>
+            </div>
+          </div>
+        <h2 id="custom-properties">Custom properties</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>--slider-h</code></td><td><code>4px</code></td><td>The rail&rsquo;s thickness.</td></tr>
+                <tr><td><code>--slider-thumb</code></td><td><code>18px</code></td><td>The thumb&rsquo;s diameter. Also sets the tick row&rsquo;s padding.</td></tr>
+                <tr><td><code>--slider-accent</code></td><td><code>var(--primary)</code></td><td>The fill, the thumb and the focus ring.</td></tr>
+                <tr><td><code>--slider-rail</code></td><td><code>color-mix(in oklab, var(--muted) 75%, var(--line))</code></td><td>The unfilled rail. A control boundary, so it clears 3:1.</td></tr>
+                <tr><td><code>--slider-pct</code></td><td><code>0</code></td><td>Written by the script: the fill, 0 to 1. Not for authors to set.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="options">Options</h2>
+          <p>Every option can also be set on one slider with a data attribute, which wins over the value passed to the factory.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>root</code></td><td>&mdash;</td><td><code>document</code></td><td>Where to look for <code>[data-slider]</code>.</td></tr>
+                <tr><td><code>template</code></td><td><code>data-slider-format</code></td><td><code>'{v}'</code></td><td>The readout, with <code>{v}</code> standing for the value &mdash; <code>"{v}%"</code>, <code>"{v} s"</code>.</td></tr>
+                <tr><td><code>format</code></td><td>&mdash;</td><td><code>null</code></td><td><code>(value, input) =&gt; {}</code> returning a string. Wins over <code>template</code>.</td></tr>
+                <tr><td><code>onChange</code></td><td>&mdash;</td><td><code>null</code></td><td><code>(value, instance) =&gt; {}</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Initialising</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Slider } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Slider
+
+Slider();                               // every [data-slider] on the page
+
+Slider({ template: &#x27;{v} GB&#x27; });
+
+Slider({
+  format: (v) =&gt; {
+    return (v / 60).toFixed(1) + &#x27; hours&#x27;;
+  }
+});
+
+const s = Slider.get(document.querySelector(&#x27;#volume&#x27;));
+s.value();                              // the number
+s.paint();                              // redraw after setting input.value yourself
+s.destroy();</code></pre></div>
+        </div>
+        <h2 id="events">Events</h2>
+          <p>One, on the <code>[data-slider]</code> element, bubbling and cancelable. The input&rsquo;s own <code>input</code> and <code>change</code> events fire as they always would &mdash; this is not a replacement for them, it is a convenience for code that would rather listen to the component than to the field.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">detail</th><th scope="col">When</th></tr></thead>
+              <tbody>
+                <tr><td><code>slider:change</code></td><td><code>{ slider, value }</code></td><td>After the fill and the readout are redrawn.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Setting the value in code</p>
+              <p>Writing to <code>input.value</code> fires no event, so the fill will not follow. Call <code>Slider.get(el).paint()</code> afterwards, or dispatch an <code>input</code> event. A form <code>reset</code> is already handled: the script listens for it and repaints on the frame after, because the value has not changed yet when the event fires.</p>
+            </div>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { Slider } from '../../slider/slider.js';
+
+  Slider();
+</script>
+</body>
+</html>

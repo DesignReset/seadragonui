@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shadows | Cork Admin Docs</title>
+  <meta name="description" content="The elevation system: the box-shadow scale, inset shadows, rings, drop and text shadows, coloured shadows and dark mode.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../_base/_shadows-structure/shadows-structure.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="foundations/shadows.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Shadows</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">One elevation scale, and how to lift a surface off the page.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             Ported from the original html/components/foundation/shadows.html,
+             since removed: the content and its structure CSS / JS are unchanged,
+             only the page shell is the documentation one. The stylesheet and
+             script still live in seadragonui/_base/_shadows-structure/.
+             ================================================================== -->
+      <p class="max-w-[68ch] text-[15px] leading-relaxed text-muted">
+        Depth here is deliberately shallow. Most surfaces sit flat on the page and are separated by
+        <code class="rounded bg-soft px-1.5 py-0.5 text-xs">border-line</code> alone &mdash; a shadow is spent only on
+        things that genuinely float: menus, popovers, dialogs, toasts. Four mechanisms do that work.
+        <strong class="font-semibold text-ink">shadow-*</strong> casts elevation,
+        <strong class="font-semibold text-ink">ring-*</strong> draws a crisp outline,
+        <strong class="font-semibold text-ink">drop-shadow-*</strong> follows artwork, and
+        <strong class="font-semibold text-ink">text-shadow-*</strong> lifts type. They stack rather than replace each
+        other, so one element can carry all four at once.
+      </p>
+
+      <!-- ===================== ELEVATION SCALE ===================== -->
+      <section id="elevation-scale" class="mt-14 mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="elevation-scale-title">
+        <h2 id="elevation-scale-title" class="font-display text-3xl font-bold leading-tight">Elevation scale</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Seven steps from a hairline to a full lift, plus
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">shadow-none</code> to clear one. Read the step as a
+          height: the larger the blur and the further the offset, the further the surface is meant to be from the page.
+          A shadow is only ever as convincing as the backdrop behind it, so switch the stage and judge each step
+          against all three surface tokens.
+        </p>
+
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-[11px] font-bold uppercase tracking-[.14em] text-muted">The scale</h3>
+          <div id="stageSwitch" class="stage-switch" role="group" aria-label="Sample backdrop">
+            <button type="button" class="stage-btn" data-stage-set="page" aria-pressed="true">page</button>
+            <button type="button" class="stage-btn" data-stage-set="surface" aria-pressed="false">surface</button>
+            <button type="button" class="stage-btn" data-stage-set="soft" aria-pressed="false">soft</button>
+          </div>
+        </div>
+
+        <div class="shade-list" data-stage="page">
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="shadow-2xs" data-copy-label="shadow-2xs" aria-label="Copy shadow-2xs">
+                shadow-2xs
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">0 1px rgb(0 0 0 / .05)</p>
+            </div>
+            <div class="shade-stage"><div class="shade-tile shadow-2xs">2xs</div></div>
+          </div>
+
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="shadow-xs" data-copy-label="shadow-xs" aria-label="Copy shadow-xs">
+                shadow-xs
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">0 1px 2px 0 rgb(0 0 0 / .05)</p>
+            </div>
+            <div class="shade-stage"><div class="shade-tile shadow-xs">xs</div></div>
+          </div>
+
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="shadow-sm" data-copy-label="shadow-sm" aria-label="Copy shadow-sm">
+                shadow-sm
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1)</p>
+            </div>
+            <div class="shade-stage"><div class="shade-tile shadow-sm">sm</div></div>
+          </div>
+
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="shadow-md" data-copy-label="shadow-md" aria-label="Copy shadow-md">
+                shadow-md
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1)</p>
+            </div>
+            <div class="shade-stage"><div class="shade-tile shadow-md">md</div></div>
+          </div>
+
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="shadow-lg" data-copy-label="shadow-lg" aria-label="Copy shadow-lg">
+                shadow-lg
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1)</p>
+            </div>
+            <div class="shade-stage"><div class="shade-tile shadow-lg">lg</div></div>
+          </div>
+
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="shadow-xl" data-copy-label="shadow-xl" aria-label="Copy shadow-xl">
+                shadow-xl
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1)</p>
+            </div>
+            <div class="shade-stage"><div class="shade-tile shadow-xl">xl</div></div>
+          </div>
+
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="shadow-2xl" data-copy-label="shadow-2xl" aria-label="Copy shadow-2xl">
+                shadow-2xl
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">0 25px 50px -12px rgb(0 0 0 / .25)</p>
+            </div>
+            <div class="shade-stage"><div class="shade-tile shadow-2xl">2xl</div></div>
+          </div>
+
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="shadow-none" data-copy-label="shadow-none" aria-label="Copy shadow-none">
+                shadow-none
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">none &mdash; resets an inherited shadow</p>
+            </div>
+            <div class="shade-stage"><div class="shade-tile border border-line shadow-none">none</div></div>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">Pick by role, not by taste.</strong> Anything attached to a trigger
+          (menu, dropdown, popover) reads best at
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">shadow-lg</code>; anything that takes over the screen
+          (dialog, drawer) at <code class="rounded bg-surface px-1.5 py-0.5 text-xs">shadow-xl</code> or
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">shadow-2xl</code>. Resting cards get a border and no
+          shadow at all &mdash; which is why one page of this kit can hold forty cards without looking quilted.
+        </div>
+      </section>
+
+      <!-- ===================== ANATOMY ===================== -->
+      <section id="anatomy" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="anatomy-title">
+        <h2 id="anatomy-title" class="font-display text-3xl font-bold leading-tight">Anatomy</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Every step above is two shadows in one value: a tight <em>contact</em> shadow that anchors the edge, and a
+          wide <em>ambient</em> shadow that spreads the light. That pairing is what keeps a surface from looking like a
+          sticker with a blur behind it.
+        </p>
+
+        <div class="mb-8 grid gap-4 sm:grid-cols-3" data-stage="page">
+          <div class="rounded-xl border border-line bg-surface p-4">
+            <p class="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Contact only</p>
+            <div class="shade-stage"><div class="shade-tile shadow-[0_1px_2px_-1px_rgb(0_0_0/0.18)]">tight</div></div>
+            <p class="mt-3 text-xs text-muted">The edge is crisp, but the surface still feels glued down.</p>
+          </div>
+          <div class="rounded-xl border border-line bg-surface p-4">
+            <p class="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Ambient only</p>
+            <div class="shade-stage"><div class="shade-tile shadow-[0_12px_20px_-6px_rgb(0_0_0/0.18)]">wide</div></div>
+            <p class="mt-3 text-xs text-muted">It floats, but the edge goes soft and the shape blurs out.</p>
+          </div>
+          <div class="rounded-xl border border-line bg-surface p-4">
+            <p class="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Both &mdash; shadow-lg</p>
+            <div class="shade-stage"><div class="shade-tile shadow-lg">lg</div></div>
+            <p class="mt-3 text-xs text-muted">Anchored <em>and</em> lifted. This is the pairing the scale ships.</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-line bg-surface">
+          <table class="layer-table">
+            <thead>
+              <tr>
+                <th scope="col">Slot</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>offset-x</td>
+                <td class="text-muted">Horizontal shift. Kept at <strong class="font-semibold text-ink">0</strong> throughout the kit: the light source is straight overhead.</td>
+              </tr>
+              <tr>
+                <td>offset-y</td>
+                <td class="text-muted">Vertical shift, and the main cue for height. Positive values push the shadow down, so the surface reads as lifted.</td>
+              </tr>
+              <tr>
+                <td>blur</td>
+                <td class="text-muted">Softness. It grows with the offset &mdash; a shadow far from its surface is also a diffuse one.</td>
+              </tr>
+              <tr>
+                <td>spread</td>
+                <td class="text-muted">Grows or shrinks the shadow before it is blurred. Negative on every step here, which pulls the shadow in under the surface instead of haloing around it.</td>
+              </tr>
+              <tr>
+                <td>color</td>
+                <td class="text-muted">Black at 5&ndash;25% alpha. Alpha, never a solid gray, so the shadow darkens whatever it falls on rather than painting over it.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mt-6 mb-3 max-w-[68ch] text-sm text-muted">
+          One more thing worth knowing: <code class="rounded bg-soft px-1.5 py-0.5 text-xs">box-shadow</code> is a
+          single CSS property, but Tailwind splits it into five composable slots. That is why a shadow, an inset
+          shadow and a ring can coexist on one element instead of the last one winning.
+        </p>
+
+        <div class="code-block">
+<pre><code>/* What any shadow utility actually writes */
+box-shadow:
+  var(--tw-inset-shadow),       /* inset-shadow-* */
+  var(--tw-inset-ring-shadow),  /* inset-ring-*   */
+  var(--tw-ring-offset-shadow), /* ring-offset-*  */
+  var(--tw-ring-shadow),        /* ring-*         */
+  var(--tw-shadow);             /* shadow-*       */
+
+/* So this is four independent layers, not a fight: */
+&lt;div class="shadow-lg inset-shadow-xs ring ring-line"&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ===================== INSET SHADOWS ===================== -->
+      <section id="inset-shadows" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="inset-shadows-title">
+        <h2 id="inset-shadows-title" class="font-display text-3xl font-bold leading-tight">Inset shadows</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          The same idea turned inward. An inset shadow reads as a recess rather than a lift &mdash; a well for an
+          input, a pressed button, the track behind a slider or a progress bar. Three steps, all subtle by design: a
+          recess that shouts looks like a rendering bug.
+        </p>
+
+        <div class="shade-list" data-stage="page">
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="inset-shadow-2xs" data-copy-label="inset-shadow-2xs" aria-label="Copy inset-shadow-2xs">
+                inset-shadow-2xs
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">inset 0 1px rgb(0 0 0 / .05)</p>
+            </div>
+            <div class="shade-stage"><div class="shade-tile border border-line inset-shadow-2xs">2xs</div></div>
+          </div>
+
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="inset-shadow-xs" data-copy-label="inset-shadow-xs" aria-label="Copy inset-shadow-xs">
+                inset-shadow-xs
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">inset 0 1px 1px rgb(0 0 0 / .05)</p>
+            </div>
+            <div class="shade-stage"><div class="shade-tile border border-line inset-shadow-xs">xs</div></div>
+          </div>
+
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="inset-shadow-sm" data-copy-label="inset-shadow-sm" aria-label="Copy inset-shadow-sm">
+                inset-shadow-sm
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">inset 0 2px 4px rgb(0 0 0 / .05)</p>
+            </div>
+            <div class="shade-stage"><div class="shade-tile border border-line inset-shadow-sm">sm</div></div>
+          </div>
+        </div>
+
+        <h3 class="mt-8 mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">In context</h3>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <label class="mb-2 block text-xs font-semibold text-muted" for="insetDemo">A recessed field</label>
+            <input id="insetDemo" type="text" value="Typed into a well"
+              class="h-10 w-full rounded-lg border border-line bg-page px-3 text-sm text-ink inset-shadow-sm focus:border-primary focus:outline-none">
+            <p class="mt-3 text-xs text-muted"><code class="rounded bg-soft px-1.5 py-0.5">bg-page inset-shadow-sm</code></p>
+          </div>
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-3 text-xs font-semibold text-muted">A track and its fill</p>
+            <div class="h-2.5 w-full overflow-hidden rounded-full bg-soft inset-shadow-xs">
+              <div class="h-full w-[62%] rounded-full bg-primary"></div>
+            </div>
+            <p class="mt-4 text-xs text-muted"><code class="rounded bg-soft px-1.5 py-0.5">bg-soft inset-shadow-xs</code></p>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">A recess needs somewhere to recess into.</strong> An inset shadow on a
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">bg-surface</code> element that already sits on
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">surface</code> does nothing legible. Put the well on
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">bg-page</code> or
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">bg-soft</code> inside a surface card, as above.
+        </div>
+      </section>
+
+      <!-- ===================== RINGS ===================== -->
+      <section id="rings" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="rings-title">
+        <h2 id="rings-title" class="font-display text-3xl font-bold leading-tight">Rings</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          A ring is a shadow with no blur: a hard outline drawn outside the box, which makes it a border that costs no
+          layout. Reach for it when a real border would shift the geometry &mdash; selection states, focus
+          affordances, a hairline on an image. Bare
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">ring</code> is
+          <strong class="font-semibold text-ink">1px</strong> in
+          <strong class="font-semibold text-ink">currentColor</strong>, so set a color unless the text color is what
+          you want.
+        </p>
+
+        <div class="shade-list" data-stage="page">
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="ring ring-line" data-copy-label="ring ring-line" aria-label="Copy ring ring-line">
+                ring ring-line
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">A 1px hairline, drawn outside the box</p>
+            </div>
+            <div class="shade-stage"><div class="shade-tile ring ring-line">1px</div></div>
+          </div>
+
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="ring-2 ring-primary" data-copy-label="ring-2 ring-primary" aria-label="Copy ring-2 ring-primary">
+                ring-2 ring-primary
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">The selected state &mdash; theme-aware, like every bare brand color</p>
+            </div>
+            <div class="shade-stage"><div class="shade-tile ring-2 ring-primary">selected</div></div>
+          </div>
+
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="ring-2 ring-primary ring-offset-2 ring-offset-page" data-copy-label="ring with offset" aria-label="Copy ring with offset">
+                ring-offset-2
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">Leaves a gap in the backdrop color between box and ring</p>
+            </div>
+            <div class="shade-stage"><div class="shade-tile ring-2 ring-primary ring-offset-2 ring-offset-page">offset</div></div>
+          </div>
+
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="inset-ring-2 inset-ring-primary" data-copy-label="inset-ring-2 inset-ring-primary" aria-label="Copy inset-ring-2 inset-ring-primary">
+                inset-ring-2
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">Drawn inside the box, so it never overlaps a neighbour</p>
+            </div>
+            <div class="shade-stage"><div class="shade-tile inset-ring-2 inset-ring-primary">inset</div></div>
+          </div>
+
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="shadow-lg ring ring-line" data-copy-label="shadow-lg ring ring-line" aria-label="Copy shadow-lg ring ring-line">
+                shadow-lg + ring
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">Two slots at once &mdash; the floating-panel recipe</p>
+            </div>
+            <div class="shade-stage"><div class="shade-tile shadow-lg ring ring-line">panel</div></div>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">Focus is already handled.</strong> The kit sets a global
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">:focus-visible</code> outline in
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">seadragonui/ui-main.css</code>, so you rarely need a
+          focus ring of your own. Add one only where that outline cannot follow the shape &mdash; and never remove the
+          global one without putting something equally visible in its place.
+        </div>
+      </section>
+
+      <!-- ===================== DROP SHADOW ===================== -->
+      <section id="drop-shadow" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="drop-shadow-title">
+        <h2 id="drop-shadow-title" class="font-display text-3xl font-bold leading-tight">Drop shadow</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">shadow-*</code> traces the <em>box</em>;
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">drop-shadow-*</code> is a filter that traces the
+          <em>pixels</em>. Use it for anything that is not a rectangle: icons, logos, a transparent PNG, an SVG, a
+          clipped shape. On a plain card it is the wrong tool &mdash; it costs a filter pass and reads flatter.
+        </p>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-4 text-[11px] font-bold uppercase tracking-[.14em] text-muted">drop-shadow &mdash; follows the shape</p>
+            <div class="flex flex-wrap items-end gap-6">
+              <div class="text-center">
+                <svg class="size-14 fill-primary drop-shadow-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5 4.7 1.3 6.8L12 17.3 5.9 20.6 7.2 13.8l-5-4.7 6.9-.8L12 2Z"/></svg>
+                <p class="mt-2 font-mono text-[11px] text-muted">sm</p>
+              </div>
+              <div class="text-center">
+                <svg class="size-14 fill-primary drop-shadow-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5 4.7 1.3 6.8L12 17.3 5.9 20.6 7.2 13.8l-5-4.7 6.9-.8L12 2Z"/></svg>
+                <p class="mt-2 font-mono text-[11px] text-muted">lg</p>
+              </div>
+              <div class="text-center">
+                <svg class="size-14 fill-primary drop-shadow-2xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5 4.7 1.3 6.8L12 17.3 5.9 20.6 7.2 13.8l-5-4.7 6.9-.8L12 2Z"/></svg>
+                <p class="mt-2 font-mono text-[11px] text-muted">2xl</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-4 text-[11px] font-bold uppercase tracking-[.14em] text-muted">shadow &mdash; follows the box</p>
+            <div class="flex flex-wrap items-end gap-6">
+              <div class="text-center">
+                <svg class="size-14 fill-primary shadow-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5 4.7 1.3 6.8L12 17.3 5.9 20.6 7.2 13.8l-5-4.7 6.9-.8L12 2Z"/></svg>
+                <p class="mt-2 font-mono text-[11px] text-muted">shadow-lg</p>
+              </div>
+              <p class="max-w-[24ch] text-xs text-muted">
+                The shadow falls behind the star's bounding square, not the star. On transparent artwork that is almost
+                always a mistake.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 overflow-x-auto rounded-2xl border border-line bg-surface">
+          <table class="layer-table">
+            <thead>
+              <tr>
+                <th scope="col">Utility</th>
+                <th scope="col">Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>drop-shadow-xs</td><td class="font-mono text-xs text-muted">0 1px 1px rgb(0 0 0 / .05)</td></tr>
+              <tr><td>drop-shadow-sm</td><td class="font-mono text-xs text-muted">0 1px 2px rgb(0 0 0 / .15)</td></tr>
+              <tr><td>drop-shadow-md</td><td class="font-mono text-xs text-muted">0 3px 3px rgb(0 0 0 / .12)</td></tr>
+              <tr><td>drop-shadow-lg</td><td class="font-mono text-xs text-muted">0 4px 4px rgb(0 0 0 / .15)</td></tr>
+              <tr><td>drop-shadow-xl</td><td class="font-mono text-xs text-muted">0 9px 7px rgb(0 0 0 / .1)</td></tr>
+              <tr><td>drop-shadow-2xl</td><td class="font-mono text-xs text-muted">0 25px 25px rgb(0 0 0 / .15)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mt-4 max-w-[68ch] text-sm text-muted">
+          Color works here too &mdash;
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">drop-shadow-lg drop-shadow-primary-500/40</code> tints
+          the cast shadow instead of darkening what is behind it.
+        </p>
+      </section>
+
+      <!-- ===================== TEXT SHADOW ===================== -->
+      <section id="text-shadow" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="text-shadow-title">
+        <h2 id="text-shadow-title" class="font-display text-3xl font-bold leading-tight">Text shadow</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Five steps for type, and the one place in this kit where restraint matters most: a shadow on body copy
+          destroys the crispness that makes it readable. Keep it for display type over an image or a gradient, where
+          contrast cannot be guaranteed.
+        </p>
+
+        <div class="shade-list">
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="text-shadow-2xs" data-copy-label="text-shadow-2xs" aria-label="Copy text-shadow-2xs">
+                text-shadow-2xs
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">0px 1px 0px rgb(0 0 0 / .15)</p>
+            </div>
+            <p class="font-display text-2xl font-bold leading-tight text-ink text-shadow-2xs">Ship it today</p>
+          </div>
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="text-shadow-xs" data-copy-label="text-shadow-xs" aria-label="Copy text-shadow-xs">
+                text-shadow-xs
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">0px 1px 1px rgb(0 0 0 / .2)</p>
+            </div>
+            <p class="font-display text-2xl font-bold leading-tight text-ink text-shadow-xs">Ship it today</p>
+          </div>
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="text-shadow-sm" data-copy-label="text-shadow-sm" aria-label="Copy text-shadow-sm">
+                text-shadow-sm
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">Three layers at 7.5% alpha</p>
+            </div>
+            <p class="font-display text-2xl font-bold leading-tight text-ink text-shadow-sm">Ship it today</p>
+          </div>
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="text-shadow-md" data-copy-label="text-shadow-md" aria-label="Copy text-shadow-md">
+                text-shadow-md
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">Three layers at 10% alpha</p>
+            </div>
+            <p class="font-display text-2xl font-bold leading-tight text-ink text-shadow-md">Ship it today</p>
+          </div>
+          <div class="shade-row">
+            <div class="shade-meta">
+              <button class="shade-copy" data-copy="text-shadow-lg" data-copy-label="text-shadow-lg" aria-label="Copy text-shadow-lg">
+                text-shadow-lg
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              </button>
+              <p class="shade-value">Three layers, offsets out to 4px</p>
+            </div>
+            <p class="font-display text-2xl font-bold leading-tight text-ink text-shadow-lg">Ship it today</p>
+          </div>
+        </div>
+
+        <h3 class="mt-8 mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Where it earns its place</h3>
+        <div class="overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-primary-600 to-secondary-700 p-8 sm:p-12">
+          <p class="font-display text-4xl font-bold leading-tight text-white text-shadow-lg">Type over a gradient</p>
+          <p class="mt-2 max-w-[48ch] text-sm text-white/90 text-shadow-xs">
+            A shadow buys back the contrast the backdrop takes away &mdash; without an overlay, and without darkening
+            the artwork underneath.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================== COLORED SHADOWS ===================== -->
+      <section id="colored-shadows" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="colored-shadows-title">
+        <h2 id="colored-shadows-title" class="font-display text-3xl font-bold leading-tight">Colored shadows</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Any color utility works on a shadow, with the same
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">/&lt;number&gt;</code> opacity modifier the rest of the
+          palette takes. The color utility sets the shadow's color while the step keeps its geometry, so
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">shadow-lg shadow-primary-500/25</code> is the
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">lg</code> shape in brand green.
+        </p>
+
+        <div class="mb-10 grid gap-4 sm:grid-cols-3" data-stage="page">
+          <div class="rounded-xl border border-line bg-surface p-4">
+            <div class="shade-stage"><div class="shade-tile shadow-lg shadow-black/5">black/5</div></div>
+            <p class="mt-3 text-xs text-muted">What the kit's menus use. Neutral, and the only one that is safe everywhere.</p>
+          </div>
+          <div class="rounded-xl border border-line bg-surface p-4">
+            <div class="shade-stage"><div class="shade-tile shadow-lg shadow-primary-500/25">primary/25</div></div>
+            <p class="mt-3 text-xs text-muted">A branded glow for a hero element. One per screen, at most.</p>
+          </div>
+          <div class="rounded-xl border border-line bg-surface p-4">
+            <div class="shade-stage"><div class="shade-tile shadow-lg shadow-danger-500/25">danger/25</div></div>
+            <p class="mt-3 text-xs text-muted">Carries state as well as depth &mdash; pair it with a label, never alone.</p>
+          </div>
+        </div>
+
+        <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">The hover lift this kit ships</h3>
+        <p class="mb-5 max-w-[68ch] text-sm text-muted">
+          Every component card on the browse page uses a shadow with
+          <strong class="font-semibold text-ink">zero blur and a negative spread</strong>, which reads as a solid plate
+          sliding out from under the card rather than a glow. Hover it:
+        </p>
+
+        <div class="grid gap-4 sm:grid-cols-4">
+          <a href="#colored-shadows" class="group flex flex-col self-start overflow-hidden rounded-xl border border-line bg-surface transition duration-200 hover:-translate-y-0.5 hover:border-primary hover:shadow-[0_6px_0_-2px_var(--color-primary-50)] dark:hover:shadow-[0_6px_0_-2px_var(--color-primary-900)]">
+            <span class="relative grid aspect-square place-items-center bg-soft transition group-hover:bg-primary-50 dark:group-hover:bg-primary-900">
+              <span class="grid aspect-square w-1/2 place-items-center rounded-2xl border-2 border-dashed border-line bg-surface font-display text-2xl font-bold text-muted transition group-hover:border-primary group-hover:text-primary" aria-hidden="true">S</span>
+            </span>
+            <span class="border-t border-line px-2 py-3 text-center text-[13px] font-semibold">Hover me</span>
+          </a>
+
+          <div class="sm:col-span-3">
+            <div class="code-block">
+<pre><code>&lt;a class="transition duration-200
+          hover:-translate-y-0.5
+          hover:border-primary
+          hover:shadow-[0_6px_0_-2px_var(--color-primary-50)]
+          dark:hover:shadow-[0_6px_0_-2px_var(--color-primary-900)]"&gt;
+
+/* 0 offset-x · 6px offset-y · 0 blur · -2px spread.
+   The tint is a palette step, so it follows a re-brand. */</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== DARK MODE ===================== -->
+      <section id="dark-mode" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="dark-mode-title">
+        <h2 id="dark-mode-title" class="font-display text-3xl font-bold leading-tight">Dark mode</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          A black shadow on a near-black surface is almost invisible. Depth in dark mode has to come from
+          <strong class="font-semibold text-ink">lighter surfaces</strong> and
+          <strong class="font-semibold text-ink">visible borders</strong> instead &mdash; which is exactly what the
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">surface</code>,
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">soft</code> and
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">line</code> tokens do when the theme flips. Toggle the
+          theme in the header and compare the two panels below.
+        </p>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-4 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Shadow only</p>
+            <div class="rounded-xl bg-page p-6">
+              <div class="rounded-lg bg-surface p-4 shadow-xl">
+                <p class="text-sm font-semibold">Floating panel</p>
+                <p class="mt-1 text-xs text-muted">Reads clearly in light. In dark, the lift all but disappears.</p>
+              </div>
+            </div>
+            <p class="mt-3 font-mono text-xs text-muted">bg-surface shadow-xl</p>
+          </div>
+
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-4 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Shadow + hairline</p>
+            <div class="rounded-xl bg-page p-6">
+              <div class="rounded-lg border border-line bg-surface p-4 shadow-xl dark:shadow-black/40">
+                <p class="text-sm font-semibold">Floating panel</p>
+                <p class="mt-1 text-xs text-muted">The border carries the edge in dark; the shadow deepens behind it.</p>
+              </div>
+            </div>
+            <p class="mt-3 font-mono text-xs text-muted">border-line bg-surface shadow-xl dark:shadow-black/40</p>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">The rule for this kit.</strong> Every floating surface gets
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">border border-line</code> alongside its shadow. The
+          border is what keeps the panel legible in dark mode, and it costs nothing in light &mdash; which is why the
+          header dropdown is written
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">border border-line bg-surface shadow-lg shadow-black/5</code>.
+        </div>
+      </section>
+
+      <!-- ===================== USING SHADOWS ===================== -->
+      <section id="using-shadows" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="using-shadows-title">
+        <h2 id="using-shadows-title" class="font-display text-3xl font-bold leading-tight">Using shadows</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          The elevation a component gets is a function of how far it sits from the page, not of how important it is.
+          This is the mapping the kit follows &mdash; stay on it and separate screens stay consistent.
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-line bg-surface">
+          <table class="w-full min-w-[560px] text-left text-sm">
+            <thead>
+              <tr class="border-b border-line text-[11px] uppercase tracking-[.1em] text-muted">
+                <th scope="col" class="px-5 py-3 font-bold">Surface</th>
+                <th scope="col" class="px-5 py-3 font-bold">Elevation</th>
+                <th scope="col" class="px-5 py-3 font-bold">Why</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+              <tr>
+                <td class="px-5 py-3">Page sections, resting cards</td>
+                <td class="px-5 py-3 font-mono text-xs">border-line</td>
+                <td class="px-5 py-3 text-muted">Flat on the page. A border separates them; a shadow would only add noise.</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3">Sticky header</td>
+                <td class="px-5 py-3 font-mono text-xs">border-b + backdrop-blur</td>
+                <td class="px-5 py-3 text-muted">Content scrolls under it, so the edge wants to be crisp, not soft.</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3">Hover and drag states</td>
+                <td class="px-5 py-3 font-mono text-xs">shadow-md + -translate-y-0.5</td>
+                <td class="px-5 py-3 text-muted">The lift and the shadow move together, or the card looks detached from its own shadow.</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3">Tooltip, popover</td>
+                <td class="px-5 py-3 font-mono text-xs">shadow-md</td>
+                <td class="px-5 py-3 text-muted">Small, short-lived, anchored right beside its trigger.</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3">Dropdown, menu, autocomplete</td>
+                <td class="px-5 py-3 font-mono text-xs">shadow-lg shadow-black/5</td>
+                <td class="px-5 py-3 text-muted">Floats over content it has to stay readable against.</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3">Dialog, modal</td>
+                <td class="px-5 py-3 font-mono text-xs">shadow-xl</td>
+                <td class="px-5 py-3 text-muted">Takes the whole screen's focus, over a scrim.</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3">Drawer, command palette</td>
+                <td class="px-5 py-3 font-mono text-xs">shadow-2xl</td>
+                <td class="px-5 py-3 text-muted">The top of the stack. Nothing sits above it.</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3">Inputs, tracks, pressed states</td>
+                <td class="px-5 py-3 font-mono text-xs">inset-shadow-xs / sm</td>
+                <td class="px-5 py-3 text-muted">Recessed, not raised &mdash; depth pointing the other way.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4 10-10"/></svg>
+              Worth doing
+            </p>
+            <ul class="space-y-2 text-sm text-muted">
+              <li>One shadow step per layer, reused everywhere that layer appears.</li>
+              <li>A border on every floating surface, so dark mode holds up.</li>
+              <li>Animate the shadow together with the transform, in one transition.</li>
+              <li>Keep offsets vertical &mdash; one light source, straight above.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-warning">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>
+              Worth avoiding
+            </p>
+            <ul class="space-y-2 text-sm text-muted">
+              <li>Nesting shadowed cards inside shadowed cards.</li>
+              <li><code class="rounded bg-soft px-1.5 py-0.5 text-xs">shadow-2xl</code> on something that never leaves the page.</li>
+              <li>A colored shadow doing the job a label should be doing.</li>
+              <li><code class="rounded bg-soft px-1.5 py-0.5 text-xs">drop-shadow</code> on a plain rectangle.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== CUSTOMIZING ===================== -->
+      <section id="customizing" class="scroll-mt-24" aria-labelledby="customizing-title">
+        <h2 id="customizing-title" class="font-display text-3xl font-bold leading-tight">Customizing</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          The scale comes from Tailwind's defaults, so there are no shadow tokens in
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">seadragonui/ui-main.css</code> yet. Declare one in
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">@theme</code> and it either overrides a step or generates
+          a new utility, exactly like a color. Rebuild after editing with
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">npm run ui:dev</code> inside
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">seadragonui</code>.
+        </p>
+
+        <div class="code-block">
+<pre><code>@theme {
+  /* Override a step — every shadow-lg in the kit follows. */
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / .08), 0 4px 6px -4px rgb(0 0 0 / .08);
+
+  /* Or add a named token: --shadow-card generates shadow-card. */
+  --shadow-card: 0 6px 0 -2px var(--color-primary-50);
+
+  /* Inset, drop and text shadows each have their own namespace. */
+  --inset-shadow-well: inset 0 2px 6px rgb(0 0 0 / .08);
+  --drop-shadow-logo:  0 2px 6px rgb(0 0 0 / .2);
+  --text-shadow-hero:  0 2px 12px rgb(0 0 0 / .35);
+
+  /* Remove a step entirely. */
+  --shadow-2xl: initial;
+}
+
+/* No token needed for a one-off — square brackets, underscores for spaces. */
+&lt;div class="shadow-[0_6px_0_-2px_var(--color-primary-50)]"&gt;
+
+/* And a token is theme-aware the moment its value is — same trick the
+   color tokens use, so one class covers light and dark. */
+@theme inline { --shadow-panel: var(--panel-shadow); }
+:root { --panel-shadow: 0 10px 15px -3px rgb(0 0 0 / .1); }
+.dark { --panel-shadow: 0 10px 15px -3px rgb(0 0 0 / .45); }</code></pre>
+        </div>
+
+        <div class="mt-6 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">New classes need a rebuild.</strong> Tailwind scans the HTML for the
+          classes it emits, so a shadow utility used for the first time on a new page only lands in
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">seadragonui/seadragonui.css</code> after a build. If a shadow is
+          missing and the markup looks right, that is almost always why.
+        </div>
+      </section>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+  <!-- Copy feedback -->
+  <div id="toast" role="status" aria-live="polite">
+    <svg class="size-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4 10-10"/></svg>
+    <span id="toastLabel" class="font-semibold"></span>
+    <code id="toastValue"></code>
+  </div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { ShadowsStructure } from '../../_base/_shadows-structure/shadows-structure.js';
+
+  ShadowsStructure();
+</script>
+</body>
+</html>

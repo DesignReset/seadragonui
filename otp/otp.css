@@ -1,0 +1,167 @@
+/* OTP input — one box per character
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:flex, ...) on the same elements still win.
+
+   Markup:
+     <div class="otp" data-otp data-otp-name="code" aria-label="Verification code">
+       <input class="otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="1">
+       ... five more
+     </div>
+
+   or let the plugin build the boxes from one attribute:
+     <div class="otp" data-otp data-otp-length="6" data-otp-name="code"></div>
+
+   ONE REAL INPUT PER BOX, not one input with boxes painted under it. The
+   drawn-box version has a single value and trivial autofill, and it pays for
+   that with a caret it has to reimplement — including selection, which never
+   quite behaves. Separate inputs get the caret, the selection and the mobile
+   keyboard from the browser, and what they cost is the auto-advance, the
+   backspace across a boundary and the paste, which are the three things
+   otp.js does and which are ordinary DOM work.
+
+   IT STILL SUBMITS AS ONE FIELD. Six inputs named code1..code6 would put six
+   values in the form; the plugin keeps one hidden input instead, so the
+   server sees `code=123456` and the boxes are a detail of the page.
+
+   IT READS AS ONE FIELD TOO. The group is a role="group" with a name, each
+   box says which of how many it is, and the boxes are not in the tab order
+   past the first — Tab leaves the whole control the way it would leave one
+   input, because six tab stops to type one number is not six times better.
+
+   THE WIDTH IS SET IN ch, not px, so the box still fits its character when
+   the page's font size changes. A fixed 40px box with a 20px font clips. */
+
+:root {
+  --otp-size: 42px;
+  --otp-gap: 8px;
+  --otp-radius: 8px;
+  --otp-text: 17px;
+  --otp-bg: var(--surface);
+  /* The same control edge as every other field in the kit — 3.46:1 on
+     --surface. Six small boxes make the edge matter more, not less: the box
+     IS the affordance, there is no label inside it to find. */
+  --otp-line: color-mix(in oklab, var(--muted) 75%, var(--line));
+}
+
+@layer components {
+
+  .otp {
+    display: flex;
+    align-items: center;
+    gap: var(--otp-gap);
+    min-width: 0;
+  }
+
+  .otp-input {
+    width: var(--otp-size);
+    height: var(--otp-size);
+    min-width: 2ch;
+    padding: 0;
+    border: 1px solid var(--otp-line);
+    border-radius: var(--otp-radius);
+    background: var(--otp-bg);
+    font: inherit;
+    font-size: var(--otp-text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-align: center;
+    color: var(--ink);
+    /* The caret sits in the middle of a one-character box and reads as a
+       second character. The box being focused is signal enough. */
+    caret-color: transparent;
+    transition: border-color .12s ease, background-color .12s ease, scale .12s ease;
+  }
+
+  .otp-input::placeholder {
+    color: var(--muted);
+    opacity: .55;
+    font-weight: 400;
+  }
+
+  /* Spin buttons on a numeric box would be absurd at this size. */
+  .otp-input::-webkit-outer-spin-button,
+  .otp-input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+
+  .otp-input:hover:not(:disabled) { border-color: var(--ink); }
+
+  /* A box with something in it is the strongest cue that the code is going
+     in, and it costs nothing — :not(:placeholder-shown) is true exactly when
+     the box has a character. Needs a placeholder to be reliable, which the
+     plugin sets. */
+  .otp-input:not(:placeholder-shown) {
+    border-color: var(--ink);
+  }
+
+  .otp-input:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+  }
+
+  /* The dash between groups of digits, as a phone code is often written.
+     aria-hidden in the markup: it is punctuation, not content. */
+  .otp-sep {
+    flex: 0 0 auto;
+    width: 10px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+
+  /* ---- Sizes -------------------------------------------------------------- */
+  .otp--sm { --otp-size: 34px; --otp-text: 15px; --otp-gap: 6px; --otp-radius: 6px; }
+  .otp--lg { --otp-size: 52px; --otp-text: 20px; --otp-gap: 10px; --otp-radius: 10px; }
+
+  /* ---- Style variants ----------------------------------------------------- */
+  .otp--soft .otp-input {
+    border-color: transparent;
+    background: var(--soft);
+  }
+  .otp--soft .otp-input:not(:placeholder-shown) { border-color: var(--field-line, var(--otp-line)); }
+
+  .otp--line .otp-input {
+    border-width: 0 0 2px;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  /* Preline calls this "scale on focus". Kept opt-in: a row of boxes that
+     each jump as the code is typed is a lot of movement for a control people
+     use when they are already slightly anxious. */
+  .otp--zoom .otp-input:focus-visible { scale: 1.08; }
+
+  /* ---- Masked ------------------------------------------------------------- */
+  /* The plugin switches the inputs to type="password" for this, rather than
+     -webkit-text-security, which Firefox does not implement — a mask that
+     silently does nothing in one engine is worse than no mask. The rule here
+     only fixes what type=password does to the glyph: a disc is wider than a
+     digit and drifts off centre at this size. */
+  .otp--masked .otp-input {
+    font-size: calc(var(--otp-text) + 2px);
+    letter-spacing: 0;
+  }
+
+  /* ---- Error -------------------------------------------------------------- */
+  .otp--error .otp-input,
+  .field--error .otp .otp-input {
+    border-color: var(--danger);
+  }
+
+  /* ---- Focus rings -------------------------------------------------------- */
+  .otp-input:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+    border-color: var(--primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .otp-input { transition: none; }
+    .otp--zoom .otp-input:focus-visible { scale: 1; }
+  }
+
+  /* A long code on a narrow screen: let the boxes shrink rather than push the
+     page sideways. 2ch keeps a digit readable. */
+  @media (max-width: 29.99rem) {
+    .otp-input { width: auto; flex: 1 1 var(--otp-size); max-width: var(--otp-size); }
+  }
+}

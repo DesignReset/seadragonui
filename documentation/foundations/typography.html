@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typography | Cork Admin Docs</title>
+  <meta name="description" content="The type system: typefaces, the type scale, headings, body copy, weights, tracking and leading, inline elements and lists.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../_base/_typography-structure/typography-structure.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="foundations/typography.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Typography</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">Two typefaces, one size scale, and the recipes built on them.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             Ported from the original html/components/foundation/typography.html,
+             since removed: the content and its structure CSS / JS are unchanged,
+             only the page shell is the documentation one. The stylesheet and
+             script still live in seadragonui/_base/_typography-structure/.
+             ================================================================== -->
+      <p class="max-w-[68ch] text-[15px] leading-relaxed text-muted">
+        The kit sets type with two families. <strong class="font-semibold text-ink">Baloo Bhaina&nbsp;2</strong> is the
+        display face &mdash; headings, the logo, section titles. <strong class="font-semibold text-ink">Inter</strong>
+        carries everything else: body copy, labels, tables, controls. Both are wired to Tailwind utilities, so
+        <code class="rounded bg-soft px-1.5 py-0.5 text-xs">font-display</code> and
+        <code class="rounded bg-soft px-1.5 py-0.5 text-xs">font-sans</code> are the only two switches you need.
+      </p>
+
+      <!-- ===================== TYPEFACES ===================== -->
+      <section id="typefaces" class="mt-14 mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="typefaces-title">
+        <h2 id="typefaces-title" class="font-display text-3xl font-bold leading-tight">Typefaces</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Two families, loaded from Google Fonts with <code class="rounded bg-soft px-1.5 py-0.5 text-xs">display=swap</code>.
+          Keep the pairing: a display face everywhere would get noisy, and Inter headings lose the kit&rsquo;s character.
+        </p>
+
+        <div class="grid gap-4 lg:grid-cols-2">
+          <div class="face-card">
+            <div class="mb-4 flex items-start justify-between gap-3">
+              <div>
+                <p class="text-sm font-semibold">Baloo Bhaina 2</p>
+                <p class="mt-0.5 text-xs text-muted">Display &mdash; headings, logo, section titles</p>
+              </div>
+              <button type="button" class="spec-copy shrink-0" data-copy="font-display" data-copy-label="font-display" aria-label="Copy font-display">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">font-display</span>
+              </button>
+            </div>
+            <p class="face-sample font-display font-bold">Aa Bb Cc</p>
+            <p class="face-glyphs font-display">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp;?!@#$%</p>
+            <dl class="mt-4 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-4 text-xs">
+              <dt class="text-muted">Weights loaded</dt><dd class="text-right font-mono">400&ndash;800 (variable)</dd>
+              <dt class="text-muted">Stack</dt><dd class="text-right font-mono">ui-sans-serif, system-ui</dd>
+            </dl>
+          </div>
+
+          <div class="face-card">
+            <div class="mb-4 flex items-start justify-between gap-3">
+              <div>
+                <p class="text-sm font-semibold">Inter</p>
+                <p class="mt-0.5 text-xs text-muted">Text &mdash; body copy, labels, tables, controls</p>
+              </div>
+              <button type="button" class="spec-copy shrink-0" data-copy="font-sans" data-copy-label="font-sans" aria-label="Copy font-sans">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">font-sans</span>
+              </button>
+            </div>
+            <p class="face-sample font-sans font-semibold tracking-tight">Aa Bb Cc</p>
+            <p class="face-glyphs font-sans">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp;?!@#$%</p>
+            <dl class="mt-4 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-line pt-4 text-xs">
+              <dt class="text-muted">Weights loaded</dt><dd class="text-right font-mono">300, 400, 500, 600, 700, 800</dd>
+              <dt class="text-muted">Default on</dt><dd class="text-right font-mono">body</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-xl border border-line bg-surface p-5">
+          <div class="mb-3 flex items-start justify-between gap-3">
+            <div>
+              <p class="text-sm font-semibold">Monospace</p>
+              <p class="mt-0.5 text-xs text-muted">Code, values, IDs &mdash; the system stack, nothing to download</p>
+            </div>
+            <button type="button" class="spec-copy shrink-0" data-copy="font-mono" data-copy-label="font-mono" aria-label="Copy font-mono">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              <span class="spec-name">font-mono</span>
+            </button>
+          </div>
+          <p class="font-mono text-sm">const total = items.reduce((a, b) =&gt; a + b.price, 0);</p>
+        </div>
+
+        <div class="mt-6 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">Pairing rule.</strong> Display face for anything you would call a
+          title; Inter for anything you would call content. A button label is content &mdash;
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">text-sm font-semibold</code>, no
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">font-display</code>.
+        </div>
+      </section>
+
+      <!-- ===================== TYPE SCALE ===================== -->
+      <section id="type-scale" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="type-scale-title">
+        <h2 id="type-scale-title" class="font-display text-3xl font-bold leading-tight">Type scale</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Every step carries its own line height, so <code class="rounded bg-soft px-1.5 py-0.5 text-xs">text-sm</code>
+          alone already sets sensible leading. Click a utility to copy it, and switch the specimen below to judge a
+          size against real content.
+        </p>
+
+        <div id="sampleSwitch" class="sample-switch mb-5" role="group" aria-label="Specimen text">
+          <button type="button" class="sample-btn" data-sample-set="pangram" aria-pressed="true">Pangram</button>
+          <button type="button" class="sample-btn" data-sample-set="headline" aria-pressed="false">Headline</button>
+          <button type="button" class="sample-btn" data-sample-set="numerals" aria-pressed="false">Numerals</button>
+          <button type="button" class="sample-btn" data-sample-set="mixed" aria-pressed="false">Mixed</button>
+        </div>
+
+        <div class="spec-list">
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-xs" data-copy-label="text-xs" aria-label="Copy text-xs">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">text-xs</span>
+              </button>
+              <span class="spec-num">12 / 16px</span>
+            </div>
+            <p class="spec-sample text-xs" data-sample>The quick brown fox jumps over a lazy dog</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-sm" data-copy-label="text-sm" aria-label="Copy text-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">text-sm</span>
+              </button>
+              <span class="spec-num">14 / 20px</span>
+            </div>
+            <p class="spec-sample text-sm" data-sample>The quick brown fox jumps over a lazy dog</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-[15px]" data-copy-label="text-[15px]" aria-label="Copy text-[15px]">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">text-[15px]</span>
+              </button>
+              <span class="spec-num">15px &middot; lead copy</span>
+            </div>
+            <p class="spec-sample text-[15px]" data-sample>The quick brown fox jumps over a lazy dog</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-base" data-copy-label="text-base" aria-label="Copy text-base">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">text-base</span>
+              </button>
+              <span class="spec-num">16 / 24px</span>
+            </div>
+            <p class="spec-sample text-base" data-sample>The quick brown fox jumps over a lazy dog</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-lg" data-copy-label="text-lg" aria-label="Copy text-lg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">text-lg</span>
+              </button>
+              <span class="spec-num">18 / 28px</span>
+            </div>
+            <p class="spec-sample text-lg" data-sample>The quick brown fox jumps over a lazy dog</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-xl" data-copy-label="text-xl" aria-label="Copy text-xl">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">text-xl</span>
+              </button>
+              <span class="spec-num">20 / 28px</span>
+            </div>
+            <p class="spec-sample text-xl" data-sample>The quick brown fox jumps over a lazy dog</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-2xl" data-copy-label="text-2xl" aria-label="Copy text-2xl">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">text-2xl</span>
+              </button>
+              <span class="spec-num">24 / 32px</span>
+            </div>
+            <p class="spec-sample text-2xl" data-sample>The quick brown fox jumps over a lazy dog</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-3xl" data-copy-label="text-3xl" aria-label="Copy text-3xl">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">text-3xl</span>
+              </button>
+              <span class="spec-num">30 / 36px</span>
+            </div>
+            <p class="spec-sample font-display text-3xl font-bold leading-tight" data-sample>The quick brown fox jumps over a lazy dog</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-4xl" data-copy-label="text-4xl" aria-label="Copy text-4xl">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">text-4xl</span>
+              </button>
+              <span class="spec-num">36 / 40px</span>
+            </div>
+            <p class="spec-sample font-display text-4xl font-bold leading-tight" data-sample>The quick brown fox jumps over a lazy dog</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-5xl" data-copy-label="text-5xl" aria-label="Copy text-5xl">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">text-5xl</span>
+              </button>
+              <span class="spec-num">48px &middot; leading 1</span>
+            </div>
+            <p class="spec-sample font-display text-5xl font-bold leading-none tracking-tight" data-sample>The quick brown fox jumps over a lazy dog</p>
+          </div>
+        </div>
+
+        <p class="mt-4 text-center text-xs italic text-muted">
+          Click any utility name to copy it. Samples are clipped to one line &mdash; the sizes are real.
+        </p>
+
+        <div class="mt-6 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">Above the scale.</strong>
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">text-6xl</code> through
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">text-9xl</code> are available but unused in the kit &mdash;
+          page titles stop at <code class="rounded bg-surface px-1.5 py-0.5 text-xs">text-5xl</code>. For an in-between
+          size, an arbitrary value like <code class="rounded bg-surface px-1.5 py-0.5 text-xs">text-[15px]</code> is fine;
+          that one earns its keep as the kit&rsquo;s lead-paragraph size.
+        </div>
+      </section>
+
+      <!-- ===================== HEADINGS ===================== -->
+      <section id="headings" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="headings-title">
+        <h2 id="headings-title" class="font-display text-3xl font-bold leading-tight">Headings</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Headings are a recipe, not a single class: family, size, weight and leading together. These six are the ones
+          the kit actually uses &mdash; the samples are styled spans, so the page keeps one clean outline.
+        </p>
+
+        <div class="spec-list">
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="font-display text-5xl font-bold leading-none tracking-tight" data-copy-label="page title" aria-label="Copy page title classes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">Page title</span>
+              </button>
+              <span class="spec-num">h1 &middot; 48px</span>
+            </div>
+            <p class="spec-sample font-display text-5xl font-bold leading-none tracking-tight">Typography</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="font-display text-3xl font-bold leading-tight" data-copy-label="section title" aria-label="Copy section title classes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">Section</span>
+              </button>
+              <span class="spec-num">h2 &middot; 30px</span>
+            </div>
+            <p class="spec-sample font-display text-3xl font-bold leading-tight">Type scale</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="font-display text-xl font-bold" data-copy-label="subsection" aria-label="Copy subsection classes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">Subsection</span>
+              </button>
+              <span class="spec-num">h3 &middot; 20px</span>
+            </div>
+            <p class="spec-sample font-display text-xl font-bold">Weights and tracking</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-[11px] font-bold uppercase tracking-[.14em] text-muted" data-copy-label="eyebrow" aria-label="Copy eyebrow classes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">Eyebrow</span>
+              </button>
+              <span class="spec-num">h3 &middot; 11px caps</span>
+            </div>
+            <p class="spec-sample text-[11px] font-bold uppercase tracking-[.14em] text-muted">Surfaces</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-sm font-semibold" data-copy-label="card title" aria-label="Copy card title classes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">Card title</span>
+              </button>
+              <span class="spec-num">h4 &middot; 14px</span>
+            </div>
+            <p class="spec-sample text-sm font-semibold">Monthly revenue</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-xs font-bold uppercase tracking-[.12em] text-ink" data-copy-label="column head" aria-label="Copy column head classes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">Column head</span>
+              </button>
+              <span class="spec-num">th &middot; 12px caps</span>
+            </div>
+            <p class="spec-sample text-xs font-bold uppercase tracking-[.12em] text-ink">Utility</p>
+          </div>
+        </div>
+
+        <div class="code-block mt-5">
+<pre><code>&lt;!-- One h1 per page, then never skip a level. --&gt;
+&lt;h1 class="font-display text-5xl font-bold leading-none tracking-tight"&gt;Typography&lt;/h1&gt;
+
+&lt;section aria-labelledby="scale-title"&gt;
+  &lt;h2 id="scale-title" class="font-display text-3xl font-bold leading-tight"&gt;Type scale&lt;/h2&gt;
+  &lt;p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted"&gt;Supporting line.&lt;/p&gt;
+
+  &lt;!-- an eyebrow groups rows inside a section --&gt;
+  &lt;h3 class="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted"&gt;Surfaces&lt;/h3&gt;
+&lt;/section&gt;</code></pre>
+        </div>
+
+        <div class="mt-6 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">Tracking at size.</strong> Large display type needs negative tracking to
+          stop looking loose &mdash; <code class="rounded bg-surface px-1.5 py-0.5 text-xs">tracking-tight</code> from
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">text-4xl</code> up. Small caps labels need the
+          opposite: <code class="rounded bg-surface px-1.5 py-0.5 text-xs">tracking-[.14em]</code> or they read as a
+          solid block.
+        </div>
+      </section>
+
+      <!-- ===================== BODY TEXT ===================== -->
+      <section id="body-text" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="body-text-title">
+        <h2 id="body-text-title" class="font-display text-3xl font-bold leading-tight">Body text</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Three jobs, three recipes: a lead paragraph under a title, supporting copy in a card, and dense copy in a
+          table or form. Colour does the hierarchy work &mdash;
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">text-ink</code> for what matters,
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">text-muted</code> for the rest.
+        </p>
+
+        <div class="spec-list">
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="max-w-[68ch] text-[15px] leading-relaxed text-muted" data-copy-label="lead" aria-label="Copy lead paragraph classes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">Lead</span>
+              </button>
+              <span class="spec-num">15px &middot; relaxed</span>
+            </div>
+            <p class="spec-sample is-wrap max-w-[68ch] text-[15px] leading-relaxed text-muted">
+              A carefully organised UI kit with foundations, core components and extras. Built to help teams ship
+              polished dashboards without starting from a blank canvas.
+            </p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-sm text-muted" data-copy-label="supporting" aria-label="Copy supporting copy classes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">Supporting</span>
+              </button>
+              <span class="spec-num">14px &middot; default</span>
+            </div>
+            <p class="spec-sample is-wrap max-w-[68ch] text-sm text-muted">
+              Sits under a section heading or inside a card. The workhorse size for explanatory copy in the kit.
+            </p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-xs text-muted" data-copy-label="meta" aria-label="Copy meta copy classes">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">Meta</span>
+              </button>
+              <span class="spec-num">12px &middot; captions</span>
+            </div>
+            <p class="spec-sample is-wrap max-w-[68ch] text-xs text-muted">
+              Timestamps, helper text under an input, table captions. Never a paragraph.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="mt-8 mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Measure</h3>
+        <p class="mb-4 max-w-[68ch] text-sm text-muted">
+          Line length matters more than size. The kit caps running copy at
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">max-w-[68ch]</code> &mdash; roughly 68 characters, inside
+          the 45&ndash;75 the eye tracks comfortably. Drop the cap and a 1200px container gives you 140-character lines.
+        </p>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4 10-10"/></svg>
+              Capped at 68ch
+            </p>
+            <p class="max-w-[68ch] text-sm leading-relaxed text-muted">
+              Every line ends where the eye expects it to. Reading down a column of text like this one takes no
+              deliberate effort, because each return sweep lands on the start of the next line without hunting for it.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-warning">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>
+              No cap, tight leading
+            </p>
+            <p class="text-sm leading-tight text-muted">
+              Every line ends where the container happens to end. Reading down a column of text like this one costs
+              real effort, because each return sweep has to hunt for the start of the next line, and tight leading
+              removes the one cue that would have made it findable.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== WEIGHTS ===================== -->
+      <section id="font-weights" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="font-weights-title">
+        <h2 id="font-weights-title" class="font-display text-3xl font-bold leading-tight">Weights</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Six weights ship for Inter. The kit leans on three:
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">font-normal</code> for copy,
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">font-semibold</code> for labels and buttons,
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">font-bold</code> for headings. A weight you do not load
+          gets faked by the browser, so stay on this list.
+        </p>
+
+        <div class="spec-list">
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="font-light" data-copy-label="font-light" aria-label="Copy font-light">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">font-light</span>
+              </button>
+              <span class="spec-num">300</span>
+            </div>
+            <p class="spec-sample text-lg font-light">Ship a polished dashboard this week</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="font-normal" data-copy-label="font-normal" aria-label="Copy font-normal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">font-normal</span>
+              </button>
+              <span class="spec-num">400 &middot; body</span>
+            </div>
+            <p class="spec-sample text-lg font-normal">Ship a polished dashboard this week</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="font-medium" data-copy-label="font-medium" aria-label="Copy font-medium">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">font-medium</span>
+              </button>
+              <span class="spec-num">500 &middot; nav links</span>
+            </div>
+            <p class="spec-sample text-lg font-medium">Ship a polished dashboard this week</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="font-semibold" data-copy-label="font-semibold" aria-label="Copy font-semibold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">font-semibold</span>
+              </button>
+              <span class="spec-num">600 &middot; labels, buttons</span>
+            </div>
+            <p class="spec-sample text-lg font-semibold">Ship a polished dashboard this week</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="font-bold" data-copy-label="font-bold" aria-label="Copy font-bold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">font-bold</span>
+              </button>
+              <span class="spec-num">700 &middot; headings</span>
+            </div>
+            <p class="spec-sample text-lg font-bold">Ship a polished dashboard this week</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="font-extrabold" data-copy-label="font-extrabold" aria-label="Copy font-extrabold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">font-extrabold</span>
+              </button>
+              <span class="spec-num">800</span>
+            </div>
+            <p class="spec-sample text-lg font-extrabold">Ship a polished dashboard this week</p>
+          </div>
+        </div>
+
+        <h3 class="mt-8 mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">The display face</h3>
+        <p class="mb-4 max-w-[68ch] text-sm text-muted">
+          Baloo Bhaina 2 is variable across 400&ndash;800, so every weight in that range is real. It carries more ink
+          than Inter at the same number &mdash; <code class="rounded bg-soft px-1.5 py-0.5 text-xs">font-bold</code> is
+          usually as far as a heading needs to go.
+        </p>
+        <div class="rounded-xl border border-line bg-surface p-5">
+          <p class="font-display text-2xl font-normal">Regular 400 &mdash; rarely used</p>
+          <p class="mt-1 font-display text-2xl font-semibold">Semibold 600 &mdash; a quieter heading</p>
+          <p class="mt-1 font-display text-2xl font-bold">Bold 700 &mdash; the kit default</p>
+          <p class="mt-1 font-display text-2xl font-extrabold">Extrabold 800 &mdash; hero only</p>
+        </div>
+      </section>
+
+      <!-- ===================== TRACKING & LEADING ===================== -->
+      <section id="tracking-leading" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="tracking-leading-title">
+        <h2 id="tracking-leading-title" class="font-display text-3xl font-bold leading-tight">Tracking &amp; leading</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Letter spacing and line height are what separate type that is merely sized from type that is set. Both are
+          relative to the font size, so they keep working when the size changes.
+        </p>
+
+        <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Tracking</h3>
+        <div class="spec-list mb-8">
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="tracking-tighter" data-copy-label="tracking-tighter" aria-label="Copy tracking-tighter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">tracking-tighter</span>
+              </button>
+              <span class="spec-num">-0.05em</span>
+            </div>
+            <p class="spec-sample font-display text-2xl font-bold tracking-tighter">Quarterly revenue report</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="tracking-tight" data-copy-label="tracking-tight" aria-label="Copy tracking-tight">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">tracking-tight</span>
+              </button>
+              <span class="spec-num">-0.025em &middot; large type</span>
+            </div>
+            <p class="spec-sample font-display text-2xl font-bold tracking-tight">Quarterly revenue report</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="tracking-normal" data-copy-label="tracking-normal" aria-label="Copy tracking-normal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">tracking-normal</span>
+              </button>
+              <span class="spec-num">0 &middot; default</span>
+            </div>
+            <p class="spec-sample font-display text-2xl font-bold tracking-normal">Quarterly revenue report</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="tracking-wide" data-copy-label="tracking-wide" aria-label="Copy tracking-wide">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">tracking-wide</span>
+              </button>
+              <span class="spec-num">0.025em</span>
+            </div>
+            <p class="spec-sample text-sm font-semibold uppercase tracking-wide">Quarterly revenue report</p>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="tracking-[.14em]" data-copy-label="tracking-[.14em]" aria-label="Copy tracking-[.14em]">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">tracking-[.14em]</span>
+              </button>
+              <span class="spec-num">eyebrows &amp; labels</span>
+            </div>
+            <p class="spec-sample text-[11px] font-bold uppercase tracking-[.14em] text-muted">Quarterly revenue report</p>
+          </div>
+        </div>
+
+        <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Leading</h3>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div class="min-w-0 rounded-xl border border-line bg-surface p-4">
+            <button type="button" class="spec-copy mb-3" data-copy="leading-none" data-copy-label="leading-none" aria-label="Copy leading-none">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              <span class="spec-name">leading-none</span>
+            </button>
+            <p class="text-sm leading-none text-muted">
+              One. Headlines and single-line labels only &mdash; descenders and ascenders will collide in a paragraph.
+            </p>
+          </div>
+          <div class="min-w-0 rounded-xl border border-line bg-surface p-4">
+            <button type="button" class="spec-copy mb-3" data-copy="leading-tight" data-copy-label="leading-tight" aria-label="Copy leading-tight">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              <span class="spec-name">leading-tight</span>
+            </button>
+            <p class="text-sm leading-tight text-muted">
+              1.25. Multi-line headings, where the lines should read as one unit rather than as separate sentences.
+            </p>
+          </div>
+          <div class="min-w-0 rounded-xl border border-line bg-surface p-4">
+            <button type="button" class="spec-copy mb-3" data-copy="leading-relaxed" data-copy-label="leading-relaxed" aria-label="Copy leading-relaxed">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              <span class="spec-name">leading-relaxed</span>
+            </button>
+            <p class="text-sm leading-relaxed text-muted">
+              1.625. Running copy. Pair it with a measure cap and a paragraph stops being work to read.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== INLINE ELEMENTS ===================== -->
+      <section id="inline-elements" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="inline-elements-title">
+        <h2 id="inline-elements-title" class="font-display text-3xl font-bold leading-tight">Inline elements</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Reach for the element that carries the meaning, then style it. Tailwind resets most inline semantics, so
+          emphasis, code and keys each need their classes spelled out &mdash; these are the ones the kit uses.
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-line bg-surface">
+          <table class="inline-table">
+            <thead>
+              <tr>
+                <th scope="col">Element</th>
+                <th scope="col">Rendered</th>
+                <th scope="col">Classes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>&lt;strong&gt;</td>
+                <td>Revenue grew <strong class="font-semibold text-ink">18% year on year</strong></td>
+                <td class="text-xs text-muted">font-semibold text-ink</td>
+              </tr>
+              <tr>
+                <td>&lt;em&gt;</td>
+                <td>The change is <em class="italic">not</em> retroactive</td>
+                <td class="text-xs text-muted">italic</td>
+              </tr>
+              <tr>
+                <td>&lt;a&gt;</td>
+                <td><a href="#inline-elements" class="font-medium text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">Read the changelog</a></td>
+                <td class="text-xs text-muted">text-primary underline underline-offset-2</td>
+              </tr>
+              <tr>
+                <td>&lt;code&gt;</td>
+                <td>Call <code class="rounded bg-soft px-1.5 py-0.5 font-mono text-xs">buildToc()</code> on load</td>
+                <td class="text-xs text-muted">rounded bg-soft px-1.5 py-0.5 text-xs</td>
+              </tr>
+              <tr>
+                <td>&lt;kbd&gt;</td>
+                <td>
+                  Press
+                  <kbd class="rounded-md border border-line bg-page px-1.5 py-0.5 font-mono text-xs font-semibold shadow-[0_1px_0_var(--line)]">Ctrl</kbd>
+                  <span class="text-muted">+</span>
+                  <kbd class="rounded-md border border-line bg-page px-1.5 py-0.5 font-mono text-xs font-semibold shadow-[0_1px_0_var(--line)]">K</kbd>
+                </td>
+                <td class="text-xs text-muted">border border-line bg-page font-mono text-xs</td>
+              </tr>
+              <tr>
+                <td>&lt;mark&gt;</td>
+                <td>Matched <mark class="rounded bg-warning-50 px-1 text-ink dark:bg-warning-900">search term</mark> in results</td>
+                <td class="text-xs text-muted">bg-warning-50 dark:bg-warning-900</td>
+              </tr>
+              <tr>
+                <td>&lt;del&gt; / &lt;ins&gt;</td>
+                <td><del class="text-muted line-through">$49.00</del> <ins class="font-semibold text-success no-underline">$39.00</ins></td>
+                <td class="text-xs text-muted">line-through text-muted / text-success</td>
+              </tr>
+              <tr>
+                <td>&lt;abbr&gt;</td>
+                <td><abbr title="Cumulative Layout Shift" class="cursor-help underline decoration-dotted underline-offset-2">CLS</abbr> stayed under 0.1</td>
+                <td class="text-xs text-muted">underline decoration-dotted</td>
+              </tr>
+              <tr>
+                <td>&lt;small&gt;</td>
+                <td>Total <small class="text-xs text-muted">incl. VAT</small></td>
+                <td class="text-xs text-muted">text-xs text-muted</td>
+              </tr>
+              <tr>
+                <td>&lt;sub&gt; / &lt;sup&gt;</td>
+                <td>H<sub class="align-sub text-[0.7em]">2</sub>O &middot; 12<sup class="align-super text-[0.7em]">th</sup></td>
+                <td class="text-xs text-muted">align-sub / align-super text-[0.7em]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================== LISTS & QUOTES ===================== -->
+      <section id="lists-quotes" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="lists-quotes-title">
+        <h2 id="lists-quotes-title" class="font-display text-3xl font-bold leading-tight">Lists &amp; quotes</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Lists come unstyled: markers and indentation are off, so a list used for navigation needs no reset. Add
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">list-disc</code> and padding back when the list is
+          content, not layout.
+        </p>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Unordered</h3>
+            <ul class="list-disc space-y-1.5 pl-5 text-sm text-muted marker:text-primary">
+              <li>Tokens swap automatically between themes</li>
+              <li>Components read tokens, never raw palette steps</li>
+              <li>One stylesheet rebuild covers the whole kit</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Ordered</h3>
+            <ol class="list-decimal space-y-1.5 pl-5 text-sm text-muted marker:font-semibold marker:text-primary">
+              <li>Edit a scale in <code class="rounded bg-soft px-1.5 py-0.5 text-xs">ui-main.css</code></li>
+              <li>Run <code class="rounded bg-soft px-1.5 py-0.5 text-xs">npm run ui:dev</code></li>
+              <li>Reload &mdash; every component follows</li>
+            </ol>
+          </div>
+
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Description</h3>
+            <dl class="space-y-2 text-sm">
+              <div class="flex gap-3">
+                <dt class="w-20 shrink-0 font-semibold">Display</dt>
+                <dd class="text-muted">Baloo Bhaina 2, 400&ndash;800</dd>
+              </div>
+              <div class="flex gap-3">
+                <dt class="w-20 shrink-0 font-semibold">Text</dt>
+                <dd class="text-muted">Inter, 300&ndash;800</dd>
+              </div>
+              <div class="flex gap-3">
+                <dt class="w-20 shrink-0 font-semibold">Mono</dt>
+                <dd class="text-muted">System stack</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <h3 class="mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Quote</h3>
+            <blockquote class="border-l-2 border-primary pl-4">
+              <p class="text-[15px] italic leading-relaxed text-ink">
+                Type is a beautiful group of letters, not a group of beautiful letters.
+              </p>
+              <footer class="mt-2 text-xs text-muted">
+                &mdash; <cite class="not-italic font-semibold">Matthew Carter</cite>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <h3 class="mt-8 mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Code block</h3>
+        <p class="mb-4 max-w-[68ch] text-sm text-muted">
+          Blocks of code use the dark panel in every theme &mdash; a code sample that inverts with the page is harder
+          to scan than one that stays put.
+        </p>
+        <div class="code-block">
+<pre><code>/* Body copy: size, measure, leading, colour. */
+&lt;p class="max-w-[68ch] text-[15px] leading-relaxed text-muted"&gt;
+  Supporting copy with &lt;strong class="font-semibold text-ink"&gt;one phrase lifted&lt;/strong&gt;.
+&lt;/p&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ===================== TEXT UTILITIES ===================== -->
+      <section id="text-utilities" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="text-utilities-title">
+        <h2 id="text-utilities-title" class="font-display text-3xl font-bold leading-tight">Text utilities</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          The handful that come up constantly in app UI: clipping a name that is too long, keeping numbers aligned in a
+          column, and stopping a URL from blowing out a card.
+        </p>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="min-w-0 rounded-xl border border-line bg-surface p-4">
+            <button type="button" class="spec-copy mb-3" data-copy="truncate" data-copy-label="truncate" aria-label="Copy truncate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              <span class="spec-name">truncate</span>
+            </button>
+            <p class="truncate text-sm text-muted">One line, clipped with an ellipsis when it runs past the box &mdash; table cells, file names, menu items</p>
+            <p class="mt-2 text-xs text-muted">Needs a width to work against; add <code class="rounded bg-soft px-1.5 py-0.5 text-xs">min-w-0</code> inside a flex row.</p>
+          </div>
+
+          <div class="min-w-0 rounded-xl border border-line bg-surface p-4">
+            <button type="button" class="spec-copy mb-3" data-copy="line-clamp-2" data-copy-label="line-clamp-2" aria-label="Copy line-clamp-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              <span class="spec-name">line-clamp-2</span>
+            </button>
+            <p class="line-clamp-2 text-sm text-muted">Two lines, then an ellipsis. The right choice for a card excerpt or a notification body, where one line is too little to be useful but four would break the grid.</p>
+            <p class="mt-2 text-xs text-muted">Any count: <code class="rounded bg-soft px-1.5 py-0.5 text-xs">line-clamp-3</code>, <code class="rounded bg-soft px-1.5 py-0.5 text-xs">line-clamp-none</code> to release.</p>
+          </div>
+
+          <div class="min-w-0 rounded-xl border border-line bg-surface p-4">
+            <button type="button" class="spec-copy mb-3" data-copy="break-words" data-copy-label="break-words" aria-label="Copy break-words">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              <span class="spec-name">break-words</span>
+            </button>
+            <p class="break-words font-mono text-xs text-muted">https://dashboard.example.com/reports/2026/q3-revenue-by-region?compare=previous-period</p>
+            <p class="mt-2 text-xs text-muted">Breaks inside a long token instead of overflowing the card.</p>
+          </div>
+
+          <div class="min-w-0 rounded-xl border border-line bg-surface p-4">
+            <button type="button" class="spec-copy mb-3" data-copy="tabular-nums" data-copy-label="tabular-nums" aria-label="Copy tabular-nums">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              <span class="spec-name">tabular-nums</span>
+            </button>
+            <div class="grid grid-cols-2 gap-x-6 text-sm">
+              <div>
+                <p class="mb-1 text-xs text-muted">Default</p>
+                <p class="text-right">1,284.50</p>
+                <p class="text-right">911.07</p>
+                <p class="text-right">17,003.11</p>
+              </div>
+              <div>
+                <p class="mb-1 text-xs text-muted">Tabular</p>
+                <p class="text-right tabular-nums">1,284.50</p>
+                <p class="text-right tabular-nums">911.07</p>
+                <p class="text-right tabular-nums">17,003.11</p>
+              </div>
+            </div>
+            <p class="mt-2 text-xs text-muted">Equal-width digits, so figures line up down a column.</p>
+          </div>
+        </div>
+
+        <h3 class="mt-8 mb-3 text-[11px] font-bold uppercase tracking-[.14em] text-muted">Alignment &amp; transform</h3>
+        <div class="spec-list">
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-left" data-copy-label="text-left" aria-label="Copy text-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">text-left</span>
+              </button>
+              <span class="spec-num">default</span>
+            </div>
+            <p class="spec-sample text-left text-sm text-muted">Running copy and table text</p>
+          </div>
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-center" data-copy-label="text-center" aria-label="Copy text-center">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">text-center</span>
+              </button>
+              <span class="spec-num">heroes, empty states</span>
+            </div>
+            <p class="spec-sample text-center text-sm text-muted">Short blocks only &mdash; never a paragraph</p>
+          </div>
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="text-right" data-copy-label="text-right" aria-label="Copy text-right">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">text-right</span>
+              </button>
+              <span class="spec-num">numeric columns</span>
+            </div>
+            <p class="spec-sample text-right text-sm tabular-nums text-muted">1,284.50</p>
+          </div>
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="uppercase" data-copy-label="uppercase" aria-label="Copy uppercase">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">uppercase</span>
+              </button>
+              <span class="spec-num">+ tracking, always</span>
+            </div>
+            <p class="spec-sample text-[11px] font-bold uppercase tracking-[.14em] text-muted">Section label</p>
+          </div>
+          <div class="spec-row">
+            <div class="spec-meta">
+              <button type="button" class="spec-copy" data-copy="capitalize" data-copy-label="capitalize" aria-label="Copy capitalize">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+                <span class="spec-name">capitalize</span>
+              </button>
+              <span class="spec-num">data-driven labels</span>
+            </div>
+            <p class="spec-sample capitalize text-sm text-muted">primary &middot; secondary &middot; danger</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== CUSTOMIZING ===================== -->
+      <section id="customizing" class="mb-16 scroll-mt-24 border-b border-line pb-16" aria-labelledby="customizing-title">
+        <h2 id="customizing-title" class="font-display text-3xl font-bold leading-tight">Customizing</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Both families are declared in <code class="rounded bg-soft px-1.5 py-0.5 text-xs">seadragonui/ui-main.css</code>
+          inside <code class="rounded bg-soft px-1.5 py-0.5 text-xs">@theme</code>. Change the two variables, swap the
+          Google Fonts link in each page head, and the whole kit re-sets itself. Rebuild with
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">npm run ui:dev</code> inside
+          <code class="rounded bg-soft px-1.5 py-0.5 text-xs">seadragonui</code>.
+        </p>
+
+        <div class="code-block">
+<pre><code>/* seadragonui/ui-main.css — the two families the kit sets type with */
+@theme {
+  --font-sans:    "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Baloo Bhaina 2", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* body picks up --font-sans, so every page starts in Inter */
+body { @apply bg-page text-ink font-sans antialiased; }
+
+/* A new variable becomes a utility on its own: --font-brand -&gt; font-brand */
+@theme { --font-brand: "Fraunces", Georgia, serif; }
+
+/* Add a step to the size scale the same way. */
+@theme {
+  --text-2xs: 0.6875rem;                 /* text-2xs  -> 11px */
+  --text-2xs--line-height: 1rem;        /* its leading comes along */
+}</code></pre>
+        </div>
+
+        <div class="mt-6 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">Swapping a face.</strong> Keep the fallbacks. If
+          <code class="rounded bg-surface px-1.5 py-0.5 text-xs">display=swap</code> is doing its job, the first paint
+          uses <code class="rounded bg-surface px-1.5 py-0.5 text-xs">system-ui</code> &mdash; a stack that ends there
+          reflows gracefully instead of flashing blank text. And load only the weights you use: each one is a download.
+        </div>
+      </section>
+
+      <!-- ===================== ACCESSIBILITY ===================== -->
+      <section id="accessibility" class="scroll-mt-24" aria-labelledby="accessibility-title">
+        <h2 id="accessibility-title" class="font-display text-3xl font-bold leading-tight">Accessibility</h2>
+        <p class="mt-1 mb-6 max-w-[68ch] text-sm text-muted">
+          Type is where most accessibility problems start. The fixes are small: a size floor, a measure cap, real
+          contrast, and headings that describe the page rather than decorate it.
+        </p>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4 10-10"/></svg>
+              Do
+            </p>
+            <ul class="list-disc space-y-2 pl-5 text-sm text-muted marker:text-primary">
+              <li><code class="rounded bg-soft px-1.5 py-0.5 text-xs">text-sm</code> as the floor for anything a user must read; <code class="rounded bg-soft px-1.5 py-0.5 text-xs">text-xs</code> for labels and captions only.</li>
+              <li>One <code class="rounded bg-soft px-1.5 py-0.5 text-xs">h1</code> per page, then levels in order &mdash; screen reader users navigate by them.</li>
+              <li>Size in <code class="rounded bg-soft px-1.5 py-0.5 text-xs">rem</code>, which the scale already does, so browser zoom and text-size settings work.</li>
+              <li><code class="rounded bg-soft px-1.5 py-0.5 text-xs">text-muted</code> for de-emphasis &mdash; it clears AA on both <code class="rounded bg-soft px-1.5 py-0.5 text-xs">page</code> and <code class="rounded bg-soft px-1.5 py-0.5 text-xs">surface</code>.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <p class="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-warning">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>
+              Avoid
+            </p>
+            <ul class="list-disc space-y-2 pl-5 text-sm text-muted marker:text-warning">
+              <li>A heading class on a <code class="rounded bg-soft px-1.5 py-0.5 text-xs">div</code> &mdash; it looks like a heading and is invisible to assistive tech.</li>
+              <li>Picking a level for its size. Style an <code class="rounded bg-soft px-1.5 py-0.5 text-xs">h3</code> down rather than reaching for an <code class="rounded bg-soft px-1.5 py-0.5 text-xs">h5</code>.</li>
+              <li><code class="rounded bg-soft px-1.5 py-0.5 text-xs">font-light</code> at small sizes, or long passages in <code class="rounded bg-soft px-1.5 py-0.5 text-xs">uppercase</code> or <code class="rounded bg-soft px-1.5 py-0.5 text-xs">italic</code>.</li>
+              <li>Carrying meaning in weight or colour alone &mdash; &ldquo;required fields are bold&rdquo; reaches nobody who cannot see it.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-xl border border-line bg-soft p-4 text-sm text-muted">
+          <strong class="font-semibold text-ink">Targets.</strong> WCAG AA asks for 4.5:1 on body text and 3:1 from 18px
+          (or 14px bold) up. Layout must survive 200% zoom and a 1.5&times; line-height override without clipping, which
+          is one more reason a text block should grow downward rather than be pinned to a fixed height.
+        </div>
+      </section>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+  <!-- Copy feedback -->
+  <div id="toast" role="status" aria-live="polite">
+    <svg class="size-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4 10-10"/></svg>
+    <span id="toastLabel" class="font-semibold"></span>
+    <code id="toastValue"></code>
+  </div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { TypographyStructure } from '../../_base/_typography-structure/typography-structure.js';
+
+  TypographyStructure();
+</script>
+</body>
+</html>

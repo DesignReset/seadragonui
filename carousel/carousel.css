@@ -1,0 +1,376 @@
+/* Carousel component — a strip of slides you scroll
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   Markup:
+     <section class="carousel" data-carousel
+              aria-roledescription="carousel" aria-label="Featured">
+       <div class="carousel-frame">
+         <ul class="carousel-track" tabindex="0" role="group" aria-label="Slides">
+           <li class="carousel-slide" role="group"
+               aria-roledescription="slide" aria-label="1 of 3">&hellip;</li>
+           &hellip;
+         </ul>
+
+         <button class="carousel-arrow carousel-arrow--prev" type="button" data-carousel-prev>
+           <svg aria-hidden="true">&hellip;</svg><span class="sr-only">Previous slide</span>
+         </button>
+         <button class="carousel-arrow carousel-arrow--next" type="button" data-carousel-next>
+           <svg aria-hidden="true">&hellip;</svg><span class="sr-only">Next slide</span>
+         </button>
+       </div>
+
+       <div class="carousel-dots" data-carousel-dots></div>
+       <p class="sr-only" role="status" data-carousel-status></p>
+     </section>
+
+   THE ARROWS GO IN A .carousel-frame, not loose in the root. They are
+   centred with top: 50%, and the root also holds the dots, the counter and
+   the play button -- so against the root, 50% is half a dot row below the
+   middle of the slides. The frame wraps the track and nothing else, which is
+   what the arrows are meant to be centred on.
+
+   THE TRACK IS A SCROLL CONTAINER, not a transform. That one decision is
+   most of this component. overflow-x: auto plus scroll-snap-type gives you
+   touch swipe with the platform's own momentum, trackpad swipe, the mouse
+   wheel, a scrollbar, smooth scrolling, keyboard scrolling, and RTL — all of
+   it from the browser, all of it correct on devices nobody here has. The
+   script's whole job is the arrows, the dots and the words; take it away and
+   what is left is a strip you can still swipe. A translated track has to
+   re-implement every one of those, and gets a blank component when the
+   script fails.
+
+   WHAT IT COSTS IS THE SEAMLESS INFINITE LOOP. You cannot scroll past the
+   end of a scroll container, so `loop` here means wrap-around: Next on the
+   last slide goes back to the first, and you see it travel. Cloning the
+   slides at both ends to fake continuity is possible and is not done,
+   because the clones are real elements that a screen reader reads out and a
+   Tab key lands in — a carousel of three slides that announces six.
+
+   A SCROLL CONTAINER HAS TO BE FOCUSABLE. Content you can only reach by
+   scrolling is content a keyboard cannot reach unless the scroller itself
+   takes focus, which is why the track carries tabindex="0". And once it is
+   focusable it needs a name and a role, or tabbing into it announces
+   nothing at all.
+
+   THE ARROW KEYS ARE HANDLED, which looks like fighting the browser and is
+   not. A focused scroll container scrolls by about 40px on an arrow press;
+   under scroll-snap-type: mandatory it then snaps back to the slide it
+   started on, so the key appears to do nothing. The script moves a whole
+   slide instead.
+
+   SLIDE WIDTH IS ARITHMETIC ON ONE NUMBER. --carousel-per-view is how many
+   fit at once, and the slide works out its own width from it and the gap, so
+   three-up is one custom property rather than a width on every slide. It
+   takes a media query like anything else.
+
+   See carousel.js for the script, and the documentation page for why the
+   dots are buttons rather than tabs. */
+
+:root {
+  --carousel-gap: 16px;
+  --carousel-per-view: 1;
+  --carousel-radius: 12px;
+  /* The arrow buttons. 36px is .icon-btn's size, so an arrow sits level with
+     the kit's other round controls. */
+  --carousel-arrow-size: 36px;
+  --carousel-dot-size: 10px;
+  --carousel-accent: var(--primary);
+}
+
+@layer components {
+
+  /* The root. position: relative only so that an absolutely positioned child
+     of someone else's cannot escape to the page; the arrows use the frame. */
+  .carousel {
+    position: relative;
+  }
+
+  /* The slides and the arrows, and nothing else -- see the note at the top. */
+  .carousel-frame {
+    position: relative;
+  }
+
+  /* ---- The track -------------------------------------------------------- */
+  .carousel-track {
+    display: flex;
+    gap: var(--carousel-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    /* The arrows, the dots and the keyboard are the affordances here, and a
+       scrollbar under the slides cuts into them. .carousel--scrollbar puts
+       it back for a strip that is meant to be scrolled rather than stepped
+       through. */
+    scrollbar-width: none;
+    /* The focus ring would otherwise be clipped by the scroller's own
+       overflow along the top and bottom edges. */
+    outline-offset: -2px;
+  }
+
+  .carousel-track::-webkit-scrollbar { display: none; }
+
+  .carousel--scrollbar .carousel-track {
+    scrollbar-width: thin;
+    padding-bottom: 10px;
+  }
+  .carousel--scrollbar .carousel-track::-webkit-scrollbar { display: block; height: 8px; }
+  .carousel--scrollbar .carousel-track::-webkit-scrollbar-track { background: var(--soft); border-radius: 999px; }
+  .carousel--scrollbar .carousel-track::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+
+  /* ---- A slide ---------------------------------------------------------- */
+  /* The width is (the track, less every gap) divided by how many fit. One
+     number in, every slide sized, and nothing to redo when the gap changes. */
+  .carousel-slide {
+    flex: 0 0 auto;
+    width: calc(
+      (100% - (var(--carousel-per-view) - 1) * var(--carousel-gap))
+      / var(--carousel-per-view)
+    );
+    scroll-snap-align: start;
+    border-radius: var(--carousel-radius);
+    overflow: hidden;
+  }
+
+  /* Each slide centred in the viewport rather than flush to its leading
+     edge, so the ones beside it peek in equally. The script reads this back
+     off the slide and scrolls to match, rather than being told twice — see
+     the note on scroll-snap-align in carousel.js.
+
+     THE FIRST AND LAST SLIDES NEED HELP. A scroll container cannot scroll
+     past its own content, so with the slides packed edge to edge there is no
+     position at which slide one is in the middle: it would sit flush left
+     while every other slide came to the centre. The margins below are
+     exactly the room it is short of.
+
+     --carousel-edge is half of what is left of the track once one slide has
+     taken its share. A percentage margin on a flex item resolves against the
+     flex container's content box, which is the same base the slide's own
+     width uses, so the two agree and there is nothing circular here. At
+     --carousel-per-view: 1 the leftover is zero and the margins disappear on
+     their own. */
+  .carousel--center {
+    --carousel-edge: calc(
+      (100% - (100% - (var(--carousel-per-view) - 1) * var(--carousel-gap))
+              / var(--carousel-per-view)) / 2
+    );
+  }
+
+  .carousel--center .carousel-slide {
+    scroll-snap-align: center;
+  }
+
+  .carousel--center .carousel-slide:first-child { margin-inline-start: var(--carousel-edge); }
+  .carousel--center .carousel-slide:last-child { margin-inline-end: var(--carousel-edge); }
+
+  /* ---- Arrows ----------------------------------------------------------- */
+  .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--carousel-arrow-size);
+    height: var(--carousel-arrow-size);
+    transform: translateY(-50%);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 6px 16px -10px rgb(0 0 0 / .25);
+    transition: background .15s ease, border-color .15s ease, opacity .15s ease;
+  }
+
+  .dark .carousel-arrow {
+    box-shadow: 0 1px 2px rgb(0 0 0 / .4), 0 6px 16px -10px rgb(0 0 0 / .8);
+  }
+
+  .carousel-arrow:hover { background: var(--soft); border-color: var(--ink); }
+
+  .carousel-arrow > svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Logical, not left and right: in RTL the track scrolls the other way and
+     these have to follow it without anything being told to. */
+  .carousel-arrow--prev { inset-inline-start: 8px; }
+  .carousel-arrow--next { inset-inline-end: 8px; }
+
+  /* The POSITIONS above follow the writing direction on their own. The glyph
+     inside does not: a chevron is drawn pointing somewhere, and in RTL the
+     previous button sits on the right still pointing left. Flipping the svg
+     is what the author would otherwise have to do with two more icons. */
+  [dir="rtl"] .carousel-arrow > svg { transform: scaleX(-1); }
+
+  /* At an end with no loop there is nowhere to go, and a disabled button
+     says so before it is pressed rather than after. It leaves the tab order
+     too, which is right here: the track beside it is focusable and still
+     takes the arrow keys, so nothing is lost. */
+  .carousel-arrow:disabled {
+    opacity: .4;
+    cursor: default;
+    box-shadow: none;
+  }
+  .carousel-arrow:disabled:hover { background: var(--surface); border-color: var(--line); }
+
+  /* Arrows outside the slides rather than over them, for a carousel whose
+     slides run to the edge of a column. */
+  .carousel--arrows-out .carousel-frame { padding-inline: calc(var(--carousel-arrow-size) + 12px); }
+  .carousel--arrows-out .carousel-arrow--prev { inset-inline-start: 0; }
+  .carousel--arrows-out .carousel-arrow--next { inset-inline-end: 0; }
+
+  /* ---- Dots ------------------------------------------------------------- */
+  .carousel-dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 14px;
+  }
+
+  /* The dot you see is 10px; the button you press is 24px square, because a
+     10px target is below every pointer-target minimum there is. The padding
+     does it, so the row still looks like dots. */
+  .carousel-dot {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .carousel-dot::before {
+    content: "";
+    width: var(--carousel-dot-size);
+    height: var(--carousel-dot-size);
+    border-radius: 999px;
+    background: var(--line);
+    transition: background .15s ease, width .15s ease;
+  }
+
+  .carousel-dot:hover::before { background: var(--muted); }
+
+  /* aria-current, not a class: the attribute that tells a screen reader
+     which one it is on is the same attribute that colours it, so the two
+     cannot get out of step. */
+  .carousel-dot[aria-current="true"]::before {
+    width: calc(var(--carousel-dot-size) * 2.2);
+    background: var(--carousel-accent);
+  }
+
+  /* ---- Counter ---------------------------------------------------------- */
+  .carousel-count {
+    margin: 0;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  /* ---- Thumbnails ------------------------------------------------------- */
+  .carousel-thumbs {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-bottom: 6px;
+  }
+
+  .carousel-thumb {
+    flex: 0 0 auto;
+    overflow: hidden;
+    width: var(--carousel-thumb-w, 88px);
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: var(--soft);
+    cursor: pointer;
+    opacity: .6;
+    transition: opacity .15s ease, border-color .15s ease;
+  }
+
+  .carousel-thumb:hover { opacity: .85; }
+
+  .carousel-thumb[aria-current="true"] {
+    border-color: var(--carousel-accent);
+    opacity: 1;
+  }
+
+  .carousel-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---- Play and pause --------------------------------------------------- */
+  /* Not optional, and not a nicety. Anything that moves by itself for more
+     than five seconds has to be stoppable — see the documentation page. */
+  .carousel-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    /* --ink, not --muted. This is the control the component refuses to
+       autoplay without, so it is the one part of the bar that has to be
+       found at a glance; drawn in the colour used for secondary text it
+       disappeared into the row in dark. Same weight as .carousel-arrow,
+       which is the other control that moves the slides. */
+    color: var(--ink);
+    transition: background .15s ease, border-color .15s ease;
+  }
+
+  .carousel-play:hover { background: var(--soft); border-color: var(--ink); }
+
+  .carousel-play > svg { width: 14px; height: 14px; }
+
+  /* One button, two icons, and the stylesheet picks. The script only has to
+     set .is-playing on the root and the right glyph is showing — which beats
+     swapping innerHTML, because the markup then says what both states are. */
+  .carousel-play [data-carousel-icon="pause"] { display: none; }
+  .carousel.is-playing .carousel-play [data-carousel-icon="pause"] { display: block; }
+  .carousel.is-playing .carousel-play [data-carousel-icon="play"] { display: none; }
+
+  /* ---- The bar under the slides ----------------------------------------- */
+  /* Dots in the middle, with the counter and the play button either side of
+     them. Three columns rather than space-between, and each part placed in
+     its own: space-between centres the middle child only while the two
+     outside it are the same width, so the dots sat beside the middle and
+     moved as the counter went from 9 / 12 to 10 / 12. Placing them also means
+     a bar with no counter, or none with a play button, still centres. */
+  .carousel-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .carousel-bar .carousel-count { grid-column: 1; }
+  .carousel-bar .carousel-dots { grid-column: 2; margin-top: 0; }
+  .carousel-bar .carousel-play { grid-column: 3; justify-self: end; }
+}
+
+/* Smooth scrolling is the one thing here that moves without being asked, so
+   it is the one thing that comes off. Everything else is the reader's own
+   doing: a swipe, an arrow press, a dot. Autoplay never starts at all —
+   carousel.js checks the same query — because a carousel that rotates on its
+   own is exactly what this preference is about. */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track { scroll-behavior: auto; }
+  .carousel-dot::before,
+  .carousel-arrow,
+  .carousel-thumb,
+  .carousel-play { transition: none; }
+}

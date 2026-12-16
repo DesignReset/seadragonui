@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pagination | Cork Admin Docs</title>
+  <meta name="description" content="The pagination component: a list of page links with a current page, four variants, a script that builds the number window, and a table footer with a page size and a range.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../pagination/pagination.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/pagination.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Pagination</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A list of destinations with one of them marked as where you are &mdash; and a script for the part that is fiddly, which is choosing which numbers to show.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/pagination.html and
+             seadragonui/pagination/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+          <p>Pagination is a list of destinations with one of them marked as where you are. The stylesheet renders whatever page links are in the markup, so a server that already knows how to print them needs no script at all. What <code>pagination.js</code> adds is the part that is tedious and easy to get subtly wrong: choosing which numbers to show out of forty, putting the gaps in the right places, naming every link, and keeping the footer&rsquo;s range in step.</p>
+        <h2 id="markup">Markup</h2>
+          <p>A <code>&lt;nav&gt;</code> with a label, holding a <code>&lt;ul&gt;</code>. Both of those earn their place, and the reasons are under <a href="#accessibility">Accessibility</a>.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <nav class="pagination" aria-label="Search results pages">
+              <ul class="pager">
+                <li><a class="pager-link pager-link--nav" href="?page=2" rel="prev" aria-label="Previous page"><svg class="pager-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></a></li>
+                <li><a class="pager-link" href="?page=1" aria-label="Page 1">1</a></li>
+                <li><a class="pager-link" href="?page=2" aria-label="Page 2">2</a></li>
+                <li><a class="pager-link" href="?page=3" aria-current="page" aria-label="Page 3, current page">3</a></li>
+                <li><a class="pager-link" href="?page=4" aria-label="Page 4">4</a></li>
+                <li><span class="pager-gap" aria-hidden="true">&hellip;</span></li>
+                <li><a class="pager-link" href="?page=12" aria-label="Page 12">12</a></li>
+                <li><a class="pager-link pager-link--nav" href="?page=4" rel="next" aria-label="Next page"><svg class="pager-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg></a></li>
+              </ul>
+            </nav>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;nav class=&quot;pagination&quot; aria-label=&quot;Search results pages&quot;&gt;
+  &lt;ul class=&quot;pager&quot;&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link pager-link--nav&quot; href=&quot;?page=2&quot; rel=&quot;prev&quot; aria-label=&quot;Previous page&quot;&gt;&lt;svg class=&quot;pager-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=1&quot; aria-label=&quot;Page 1&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=2&quot; aria-label=&quot;Page 2&quot;&gt;2&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=3&quot; aria-current=&quot;page&quot; aria-label=&quot;Page 3, current page&quot;&gt;3&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=4&quot; aria-label=&quot;Page 4&quot;&gt;4&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class=&quot;pager-gap&quot; aria-hidden=&quot;true&quot;&gt;&amp;hellip;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=12&quot; aria-label=&quot;Page 12&quot;&gt;12&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link pager-link--nav&quot; href=&quot;?page=4&quot; rel=&quot;next&quot; aria-label=&quot;Next page&quot;&gt;&lt;svg class=&quot;pager-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="variants">Variants</h2>
+        <h3 id="outline">Bordered</h3>
+          <p>Every item carries its edge, for a pager on a busy surface where a hover fill is not enough to find.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <nav class="pagination" aria-label="Search results pages">
+              <ul class="pager pager--outline">
+                <li><a class="pager-link pager-link--nav" href="?page=2" rel="prev" aria-label="Previous page"><svg class="pager-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></a></li>
+                <li><a class="pager-link" href="?page=1" aria-label="Page 1">1</a></li>
+                <li><a class="pager-link" href="?page=2" aria-label="Page 2">2</a></li>
+                <li><a class="pager-link" href="?page=3" aria-current="page" aria-label="Page 3, current page">3</a></li>
+                <li><a class="pager-link" href="?page=4" aria-label="Page 4">4</a></li>
+                <li><span class="pager-gap" aria-hidden="true">&hellip;</span></li>
+                <li><a class="pager-link" href="?page=12" aria-label="Page 12">12</a></li>
+                <li><a class="pager-link pager-link--nav" href="?page=4" rel="next" aria-label="Next page"><svg class="pager-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg></a></li>
+              </ul>
+            </nav>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;nav class=&quot;pagination&quot; aria-label=&quot;Search results pages&quot;&gt;
+  &lt;ul class=&quot;pager pager--outline&quot;&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link pager-link--nav&quot; href=&quot;?page=2&quot; rel=&quot;prev&quot; aria-label=&quot;Previous page&quot;&gt;&lt;svg class=&quot;pager-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=1&quot; aria-label=&quot;Page 1&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=2&quot; aria-label=&quot;Page 2&quot;&gt;2&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=3&quot; aria-current=&quot;page&quot; aria-label=&quot;Page 3, current page&quot;&gt;3&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=4&quot; aria-label=&quot;Page 4&quot;&gt;4&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class=&quot;pager-gap&quot; aria-hidden=&quot;true&quot;&gt;&amp;hellip;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=12&quot; aria-label=&quot;Page 12&quot;&gt;12&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link pager-link--nav&quot; href=&quot;?page=4&quot; rel=&quot;next&quot; aria-label=&quot;Next page&quot;&gt;&lt;svg class=&quot;pager-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+          </div>
+        </div>
+        <h3 id="pill">Round</h3>
+          <p>The items become circles, so the horizontal padding goes and the width is fixed. That makes this variant one for lists short enough never to reach a three-digit page number &mdash; 100 in a circle is a lozenge.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <nav class="pagination" aria-label="Search results pages">
+              <ul class="pager pager--pill">
+                <li><a class="pager-link pager-link--nav" href="?page=2" rel="prev" aria-label="Previous page"><svg class="pager-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></a></li>
+                <li><a class="pager-link" href="?page=1" aria-label="Page 1">1</a></li>
+                <li><a class="pager-link" href="?page=2" aria-label="Page 2">2</a></li>
+                <li><a class="pager-link" href="?page=3" aria-current="page" aria-label="Page 3, current page">3</a></li>
+                <li><a class="pager-link" href="?page=4" aria-label="Page 4">4</a></li>
+                <li><span class="pager-gap" aria-hidden="true">&hellip;</span></li>
+                <li><a class="pager-link" href="?page=12" aria-label="Page 12">12</a></li>
+                <li><a class="pager-link pager-link--nav" href="?page=4" rel="next" aria-label="Next page"><svg class="pager-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg></a></li>
+              </ul>
+            </nav>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;nav class=&quot;pagination&quot; aria-label=&quot;Search results pages&quot;&gt;
+  &lt;ul class=&quot;pager pager--pill&quot;&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link pager-link--nav&quot; href=&quot;?page=2&quot; rel=&quot;prev&quot; aria-label=&quot;Previous page&quot;&gt;&lt;svg class=&quot;pager-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=1&quot; aria-label=&quot;Page 1&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=2&quot; aria-label=&quot;Page 2&quot;&gt;2&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=3&quot; aria-current=&quot;page&quot; aria-label=&quot;Page 3, current page&quot;&gt;3&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=4&quot; aria-label=&quot;Page 4&quot;&gt;4&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class=&quot;pager-gap&quot; aria-hidden=&quot;true&quot;&gt;&amp;hellip;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=12&quot; aria-label=&quot;Page 12&quot;&gt;12&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link pager-link--nav&quot; href=&quot;?page=4&quot; rel=&quot;next&quot; aria-label=&quot;Next page&quot;&gt;&lt;svg class=&quot;pager-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+          </div>
+        </div>
+        <h3 id="quiet">Quiet</h3>
+          <p>The current page is marked by weight and an underline rather than a fill, for a pager inside a card that already has a coloured header.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <nav class="pagination" aria-label="Search results pages">
+              <ul class="pager pager--quiet">
+                <li><a class="pager-link pager-link--nav" href="?page=2" rel="prev" aria-label="Previous page"><svg class="pager-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></a></li>
+                <li><a class="pager-link" href="?page=1" aria-label="Page 1">1</a></li>
+                <li><a class="pager-link" href="?page=2" aria-label="Page 2">2</a></li>
+                <li><a class="pager-link" href="?page=3" aria-current="page" aria-label="Page 3, current page">3</a></li>
+                <li><a class="pager-link" href="?page=4" aria-label="Page 4">4</a></li>
+                <li><span class="pager-gap" aria-hidden="true">&hellip;</span></li>
+                <li><a class="pager-link" href="?page=12" aria-label="Page 12">12</a></li>
+                <li><a class="pager-link pager-link--nav" href="?page=4" rel="next" aria-label="Next page"><svg class="pager-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg></a></li>
+              </ul>
+            </nav>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;nav class=&quot;pagination&quot; aria-label=&quot;Search results pages&quot;&gt;
+  &lt;ul class=&quot;pager pager--quiet&quot;&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link pager-link--nav&quot; href=&quot;?page=2&quot; rel=&quot;prev&quot; aria-label=&quot;Previous page&quot;&gt;&lt;svg class=&quot;pager-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=1&quot; aria-label=&quot;Page 1&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=2&quot; aria-label=&quot;Page 2&quot;&gt;2&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=3&quot; aria-current=&quot;page&quot; aria-label=&quot;Page 3, current page&quot;&gt;3&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=4&quot; aria-label=&quot;Page 4&quot;&gt;4&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class=&quot;pager-gap&quot; aria-hidden=&quot;true&quot;&gt;&amp;hellip;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=12&quot; aria-label=&quot;Page 12&quot;&gt;12&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link pager-link--nav&quot; href=&quot;?page=4&quot; rel=&quot;next&quot; aria-label=&quot;Next page&quot;&gt;&lt;svg class=&quot;pager-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+          </div>
+        </div>
+        <h3 id="sizes">Sizes</h3>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="space-y-4">
+              <nav class="pagination" aria-label="Small example pages">
+                <ul class="pager pager--sm">
+                  <li><a class="pager-link" href="#1" aria-current="page" aria-label="Page 1, current page">1</a></li>
+                  <li><a class="pager-link" href="#2" aria-label="Page 2">2</a></li>
+                  <li><a class="pager-link" href="#3" aria-label="Page 3">3</a></li>
+                </ul>
+              </nav>
+              <nav class="pagination" aria-label="Default example pages">
+                <ul class="pager">
+                  <li><a class="pager-link" href="#1" aria-current="page" aria-label="Page 1, current page">1</a></li>
+                  <li><a class="pager-link" href="#2" aria-label="Page 2">2</a></li>
+                  <li><a class="pager-link" href="#3" aria-label="Page 3">3</a></li>
+                </ul>
+              </nav>
+              <nav class="pagination" aria-label="Large example pages">
+                <ul class="pager pager--lg">
+                  <li><a class="pager-link" href="#1" aria-current="page" aria-label="Page 1, current page">1</a></li>
+                  <li><a class="pager-link" href="#2" aria-label="Page 2">2</a></li>
+                  <li><a class="pager-link" href="#3" aria-label="Page 3">3</a></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;space-y-4&quot;&gt;
+  &lt;nav class=&quot;pagination&quot; aria-label=&quot;Small example pages&quot;&gt;
+    &lt;ul class=&quot;pager pager--sm&quot;&gt;
+      &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;#1&quot; aria-current=&quot;page&quot; aria-label=&quot;Page 1, current page&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;#2&quot; aria-label=&quot;Page 2&quot;&gt;2&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;#3&quot; aria-label=&quot;Page 3&quot;&gt;3&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;nav class=&quot;pagination&quot; aria-label=&quot;Default example pages&quot;&gt;
+    &lt;ul class=&quot;pager&quot;&gt;
+      &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;#1&quot; aria-current=&quot;page&quot; aria-label=&quot;Page 1, current page&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;#2&quot; aria-label=&quot;Page 2&quot;&gt;2&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;#3&quot; aria-label=&quot;Page 3&quot;&gt;3&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;nav class=&quot;pagination&quot; aria-label=&quot;Large example pages&quot;&gt;
+    &lt;ul class=&quot;pager pager--lg&quot;&gt;
+      &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;#1&quot; aria-current=&quot;page&quot; aria-label=&quot;Page 1, current page&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;#2&quot; aria-label=&quot;Page 2&quot;&gt;2&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;#3&quot; aria-label=&quot;Page 3&quot;&gt;3&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <h3 id="apart">Arrows at the edges</h3>
+          <p><code>pager--apart</code> pushes previous and next to the ends and leaves the numbers in the middle &mdash; the shape a wide table footer usually wants. The arrows are moved with margin rather than reordered, so the DOM order still matches the reading order.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <nav class="pagination" aria-label="Search results pages">
+              <ul class="pager pager--apart">
+                <li><a class="pager-link pager-link--nav" href="?page=2" rel="prev" aria-label="Previous page"><svg class="pager-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></a></li>
+                <li><a class="pager-link" href="?page=1" aria-label="Page 1">1</a></li>
+                <li><a class="pager-link" href="?page=2" aria-label="Page 2">2</a></li>
+                <li><a class="pager-link" href="?page=3" aria-current="page" aria-label="Page 3, current page">3</a></li>
+                <li><a class="pager-link" href="?page=4" aria-label="Page 4">4</a></li>
+                <li><span class="pager-gap" aria-hidden="true">&hellip;</span></li>
+                <li><a class="pager-link" href="?page=12" aria-label="Page 12">12</a></li>
+                <li><a class="pager-link pager-link--nav" href="?page=4" rel="next" aria-label="Next page"><svg class="pager-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg></a></li>
+              </ul>
+            </nav>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;nav class=&quot;pagination&quot; aria-label=&quot;Search results pages&quot;&gt;
+  &lt;ul class=&quot;pager pager--apart&quot;&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link pager-link--nav&quot; href=&quot;?page=2&quot; rel=&quot;prev&quot; aria-label=&quot;Previous page&quot;&gt;&lt;svg class=&quot;pager-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=1&quot; aria-label=&quot;Page 1&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=2&quot; aria-label=&quot;Page 2&quot;&gt;2&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=3&quot; aria-current=&quot;page&quot; aria-label=&quot;Page 3, current page&quot;&gt;3&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=4&quot; aria-label=&quot;Page 4&quot;&gt;4&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class=&quot;pager-gap&quot; aria-hidden=&quot;true&quot;&gt;&amp;hellip;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=12&quot; aria-label=&quot;Page 12&quot;&gt;12&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link pager-link--nav&quot; href=&quot;?page=4&quot; rel=&quot;next&quot; aria-label=&quot;Next page&quot;&gt;&lt;svg class=&quot;pager-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+          </div>
+        </div>
+        <h3 id="compact">On a phone</h3>
+          <p>Twelve numbers do not fit on a 360px screen. <code>pager--compact</code> leaves previous, next and the current page, which is enough to move and to know where you are.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <nav class="pagination" aria-label="Search results pages">
+              <ul class="pager pager--compact">
+                <li><a class="pager-link pager-link--nav" href="?page=2" rel="prev" aria-label="Previous page"><svg class="pager-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></a></li>
+                <li><a class="pager-link" href="?page=1" aria-label="Page 1">1</a></li>
+                <li><a class="pager-link" href="?page=2" aria-label="Page 2">2</a></li>
+                <li><a class="pager-link" href="?page=3" aria-current="page" aria-label="Page 3, current page">3</a></li>
+                <li><a class="pager-link" href="?page=4" aria-label="Page 4">4</a></li>
+                <li><span class="pager-gap" aria-hidden="true">&hellip;</span></li>
+                <li><a class="pager-link" href="?page=12" aria-label="Page 12">12</a></li>
+                <li><a class="pager-link pager-link--nav" href="?page=4" rel="next" aria-label="Next page"><svg class="pager-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg></a></li>
+              </ul>
+            </nav>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;nav class=&quot;pagination&quot; aria-label=&quot;Search results pages&quot;&gt;
+  &lt;ul class=&quot;pager pager--compact&quot;&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link pager-link--nav&quot; href=&quot;?page=2&quot; rel=&quot;prev&quot; aria-label=&quot;Previous page&quot;&gt;&lt;svg class=&quot;pager-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=1&quot; aria-label=&quot;Page 1&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=2&quot; aria-label=&quot;Page 2&quot;&gt;2&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=3&quot; aria-current=&quot;page&quot; aria-label=&quot;Page 3, current page&quot;&gt;3&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=4&quot; aria-label=&quot;Page 4&quot;&gt;4&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span class=&quot;pager-gap&quot; aria-hidden=&quot;true&quot;&gt;&amp;hellip;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link&quot; href=&quot;?page=12&quot; aria-label=&quot;Page 12&quot;&gt;12&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a class=&quot;pager-link pager-link--nav&quot; href=&quot;?page=4&quot; rel=&quot;next&quot; aria-label=&quot;Next page&quot;&gt;&lt;svg class=&quot;pager-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why this hides them from everyone</p>
+              <p>It is <code>display: none</code>, not a visually-hidden class, and that is the point: it takes the numbers away from everyone equally. Hiding them only visually would leave a screen reader announcing twelve page links that nobody looking at the screen can reach &mdash; which is a worse experience than the two arrows everybody gets.</p>
+            </div>
+          </div>
+        <h2 id="script">Building it with the script</h2>
+          <p>Give a <code>&lt;nav&gt;</code> the <code>data-pager</code> attribute and a page count, and the script fills the list: the number window, the gaps, the arrows and an <code>aria-label</code> on every item.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <nav class="pagination" aria-label="Results pages"
+                 data-pager data-pager-page="5" data-pager-pages="12">
+              <ul class="pager"></ul>
+            </nav>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;nav class=&quot;pagination&quot; aria-label=&quot;Results pages&quot;
+     data-pager data-pager-page=&quot;5&quot; data-pager-pages=&quot;12&quot;&gt;
+  &lt;ul class=&quot;pager&quot;&gt;&lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+          </div>
+        </div>
+          <p>The empty <code>&lt;ul class="pager"&gt;</code> may be there or not. If it is, its classes are kept &mdash; which is how a variant survives a rebuild, and why the list&rsquo;s contents are replaced rather than the list itself:</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <nav class="pagination" aria-label="Photo pages"
+                 data-pager data-pager-page="4" data-pager-pages="40" data-pager-near="2">
+              <ul class="pager pager--outline pager--sm"></ul>
+            </nav>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;nav class=&quot;pagination&quot; aria-label=&quot;Photo pages&quot;
+     data-pager data-pager-page=&quot;4&quot; data-pager-pages=&quot;40&quot; data-pager-near=&quot;2&quot;&gt;
+  &lt;ul class=&quot;pager pager--outline pager--sm&quot;&gt;&lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+          </div>
+        </div>
+        <h3 id="window">Which numbers it shows</h3>
+          <p><code>near</code> is how many pages sit either side of the current one and <code>edge</code> how many are pinned at each end. Everything else collapses into a gap &mdash; with one exception, which is the detail most hand-rolled windows miss.</p>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A gap that stands for one page is not a gap</p>
+              <p>If the numbers would skip from 1 straight to 3, an ellipsis is hiding exactly one page. It is wider than the &ldquo;2&rdquo; it replaced, it costs a reader the page they were looking for, and it gives nothing back. So a run of one is always printed as the number. At <code>near: 1</code>, <code>edge: 1</code> and four pages the window is <code>1 2 3 4</code>, not <code>1 2 &hellip; 4</code>.</p>
+            </div>
+          </div>
+          <p>The chooser is exported on its own as <code>Pagination.window(page, pages, near, edge)</code>, for a server-rendered pager that wants the same numbers without the rest of this:</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">The window, by example</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Pagination } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Pagination
+
+Pagination.window(1, 4, 1, 1);    // [1, 2, 3, 4]          one page missing, so it is printed
+Pagination.window(1, 5, 1, 1);    // [1, 2, &#x27;gap&#x27;, 5]
+Pagination.window(5, 10, 1, 1);   // [1, &#x27;gap&#x27;, 4, 5, 6, &#x27;gap&#x27;, 10]
+Pagination.window(6, 40, 2, 1);   // [1, &#x27;gap&#x27;, 4, 5, 6, 7, 8, &#x27;gap&#x27;, 40]
+Pagination.window(20, 40, 1, 2);  // [1, 2, &#x27;gap&#x27;, 19, 20, 21, &#x27;gap&#x27;, 39, 40]</code></pre></div>
+        </div>
+        <h2 id="footer">The table footer</h2>
+          <p>The row that sits under a table: how many rows to show, which rows these are, and the pager. Give the script a <code>total</code> and a <code>perPage</code> and it works out the page count, writes the range and listens to the select.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="pager-foot">
+              <label class="pager-rows">
+                <span>Rows per page</span>
+                <select class="pager-select">
+                  <option>10</option>
+                  <option>25</option>
+                  <option>50</option>
+                </select>
+              </label>
+              <p class="pager-range" aria-live="polite"></p>
+              <nav class="pagination" aria-label="Table pages"
+                   data-pager data-pager-total="97" data-pager-per-page="10">
+                <ul class="pager pager--sm"></ul>
+              </nav>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;pager-foot&quot;&gt;
+  &lt;label class=&quot;pager-rows&quot;&gt;
+    &lt;span&gt;Rows per page&lt;/span&gt;
+    &lt;select class=&quot;pager-select&quot;&gt;
+      &lt;option&gt;10&lt;/option&gt;
+      &lt;option&gt;25&lt;/option&gt;
+      &lt;option&gt;50&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;
+  &lt;p class=&quot;pager-range&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+  &lt;nav class=&quot;pagination&quot; aria-label=&quot;Table pages&quot;
+       data-pager data-pager-total=&quot;97&quot; data-pager-per-page=&quot;10&quot;&gt;
+    &lt;ul class=&quot;pager pager--sm&quot;&gt;&lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Changing the page size keeps the first row on screen</p>
+              <p>Showing 50 rows instead of 10 moves which rows you are looking at. Staying on &ldquo;page 5&rdquo; would jump you four times as far down the table as you were, so the pager works out which page now holds the row you were at and goes there. From page 10 of 10 at ten rows, switching to 25 lands on page 4 of 4 &mdash; still showing row 91.</p>
+            </div>
+          </div>
+        <h2 id="api">Options and API</h2>
+          <p>Every option can also be set per pager with a data attribute, which wins over the option, so one <code>Pagination()</code> call serves a page of pagers sitting on different data.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>page</code></td><td><code>data-pager-page</code></td><td><code>1</code></td><td>The current page.</td></tr>
+                <tr><td><code>pages</code></td><td><code>data-pager-pages</code></td><td><code>0</code></td><td>How many pages there are. Ignored when a total and a page size are given.</td></tr>
+                <tr><td><code>total</code></td><td><code>data-pager-total</code></td><td><code>null</code></td><td>How many rows there are altogether.</td></tr>
+                <tr><td><code>perPage</code></td><td><code>data-pager-per-page</code></td><td><code>null</code></td><td>How many are shown at once. With a total, this gives the page count.</td></tr>
+                <tr><td><code>near</code></td><td><code>data-pager-near</code></td><td><code>1</code></td><td>Pages either side of the current one.</td></tr>
+                <tr><td><code>edge</code></td><td><code>data-pager-edge</code></td><td><code>1</code></td><td>Pages pinned at each end.</td></tr>
+                <tr><td><code>href</code></td><td>&mdash;</td><td><code>null</code></td><td>A function of the page number. Given, the items are links; left null, they are buttons.</td></tr>
+                <tr><td><code>labels</code></td><td>&mdash;</td><td>see below</td><td>The strings, for a page in another language.</td></tr>
+                <tr><td><code>root</code></td><td>&mdash;</td><td><code>document</code></td><td>Where to look for <code>[data-pager]</code>.</td></tr>
+                <tr><td><code>onChange</code></td><td>&mdash;</td><td><code>null</code></td><td>Called with the instance and the same detail as the event.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">The default labels</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">labels: {
+  prev:    &#x27;Previous page&#x27;,
+  next:    &#x27;Next page&#x27;,
+  page:    &#x27;Page %d&#x27;,                  // %d is the number
+  current: &#x27;Page %d, current page&#x27;,
+  rangeOf: &#x27;%1\u2013%2 of %3&#x27;,          // or a function (from, to, total)
+  empty:   &#x27;No rows&#x27;
+}</code></pre></div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Call</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>page()</code>, <code>pages()</code>, <code>perPage()</code>, <code>total()</code></td><td>Read the current state.</td></tr>
+                <tr><td><code>go(n)</code></td><td>Move to a page, clamped to what exists, and redraw.</td></tr>
+                <tr><td><code>next()</code>, <code>prev()</code></td><td>One step either way.</td></tr>
+                <tr><td><code>setTotal(n)</code></td><td>After rows were added or deleted. Clamps the page, so deleting rows cannot leave you on an empty last page.</td></tr>
+                <tr><td><code>setPerPage(n)</code></td><td>Change the page size, keeping the first visible row on screen.</td></tr>
+                <tr><td><code>render()</code></td><td>Redraw from the current state.</td></tr>
+                <tr><td><code>destroy()</code></td><td>Unbind and forget the instance.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="events">Events</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Detail</th><th scope="col">When</th></tr></thead>
+              <tbody>
+                <tr><td><code>pagination:change</code></td><td><code>{ pagination, page, pages, originalEvent }</code></td><td>A page was asked for &mdash; by a click, or by <code>go()</code>. Bubbles, and is cancelable.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Links or buttons, and who owns the click</p>
+              <p>With <code>href</code> set the items are real <code>&lt;a href&gt;</code> &mdash; openable in a new tab, shareable, crawlable &mdash; and a click follows the link, because that is what a link is for. To page in script instead, cancel the <code>pagination:change</code> event: <code>preventDefault()</code> on it stops the navigation and has the pager redraw itself in place. With no <code>href</code> the items are <code>&lt;button type="button"&gt;</code>, there is nowhere to navigate to, and the pager always handles the click itself.</p>
+            </div>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Paging in script</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">document.querySelector(&#x27;[data-pager]&#x27;)
+  .addEventListener(&#x27;pagination:change&#x27;, (e) =&gt; {
+    e.preventDefault();                 // stay on this page
+    loadRows(e.detail.page);
+  });</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The examples on this page are buttons</p>
+              <p>Every live pager above was built without an <code>href</code>, so clicking one redraws it instead of navigating away from these docs. In a real list, give it an <code>href</code> and let the links be links.</p>
+            </div>
+          </div>
+        <h2 id="parts">Parts</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">Element</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>.pagination</code></td><td><code>&lt;nav&gt;</code></td><td>The landmark. Needs a label saying what it pages.</td></tr>
+                <tr><td><code>.pager</code></td><td><code>&lt;ul&gt;</code></td><td>The list of destinations.</td></tr>
+                <tr><td><code>.pager-link</code></td><td><code>&lt;a&gt;</code>, <code>&lt;button&gt;</code> or <code>&lt;span&gt;</code></td><td>One item. All three honest markups land on the same rule.</td></tr>
+                <tr><td><code>.pager-link--nav</code></td><td>&mdash;</td><td>Previous or next: tighter padding, and it holds an icon rather than a number.</td></tr>
+                <tr><td><code>.pager-icon</code></td><td><code>&lt;svg&gt;</code></td><td>The arrow. Mirrors in a right-to-left page; the numbers do not.</td></tr>
+                <tr><td><code>.pager-gap</code></td><td><code>&lt;span&gt;</code></td><td>The ellipsis. Decoration, so it is <code>aria-hidden</code>.</td></tr>
+                <tr><td><code>.pager-foot</code></td><td><code>&lt;div&gt;</code></td><td>The row under a table.</td></tr>
+                <tr><td><code>.pager-rows</code></td><td><code>&lt;label&gt;</code></td><td>The page-size control.</td></tr>
+                <tr><td><code>.pager-select</code></td><td><code>&lt;select&gt;</code></td><td>Its select. See the note below.</td></tr>
+                <tr><td><code>.pager-range</code></td><td><code>&lt;p&gt;</code></td><td>The &ldquo;1&ndash;10 of 97&rdquo; readout.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The select is this footer&rsquo;s, not the kit&rsquo;s</p>
+              <p>There is no Select component in this kit yet. <code>.pager-select</code> is styled here only so the footer is not half-finished, and when a real Select arrives it should replace this rather than sit beside it.</p>
+            </div>
+          </div>
+        <h2 id="modifiers">Modifiers</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">On</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.pager--outline</code></td><td><code>.pager</code></td><td>Every item carries a border.</td></tr>
+                <tr><td><code>.pager--pill</code></td><td><code>.pager</code></td><td>Circular items.</td></tr>
+                <tr><td><code>.pager--quiet</code></td><td><code>.pager</code></td><td>The current page is underlined rather than filled.</td></tr>
+                <tr><td><code>.pager--sm</code>, <code>.pager--lg</code></td><td><code>.pager</code></td><td>28px and 40px items; 34px is the default.</td></tr>
+                <tr><td><code>.pager--apart</code></td><td><code>.pager</code></td><td>Previous and next go to the ends.</td></tr>
+                <tr><td><code>.pager--compact</code></td><td><code>.pager</code></td><td>Arrows and the current page only.</td></tr>
+                <tr><td><code>.is-disabled</code></td><td><code>.pager-link</code></td><td>Nowhere to go. Dims it and takes pointer events off.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The variables are <code>--pager-size</code>, <code>--pager-gap</code>, <code>--pager-radius</code> and <code>--pager-accent</code>. Set them on the list to change one pager, or on <code>:root</code> to change all of them.</p>
+        <h2 id="accessibility">Accessibility</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                <tr><td>A labelled <code>&lt;nav&gt;</code></td><td>A page often has two pagers &mdash; one over a table and one under it. Two landmarks both announced as &ldquo;pagination&rdquo; help nobody navigating by landmark, so the label says which list each one pages. The script warns in the console when a <code>&lt;nav&gt;</code> has none.</td></tr>
+                <tr><td>A <code>&lt;ul&gt;</code> of items</td><td>It is a set of sibling destinations, and a list is the only markup that gets the count announced. A row of loose links cannot say how many there are.</td></tr>
+                <tr><td><code>aria-current="page"</code></td><td>The state, not a class. The styling hangs off the attribute, so what is drawn and what is announced cannot disagree. There is deliberately no <code>.is-active</code> &mdash; a kit offering both ends up with pages where one is set and the other is not.</td></tr>
+                <tr><td>Three signals on the current page</td><td>A filled background is the loud one, and on its own it would be colour doing all the work. The weight goes up too, which survives a greyscale printout, and <code>aria-current</code> carries it for anyone who hears the page rather than sees it.</td></tr>
+                <tr><td>A disabled Previous is a <code>&lt;span&gt;</code></td><td>On page one there is nowhere previous to go, and <code>aria-disabled</code> on an <code>&lt;a href&gt;</code> does nothing to stop a click &mdash; it is a promise to assistive technology that the markup then breaks. With no <code>href</code> it is not focusable and not clickable, which is the actual truth. <code>&lt;button disabled&gt;</code> is the other honest option.</td></tr>
+                <tr><td>The ellipsis is hidden</td><td>&ldquo;Ellipsis&rdquo; read aloud between two page numbers is noise, and the jump from 1 to 4 in the numbers already says pages were skipped.</td></tr>
+                <tr><td>The current page is still a link</td><td>So a keyboard reader has something to land on and <code>aria-current</code> has something to sit on. Clicking it does nothing rather than reloading.</td></tr>
+                <tr><td>Focus survives the rebuild</td><td>Pressing Next replaces every item in the list, including the button that was just pressed &mdash; which would drop focus to the document body. So focus is put back on the same kind of item: Next again, or, when Next has just become disabled because the last page was reached, the current page.</td></tr>
+                <tr><td>The range is a live region</td><td>In a table that pages in script, nothing else announces that the rows changed &mdash; the new rows just appear. On a page that genuinely navigates it is redundant and harmless.</td></tr>
+              </tbody>
+            </table>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { Pagination } from '../../pagination/pagination.js';
+
+  Pagination();
+</script>
+</body>
+</html>

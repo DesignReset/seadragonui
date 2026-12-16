@@ -1,0 +1,109 @@
+/* Breadcrumb component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   Markup:
+     <nav class="breadcrumb" aria-label="Breadcrumb">
+       <ol class="breadcrumb-list">
+         <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">Home</a></li>
+         <li class="breadcrumb-item"><a class="breadcrumb-link" href="/projects">Projects</a></li>
+         <li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page">Cork v6</span></li>
+       </ol>
+     </nav>
+
+   An ordered list, because a trail is a sequence and its order is the
+   meaning. The separator is drawn in CSS rather than written into the
+   markup: a chevron between list items is decoration, and a reader that
+   announced "greater-than" between every step would be reading punctuation
+   aloud for no reason.
+
+   The last step is not a link. It is where the reader already is, so there
+   is nowhere for it to go; aria-current="page" is what says so. */
+
+@layer components {
+
+  /* The component root. It holds the gap rather than :root doing it, so one
+     trail on a page can be tightened without touching the rest — and so the
+     class in the markup is a class that does something. */
+  .breadcrumb {
+    --breadcrumb-gap: 8px;
+    min-width: 0;
+  }
+
+  .breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--breadcrumb-gap, 8px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--breadcrumb-gap, 8px);
+    min-width: 0;
+  }
+
+  /* ---- Separator -------------------------------------------------------- */
+  /* On the item rather than between them, so it wraps with the step it
+     belongs to instead of being stranded at the end of a line. Drawn as a
+     rotated border so it scales with the text and needs no icon file. */
+  .breadcrumb-item + .breadcrumb-item::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 5px;
+    height: 5px;
+    border-top: 1.5px solid var(--muted);
+    border-right: 1.5px solid var(--muted);
+    transform: rotate(45deg);
+    opacity: .75;
+  }
+
+  /* ---- Steps ------------------------------------------------------------ */
+  .breadcrumb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    padding: 2px 4px;
+    margin: -2px -4px;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: color .12s ease, background-color .12s ease;
+  }
+  .breadcrumb-link:hover {
+    color: var(--ink);
+    background: var(--soft);
+  }
+
+  /* Where the reader is: the end of the trail, and the only step that is not
+     a link, so it carries the weight instead of the colour. */
+  .breadcrumb-current {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* A long step truncates rather than pushing the trail off the page. The
+     title attribute is where the full text belongs when this bites. */
+  .breadcrumb-link,
+  .breadcrumb-current { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ---- Icon ------------------------------------------------------------- */
+  /* Usually on the first step — a house for the dashboard root. */
+  .breadcrumb-icon {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+  }
+  .breadcrumb-icon svg { width: 100%; height: 100%; display: block; }
+}

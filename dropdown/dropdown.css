@@ -1,0 +1,106 @@
+/* Dropdown component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   THE PLACEMENT HERE IS THE FALLBACK, not the whole story. Below the toggle,
+   left edges aligned, 8px of gap: right in the common case and free, so it is
+   what a page with no other scripts gets. It cannot react to where the menu
+   lands, though — off the right edge of the window, below the fold, or clipped
+   by a scrolling ancestor such as .table-wrap — so where Anchor is on the page
+   dropdown.js hands the open menu to it and these three properties are
+   overridden inline. The rules below marked [data-placement] are the ones that
+   only apply once that has happened. See dropdown.js. */
+@layer components {
+  .dropdown { position: relative; }
+
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 70;
+    min-width: 13rem;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 12px 32px -8px rgb(0 0 0 / .18), 0 2px 6px rgb(0 0 0 / .05);
+    transform-origin: top left;
+    animation: dropdown-in .14s ease-out;
+  }
+  .dropdown-menu[hidden] { display: none; }
+  .dropdown-menu--end { left: auto; right: 0; transform-origin: top right; }
+
+  /* ---- Anchored ---------------------------------------------------------- */
+  /* The menu grows out of the corner nearest the toggle, so the origin follows
+     the placement that was actually used rather than the one the markup asked
+     for — a menu that flipped up and still scaled from its top edge would
+     appear to grow away from its own button. Written out rather than composed,
+     because transform-origin has no per-axis longhand to set just the one that
+     changed. All four are spelled out, the one that matches the default
+     included, because a class and a placement are set from separate options —
+     so an --end menu can be asked for a -start placement, and the rule that
+     puts its origin back has to exist. A class plus an attribute outranks the
+     --end class on its own, so these win without being repeated. */
+  .dropdown-menu[data-placement="bottom-start"] { transform-origin: top left; }
+  .dropdown-menu[data-placement="bottom-end"] { transform-origin: top right; }
+  .dropdown-menu[data-placement="top-start"] { transform-origin: bottom left; }
+  .dropdown-menu[data-placement="top-end"] { transform-origin: bottom right; }
+
+  /* The toggle has been scrolled out of its own clipping ancestor, so there is
+     nothing on screen for the menu to belong to. Hidden with visibility, not
+     display, because Anchor has to keep measuring it. */
+  .dropdown-menu[data-anchor-hidden] { visibility: hidden; }
+
+  .dropdown-header {
+    padding: 6px 10px 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .dropdown-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color .12s ease, color .12s ease;
+  }
+  .dropdown-item:hover,
+  .dropdown-item:focus-visible {
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .dropdown-item[aria-checked="true"] { color: var(--ink); font-weight: 600; }
+
+  /* Optional check mark, shown on the selected item */
+  .dropdown-check { margin-left: auto; width: 16px; height: 16px; color: var(--primary); visibility: hidden; }
+  .dropdown-item[aria-checked="true"] .dropdown-check { visibility: visible; }
+
+  .dropdown-divider { height: 1px; margin: 6px 4px; background: var(--line); }
+
+  /* Optional chevron in the toggle button, flips while the menu is open */
+  .dropdown-caret { transition: transform .15s ease; }
+  .dropdown.is-open .dropdown-caret { transform: rotate(180deg); }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  /* Inside the item: a menu item is full width, and a ring outside it would be
+     clipped by the menu's own overflow. */
+  .dropdown-item:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+}
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-4px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-menu { animation: none; }
+}

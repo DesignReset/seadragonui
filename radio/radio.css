@@ -1,0 +1,326 @@
+/* Radio component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   Markup:
+     <fieldset class="radio-group">
+       <legend class="radio-group__legend">Delivery</legend>
+       <label class="radio">
+         <input class="radio-input" type="radio" name="delivery" value="standard">
+         <span class="radio-mark" aria-hidden="true"></span>
+         <span class="radio-text">
+           <span class="radio-label">Standard</span>
+           <span class="radio-desc">Three to five working days.</span>
+         </span>
+       </label>
+       ...
+     </fieldset>
+
+   It is a REAL <input type="radio">, restyled rather than replaced — the
+   same decision the checkbox makes, and it buys more here. A radio group is
+   not a set of independent controls: the arrow keys move between the options
+   and select as they go, Tab enters and leaves the whole group as one stop,
+   and only the checked option is in the tab order. All of that is the
+   browser's, and re-implementing it is where hand-rolled radios go wrong.
+   Keeping the input also keeps `required` on a group, the label association,
+   form submission and autofill, for no code at all.
+
+   The name attribute is what makes a group a group, not the fieldset and not
+   any class here. Options that share a name are mutually exclusive even if
+   they sit in different corners of the page; options with different names
+   are not a group however they are nested. The <fieldset> and <legend> are
+   what say what the group is FOR, which is the part a class cannot supply.
+
+   THREE PRESENTATIONS, one control. The row is the default. A card is the
+   same label given a border and padding, for a choice that needs explaining.
+   A segmented strip is the same label again with the circle taken away and
+   the text made the whole target, for two or three short options. All three
+   take the same markup; only the group's class changes.
+
+   The circle is drawn by .radio-mark and its ::after, so both scale with
+   --radio-size and neither is an icon file that can go missing. */
+
+:root {
+  --radio-size: 18px;
+  --radio-radius: 10px;
+  --radio-accent: var(--primary);
+  /* The circle's own edge is the only thing that says an unselected radio is
+     there at all, so it has to clear 3:1 against the surface it sits on.
+     --line does not: at #e4dfd5 on white it is 1.33:1, which is right for
+     dividing a card from a page and far too quiet for a control. This is the
+     same mix the checkbox arrived at, measured there at 3.5:1 in light and
+     4.4:1 in dark, and the two controls appear side by side in real forms —
+     a radio with a quieter edge than the checkbox above it would read as
+     disabled. */
+  --radio-line: color-mix(in oklab, var(--muted) 75%, var(--line));
+}
+
+@layer components {
+
+  .radio {
+    position: relative;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ---- The input -------------------------------------------------------- */
+  /* Transparent and laid over the circle, rather than hidden: a control that
+     is display:none or visibility:hidden is not focusable and is skipped by
+     some assistive technology. */
+  .radio-input {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    width: var(--radio-size);
+    height: var(--radio-size);
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  /* ---- The circle ------------------------------------------------------- */
+  .radio-mark {
+    position: relative;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: var(--radio-size);
+    height: var(--radio-size);
+    margin-top: 1px;                       /* optical, against a 13px label */
+    border: 1.5px solid var(--radio-line);
+    border-radius: 50%;
+    background: var(--surface);
+    transition: border-color .12s ease, box-shadow .12s ease;
+  }
+
+  /* The dot. A ring with a dot inside it, NOT a disc filled edge to edge:
+     a radio that fills solid the way a checkbox does loses the one shape
+     difference that tells the two controls apart at a glance, and that
+     difference is what says "one of these" rather than "any of these". */
+  .radio-mark::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--radio-size) * .5);
+    height: calc(var(--radio-size) * .5);
+    border-radius: 50%;
+    background: var(--radio-accent);
+    transform: translate(-50%, -50%) scale(.3);
+    opacity: 0;
+    transition: opacity .1s ease, transform .1s ease;
+  }
+
+  .radio-input:checked + .radio-mark {
+    border-color: var(--radio-accent);
+    /* A second, inner hairline of the accent. The edge alone is 1.5px and a
+       selected radio has to read as selected at a glance; thickening the
+       border instead would move the dot by a sub-pixel as it lands. */
+    box-shadow: inset 0 0 0 1px var(--radio-accent);
+  }
+
+  .radio-input:checked + .radio-mark::after {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .radio-input:hover:not(:disabled) + .radio-mark {
+    border-color: color-mix(in oklab, var(--radio-accent) 55%, var(--radio-line));
+  }
+
+  /* ---- Text ------------------------------------------------------------- */
+  .radio-text {
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .radio-label {
+    display: block;
+    color: var(--ink);
+  }
+
+  .radio-desc {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+  }
+
+  /* ---- Disabled --------------------------------------------------------- */
+  /* The whole row dims, not just the circle: a bright label beside a grey
+     control reads as a label you can still use. */
+  .radio:has(.radio-input:disabled) { cursor: not-allowed; opacity: .55; }
+  .radio-input:disabled + .radio-mark { background: var(--soft); }
+  .radio-input:disabled:checked + .radio-mark {
+    border-color: var(--muted);
+    box-shadow: inset 0 0 0 1px var(--muted);
+  }
+  .radio-input:disabled:checked + .radio-mark::after { background: var(--muted); }
+
+  /* ---- Error ------------------------------------------------------------ */
+  /* Set on the group, not on an option: a radio group fails as a group —
+     "pick one" is unanswered, and no single option is the wrong one. */
+  .radio-group--error { --radio-accent: var(--danger); }
+  .radio-group--error .radio-input:not(:checked) + .radio-mark { border-color: var(--danger); }
+
+  /* ---- Size ------------------------------------------------------------- */
+  .radio--sm { --radio-size: 15px; }
+  .radio--sm .radio-text { font-size: 12.5px; }
+
+  /* ---- Group ------------------------------------------------------------ */
+  /* A <fieldset> in the markup; this only lays it out. The group's own
+     question goes in the <legend>, which is why there is no title class. */
+  .radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .radio-group__legend {
+    padding: 0;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .radio-group--row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+
+  /* ---- Cards ------------------------------------------------------------ */
+  /* The same label, given a border and room to breathe. The border is the
+     selectable edge, so the whole card is the target — which it already was,
+     because a <label> wraps everything inside it. */
+  .radio-group--cards { gap: 8px; }
+
+  .radio-group--cards .radio {
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radio-radius);
+    background: var(--surface);
+    transition: border-color .12s ease, background-color .12s ease;
+  }
+
+  /* `:has` is doing real work here: the state lives on the input and the
+     thing that has to change is its ancestor, which no sibling combinator
+     reaches. */
+  .radio-group--cards .radio:has(.radio-input:checked) {
+    border-color: var(--radio-accent);
+    background: color-mix(in oklab, var(--radio-accent) 7%, var(--surface));
+  }
+
+  .radio-group--cards .radio:has(.radio-input:hover:not(:disabled):not(:checked)) {
+    border-color: color-mix(in oklab, var(--radio-accent) 40%, var(--line));
+  }
+
+  /* The input follows the circle into the padding, so what is clicked is
+     still the control itself and not the card behind it. */
+  .radio-group--cards .radio-input {
+    top: 13px;
+    inset-inline-start: 15px;
+  }
+
+  .radio-group--cards.radio-group--row .radio {
+    flex: 1 1 0;
+    min-width: 11rem;
+  }
+
+  /* ---- Segmented -------------------------------------------------------- */
+  /* Two or three short options, joined. The circle goes away, so the label
+     text is the only thing left to aim at — which is why the input stretches
+     over the whole item here rather than sitting over an 18px circle that is
+     no longer drawn. */
+  .radio-group--seg {
+    flex-direction: row;
+    gap: 0;
+    width: max-content;
+    max-width: 100%;
+    padding: 3px;
+    border-radius: var(--radio-radius);
+    background: var(--soft);
+  }
+
+  .radio-group--seg .radio {
+    justify-content: center;
+    gap: 0;
+    padding: 6px 14px;
+    border-radius: calc(var(--radio-radius) - 3px);
+    transition: background-color .12s ease;
+  }
+
+  .radio-group--seg .radio-mark { display: none; }
+
+  .radio-group--seg .radio-input {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .radio-group--seg .radio-text {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--muted);
+    transition: color .12s ease;
+  }
+
+  .radio-group--seg .radio:has(.radio-input:checked) {
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .06);
+  }
+
+  .radio-group--seg .radio:has(.radio-input:checked) .radio-text { color: var(--ink); }
+
+  .radio-group--seg .radio:has(.radio-input:hover:not(:disabled):not(:checked)) .radio-text {
+    color: var(--ink);
+  }
+
+  /* A description does not fit in a strip this tall, and a segmented control
+     is for options short enough not to need one. */
+  .radio-group--seg .radio-desc { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .radio-mark,
+    .radio-mark::after,
+    .radio-group--cards .radio,
+    .radio-group--seg .radio,
+    .radio-group--seg .radio-text { transition: none; }
+  }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  /* :focus-visible on the input, drawn on the mark — the ring follows the
+     keyboard rather than the mouse, and it takes the accent so a group in
+     its error state is ringed in the colour it is already wearing. The
+     input's own ring is suppressed: it is a transparent box sitting over the
+     mark, so leaving it would draw the ring twice.
+
+     In a card or a strip the ring goes round the whole item instead. The
+     circle is not the control's visible extent there — in a strip it is not
+     drawn at all — and a 2px ring round an undrawn 18px box in the corner of
+     a card is a ring round nothing. */
+  .radio-input:focus-visible { outline: none; }
+
+  .radio-input:focus-visible + .radio-mark {
+    outline: 2px solid var(--radio-accent);
+    outline-offset: 2px;
+  }
+
+  .radio-group--cards .radio:has(.radio-input:focus-visible),
+  .radio-group--seg .radio:has(.radio-input:focus-visible) {
+    outline: 2px solid var(--radio-accent);
+    outline-offset: 2px;
+  }
+
+  .radio-group--cards .radio-input:focus-visible + .radio-mark,
+  .radio-group--seg .radio-input:focus-visible + .radio-mark { outline: none; }
+}

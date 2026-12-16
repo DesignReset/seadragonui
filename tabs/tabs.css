@@ -1,0 +1,169 @@
+/* Tabs component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:flex, ...) on the same elements still win. */
+@layer components {
+  .tabs { display: block; }
+
+  /* ---- The tab strip ---------------------------------------------------- */
+  .tabs-list {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs-list::-webkit-scrollbar { display: none; }
+
+  .tabs-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    margin-bottom: -1px;
+    padding: 10px 14px;
+    border-bottom: 2px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color .12s ease, border-color .12s ease, background-color .12s ease;
+  }
+  .tabs-tab:hover { color: var(--ink); }
+  .tabs-tab[aria-selected="true"] {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+  }
+  .tabs-tab:disabled,
+  .tabs-tab[aria-disabled="true"] {
+    opacity: .45;
+    cursor: not-allowed;
+  }
+  .tabs-tab:disabled:hover,
+  .tabs-tab[aria-disabled="true"]:hover { color: var(--muted); }
+
+  /* Optional leading icon and trailing count */
+  .tabs-icon { width: 16px; height: 16px; flex: 0 0 auto; }
+  .tabs-badge {
+    min-width: 20px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--soft);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .tabs-tab[aria-selected="true"] .tabs-badge {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* ---- Panels ----------------------------------------------------------- */
+  .tabs-panel { padding-top: 16px; }
+  .tabs-panel[hidden] { display: none; }
+
+  /* ---- Variant: pills --------------------------------------------------- */
+  .tabs--pills .tabs-list { gap: 6px; border-bottom: 0; }
+  .tabs--pills .tabs-tab {
+    margin-bottom: 0;
+    border-bottom: 0;
+    border-radius: 999px;
+    padding: 8px 14px;
+  }
+  .tabs--pills .tabs-tab:hover { background: var(--soft); }
+  .tabs--pills .tabs-tab[aria-selected="true"] {
+    background: var(--primary);
+    color: #fff;
+  }
+  .tabs--pills .tabs-tab[aria-selected="true"] .tabs-badge {
+    background: rgb(255 255 255 / .22);
+    color: #fff;
+  }
+
+  /* ---- Variant: segmented ----------------------------------------------- */
+  .tabs--segmented .tabs-list {
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--soft);
+  }
+  .tabs--segmented .tabs-tab {
+    margin-bottom: 0;
+    border-bottom: 0;
+    border-radius: 8px;
+    padding: 7px 14px;
+    flex: 1 1 0;
+    justify-content: center;
+  }
+  .tabs--segmented .tabs-tab[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .08);
+  }
+
+  /* ---- Variant: enclosed ------------------------------------------------ */
+  .tabs--enclosed .tabs-tab {
+    border: 1px solid transparent;
+    border-bottom-color: var(--line);
+    border-radius: 10px 10px 0 0;
+  }
+  .tabs--enclosed .tabs-tab[aria-selected="true"] {
+    border-color: var(--line);
+    border-bottom-color: var(--surface);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  /* ---- Modifier: full width --------------------------------------------- */
+  .tabs--stretch .tabs-tab { flex: 1 1 0; justify-content: center; }
+
+  /* ---- Modifier: vertical ----------------------------------------------- */
+  .tabs--vertical { display: flex; gap: 20px; align-items: flex-start; }
+  .tabs--vertical .tabs-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    flex: 0 0 auto;
+    min-width: 11rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+    overflow-x: visible;
+  }
+  .tabs--vertical .tabs-tab {
+    margin-bottom: 0;
+    margin-right: -1px;
+    border-bottom: 0;
+    border-right: 2px solid transparent;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .tabs--vertical .tabs-tab[aria-selected="true"] { border-right-color: var(--primary); }
+  .tabs--vertical .tabs-panels { flex: 1 1 auto; min-width: 0; }
+  .tabs--vertical .tabs-panel { padding-top: 0; }
+
+  /* ---- Sizes ------------------------------------------------------------ */
+  .tabs--sm .tabs-tab { padding: 7px 10px; font-size: 13px; gap: 6px; }
+  .tabs--sm .tabs-panel { padding-top: 12px; }
+  .tabs--lg .tabs-tab { padding: 13px 18px; font-size: 15px; }
+  .tabs--lg .tabs-panel { padding-top: 20px; }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  /* Inside the tab, so the ring does not cross the tab beside it or the rule
+     under the list; outside the panel, which has room for it. */
+  .tabs-tab:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+    border-radius: 6px;
+  }
+  .tabs-panel:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs-tab { transition: none; }
+}

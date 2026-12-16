@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radio | Cork Admin Docs</title>
+  <meta name="description" content="The radio component: rows, cards and a segmented strip, all built on a real input type=radio so the arrow keys, the single tab stop and form submission keep working.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../radio/radio.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/radio.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Radio</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">One question with one answer, in three presentations &mdash; all of them a real radio input, which is why there is no script here.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/radio.html and
+             seadragonui/radio/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+          <p>A radio group is one question with one answer. This is a real <code>&lt;input type="radio"&gt;</code> restyled rather than replaced, which buys more here than the same decision buys for a checkbox &mdash; the reasons are under <a href="#accessibility">Accessibility</a>, and they are the reason there is no script on this page.</p>
+        <h2 id="markup">Markup</h2>
+          <p>A <code>&lt;label&gt;</code> wraps the input, the circle and the text, so the whole row is the target and no <code>for</code>/<code>id</code> pair has to be kept in step. The question itself goes in the <code>&lt;legend&gt;</code>.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <fieldset class="radio-group">
+              <legend class="radio-group__legend">Delivery</legend>
+
+              <label class="radio">
+                <input class="radio-input" type="radio" name="delivery" value="standard" checked>
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Standard</span>
+                  <span class="radio-desc">Three to five working days. Free.</span>
+                </span>
+              </label>
+              <label class="radio">
+                <input class="radio-input" type="radio" name="delivery" value="express">
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Express</span>
+                  <span class="radio-desc">Next working day if ordered before 4pm.</span>
+                </span>
+              </label>
+              <label class="radio">
+                <input class="radio-input" type="radio" name="delivery" value="collect" disabled>
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Click and collect</span>
+                  <span class="radio-desc">No collection points near this address.</span>
+                </span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;fieldset class=&quot;radio-group&quot;&gt;
+  &lt;legend class=&quot;radio-group__legend&quot;&gt;Delivery&lt;/legend&gt;
+
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;delivery&quot; value=&quot;standard&quot; checked&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Standard&lt;/span&gt;
+      &lt;span class=&quot;radio-desc&quot;&gt;Three to five working days. Free.&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;delivery&quot; value=&quot;express&quot;&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Express&lt;/span&gt;
+      &lt;span class=&quot;radio-desc&quot;&gt;Next working day if ordered before 4pm.&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;delivery&quot; value=&quot;collect&quot; disabled&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Click and collect&lt;/span&gt;
+      &lt;span class=&quot;radio-desc&quot;&gt;No collection points near this address.&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="presentations">Three presentations</h2>
+          <p>Same markup in all three. Only the class on the <code>&lt;fieldset&gt;</code> changes.</p>
+        <h3 id="rows">Rows</h3>
+          <p>The default, and the one that matches the checkbox beside it in a form. <code>radio-group--row</code> lays them across instead of down.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <fieldset class="radio-group radio-group--row">
+              <legend class="radio-group__legend">How should it get there?</legend>
+
+              <label class="radio">
+                <input class="radio-input" type="radio" name="ship" value="post" checked>
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Post</span>
+                </span>
+              </label>
+              <label class="radio">
+                <input class="radio-input" type="radio" name="ship" value="courier">
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Courier</span>
+                </span>
+              </label>
+              <label class="radio">
+                <input class="radio-input" type="radio" name="ship" value="pickup">
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Pickup</span>
+                </span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;fieldset class=&quot;radio-group radio-group--row&quot;&gt;
+  &lt;legend class=&quot;radio-group__legend&quot;&gt;How should it get there?&lt;/legend&gt;
+
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;ship&quot; value=&quot;post&quot; checked&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Post&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;ship&quot; value=&quot;courier&quot;&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Courier&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;ship&quot; value=&quot;pickup&quot;&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Pickup&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+          </div>
+        </div>
+        <h3 id="cards">Cards</h3>
+          <p>The same label given a border and room to breathe, for a choice that needs explaining. The border is the selectable edge, so the whole card is the target &mdash; which it already was, because a label wraps everything inside it.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <fieldset class="radio-group radio-group--cards">
+              <legend class="radio-group__legend">Plan</legend>
+
+              <label class="radio">
+                <input class="radio-input" type="radio" name="plan" value="starter">
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Starter</span>
+                  <span class="radio-desc">One project, 2 GB of storage.</span>
+                </span>
+              </label>
+              <label class="radio">
+                <input class="radio-input" type="radio" name="plan" value="pro" checked>
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Pro</span>
+                  <span class="radio-desc">Ten projects, 50 GB, and priority support.</span>
+                </span>
+              </label>
+              <label class="radio">
+                <input class="radio-input" type="radio" name="plan" value="max">
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Max</span>
+                  <span class="radio-desc">Everything, with no project limit.</span>
+                </span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;fieldset class=&quot;radio-group radio-group--cards&quot;&gt;
+  &lt;legend class=&quot;radio-group__legend&quot;&gt;Plan&lt;/legend&gt;
+
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;plan&quot; value=&quot;starter&quot;&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Starter&lt;/span&gt;
+      &lt;span class=&quot;radio-desc&quot;&gt;One project, 2 GB of storage.&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;plan&quot; value=&quot;pro&quot; checked&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Pro&lt;/span&gt;
+      &lt;span class=&quot;radio-desc&quot;&gt;Ten projects, 50 GB, and priority support.&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;plan&quot; value=&quot;max&quot;&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Max&lt;/span&gt;
+      &lt;span class=&quot;radio-desc&quot;&gt;Everything, with no project limit.&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+          </div>
+        </div>
+          <p>Add <code>radio-group--row</code> as well and the cards share the width:</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <fieldset class="radio-group radio-group--cards radio-group--row">
+              <legend class="radio-group__legend">Billing</legend>
+
+              <label class="radio">
+                <input class="radio-input" type="radio" name="billing" value="monthly" checked>
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Monthly</span>
+                  <span class="radio-desc">&pound;12 a month.</span>
+                </span>
+              </label>
+              <label class="radio">
+                <input class="radio-input" type="radio" name="billing" value="yearly">
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Yearly</span>
+                  <span class="radio-desc">Two months free.</span>
+                </span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;fieldset class=&quot;radio-group radio-group--cards radio-group--row&quot;&gt;
+  &lt;legend class=&quot;radio-group__legend&quot;&gt;Billing&lt;/legend&gt;
+
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;billing&quot; value=&quot;monthly&quot; checked&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Monthly&lt;/span&gt;
+      &lt;span class=&quot;radio-desc&quot;&gt;&amp;pound;12 a month.&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;billing&quot; value=&quot;yearly&quot;&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Yearly&lt;/span&gt;
+      &lt;span class=&quot;radio-desc&quot;&gt;Two months free.&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+          </div>
+        </div>
+        <h3 id="segmented">Segmented</h3>
+          <p>Two or three short options, joined. The circle goes away, so the label text is the only thing left to aim at &mdash; which is why the input stretches over the whole item here rather than sitting over an 18px circle that is no longer drawn. Descriptions are hidden in this variant: they do not fit, and a strip is for options short enough not to need one.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <fieldset class="radio-group radio-group--seg">
+              <legend class="radio-group__legend sr-only">Chart range</legend>
+
+              <label class="radio">
+                <input class="radio-input" type="radio" name="range" value="day" checked>
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Day</span>
+                </span>
+              </label>
+              <label class="radio">
+                <input class="radio-input" type="radio" name="range" value="week">
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Week</span>
+                </span>
+              </label>
+              <label class="radio">
+                <input class="radio-input" type="radio" name="range" value="month">
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Month</span>
+                </span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;fieldset class=&quot;radio-group radio-group--seg&quot;&gt;
+  &lt;legend class=&quot;radio-group__legend sr-only&quot;&gt;Chart range&lt;/legend&gt;
+
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;range&quot; value=&quot;day&quot; checked&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Day&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;range&quot; value=&quot;week&quot;&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Week&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;range&quot; value=&quot;month&quot;&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Month&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The legend is still there</p>
+              <p>In the example above it carries <code>sr-only</code>, because a strip of three words beside a chart usually has its heading somewhere else on screen. It is hidden, not deleted: without it the group is three unexplained options, and &ldquo;Day, radio button, 1 of 3&rdquo; does not say what it is a day <em>of</em>.</p>
+            </div>
+          </div>
+        <h2 id="states">States</h2>
+        <h3 id="disabled">Disabled</h3>
+          <p>The whole row dims, not just the circle. A bright label beside a grey control reads as a label you can still use.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <fieldset class="radio-group">
+              <legend class="radio-group__legend">Seat</legend>
+
+              <label class="radio">
+                <input class="radio-input" type="radio" name="seat" value="aisle" checked>
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Aisle</span>
+                </span>
+              </label>
+              <label class="radio">
+                <input class="radio-input" type="radio" name="seat" value="window" disabled>
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Window</span>
+                  <span class="radio-desc">Sold out on this flight.</span>
+                </span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;fieldset class=&quot;radio-group&quot;&gt;
+  &lt;legend class=&quot;radio-group__legend&quot;&gt;Seat&lt;/legend&gt;
+
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;seat&quot; value=&quot;aisle&quot; checked&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Aisle&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;seat&quot; value=&quot;window&quot; disabled&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Window&lt;/span&gt;
+      &lt;span class=&quot;radio-desc&quot;&gt;Sold out on this flight.&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+          </div>
+        </div>
+        <h3 id="error">Error</h3>
+          <p><code>radio-group--error</code> goes on the group, not on an option &mdash; a radio group fails as a group. &ldquo;Pick one&rdquo; is unanswered, and no single option is the wrong one.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <fieldset class="radio-group radio-group--error">
+              <legend class="radio-group__legend">How would you like to pay?</legend>
+
+              <label class="radio">
+                <input class="radio-input" type="radio" name="payment" value="card">
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Card</span>
+                </span>
+              </label>
+              <label class="radio">
+                <input class="radio-input" type="radio" name="payment" value="transfer">
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text">
+                  <span class="radio-label">Bank transfer</span>
+                </span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;fieldset class=&quot;radio-group radio-group--error&quot;&gt;
+  &lt;legend class=&quot;radio-group__legend&quot;&gt;How would you like to pay?&lt;/legend&gt;
+
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;payment&quot; value=&quot;card&quot;&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Card&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;radio&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;payment&quot; value=&quot;transfer&quot;&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;
+      &lt;span class=&quot;radio-label&quot;&gt;Bank transfer&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+          </div>
+        </div>
+        <h3 id="size">Small</h3>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <fieldset class="radio-group radio-group--row">
+              <legend class="radio-group__legend">Density</legend>
+              <label class="radio radio--sm">
+                <input class="radio-input" type="radio" name="density" value="comfortable" checked>
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text"><span class="radio-label">Comfortable</span></span>
+              </label>
+              <label class="radio radio--sm">
+                <input class="radio-input" type="radio" name="density" value="compact">
+                <span class="radio-mark" aria-hidden="true"></span>
+                <span class="radio-text"><span class="radio-label">Compact</span></span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;fieldset class=&quot;radio-group radio-group--row&quot;&gt;
+  &lt;legend class=&quot;radio-group__legend&quot;&gt;Density&lt;/legend&gt;
+  &lt;label class=&quot;radio radio--sm&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;density&quot; value=&quot;comfortable&quot; checked&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;&lt;span class=&quot;radio-label&quot;&gt;Comfortable&lt;/span&gt;&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;radio radio--sm&quot;&gt;
+    &lt;input class=&quot;radio-input&quot; type=&quot;radio&quot; name=&quot;density&quot; value=&quot;compact&quot;&gt;
+    &lt;span class=&quot;radio-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;radio-text&quot;&gt;&lt;span class=&quot;radio-label&quot;&gt;Compact&lt;/span&gt;&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="parts">Parts</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">Element</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>.radio</code></td><td><code>&lt;label&gt;</code></td><td>One option. Wrapping everything makes the whole row the target.</td></tr>
+                <tr><td><code>.radio-input</code></td><td><code>&lt;input type="radio"&gt;</code></td><td>The real control. Transparent and laid over the circle, not hidden.</td></tr>
+                <tr><td><code>.radio-mark</code></td><td><code>&lt;span&gt;</code></td><td>The drawn circle. <code>aria-hidden</code>, because it is a picture of the input&rsquo;s state.</td></tr>
+                <tr><td><code>.radio-text</code></td><td><code>&lt;span&gt;</code></td><td>Everything that is words.</td></tr>
+                <tr><td><code>.radio-label</code></td><td><code>&lt;span&gt;</code></td><td>The option&rsquo;s name.</td></tr>
+                <tr><td><code>.radio-desc</code></td><td><code>&lt;span&gt;</code></td><td>The line under it. Hidden in a segmented strip.</td></tr>
+                <tr><td><code>.radio-group</code></td><td><code>&lt;fieldset&gt;</code></td><td>The group. A fieldset in the markup; this only lays it out.</td></tr>
+                <tr><td><code>.radio-group__legend</code></td><td><code>&lt;legend&gt;</code></td><td>The question. There is no title class because this is the title.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="modifiers">Modifiers</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">On</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.radio--sm</code></td><td><code>.radio</code></td><td>A 15px circle and slightly smaller text.</td></tr>
+                <tr><td><code>.radio-group--row</code></td><td><code>.radio-group</code></td><td>Lays the options across instead of down.</td></tr>
+                <tr><td><code>.radio-group--cards</code></td><td><code>.radio-group</code></td><td>Bordered tiles.</td></tr>
+                <tr><td><code>.radio-group--seg</code></td><td><code>.radio-group</code></td><td>A joined strip. Hides the circle and the descriptions.</td></tr>
+                <tr><td><code>.radio-group--error</code></td><td><code>.radio-group</code></td><td>Turns the accent red and outlines the unselected circles.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The variables are <code>--radio-size</code>, <code>--radio-radius</code>, <code>--radio-accent</code> and <code>--radio-line</code>.</p>
+        <h2 id="accessibility">Accessibility</h2>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why there is no JavaScript here</p>
+              <p>A radio group is not a set of independent controls. The arrow keys move between the options <em>and select as they go</em>, Tab enters and leaves the whole group as a single stop, and only the checked option is in the tab order. All of that is the browser&rsquo;s, for free, as long as the control is a real <code>&lt;input type="radio"&gt;</code> &mdash; and re-implementing it with buttons and key handlers is where hand-rolled radios go wrong. Keeping the input also keeps <code>required</code> on a group, the label association, form submission and autofill.</p>
+            </div>
+          </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                <tr><td>The input is transparent, not hidden</td><td>A control that is <code>display: none</code> or <code>visibility: hidden</code> is not focusable and is skipped by some assistive technology. This one is stretched over the circle it draws, so what you click is the control itself.</td></tr>
+                <tr><td>The <code>name</code> attribute makes the group</td><td>Not the fieldset, and not any class here. Options sharing a name are mutually exclusive even if they sit in different corners of the page; options with different names are not a group however they are nested.</td></tr>
+                <tr><td>A <code>&lt;fieldset&gt;</code> and a <code>&lt;legend&gt;</code></td><td>They say what the group is <em>for</em>, which is the part a class cannot supply. Without them the options are announced one at a time with nothing tying them to the question.</td></tr>
+                <tr><td>The dot is a ring, not a filled disc</td><td>A radio that fills solid the way a checkbox does loses the one shape difference that tells the two controls apart at a glance &mdash; and that difference is what says &ldquo;one of these&rdquo; rather than &ldquo;any of these&rdquo;.</td></tr>
+                <tr><td>The circle&rsquo;s edge clears 3:1</td><td>It is the only thing that says an unselected radio is there at all. <code>--line</code> does not clear it &mdash; at 1.33:1 that is right for dividing a card from a page and far too quiet for a control &mdash; so the edge is pulled three quarters of the way towards <code>--muted</code>, measured at 3.46:1 in light and 4.33:1 in dark. It is the same mix the checkbox uses, because the two appear side by side in real forms and a radio with a quieter edge than the checkbox above it reads as disabled.</td></tr>
+                <tr><td>The focus ring moves with the presentation</td><td>On a row it is drawn on the circle. In a card or a strip it goes round the whole item, because the circle is not the control&rsquo;s visible extent there &mdash; in a strip it is not drawn at all, and a ring round an undrawn box in the corner of a card is a ring round nothing.</td></tr>
+                <tr><td>The error state is on the group</td><td>A radio group fails as a group. Marking one option red would say that option is wrong, when what is wrong is that none is chosen.</td></tr>
+              </tbody>
+            </table>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+
+</body>
+</html>

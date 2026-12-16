@@ -1,0 +1,239 @@
+/* Image component — a frame that holds a picture at a known shape
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   Markup:
+     <div class="image image--16x9">
+       <img class="image-el" src="hero.jpg" alt="" width="1600" height="900"
+            loading="lazy" decoding="async">
+     </div>
+
+   Markup — with a caption, which makes it a <figure>:
+     <figure class="image-figure">
+       <div class="image image--4x3">
+         <img class="image-el" src="shop.jpg" alt="The counter at opening time">
+       </div>
+       <figcaption class="image-caption">Vollebekk, 6am.</figcaption>
+     </figure>
+
+   Markup — with the placeholder and the fallback, which need the script:
+     <div class="image image--16x9" data-image>
+       <img class="image-el" src="hero.jpg" alt="">
+       <span class="image-fallback" aria-hidden="true">
+         <svg ...></svg>
+       </span>
+     </div>
+
+   THE FRAME OWNS THE SHAPE, not the image. An <img> told to be 100% wide is
+   as tall as the picture happens to be, which means the page reflows the
+   moment it arrives and every card in a row ends up a different height. A
+   frame with an aspect-ratio has its height before anything has loaded, so
+   the layout is final from the first paint and the picture is fitted into
+   the space rather than the other way round.
+
+   WHICH IS WHY THE BACKGROUND IS ON THE FRAME. It is the colour of the space
+   that is reserved — what you see before the picture arrives, behind a
+   transparent PNG, and down the sides of anything set to `contain`. --soft,
+   because it has to read as "nothing here yet" rather than as a block of
+   colour in its own right.
+
+   object-fit: cover IS THE DEFAULT and it crops. That is the trade: a known
+   shape costs you the edges of the picture. Where the edges matter — a
+   logo, a screenshot, a chart — use image--contain, which fits the whole
+   thing in and shows the frame's background down the sides. Where the
+   subject is off-centre, move the crop with --image-pos rather than
+   reaching for contain.
+
+   THE RATIO IS A CUSTOM PROPERTY, so the named modifiers are not a closed
+   list: `style="--image-ratio: 5 / 4"` is a fifth ratio, and it goes through
+   the same code path as the four that have names.
+
+   THE PLACEHOLDER IS DRIVEN BY A CLASS THE SCRIPT ADDS, never by the absence
+   of one — and that is the whole reason image.js exists. The obvious way
+   round is to hide .image-el by default and show it on load, which works
+   beautifully until the day the script does not load, and then every picture
+   on the site is invisible. Here the script marks the frame .is-pending and
+   CSS hangs the hiding off THAT, so no script means no class, no class means
+   no hiding, and the images are simply there with no placeholder. The
+   failure is the loss of a nicety rather than the loss of the content.
+
+   The script is otherwise optional in the ordinary sense: a frame with no
+   data-image renders from the markup alone. See image.js. */
+
+:root {
+  --image-radius: 12px;
+  /* `auto` means the picture's own shape — the frame still crops and still
+     holds a background, it just does not impose a height. */
+  --image-ratio: auto;
+  --image-fit: cover;
+  --image-pos: 50% 50%;
+  /* The colour of reserved space. See the note above. */
+  --image-bg: var(--soft);
+  /* The band the shimmer sweeps across the reserved space. It has to be
+     LIGHTER than --image-bg, and no single token is: in light --surface
+     is lighter than --soft, in dark it is darker, so the one declaration
+     would draw a light in one theme and a shadow in the other. --line is
+     the lighter one in dark. The skeleton component sets its own sheen the
+     same way and to the same values, deliberately -- a frame waiting for a
+     picture and a bar waiting for text should look like one thing. */
+  --image-sheen: var(--surface);
+}
+
+.dark {
+  --image-sheen: var(--line);
+}
+
+@layer components {
+
+  /* ---- The frame -------------------------------------------------------- */
+  .image {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: var(--image-ratio);
+    border-radius: var(--image-radius);
+    background: var(--image-bg);
+  }
+
+  .image-el {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: var(--image-fit);
+    object-position: var(--image-pos);
+    /* The fade the placeholder hands over to. It is declared here rather
+       than beside .is-pending because the property has to exist on the
+       element before the class is removed, or there is nothing to
+       transition from. */
+    transition: opacity .3s ease;
+  }
+
+  /* ---- Ratios ----------------------------------------------------------- */
+  /* Four landscape, two portrait, one square. Anything else goes in
+     --image-ratio directly. */
+  .image--square { --image-ratio: 1; }
+  .image--4x3 { --image-ratio: 4 / 3; }
+  .image--3x2 { --image-ratio: 3 / 2; }
+  .image--16x9 { --image-ratio: 16 / 9; }
+  .image--21x9 { --image-ratio: 21 / 9; }
+  .image--4x5 { --image-ratio: 4 / 5; }
+  .image--9x16 { --image-ratio: 9 / 16; }
+
+  /* ---- Fit -------------------------------------------------------------- */
+  /* The whole picture, letterboxed against the frame's background. For
+     anything whose edges carry meaning. */
+  .image--contain { --image-fit: contain; }
+
+  /* A picture at its natural size, centred, not scaled up to fill. For
+     small assets — an icon, a stamp, a signature — where `contain` would
+     blow a 48px PNG up to the width of the frame. */
+  .image--none {
+    --image-fit: none;
+  }
+
+  /* ---- Frames ----------------------------------------------------------- */
+  .image--flush { --image-radius: 0; }
+  .image--circle { --image-radius: 999px; }
+
+  /* A hairline for a picture that would otherwise bleed into the page — a
+     screenshot on --page, a chart with a white background on --surface.
+     --line is right here and not the control mix: this is a boundary between
+     two areas, not the edge of something you operate. */
+  .image--bordered {
+    border: 1px solid var(--line);
+  }
+
+  /* ---- Caption ---------------------------------------------------------- */
+  /* <figure> and <figcaption>, because a caption is a caption: it belongs to
+     the picture in the document, not merely underneath it on the screen.
+     The margin is zeroed because a <figure> carries 40px of it by default,
+     which is never what anyone wants inside a card. */
+  .image-figure {
+    display: block;
+    margin: 0;
+  }
+
+  .image-caption {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* ---- Loading, with the script ----------------------------------------- */
+  /* See the long note at the top: .is-pending is set BY the script, so the
+     picture is only ever hidden while something is there to unhide it. */
+  .image.is-pending .image-el {
+    opacity: 0;
+  }
+
+  /* The shimmer. A gradient wider than the frame, slid across it — the same
+     idea as the shimmer on text, in two dimensions. The band's colour comes
+     from --image-sheen, which flips with the theme; see the note on it
+     above for why one token cannot do the job. */
+  .image.is-pending::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(90deg,
+        transparent 0%,
+        color-mix(in oklab, var(--image-sheen) 70%, transparent) 50%,
+        transparent 100%);
+    background-size: 220% 100%;
+    background-repeat: no-repeat;
+    animation: image-shimmer 1.4s linear infinite;
+  }
+
+  /* ---- Failed ----------------------------------------------------------- */
+  /* A broken <img> draws the browser's own torn-page glyph and, in some
+     browsers, the alt text in whatever font it likes. Taking it out of the
+     picture and putting something of the kit's own in its place is the only
+     way to control what a 404 looks like.
+
+     The fallback is aria-hidden and the <img> keeps its alt: the alt is
+     still the picture's text alternative even when the picture is gone, so
+     it is the <img> that should carry it. A second copy of the same meaning
+     in the fallback would be read twice. */
+  .image-fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-items: center;
+    color: var(--muted);
+  }
+
+  .image-fallback > svg {
+    width: 28%;
+    max-width: 48px;
+    height: auto;
+  }
+
+  .image.is-failed .image-el { display: none; }
+  .image.is-failed .image-fallback { display: grid; }
+
+  /* ---- Rows ------------------------------------------------------------- */
+  /* A strip of frames that all share one ratio. Each is a grid cell, so the
+     frames divide the row evenly and the pictures inside them crop to match
+     — which is the thing a row of bare <img>s cannot do. */
+  .image-row {
+    display: grid;
+    grid-template-columns: repeat(var(--image-row-cols, 3), minmax(0, 1fr));
+    gap: var(--image-row-gap, 12px);
+  }
+}
+
+@keyframes image-shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+
+/* The fade-in and the shimmer are both decoration: the picture arriving is
+   the information, and it arrives either way. Unlike a spinner there is
+   nothing here that has to keep moving to avoid reading as stalled, so both
+   come off outright. What is left under reduced motion is a frame in --soft
+   that fills with the picture the moment it is decoded. */
+@media (prefers-reduced-motion: reduce) {
+  .image-el { transition: none; }
+  .image.is-pending::after { animation: none; }
+}

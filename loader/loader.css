@@ -1,0 +1,392 @@
+/* Loader component — the spinners, dots and bars that say "still working"
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:inline-flex, ...) on the same elements still win.
+
+   Markup — the default, a turning ring:
+     <span class="loader" role="status">
+       <span class="sr-only">Loading&hellip;</span>
+     </span>
+
+   Markup — the shapes that are built from parts:
+     <span class="loader loader--dots" role="status">
+       <span class="loader-dot"></span>
+       <span class="loader-dot"></span>
+       <span class="loader-dot"></span>
+       <span class="sr-only">Loading&hellip;</span>
+     </span>
+
+     <span class="loader loader--bars" role="status">
+       <span class="loader-bar"></span>
+       <span class="loader-bar"></span>
+       <span class="loader-bar"></span>
+       <span class="sr-only">Loading&hellip;</span>
+     </span>
+
+   THERE IS NO .loader--spinner, and that is deliberate: the bare class IS
+   the spinner. It is the shape nine pages in ten want, so it costs nothing
+   to write and nothing to remember. The other shapes replace it, which is
+   why each of them has to switch the border and the animation back off.
+
+   THE COLOUR IS currentColor, not an accent — and this is the one place
+   this component parts company with progress. A progress bar paints itself
+   on a rail and has to carry its own colour. A loader almost always sits
+   INSIDE something that is already coloured: a primary button, a line of
+   muted help text, a danger panel. Inheriting means it is the right colour
+   in all three without a modifier, and white on a filled button without
+   anyone thinking about it. The --primary, --info and --muted modifiers are
+   for the standalone case, where there is nothing to inherit from.
+
+   role="status" CARRIES REAL TEXT, not an aria-label. A status is a live
+   region, and a live region announces its CONTENTS when they appear — a name
+   on the region is a name, not an announcement, so aria-label here is read
+   by some screen readers and silently dropped by others. The .sr-only span
+   is the whole accessible output of this component.
+
+   Which also means NOTHING NEEDS aria-hidden. The shapes are empty <span>s:
+   no role, no text, nothing to expose, so there is nothing to hide. Marking
+   them up anyway is a habit carried over from icon fonts, where the element
+   really did have content.
+
+   THE RING HAS A RAIL rather than a gap. A three-quarter arc with one
+   quarter missing reads as a broken ring at 14px, not as a turning one; a
+   faint full rail with one bright quarter reads correctly at every size.
+   It is also the same rail-and-bar idiom the progress ring uses, so the two
+   components look related, which they are.
+
+   ONE PROPERTY DRIVES THE SIZE. The ring's thickness, the dots' diameter and
+   the bars' width and height are all fractions of --loader-size, so
+   `style="--loader-size: 56px"` is a complete instruction and nothing else
+   has to be touched.
+
+   WHEN TO REACH FOR PROGRESS INSTEAD: if the work belongs to a named task
+   that the page is already showing — an upload, a report, a save — use
+   progress-track--indeterminate, which sits where the determinate bar would
+   and is labelled as that task. A loader is for the other case: the region
+   itself is not there yet, so there is nothing to label. Both exist on
+   purpose; neither replaces the other.
+
+   The text loaders (.loader-caret, .loader-shimmer) are a different animal:
+   they animate TEXT that is already on the page rather than drawing a mark
+   beside it, so they take no size, no colour modifier and no role of their
+   own — the text around them is the status. */
+
+:root {
+  --loader-size: 24px;
+  /* See the note above: inherited, not an accent. */
+  --loader-color: currentColor;
+  /* The unlit part of the ring. 22% of the colour itself rather than --line
+     or --soft, because the loader has to read on a filled button, a card and
+     a page alike, and no fixed grey does all three. */
+  --loader-rail: color-mix(in oklab, var(--loader-color) 22%, transparent);
+  --loader-speed: 1s;
+  /* An eighth of the diameter, with a floor: below 2px a ring stops looking
+     like a stroke and starts looking like an artefact. */
+  --loader-track: max(2px, calc(var(--loader-size) / 8));
+}
+
+@layer components {
+
+  /* ---- The ring (the bare class) ---------------------------------------- */
+  .loader {
+    box-sizing: border-box;
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+    width: var(--loader-size);
+    height: var(--loader-size);
+    border: var(--loader-track) solid var(--loader-rail);
+    border-top-color: var(--loader-color);
+    border-radius: 999px;
+    /* Beside a line of text. .loader-label is the better pattern — it
+       aligns by flexbox and needs no guess about the font — but a loader
+       dropped straight into a sentence should not sit on the baseline. */
+    vertical-align: middle;
+    animation: loader-spin var(--loader-speed) linear infinite;
+  }
+
+  /* ---- Sizes ------------------------------------------------------------ */
+  .loader--xs { --loader-size: 14px; }
+  .loader--sm { --loader-size: 18px; }
+  .loader--lg { --loader-size: 32px; }
+  .loader--xl { --loader-size: 44px; }
+
+  /* ---- Colours ---------------------------------------------------------- */
+  /* For a loader with nothing to inherit from. Inside a button or a coloured
+     panel, leave these off and let currentColor do the work. */
+  .loader--primary { --loader-color: var(--primary); }
+  .loader--secondary { --loader-color: var(--secondary); }
+  .loader--info { --loader-color: var(--info); }
+  .loader--success { --loader-color: var(--success); }
+  .loader--warning { --loader-color: var(--warning); }
+  .loader--danger { --loader-color: var(--danger); }
+  .loader--muted { --loader-color: var(--muted); }
+
+  /* ---- The parts the built shapes are made of --------------------------- */
+  .loader-dot {
+    display: block;
+    flex: 0 0 auto;
+    width: calc(var(--loader-size) * .26);
+    height: calc(var(--loader-size) * .26);
+    border-radius: 999px;
+    background: var(--loader-color);
+  }
+
+  .loader-bar {
+    display: block;
+    flex: 0 0 auto;
+    width: calc(var(--loader-size) * .18);
+    height: calc(var(--loader-size) * .72);
+    border-radius: 2px;
+    background: var(--loader-color);
+  }
+
+  /* Every built shape turns the ring off and lays its parts out in a row.
+     Height stays the ring's height so a row of mixed shapes sits level;
+     width becomes the content's, because three dots are wider than they are
+     tall and a square box would leave a gap on each side. */
+  .loader--dots,
+  .loader--bars,
+  .loader--wave,
+  .loader--pulse {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: var(--loader-size);
+    height: var(--loader-size);
+    border: 0;
+    border-radius: 0;
+    animation: none;
+  }
+
+  /* ---- Dots ------------------------------------------------------------- */
+  /* Three dots that rise in turn. The stagger is what makes it read as a
+     wave rather than three things blinking together. */
+  .loader--dots { gap: calc(var(--loader-size) * .18); }
+
+  .loader--dots .loader-dot {
+    animation: loader-rise var(--loader-speed) ease-in-out infinite;
+  }
+  .loader--dots .loader-dot:nth-child(2) { animation-delay: calc(var(--loader-speed) * .16); }
+  .loader--dots .loader-dot:nth-child(3) { animation-delay: calc(var(--loader-speed) * .32); }
+
+  /* ---- Bars ------------------------------------------------------------- */
+  /* Three bars pumping from the centre. The same stagger, applied to height
+     instead of position. */
+  .loader--bars { gap: calc(var(--loader-size) * .16); }
+
+  .loader--bars .loader-bar {
+    animation: loader-pump var(--loader-speed) ease-in-out infinite;
+  }
+  .loader--bars .loader-bar:nth-child(2) { animation-delay: calc(var(--loader-speed) * .14); }
+  .loader--bars .loader-bar:nth-child(3) { animation-delay: calc(var(--loader-speed) * .28); }
+
+  /* ---- Wave ------------------------------------------------------------- */
+  /* Five bars, shortest at the edges, so the pump reads as something
+     travelling across rather than three bars going up and down. The resting
+     heights are set here and not in the markup: a wave with its tall bar at
+     one end is a mistake waiting to be copied. */
+  .loader--wave { gap: calc(var(--loader-size) * .12); }
+
+  .loader--wave .loader-bar {
+    width: calc(var(--loader-size) * .14);
+    animation: loader-pump calc(var(--loader-speed) * .9) ease-in-out infinite;
+  }
+  .loader--wave .loader-bar:nth-child(1),
+  .loader--wave .loader-bar:nth-child(5) { height: calc(var(--loader-size) * .44); }
+  .loader--wave .loader-bar:nth-child(2),
+  .loader--wave .loader-bar:nth-child(4) { height: calc(var(--loader-size) * .66); }
+  .loader--wave .loader-bar:nth-child(3) { height: calc(var(--loader-size) * .88); }
+
+  .loader--wave .loader-bar:nth-child(2) { animation-delay: calc(var(--loader-speed) * .12); }
+  .loader--wave .loader-bar:nth-child(3) { animation-delay: calc(var(--loader-speed) * .24); }
+  .loader--wave .loader-bar:nth-child(4) { animation-delay: calc(var(--loader-speed) * .36); }
+  .loader--wave .loader-bar:nth-child(5) { animation-delay: calc(var(--loader-speed) * .48); }
+
+  /* ---- Pulse ------------------------------------------------------------ */
+  /* One dot, breathing. The quietest of the lot: for a row in a table or a
+     badge beside a label, where a spinning ring would be the loudest thing
+     on the screen. The dot rests at half the box and swells to 1.6, which is
+     exactly 0.8 of it — so it never clips and never shifts the layout. */
+  .loader--pulse .loader-dot {
+    width: calc(var(--loader-size) * .5);
+    height: calc(var(--loader-size) * .5);
+    animation: loader-beat calc(var(--loader-speed) * 1.2) ease-in-out infinite;
+  }
+
+  /* ---- Ping ------------------------------------------------------------- */
+  /* A ring with a second copy of itself expanding out of it. The base ring
+     is reused rather than redrawn — it stops turning, lights up all the way
+     round, and the pseudo-element does the travelling. */
+  .loader--ping {
+    /* Thinner than every other shape, and it has to be. The ring's stroke
+       runs at full colour all the way round here rather than being three
+       quarters rail, so at the shared thickness it carries four times the
+       ink of the spinner and reads as a heavier object in a row of them.
+       A fourteenth of the diameter puts it back on terms with the rest. */
+    --loader-track: max(1.5px, calc(var(--loader-size) / 14));
+    border-color: var(--loader-color);
+    animation: none;
+  }
+
+  .loader--ping::after {
+    content: "";
+    position: absolute;
+    /* Outside its own border, so the two rings start superimposed rather
+       than one inside the other. */
+    inset: calc(var(--loader-track) * -1);
+    border: var(--loader-track) solid var(--loader-color);
+    border-radius: inherit;
+    animation: loader-ping calc(var(--loader-speed) * 1.4) cubic-bezier(0, 0, .2, 1) infinite;
+  }
+
+  /* ---- Text loaders ----------------------------------------------------- */
+  /* A caret that blinks after a line of text: "Loading&hellip;" with
+     something still happening at the end of it. steps(1) rather than a fade,
+     because a terminal caret does not fade. */
+  .loader-caret {
+    display: inline-block;
+    width: .32em;
+    height: 1em;
+    margin-inline-start: .15em;
+    background: currentColor;
+    vertical-align: -.15em;
+    animation: loader-blink 1s steps(1) infinite;
+  }
+
+  /* Text with a light travelling along it. The gradient is clipped to the
+     glyphs, which is why the text itself has to go transparent — and why
+     this one needs a fallback under reduced motion, where a static gradient
+     would just be text with a stripe through it. */
+  .loader-shimmer {
+    display: inline-block;
+    background-image: linear-gradient(90deg,
+        var(--muted) 0%,
+        var(--ink) 45%,
+        var(--muted) 55%,
+        var(--muted) 100%);
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: loader-shimmer 1.6s linear infinite;
+  }
+
+  /* ---- Layout: a loader with words beside it ---------------------------- */
+  /* The pattern to prefer over a bare loader in a sentence. The text is the
+     status, so role="status" goes HERE and the .sr-only span is not needed —
+     the words are already readable by everyone. */
+  .loader-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  /* ---- Layout: a region that is not there yet --------------------------- */
+  /* For a card body, a panel or a table that has nothing in it so far. The
+     height is a floor rather than a fixed size, so the box does not shrink
+     to the loader and make the page jump when the content arrives. */
+  .loader-box {
+    display: grid;
+    place-items: center;
+    gap: 12px;
+    min-height: 160px;
+    padding: 24px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* ---- Layout: over something already on screen ------------------------- */
+  /* For a region whose content is being replaced — a table being re-sorted,
+     a chart being refetched. The old content stays visible underneath, which
+     is the point: it tells you where you are while the new content arrives.
+
+     TWO THINGS HAVE TO BE TRUE OF THE PARENT, and neither can be set from
+     here: it needs position: relative (or the overlay escapes to the nearest
+     positioned ancestor), and it needs aria-busy="true" while the overlay is
+     up (or the stale content underneath is still read as current). The
+     overlay is also inert-by-accident, not by design — it covers the content
+     but does not stop it being tabbed into, so disable the controls
+     underneath or mark the region inert. */
+  .loader-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    gap: 12px;
+    /* Enough of the surface to mute what is behind without hiding it. 84%
+       rather than something gentler because the overlay's own words sit on
+       top of the old ones: at 70% both are legible at once and the pair
+       reads as a rendering fault rather than as a region being replaced. */
+    background: color-mix(in oklab, var(--surface) 84%, transparent);
+    border-radius: inherit;
+    font-size: 14px;
+    color: var(--muted);
+  }
+}
+
+@keyframes loader-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loader-rise {
+  0%, 70%, 100% { transform: translateY(0); opacity: .55; }
+  35% { transform: translateY(-40%); opacity: 1; }
+}
+
+@keyframes loader-pump {
+  0%, 100% { transform: scaleY(.45); opacity: .5; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes loader-beat {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: .45; }
+}
+
+@keyframes loader-ping {
+  0% { transform: scale(1); opacity: .7; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+@keyframes loader-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes loader-shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+
+/* A loader IS THE INFORMATION — it is the only thing on screen saying the
+   page has not finished. Stopping its motion outright would leave a still
+   ring, which reads as stalled, so every shape is slowed instead; the same
+   call progress makes for its indeterminate bar.
+
+   The two text loaders are the exceptions, and for opposite reasons. The
+   caret blinks on and off with no in-between, and slowing a hard flash makes
+   it more noticeable rather than less, so it goes still and stays lit —
+   still a caret, just not a blinking one. The shimmer's whole appearance is
+   the moving highlight: stopped, it is text with a stripe frozen across it,
+   so the gradient comes off entirely and it falls back to plain muted
+   text. */
+@media (prefers-reduced-motion: reduce) {
+  /* One line does every drawn shape: the ring, the dots, the bars, the wave,
+     the pulse and the ping all take their duration from this property, the
+     last two as a multiple of it. */
+  .loader { --loader-speed: 2.6s; }
+
+  .loader-caret { animation: none; opacity: 1; }
+
+  .loader-shimmer {
+    background-image: none;
+    animation: none;
+    color: var(--muted);
+  }
+}

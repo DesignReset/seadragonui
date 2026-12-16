@@ -1,0 +1,379 @@
+/* Transfer list — two lists and the controls that move rows between them
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   Markup:
+     <div class="transfer" data-transfer data-transfer-name="members">
+       <div class="transfer-panel" data-transfer-panel="source">
+         <div class="transfer-head">
+           <span class="transfer-title" id="t-src">Available</span>
+           <span class="transfer-count" data-transfer-count></span>
+         </div>
+         <div class="transfer-tools">
+           <input type="search" class="input transfer-filter" data-transfer-filter
+                  placeholder="Filter" aria-label="Filter available people">
+         </div>
+         <ul class="transfer-list" data-transfer-list aria-labelledby="t-src">
+           <li class="transfer-item" data-value="ada">Ada Lovelace</li>
+         </ul>
+       </div>
+
+       <div class="transfer-controls"> ...four buttons... </div>
+
+       <div class="transfer-panel" data-transfer-panel="target"> ...same again... </div>
+     </div>
+
+   role="listbox", role="option", aria-selected, aria-multiselectable, the
+   single tab stop per list and the hidden inputs are all written by
+   transfer.js — see the note at the top of that file.
+
+   THE TWO LISTS ARE ONE CONTROL, WHICH IS THE WHOLE LAYOUT PROBLEM. They
+   have to be the same height whatever is in them, or every move makes the
+   page jump; so the list is `height`, not `max-height`, and the panel is a
+   grid whose list row takes the leftovers. Three columns on a wide screen,
+   one column with the controls turned sideways below about 40rem — the
+   arrows point the way the row will travel either way, which is why they
+   rotate rather than swap.
+
+   THE CONTROL COLUMN IS CENTRED ON THE LISTS, NOT ON THE PANELS. A panel
+   also holds a header and a filter box, so centring on it puts the arrows
+   a header's worth too low. The grid gives the controls their own row-span
+   aligned to the list row instead, and that is the only reason the panel's
+   internals are a grid rather than a stack.
+
+   A FILTERED-OUT ROW IS `hidden`, not merely unpainted. It keeps its
+   selection — filtering is a view, not a deselect — but it has to leave the
+   accessibility tree, or arrow keys walk rows that are not on screen and
+   "move all" quietly takes rows nobody can see.
+
+   THE ROWS ARE OPTIONS, SO THEY ARE NOT BUTTONS. A listbox has one tab stop
+   and the arrow keys move within it; a button per row would put forty tab
+   stops between the filter box and the move controls. Anything genuinely
+   clickable inside a row (an avatar that opens a profile) does not belong
+   in a transfer list — put it in a table. */
+
+:root {
+  --transfer-h: 280px;
+  --transfer-gap: 12px;
+  --transfer-radius: 10px;
+  --transfer-row-h: 32px;
+  --transfer-size: 13.5px;
+  --transfer-btn: 32px;
+  --transfer-accent: var(--primary);
+}
+
+@layer components {
+
+  /* ---- The frame ---------------------------------------------------------- */
+  /* Four named rows — header, tools, list, footer — declared out here rather
+     than inside each panel, so the panels take them with `subgrid` and the
+     control column can sit in the LIST row. Row gap is zero because a subgrid
+     inherits its parent's gaps, and 12px between a panel's own header and its
+     list would be 12px of nothing inside the border. */
+  .transfer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: var(--transfer-gap);
+    row-gap: 0;
+    min-width: 0;
+    font-size: var(--transfer-size);
+    color: var(--ink);
+  }
+
+  /* ---- A panel ------------------------------------------------------------ */
+  /* Spans every row and adopts them, which is what lines the two lists up
+     with each other and with the arrows — and what makes a panel with a
+     footer the same height as one without. */
+  .transfer-panel {
+    grid-row: 1 / -1;
+    display: grid;
+    grid-template-rows: subgrid;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--transfer-radius);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .transfer-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    background: var(--soft);
+  }
+
+  .transfer-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* "3" normally, "4 of 27" while a filter is on. Tabular figures so it does
+     not jiggle as the number changes under the pointer. */
+  .transfer-count {
+    margin-inline-start: auto;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  .transfer-tools {
+    padding: 8px 8px 0;
+  }
+  .transfer-tools:empty { display: none; }
+
+  .transfer-filter {
+    height: 30px;
+    line-height: 28px;
+    font-size: 12.5px;
+  }
+  /* Safari draws its own cancel button inside a type=search, at a size and
+     colour that belong to no theme here. */
+  .transfer-filter::-webkit-search-decoration,
+  .transfer-filter::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  /* ---- The list ----------------------------------------------------------- */
+  .transfer-list {
+    height: var(--transfer-h);
+    margin: 0;
+    padding: 6px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+  }
+
+  .transfer-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--transfer-row-h);
+    padding: 0 8px;
+    border-radius: 6px;
+    line-height: 1.3;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .12s ease, color .12s ease;
+  }
+
+  .transfer-item:hover {
+    background: var(--soft);
+    color: var(--ink);
+  }
+
+  /* aria-selected is the script's, and the styling hangs off it rather than
+     off a class, so the thing that is announced and the thing that is painted
+     cannot drift apart. */
+  .transfer-item[aria-selected="true"] {
+    background: color-mix(in oklab, var(--transfer-accent) 12%, transparent);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .transfer-item[aria-disabled="true"] {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+  .transfer-item[aria-disabled="true"]:hover { background: none; }
+
+  .transfer-item__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .transfer-item__meta {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    padding-inline-start: 8px;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  /* ---- Groups ------------------------------------------------------------- */
+  /* A heading inside a listbox is a role="group" with a label, never a bare
+     line of text: text between options is announced as an option's name or
+     not at all. The visible line is aria-hidden because the group already
+     carries the same words as its accessible name. */
+  .transfer-group + .transfer-group { margin-top: 2px; }
+
+  .transfer-group__head {
+    /* Sticky against the scrollport, which is the list's padding box — so
+       top: 0 puts the heading flush with the top edge rather than 6px down. */
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: block;
+    padding: 6px 8px 3px;
+    background: var(--surface);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .transfer-group__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ---- Nothing to show ---------------------------------------------------- */
+  /* The message lives inside the list and the LIST centres it, rather than
+     the message being given a height of its own. Height arithmetic would
+     have to come out to the pixel: a message one pixel taller than the box
+     puts a scrollbar on an empty list, and a stray margin from a surrounding
+     stylesheet is enough to do it. The script marks it role="presentation" —
+     it is a message, not an option. */
+  .transfer-list:has(> .transfer-empty:not([hidden])) {
+    display: grid;
+    place-items: center;
+  }
+
+  .transfer-empty {
+    margin: 0;
+    padding: 10px;
+    text-align: center;
+    text-wrap: balance;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* ---- The control column ------------------------------------------------- */
+  /* In the LIST row, not the whole panel: a panel also carries a header and a
+     filter box, and centring on it drops the arrows a header's worth below
+     the rows they move. */
+  .transfer-controls {
+    grid-column: 2;
+    grid-row: 3;
+    display: grid;
+    gap: 6px;
+    align-self: center;
+    justify-items: center;
+  }
+
+  .transfer-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--transfer-btn);
+    height: var(--transfer-btn);
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease, opacity .15s ease;
+  }
+  .transfer-btn:hover:not(:disabled) {
+    background: var(--soft);
+    border-color: var(--ink);
+  }
+  .transfer-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+  }
+  .transfer-btn > :where(svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* The arrows say which way a row travels, so in a right-to-left document
+     they have to turn round with it. The reorder pair points up and down and
+     must not. */
+  [dir="rtl"] .transfer-controls .transfer-btn > :where(svg) { transform: scaleX(-1); }
+
+  /* ---- The reorder footer ------------------------------------------------- */
+  /* Only the chosen panel has one: the available list is in the author's
+     order and reordering it would mean nothing. */
+  .transfer-foot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .transfer-foot .transfer-btn {
+    width: 28px;
+    height: 28px;
+  }
+  .transfer-foot .transfer-btn > :where(svg) { width: 16px; height: 16px; }
+
+  .transfer-foot__hint {
+    margin-inline-start: auto;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  /* ---- Sizes -------------------------------------------------------------- */
+  .transfer--sm {
+    --transfer-h: 200px;
+    --transfer-row-h: 28px;
+    --transfer-size: 12.5px;
+    --transfer-btn: 28px;
+  }
+  .transfer--lg {
+    --transfer-h: 360px;
+    --transfer-row-h: 36px;
+    --transfer-size: 14.5px;
+  }
+
+  /* ---- Focus rings -------------------------------------------------------- */
+  /* The list has one tab stop and focus moves between rows with the arrow
+     keys, so this ring is the only thing saying which row the keyboard is on.
+     It is never decorative here. */
+  .transfer-list:focus { outline: none; }
+  .transfer-item:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+
+  /* ---- Narrow ------------------------------------------------------------- */
+  /* One column, and the control column becomes a control row. The arrows
+     rotate a quarter turn rather than being swapped for a different set,
+     because they still mean "to the other list" and there is now only one
+     direction that can be. */
+  @media (max-width: 40rem) {
+    /* One column, so the shared rows go: each panel gets its own four again
+       and everything stacks in source order. */
+    .transfer {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      row-gap: var(--transfer-gap);
+    }
+    .transfer-panel {
+      grid-row: auto;
+      grid-template-rows: auto auto 1fr auto;
+    }
+    .transfer-controls {
+      grid-column: auto;
+      grid-row: auto;
+      grid-auto-flow: column;
+      justify-content: center;
+    }
+    .transfer-controls .transfer-btn > :where(svg) { rotate: 90deg; }
+    [dir="rtl"] .transfer-controls .transfer-btn > :where(svg) { transform: none; rotate: 90deg; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .transfer-item,
+    .transfer-btn { transition: none; }
+  }
+}

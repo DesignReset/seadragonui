@@ -1,0 +1,236 @@
+/* Checkbox component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   Markup:
+     <label class="checkbox">
+       <input class="checkbox-input" type="checkbox">
+       <span class="checkbox-mark" aria-hidden="true"></span>
+       <span class="checkbox-text">
+         <span class="checkbox-label">Design</span>
+         <span class="checkbox-desc">Brand and product work.</span>
+       </span>
+     </label>
+
+   It is a REAL <input type="checkbox">, restyled rather than replaced. That
+   is what keeps the space bar, the form submission, the label association,
+   `required`, autofill and `:indeterminate` working without a line of code
+   to re-implement any of them. The input is still there and still hit-
+   testable — it is made transparent and stretched over the box it draws, so
+   what you click is the control itself.
+
+   A <label> wraps the whole row, so the text is part of the target too and
+   no `for`/`id` pair has to be kept in step.
+
+   The box is drawn by .checkbox-mark with two pseudo-elements: ::after is
+   the tick, ::before is the indeterminate dash. Neither is an icon file, so
+   both scale with --checkbox-size. */
+
+:root {
+  --checkbox-size: 18px;
+  --checkbox-accent: var(--primary);
+  /* The box's own edge is the only thing that says an unchecked checkbox is
+     there at all, so it has to clear 3:1 against the surface it sits on.
+     --line does not: at #e4dfd5 on white it is 1.33:1, which is right for
+     dividing a card from a page and far too quiet for a control. Pulled three
+     quarters of the way towards --muted it reaches 3.5:1 in light and 4.4:1
+     in dark, and still reads as a hairline rather than as a border. */
+  --checkbox-line: color-mix(in oklab, var(--muted) 75%, var(--line));
+}
+
+@layer components {
+
+  .checkbox {
+    position: relative;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ---- The input -------------------------------------------------------- */
+  /* Transparent and laid over the mark, rather than hidden: a control that
+     is display:none or visibility:hidden is not focusable and is skipped by
+     some assistive technology. */
+  .checkbox-input {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    width: var(--checkbox-size);
+    height: var(--checkbox-size);
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  /* ---- The box ---------------------------------------------------------- */
+  .checkbox-mark {
+    position: relative;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: var(--checkbox-size);
+    height: var(--checkbox-size);
+    margin-top: 1px;                       /* optical, against a 13px label */
+    border: 1.5px solid var(--checkbox-line);
+    border-radius: 5px;
+    background: var(--surface);
+    transition: background-color .12s ease, border-color .12s ease;
+  }
+
+  /* The tick: two borders of a rotated box, so it is drawn rather than set
+     in a font and cannot go missing. */
+  .checkbox-mark::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--checkbox-size) * .28);
+    height: calc(var(--checkbox-size) * .55);
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: translate(-50%, -58%) rotate(45deg) scale(.6);
+    opacity: 0;
+    transition: opacity .1s ease, transform .1s ease;
+  }
+
+  /* The dash, for a parent whose children disagree. */
+  .checkbox-mark::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--checkbox-size) * .5);
+    height: 2px;
+    border-radius: 1px;
+    background: #fff;
+    transform: translate(-50%, -50%) scale(.6);
+    opacity: 0;
+    transition: opacity .1s ease, transform .1s ease;
+  }
+
+  .checkbox-input:checked + .checkbox-mark,
+  .checkbox-input:indeterminate + .checkbox-mark {
+    border-color: var(--checkbox-accent);
+    background: var(--checkbox-accent);
+  }
+  /* In dark mode the accent is a light step of the scale, so a white tick on
+     it all but disappears. Both marks go dark instead — the same flip
+     .btn-primary already makes. The tick is a border and the dash is a
+     background, so they are set separately. */
+  .dark .checkbox-input:checked + .checkbox-mark::after { border-color: var(--page); }
+  .dark .checkbox-input:indeterminate + .checkbox-mark::before { background: var(--page); }
+
+  .checkbox-input:checked + .checkbox-mark::after {
+    opacity: 1;
+    transform: translate(-50%, -58%) rotate(45deg) scale(1);
+  }
+  /* Indeterminate wins: a parent that is both is showing the dash. */
+  .checkbox-input:indeterminate + .checkbox-mark::after { opacity: 0; }
+  .checkbox-input:indeterminate + .checkbox-mark::before {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .checkbox-input:hover:not(:disabled) + .checkbox-mark {
+    border-color: color-mix(in oklab, var(--checkbox-accent) 55%, var(--checkbox-line));
+  }
+
+  /* ---- Text ------------------------------------------------------------- */
+  .checkbox-text {
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .checkbox-label {
+    display: block;
+    color: var(--ink);
+  }
+
+  .checkbox-desc {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+  }
+
+  /* ---- Disabled --------------------------------------------------------- */
+  /* The whole row dims, not just the box: a bright label beside a grey
+     control reads as a label you can still use. */
+  .checkbox:has(.checkbox-input:disabled) { cursor: not-allowed; opacity: .55; }
+  .checkbox-input:disabled + .checkbox-mark { background: var(--soft); }
+  .checkbox-input:disabled:checked + .checkbox-mark,
+  .checkbox-input:disabled:indeterminate + .checkbox-mark {
+    border-color: var(--muted);
+    background: var(--muted);
+  }
+
+  /* ---- Error ------------------------------------------------------------ */
+  .checkbox--error { --checkbox-accent: var(--danger); }
+  .checkbox--error .checkbox-input:not(:checked):not(:indeterminate) + .checkbox-mark { border-color: var(--danger); }
+
+  /* ---- Size ------------------------------------------------------------- */
+  .checkbox--sm { --checkbox-size: 15px; }
+  .checkbox--sm .checkbox-text { font-size: 12.5px; }
+
+  /* ---- Group ------------------------------------------------------------ */
+  /* A <fieldset> in the markup; this only lays it out. The group's own
+     question goes in the <legend>, which is why there is no title class. */
+  .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .checkbox-group__legend {
+    padding: 0;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* The children of a select-all parent, stepped in so the relationship is
+     visible as well as announced. */
+  .checkbox-group__items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-inline-start: calc(var(--checkbox-size) + 10px);
+  }
+
+  .checkbox-group--row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+  .checkbox-group--row .checkbox-group__items {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding-inline-start: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .checkbox-mark,
+    .checkbox-mark::before,
+    .checkbox-mark::after { transition: none; }
+  }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  /* :focus-visible on the input, drawn on the mark — the ring follows the
+     keyboard rather than the mouse, and it takes the accent so an error-state
+     checkbox is ringed in the colour it is already wearing. The input's own ring
+     is suppressed: it is a transparent box sitting over the mark, so leaving it
+     would draw the ring twice. */
+  .checkbox-input:focus-visible { outline: none; }
+  .checkbox-input:focus-visible + .checkbox-mark {
+    outline: 2px solid var(--checkbox-accent);
+    outline-offset: 2px;
+  }
+}

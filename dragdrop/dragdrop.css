@@ -1,0 +1,477 @@
+/* Drag and drop — one stylesheet, five behaviours
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, w-64, md:block, ...) on the same elements still win.
+
+   The five are Draggable, Droppable, Sortable, Resizable and Selectable.
+   They share a pointer engine and a small vocabulary of state classes, which
+   is why they share a stylesheet: a page that loads two of them should not
+   get two copies of .dnd-ghost.
+
+   THE SCRIPTS ARE SPLIT, THE STYLES ARE NOT. drag-core.js is the engine and
+   each behaviour is a file beside it, so a page that wants one resizable
+   panel loads two small scripts rather than all five. The styles are a few
+   hundred bytes each and overlap heavily; splitting them would cost more in
+   duplicated state classes than it saved.
+
+   touch-action: none IS LOAD-BEARING, and it is the one thing in here with a
+   real cost. A finger on a touch screen either pans the page or drags the
+   item; the browser decides which the moment the finger lands, from this
+   property, and it cannot be told later. So every surface you can drag by is
+   dead to panning. Where a list is long enough to need scrolling on a phone,
+   give the items a .drag-handle: then only the handle is dead and the rest of
+   the card still scrolls the page. The documentation page says this twice,
+   because it is the thing people discover on a phone after shipping.
+
+   WHAT EACH STATE CLASS MEANS. The scripts set these; nothing else should.
+     .is-dragging    on the source element, while it is being dragged
+     .is-resizing    on the box being resized
+     .is-selected    on a selected item
+     .is-over        on a drop zone the pointer is over AND that accepts
+     .is-rejected    on a drop zone the pointer is over that does not
+     .is-active      on every zone that would accept the thing being dragged
+     .is-lifted      on an item picked up from the keyboard
+
+   .is-active IS THE ONE WORTH ARGUING FOR. It lights every zone that would
+   take what you are holding, from the moment you pick it up — so the question
+   "where can this go?" is answered before you go looking, rather than one
+   zone at a time by hovering over each. It is also the only affordance a
+   keyboard user has, since they cannot hover at all.
+
+   See dragdrop/drag-core.js for the engine and the five files beside it for
+   the behaviours. */
+
+:root {
+  --dnd-accent: var(--primary);
+  --dnd-radius: 10px;
+  /* The gap left behind in a sortable list, and the lasso. Tinted with the
+     accent rather than filled with it: this marks a place, and a solid block
+     of brand colour reads as a thing. */
+  --dnd-wash: color-mix(in oklab, var(--dnd-accent) 10%, transparent);
+  --dnd-edge: color-mix(in oklab, var(--dnd-accent) 45%, transparent);
+  /* The grab area of a resize handle. 10px is below the 24px pointer-target
+     minimum on purpose and is corrected in the markup — see the note on
+     .resize-handle. */
+  --dnd-handle: 10px;
+  --dnd-gap: 10px;
+  --dnd-column-w: 264px;
+}
+
+@layer components {
+
+  /* ====================================================================== */
+  /* Shared                                                                 */
+  /* ====================================================================== */
+
+  /* The thing that follows the pointer: a clone of the element, fixed to the
+     viewport and moved with a transform. A clone rather than the element
+     itself, because the element has to stay where it is until the drop is
+     settled — a sortable list needs something to measure against, and a
+     cancelled drag needs somewhere to go back to.
+
+     z-index 100 sits above the modal layer (90), because a drag inside a
+     dialog must be visible, and below the tooltip (110) and the toast (120),
+     because a message arriving mid-drag is still worth reading. */
+  .dnd-ghost {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    margin: 0;
+    /* The ghost is a clone appended to <body>, so an <li> picked out of a list
+       lands outside it. `list-style: none` is set on .sortable and reaches the
+       items only by inheritance, which the clone leaves behind -- it falls
+       back to `disc` while the UA's `li { display: list-item }` still holds,
+       and a bullet appears beside the card for the length of the drag. It only
+       showed on items that had not been given a display of their own: a card
+       set to flex blockifies the marker away by itself, which is why the row
+       examples never showed it and the board always did. */
+    list-style: none;
+    pointer-events: none;
+    opacity: .92;
+    box-shadow: 0 12px 28px -12px rgb(0 0 0 / .45);
+    border-radius: var(--dnd-radius);
+    cursor: grabbing;
+    will-change: transform;
+  }
+
+  .dark .dnd-ghost {
+    box-shadow: 0 12px 28px -10px rgb(0 0 0 / .8);
+  }
+
+  /* Tilted a degree and a half, which is the whole of the lift. A picked-up
+     card that stays perfectly square reads as a rendering glitch; one that
+     leans reads as held.
+
+     `rotate`, not a rotate() inside `transform`: the script owns transform,
+     because that is what moves the ghost, and these two properties compose
+     without either having to know about the other. */
+  .dnd-ghost--tilt { rotate: 1.5deg; }
+
+  /* The source, while it is being dragged, and the two cases are opposites.
+
+     A SORTABLE ITEM FADES, because the list reorders live and the faded card
+     is the gap -- it is left in the flow rather than swapped for a
+     placeholder, so there is one element where there would have been two and
+     what you are looking at is the real result rather than a stand-in for it.
+
+     A DRAGGABLE BOX DOES NOT, because it is the thing in your hand. There is
+     no clone of it; fading it would fade the only copy. */
+  .sortable-item.is-dragging {
+    opacity: .35;
+  }
+
+  .draggable.is-dragging {
+    z-index: 3;
+    cursor: grabbing;
+    box-shadow: 0 10px 24px -12px rgb(0 0 0 / .4);
+  }
+
+  .dark .draggable.is-dragging {
+    box-shadow: 0 10px 24px -10px rgb(0 0 0 / .75);
+  }
+
+  /* No pointer events anywhere while a drag is running, and no text
+     selection. Set on <html> by the engine for the length of the drag. */
+  .dnd-dragging-on {
+    cursor: grabbing;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .dnd-dragging-on .dnd-no-hit { pointer-events: none; }
+
+  /* ====================================================================== */
+  /* Draggable                                                              */
+  /* ====================================================================== */
+
+  /* WHERE A MOVED BOX'S OFFSET LIVES. Draggable moves a box and Resizable's
+     north and west handles move it too, and both have to do it without
+     touching layout or everything around them reflows on every frame. Two
+     scripts writing `transform` would mean the last one to run wins, so both
+     write these two custom properties instead and the browser composes them
+     here. Neither script needs to know the other exists.
+
+     `translate`, not a translate() inside `transform`: separate properties
+     compose, and nothing has to parse a matrix back out. */
+  .draggable,
+  .resizable {
+    translate: var(--dnd-x, 0px) var(--dnd-y, 0px);
+  }
+
+  .draggable {
+    touch-action: none;   /* see the note at the top */
+    cursor: grab;
+  }
+
+  .draggable:active { cursor: grabbing; }
+
+  /* A handle moves both the cursor and the touch-action off the body of the
+     item, which is the only way a long list stays scrollable on a phone. */
+  .draggable--handled { touch-action: auto; cursor: auto; }
+
+  .drag-handle {
+    touch-action: none;
+    cursor: grab;
+    color: var(--muted);
+  }
+
+  .drag-handle:active { cursor: grabbing; }
+  .drag-handle:hover { color: var(--ink); }
+
+  /* The six dots. An icon, not a character: ⠿ is a braille glyph and is read
+     out as one. */
+  .drag-handle > svg {
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+  }
+
+  /* An item that has been picked up from the keyboard. It is not moving, so
+     it cannot say so by moving; it says so with a ring instead. */
+  .is-lifted {
+    outline: 2px solid var(--dnd-accent);
+    outline-offset: 2px;
+  }
+
+  /* ====================================================================== */
+  /* Droppable                                                              */
+  /* ====================================================================== */
+
+  /* The Dropzone upload field has the class .dropzone as well, and in
+     seadragonui/style.css both files are loaded. :where() keeps the two apart
+     without adding any specificity. */
+  .dropzone:where(:not([data-dropzone])) {
+    border: 1.5px dashed var(--line);
+    border-radius: var(--dnd-radius);
+    transition: background .15s ease, border-color .15s ease;
+  }
+
+  /* Every zone that would take what you are holding, lit from the moment you
+     pick it up. See the note at the top for why this one matters. */
+  .dropzone.is-active {
+    border-color: var(--dnd-edge);
+    background: var(--dnd-wash);
+  }
+
+  .dropzone.is-over {
+    border-color: var(--dnd-accent);
+    border-style: solid;
+    background: color-mix(in oklab, var(--dnd-accent) 16%, transparent);
+  }
+
+  .dropzone.is-rejected {
+    border-color: var(--danger);
+    background: color-mix(in oklab, var(--danger) 10%, transparent);
+    cursor: not-allowed;
+  }
+
+  /* ====================================================================== */
+  /* Sortable                                                               */
+  /* ====================================================================== */
+
+  .sortable {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dnd-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sortable--row {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sortable--grid {
+    display: grid;
+    grid-template-columns: repeat(var(--dnd-cols, 3), minmax(0, 1fr));
+  }
+
+  .sortable-item {
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .sortable-item:active { cursor: grabbing; }
+
+  .sortable-item--handled { touch-action: auto; cursor: auto; }
+
+  /* A list that has been emptied by dragging its last item out. Without this
+     the column collapses to nothing and there is nowhere left to drop. */
+  .sortable:empty,
+  .sortable.is-empty {
+    min-height: 56px;
+    border: 1.5px dashed var(--line);
+    border-radius: var(--dnd-radius);
+  }
+
+  /* ====================================================================== */
+  /* Resizable                                                              */
+  /* ====================================================================== */
+
+  .resizable {
+    position: relative;
+    /* Resizing writes width and height as inline styles, so anything that
+       would fight them — a flex-basis, a grid span — is the author's to sort
+       out. box-sizing is not: the numbers the handles compute are border-box
+       numbers, and nothing else would be predictable. */
+    box-sizing: border-box;
+  }
+
+  /* The grab area is 10px, which is under every pointer-target minimum there
+     is — so the four corners are 20px and the markup gives each handle a
+     label and a tabindex. A corner is where people aim anyway.
+
+     The handles are <button>s. They are the keyboard affordance as well as
+     the pointer one: focus one and the arrow keys resize from that edge. */
+  .resize-handle {
+    position: absolute;
+    z-index: 2;
+    padding: 0;
+    border: 0;
+    background: none;
+    touch-action: none;
+  }
+
+  .resize-handle:focus-visible {
+    outline: 2px solid var(--dnd-accent);
+    outline-offset: 1px;
+  }
+
+  .resize-handle--n { inset-block-start: calc(var(--dnd-handle) / -2); inset-inline: var(--dnd-handle); height: var(--dnd-handle); cursor: ns-resize; }
+  .resize-handle--s { inset-block-end: calc(var(--dnd-handle) / -2); inset-inline: var(--dnd-handle); height: var(--dnd-handle); cursor: ns-resize; }
+  .resize-handle--w { inset-inline-start: calc(var(--dnd-handle) / -2); inset-block: var(--dnd-handle); width: var(--dnd-handle); cursor: ew-resize; }
+  .resize-handle--e { inset-inline-end: calc(var(--dnd-handle) / -2); inset-block: var(--dnd-handle); width: var(--dnd-handle); cursor: ew-resize; }
+
+  .resize-handle--nw,
+  .resize-handle--ne,
+  .resize-handle--sw,
+  .resize-handle--se {
+    width: calc(var(--dnd-handle) * 2);
+    height: calc(var(--dnd-handle) * 2);
+  }
+
+  .resize-handle--nw { inset-block-start: calc(var(--dnd-handle) * -1); inset-inline-start: calc(var(--dnd-handle) * -1); cursor: nwse-resize; }
+  .resize-handle--se { inset-block-end: calc(var(--dnd-handle) * -1); inset-inline-end: calc(var(--dnd-handle) * -1); cursor: nwse-resize; }
+  .resize-handle--ne { inset-block-start: calc(var(--dnd-handle) * -1); inset-inline-end: calc(var(--dnd-handle) * -1); cursor: nesw-resize; }
+  .resize-handle--sw { inset-block-end: calc(var(--dnd-handle) * -1); inset-inline-start: calc(var(--dnd-handle) * -1); cursor: nesw-resize; }
+
+  /* The visible grip, on the corners only. The edges stay invisible: four
+     visible bars around a box is a selection, not a control. */
+  .resize-handle--se::after,
+  .resize-handle--nw::after,
+  .resize-handle--ne::after,
+  .resize-handle--sw::after {
+    content: "";
+    position: absolute;
+    inset: 25%;
+    border-radius: 2px;
+    background: var(--surface);
+    border: 1.5px solid var(--dnd-accent);
+    opacity: 0;
+    transition: opacity .15s ease;
+  }
+
+  .resizable:hover .resize-handle::after,
+  .resizable.is-resizing .resize-handle::after,
+  .resize-handle:focus-visible::after { opacity: 1; }
+
+  .resizable.is-resizing {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* ====================================================================== */
+  /* Selectable                                                             */
+  /* ====================================================================== */
+
+  .selectable {
+    position: relative;
+    /* The lasso starts in the gaps between items, so the gaps have to be
+       empty of text selection or the browser starts selecting words instead. */
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .selectable-item {
+    cursor: default;
+    border-radius: var(--dnd-radius);
+    transition: background .12s ease, box-shadow .12s ease;
+  }
+
+  .selectable-item:focus-visible {
+    outline: 2px solid var(--dnd-accent);
+    outline-offset: 2px;
+  }
+
+  /* aria-selected does the colouring as well as the announcing, so the
+     attribute a screen reader reads and the thing you see cannot drift. */
+  .selectable-item[aria-selected="true"] {
+    background: color-mix(in oklab, var(--dnd-accent) 14%, transparent);
+    box-shadow: inset 0 0 0 1.5px var(--dnd-accent);
+  }
+
+  /* The rubber band. Drawn inside the container, so it is clipped by it
+     rather than running off across the page. */
+  .dnd-lasso {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    border: 1px solid var(--dnd-accent);
+    border-radius: 3px;
+    background: var(--dnd-wash);
+  }
+
+  /* ====================================================================== */
+  /* Board — what the five make together                                    */
+  /* ====================================================================== */
+
+  /* Not a sixth behaviour and not a sixth script: a board is sortable columns
+     that accept each other's cards. Everything here is layout. */
+  .dnd-board {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .dnd-column {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 var(--dnd-column-w);
+    max-height: 100%;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--soft);
+  }
+
+  .dnd-column__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .dnd-column__count {
+    margin-inline-start: auto;
+    min-width: 22px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .dnd-column__list {
+    padding: 12px;
+    overflow-y: auto;
+  }
+
+  .dnd-card {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--dnd-radius);
+    background: var(--surface);
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .dnd-card__title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .dnd-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+}
+
+/* THE MOTION HERE IS THE READER'S OWN HAND, and that is the whole reason this
+   block is short. A spinner moves on its own and has to be slowed; a dragged
+   card moves because a finger is moving, and stopping that would be stopping
+   the drag. What comes off is everything the component does without being
+   asked: the hover fades on the zones and the handles, and the tilt on the
+   ghost. What the pointer does is left alone. */
+@media (prefers-reduced-motion: reduce) {
+  .dropzone,
+  .selectable-item,
+  .resize-handle::after { transition: none; }
+
+  .dnd-ghost--tilt { rotate: none; }
+}

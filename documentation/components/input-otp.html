@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Input OTP | Cork Admin Docs</title>
+  <meta name="description" content="A one-time code as one box per character - six real inputs, one tab stop and one submitted value.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../field/field.css">
+  <link rel="stylesheet" href="../../otp/otp.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/input-otp.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Input OTP</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A one-time code as one box per character &mdash; six real inputs, one tab stop and one submitted value.</p>
+      </header>
+
+            <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/input-otp.html and
+             seadragonui/otp/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+        <h2 id="anatomy">Anatomy</h2>
+          <p>One box per character of a one-time code. Each box is a real <code>&lt;input&gt;</code> &mdash; which is the whole reason this is six inputs rather than one input with six boxes drawn under it. The caret, the selection, the numeric keypad on a phone and the SMS autofill prompt all come from using real inputs, and none of them can be faked convincingly.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="otp" data-otp data-otp-length="6" data-otp-name="code"
+                 aria-label="Verification code"></div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;otp&quot; data-otp data-otp-length=&quot;6&quot; data-otp-name=&quot;code&quot;
+     aria-label=&quot;Verification code&quot;&gt;&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>That is the whole markup. The boxes, the hidden input that submits the joined value, the per-box labels and the roving tab stop are all written by <code>otp.js</code> from <code>data-otp-length</code>. You can also write the boxes out by hand if you need to put something between them &mdash; see <a href="#separators">separators</a> below.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class / attribute</th><th scope="col">Element</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>.otp</code></td><td>div</td><td>The group. Gets <code>role=&quot;group&quot;</code>.</td></tr>
+                <tr><td><code>data-otp</code></td><td>Attribute</td><td>Marks the group for the plugin.</td></tr>
+                <tr><td><code>data-otp-length</code></td><td>Attribute</td><td>How many boxes to build, when they are not in the markup.</td></tr>
+                <tr><td><code>data-otp-name</code></td><td>Attribute</td><td>The name the joined value is submitted under.</td></tr>
+                <tr><td><code>.otp-input</code></td><td>input</td><td>One box. Written by the plugin, or by you.</td></tr>
+                <tr><td><code>.otp-sep</code></td><td>span</td><td>Something between two boxes. Always <code>aria-hidden</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="behaviour">What the script adds</h2>
+          <p>Only the parts that are not a single input&rsquo;s own behaviour:</p>
+          <ul><li>Typing a character moves to the next box.</li><li>Backspace in an empty box steps back and clears the one it lands in &mdash; so holding it down empties the row, which is what people expect and what a per-box <code>maxlength</code> alone will not do.</li><li>Left, Right, Home and End move between boxes.</li><li>A pasted code is taken apart across the row from the box you paste into, starting at the first box when the paste is a full-length code.</li><li>The joined value is written to one hidden input, so the form posts <code>code=123456</code> rather than six separate fields.</li></ul>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Autofill arrives in one box and is spread from there</p>
+              <p>iOS and Android put the entire code into whichever input carries <code>autocomplete=&quot;one-time-code&quot;</code>, so only the <em>first</em> box carries it. Any <code>input</code> event longer than one character is then treated exactly like a paste and distributed across the row. The same path covers a desktop password manager dropping the code in. Putting the attribute on every box would make the platform offer to fill each one separately.</p>
+            </div>
+          </div>
+        <h2 id="pattern">Length and what a box accepts</h2>
+          <p><code>data-otp-pattern</code> is a regular expression for <em>one character</em>. It is anchored for you, so <code>[0-9]</code> means a box holds one digit and nothing else &mdash; a rejected character never appears, rather than appearing and being deleted.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="d-otp-4">Four digits</label>
+                <div class="otp" data-otp data-otp-length="4" data-otp-name="pin"
+                     aria-label="Four digit PIN"></div>
+              </div>
+              <div class="field">
+                <label class="field-label">Letters and digits</label>
+                <div class="otp" data-otp data-otp-length="5" data-otp-pattern="[A-Za-z0-9]"
+                     data-otp-name="serial" aria-label="Five character serial"></div>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field-row&quot;&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot; for=&quot;d-otp-4&quot;&gt;Four digits&lt;/label&gt;
+    &lt;div class=&quot;otp&quot; data-otp data-otp-length=&quot;4&quot; data-otp-name=&quot;pin&quot;
+         aria-label=&quot;Four digit PIN&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot;&gt;Letters and digits&lt;/label&gt;
+    &lt;div class=&quot;otp&quot; data-otp data-otp-length=&quot;5&quot; data-otp-pattern=&quot;[A-Za-z0-9]&quot;
+         data-otp-name=&quot;serial&quot; aria-label=&quot;Five character serial&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>The default is <code>[0-9]</code>, and the boxes it builds carry <code>inputmode=&quot;numeric&quot;</code> so a phone shows the number pad. Widen the pattern and that is relaxed with it.</p>
+        <h2 id="separators">Separators</h2>
+          <p>Write the boxes out yourself when the code reads as groups. Anything that is not an <code>.otp-input</code> is left where it is and skipped by every key that moves between boxes.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="otp" data-otp data-otp-name="backup" aria-label="Backup code">
+              <input class="otp-input" type="text">
+              <input class="otp-input" type="text">
+              <input class="otp-input" type="text">
+              <span class="otp-sep" aria-hidden="true">&ndash;</span>
+              <input class="otp-input" type="text">
+              <input class="otp-input" type="text">
+              <input class="otp-input" type="text">
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;otp&quot; data-otp data-otp-name=&quot;backup&quot; aria-label=&quot;Backup code&quot;&gt;
+  &lt;input class=&quot;otp-input&quot; type=&quot;text&quot;&gt;
+  &lt;input class=&quot;otp-input&quot; type=&quot;text&quot;&gt;
+  &lt;input class=&quot;otp-input&quot; type=&quot;text&quot;&gt;
+  &lt;span class=&quot;otp-sep&quot; aria-hidden=&quot;true&quot;&gt;&amp;ndash;&lt;/span&gt;
+  &lt;input class=&quot;otp-input&quot; type=&quot;text&quot;&gt;
+  &lt;input class=&quot;otp-input&quot; type=&quot;text&quot;&gt;
+  &lt;input class=&quot;otp-input&quot; type=&quot;text&quot;&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>The separator is <code>aria-hidden</code> because it is punctuation in a picture of a code, not part of the value. The hidden input still posts the six characters joined, with nothing between them &mdash; if the server wants the dash, put it back on the server.</p>
+        <h2 id="variants">Sizes and styles</h2>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label">Small</label>
+                <div class="otp otp--sm" data-otp data-otp-length="4" aria-label="Small example"></div>
+              </div>
+              <div class="field">
+                <label class="field-label">Large</label>
+                <div class="otp otp--lg" data-otp data-otp-length="4" aria-label="Large example"></div>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field-row&quot;&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot;&gt;Small&lt;/label&gt;
+    &lt;div class=&quot;otp otp--sm&quot; data-otp data-otp-length=&quot;4&quot; aria-label=&quot;Small example&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot;&gt;Large&lt;/label&gt;
+    &lt;div class=&quot;otp otp--lg&quot; data-otp data-otp-length=&quot;4&quot; aria-label=&quot;Large example&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label">Filled</label>
+                <div class="otp otp--soft" data-otp data-otp-length="4" aria-label="Filled example"></div>
+              </div>
+              <div class="field">
+                <label class="field-label">Underlined</label>
+                <div class="otp otp--line" data-otp data-otp-length="4" aria-label="Underlined example"></div>
+              </div>
+              <div class="field">
+                <label class="field-label">Zoom on focus</label>
+                <div class="otp otp--zoom" data-otp data-otp-length="4" aria-label="Zoom example"></div>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field-row&quot;&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot;&gt;Filled&lt;/label&gt;
+    &lt;div class=&quot;otp otp--soft&quot; data-otp data-otp-length=&quot;4&quot; aria-label=&quot;Filled example&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot;&gt;Underlined&lt;/label&gt;
+    &lt;div class=&quot;otp otp--line&quot; data-otp data-otp-length=&quot;4&quot; aria-label=&quot;Underlined example&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label class=&quot;field-label&quot;&gt;Zoom on focus&lt;/label&gt;
+    &lt;div class=&quot;otp otp--zoom&quot; data-otp data-otp-length=&quot;4&quot; aria-label=&quot;Zoom example&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p><code>.otp--zoom</code> lifts the focused box by 8%, which makes the cursor&rsquo;s position obvious in a row of identical squares. It is cancelled under <code>prefers-reduced-motion</code>, where the focus ring carries that on its own.</p>
+        <h2 id="masked">Masking</h2>
+          <p><code>data-otp-mask</code> switches every box to <code>type=&quot;password&quot;</code>. For a code read off a screen and typed in a room with other people, that is worth it; for a code someone just received on their own phone, it mostly makes typos harder to spot.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field">
+              <label class="field-label">Recovery code</label>
+              <div class="otp otp--masked" data-otp data-otp-length="6" data-otp-mask="true"
+                   data-otp-name="recovery" aria-label="Recovery code"></div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field&quot;&gt;
+  &lt;label class=&quot;field-label&quot;&gt;Recovery code&lt;/label&gt;
+  &lt;div class=&quot;otp otp--masked&quot; data-otp data-otp-length=&quot;6&quot; data-otp-mask=&quot;true&quot;
+       data-otp-name=&quot;recovery&quot; aria-label=&quot;Recovery code&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why <code>type=&quot;password&quot;</code> and not <code>-webkit-text-security</code></p>
+              <p>The CSS property is shorter and would keep the inputs as text, but Firefox does not implement it &mdash; so a masked code would be masked in Chrome and Safari and plainly readable in Firefox. A real password input is masked everywhere, and brings the password manager&rsquo;s own handling with it. The boxes also get <code>autocomplete=&quot;off&quot;</code> in this mode, because a recovery code is not something a manager should be offering to fill.</p>
+            </div>
+          </div>
+        <h2 id="error">The wrong code</h2>
+          <p><code>.otp--error</code> marks the whole group, which is right for a code that was rejected: it is the code that is wrong, not the fourth character of it. Put the reason in a <code>.field-error</code> under it, the same as any other field.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="field">
+              <label class="field-label">Verification code</label>
+              <div class="otp otp--error" data-otp data-otp-length="6" aria-label="Verification code"
+                   aria-describedby="d-otp-err"></div>
+              <p class="field-error" id="d-otp-err">That code has expired. We have sent a new one.</p>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;field&quot;&gt;
+  &lt;label class=&quot;field-label&quot;&gt;Verification code&lt;/label&gt;
+  &lt;div class=&quot;otp otp--error&quot; data-otp data-otp-length=&quot;6&quot; aria-label=&quot;Verification code&quot;
+       aria-describedby=&quot;d-otp-err&quot;&gt;&lt;/div&gt;
+  &lt;p class=&quot;field-error&quot; id=&quot;d-otp-err&quot;&gt;That code has expired. We have sent a new one.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>A single box that fails its own pattern is covered separately by <code>.otp-input:user-invalid</code> in <a href="form-validation.html">validate.css</a>, which needs no script.</p>
+        <h2 id="options">Options</h2>
+          <p>Every option can also be set on one group with a data attribute, which wins over the value passed to the factory.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>root</code></td><td>&mdash;</td><td><code>document</code></td><td>Where to look for <code>[data-otp]</code>.</td></tr>
+                <tr><td><code>length</code></td><td><code>data-otp-length</code></td><td><code>6</code></td><td>Boxes to build, when the markup has none.</td></tr>
+                <tr><td><code>name</code></td><td><code>data-otp-name</code></td><td><code>null</code></td><td>The name the hidden input submits under. No name, no hidden input.</td></tr>
+                <tr><td><code>pattern</code></td><td><code>data-otp-pattern</code></td><td><code>'[0-9]'</code></td><td>What one box accepts. Anchored for you.</td></tr>
+                <tr><td><code>mask</code></td><td><code>data-otp-mask</code></td><td><code>false</code></td><td><code>type=&quot;password&quot;</code> in every box.</td></tr>
+                <tr><td><code>placeholder</code></td><td><code>data-otp-placeholder</code></td><td><code>''</code></td><td>Shown in an empty box. A box always ends up with <em>some</em> placeholder &mdash; a space when you set none &mdash; because the filled-box styling keys off <code>:not(:placeholder-shown)</code>.</td></tr>
+                <tr><td><code>autoSubmit</code></td><td><code>data-otp-auto-submit</code></td><td><code>false</code></td><td>Submit the surrounding form as soon as the code is complete.</td></tr>
+                <tr><td><code>onComplete</code></td><td>&mdash;</td><td><code>null</code></td><td><code>(value, instance) =&gt; {}</code>.</td></tr>
+                <tr><td><code>onChange</code></td><td>&mdash;</td><td><code>null</code></td><td><code>(value, instance) =&gt; {}</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Initialising</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { OTP } from &#x27;seadragonui&#x27;;           // from a script tag it is SeadragonUI.OTP
+
+OTP();                                   // every [data-otp] on the page
+
+OTP({ length: 4, pattern: &#x27;[A-Z]&#x27; });
+
+OTP({
+  autoSubmit: true,
+  onComplete: (value) =&gt; {
+    console.log(&#x27;code is&#x27;, value);
+  }
+});
+
+const o = OTP.get(document.querySelector(&#x27;#verify&#x27;));
+o.value();                               // &#x27;123456&#x27;
+o.set(&#x27;998877&#x27;);
+o.isComplete();                          // true
+o.clear();
+o.focus();                               // first box
+o.destroy();</code></pre></div>
+        </div>
+        <h2 id="events">Events</h2>
+          <p>Both on the <code>[data-otp]</code> element, bubbling and cancelable.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">detail</th><th scope="col">When</th></tr></thead>
+              <tbody>
+                <tr><td><code>otp:change</code></td><td><code>{ otp, value }</code></td><td>Any time the joined value changes, complete or not.</td></tr>
+                <tr><td><code>otp:complete</code></td><td><code>{ otp, value }</code></td><td>Every box is filled. Fires after <code>otp:change</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="accessibility">Accessibility</h2>
+        <h3 id="a11y-tabstop">One tab stop, not six</h3>
+          <p>Only the box the cursor would land in is in the tab order; the rest are <code>tabindex=&quot;-1&quot;</code> and reached by typing, by the arrow keys or by clicking. Tab therefore leaves the control the way it leaves any single field. Without this, a form with a six-digit code puts six stops between the field above it and the button below.</p>
+        <h3 id="a11y-names">Every box says which one it is</h3>
+          <p>Each input is labelled &ldquo;Digit 1 of 6&rdquo;, &ldquo;Digit 2 of 6&rdquo; and so on, so a screen reader user knows where in the code they are. The group itself takes <code>role=&quot;group&quot;</code> and needs an <code>aria-label</code> or a <code>.field-label</code> &mdash; the boxes name their position, not the thing being asked for.</p>
+        <h3 id="a11y-autofill"><code>autocomplete</code> on the first box only</h3>
+          <p><code>one-time-code</code> is what makes iOS offer the code from a message and Android fill it from the notification. It goes on box one and nowhere else, and the oversized value that arrives is spread across the row.</p>
+        <h3 id="a11y-edge">The box is the affordance</h3>
+          <p>Six small squares with nothing in them have no label inside to find, so the edge is the only thing saying a control is there &mdash; which makes the 3:1 boundary matter more here, not less. <code>--otp-line</code> is the kit&rsquo;s control grey, <code>color-mix(in oklab, var(--muted) 75%, var(--line))</code>: 3.46:1 on <code>--surface</code>, 3.26:1 on <code>--page</code>, 4.32 and 4.70 in dark.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The caret is hidden, so focus has to be visible another way</p>
+              <p><code>caret-color: transparent</code> keeps a blinking bar from sitting beside a single centred character. That removes one of the two signals saying where the cursor is, so the focus ring is doing more work than usual here and must not be removed. <code>.otp--zoom</code> adds a second signal for the same reason.</p>
+            </div>
+          </div>
+        <h2 id="custom-properties">Custom properties</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>--otp-size</code></td><td><code>42px</code></td><td>One box, square.</td></tr>
+                <tr><td><code>--otp-gap</code></td><td><code>8px</code></td><td>Between boxes.</td></tr>
+                <tr><td><code>--otp-radius</code></td><td><code>8px</code></td><td>Corner radius.</td></tr>
+                <tr><td><code>--otp-text</code></td><td><code>17px</code></td><td>The character.</td></tr>
+                <tr><td><code>--otp-bg</code></td><td><code>var(--surface)</code></td><td>The fill.</td></tr>
+                <tr><td><code>--otp-line</code></td><td><code>color-mix(in oklab, var(--muted) 75%, var(--line))</code></td><td>The edge. A control boundary, so it clears 3:1.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="classes">Class reference</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.otp</code></td><td>The group.</td></tr>
+                <tr><td><code>.otp-input</code></td><td>One box.</td></tr>
+                <tr><td><code>.otp-sep</code></td><td>Punctuation between boxes. <code>aria-hidden</code>.</td></tr>
+                <tr><td><code>.otp--sm</code></td><td>34px boxes, 15px text.</td></tr>
+                <tr><td><code>.otp--lg</code></td><td>52px boxes, 20px text.</td></tr>
+                <tr><td><code>.otp--soft</code></td><td>Filled instead of outlined.</td></tr>
+                <tr><td><code>.otp--line</code></td><td>One edge under each character.</td></tr>
+                <tr><td><code>.otp--zoom</code></td><td>The focused box grows 8%. Cancelled under reduced motion.</td></tr>
+                <tr><td><code>.otp--masked</code></td><td>Styling for the masked form. Pair with <code>data-otp-mask</code>.</td></tr>
+                <tr><td><code>.otp--error</code></td><td>Red edge on every box.</td></tr>
+              </tbody>
+            </table>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { OTP } from '../../otp/otp.js';
+
+  OTP();
+</script>
+</body>
+</html>

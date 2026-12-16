@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kanban | Cork Admin Docs</title>
+  <meta name="description" content="Columns of draggable cards, with drop rules, an add button and a keyboard - built on jKanban, wearing the kit's clothes.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../badge/badge.css">
+  <link rel="stylesheet" href="../../kanban/kanban.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/kanban.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Kanban</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">Columns of draggable cards, with drop rules, an add button and a keyboard &mdash; built on jKanban, wearing the kit&rsquo;s clothes.</p>
+      </header>
+
+            <article class="docs-prose">
+        <!-- =====================================================================
+             KANBAN - generated by scratchpad/doc_kanban.py
+             The chrome comes from _template.html, so the sidebar, topbar and footer
+             scripts cannot drift from the house template. Edit the generator, not
+             this file.
+             ================================================================== -->
+        <h2 id="overview">Overview</h2>
+          <p>Columns of cards you can drag between them, with a card count per column, an optional add button, rules about which columns will accept which cards, and a full keyboard path.</p>
+          <p>It wraps <a href="https://github.com/riktar/jkanban" rel="noreferrer">jKanban</a> 1.3.1, vendored under <code>seadragonui/vendor/jkanban/</code> together with the copy of dragula it is built on. The component is <code>Kanban</code>; <code>Kanban.library</code> is the library&rsquo;s own <code>jKanban</code> and <code>instance.kanban</code> is the jKanban object itself.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">There are two boards in this kit</p>
+              <p><a href="dragdrop.html#board">Drag and drop</a> builds one out of the kit&rsquo;s own sortable lists, with no dependency at all: two lists that share a <code>data-sortable-group</code> accept each other&rsquo;s items, and that is the whole of it. Reach for that when you want to own the markup and the behaviour, or when a board is the only thing on the page that needs dragging.</p>
+              <p>Reach for this one when you want the furniture as well &mdash; columns with headers and counts, an add button, per-column drop rules and an API to drive it from. The two share their column width, gap, radius and surfaces on purpose, so a page can show one of each without them looking like they came from different kits.</p>
+            </div>
+          </div>
+        <h2 id="setup">Setup</h2>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Page head and foot</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/kanban/kanban.css&quot;&gt;
+
+&lt;script src=&quot;../seadragonui/vendor/jkanban/jkanban.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Kanban();&lt;/script&gt;
+
+&lt;!-- With a bundler (npm i jkanban), in your own JS instead:
+     import { Kanban } from &#x27;seadragonui&#x27;;
+     Kanban();
+     jKanban itself still needs a script tag: it throws inside an ES module.
+     Copy node_modules/jkanban/dist/jkanban.min.js and load that. --&gt;</code></pre></div>
+        </div>
+          <p>One stylesheet, not two. <code>jkanban.css</code> is not vendored: almost all of it is decoration the kit would immediately override, down to a <code>float: left</code> that would have to be undone before the columns could be a flex row. <code>kanban.css</code> supplies the whole look instead &mdash; the same call the kit makes on <code>MarkerCluster.Default.css</code> and both of Dropzone&rsquo;s.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Four rules from that file are not decoration, and they moved here</p>
+              <p>jKanban drags with dragula, and dragula ships no stylesheet of its own &mdash; it expects its host to provide <code>.gu-mirror</code>, <code>.gu-hide</code>, <code>.gu-unselectable</code> and <code>.gu-transit</code>. In a normal jKanban setup those come from <code>jkanban.css</code>.</p>
+              <p><code>.gu-mirror</code> is the load-bearing one. dragula positions the flying clone by writing <code>left</code> and <code>top</code> on it and nothing else, so without <code>position: fixed</code> the clone lands in the document flow and the drag looks like it did nothing. All four are reproduced near the bottom of <code>kanban.css</code>, marked. Do not delete them on the grounds that they are not kit classes.</p>
+            </div>
+          </div>
+        <h2 id="anatomy">Anatomy</h2>
+          <p>Write the board as markup. The component reads the columns and cards out of the page, hands them to jKanban, and jKanban replaces them with its own DOM. So the page still reads as a board with JavaScript off, and a server-rendered board needs no JSON anywhere.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Structure</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;kanban&quot; data-kanban aria-label=&quot;Sprint board&quot;&gt;
+
+  &lt;section class=&quot;kanban-column&quot; data-kanban-column=&quot;todo&quot;&gt;
+    &lt;h3 data-kanban-column-title&gt;To do&lt;/h3&gt;
+
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;t1&quot;&gt;Audit the empty states&lt;/article&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;t2&quot;&gt;Write the error copy&lt;/article&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;kanban-column&quot; data-kanban-column=&quot;done&quot;&gt;
+    &lt;h3 data-kanban-column-title&gt;Done&lt;/h3&gt;
+  &lt;/section&gt;
+
+&lt;/div&gt;</code></pre></div>
+        </div>
+          <p><code>data-kanban-title=&quot;To do&quot;</code> on the column is the shorthand if you would rather not have a visible heading. Pass a <code>boards</code> array instead when the data comes from somewhere that is not the page.</p>
+        <h2 id="columns">A board</h2>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="kanban" data-kanban id="docs-kb-basic" aria-label="Sprint board">
+              <section class="kanban-column" data-kanban-column="todo">
+                <h3 data-kanban-column-title>To do</h3>
+                <article class="kanban-card" data-kanban-card="t1">Audit the empty states</article>
+                <article class="kanban-card" data-kanban-card="t2">Write the error copy</article>
+                <article class="kanban-card" data-kanban-card="t3">Chase the missing icons</article>
+              </section>
+              <section class="kanban-column" data-kanban-column="doing">
+                <h3 data-kanban-column-title>In progress</h3>
+                <article class="kanban-card" data-kanban-card="t4">Rebuild the settings page</article>
+                <article class="kanban-card" data-kanban-card="t5">Dark mode for the charts</article>
+              </section>
+              <section class="kanban-column" data-kanban-column="done">
+                <h3 data-kanban-column-title>Done</h3>
+                <article class="kanban-card" data-kanban-card="t6">Ship the date picker</article>
+              </section>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;kanban&quot; data-kanban id=&quot;docs-kb-basic&quot; aria-label=&quot;Sprint board&quot;&gt;
+  &lt;section class=&quot;kanban-column&quot; data-kanban-column=&quot;todo&quot;&gt;
+    &lt;h3 data-kanban-column-title&gt;To do&lt;/h3&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;t1&quot;&gt;Audit the empty states&lt;/article&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;t2&quot;&gt;Write the error copy&lt;/article&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;t3&quot;&gt;Chase the missing icons&lt;/article&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;kanban-column&quot; data-kanban-column=&quot;doing&quot;&gt;
+    &lt;h3 data-kanban-column-title&gt;In progress&lt;/h3&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;t4&quot;&gt;Rebuild the settings page&lt;/article&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;t5&quot;&gt;Dark mode for the charts&lt;/article&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;kanban-column&quot; data-kanban-column=&quot;done&quot;&gt;
+    &lt;h3 data-kanban-column-title&gt;Done&lt;/h3&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;t6&quot;&gt;Ship the date picker&lt;/article&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>The count beside each title is written by the component and kept in step on every change, from a drag, the keyboard or the API. It is <code>aria-hidden</code>, because the same number is already in the column&rsquo;s own label &mdash; a screen reader hears &ldquo;To do, 3 cards&rdquo; once rather than a title followed by a loose number.</p>
+        <h2 id="restrict">Which columns accept what</h2>
+          <p><code>data-kanban-drag-to</code> lists the columns a card may be moved into. Columns left out are dimmed while a card from here is in the air, and they refuse the drop.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="kanban" data-kanban id="docs-kb-flow" aria-label="Approval flow">
+              <section class="kanban-column" data-kanban-column="draft" data-kanban-drag-to="legal">
+                <h3 data-kanban-column-title>Draft</h3>
+                <article class="kanban-card" data-kanban-card="f1">Supplier agreement</article>
+                <article class="kanban-card" data-kanban-card="f2">Contractor terms</article>
+              </section>
+              <section class="kanban-column" data-kanban-column="legal" data-kanban-drag-to="draft,signed">
+                <h3 data-kanban-column-title>With legal</h3>
+                <article class="kanban-card" data-kanban-card="f3">Data processing addendum</article>
+              </section>
+              <section class="kanban-column" data-kanban-column="signed" data-kanban-drag-to="">
+                <h3 data-kanban-column-title>Signed</h3>
+                <article class="kanban-card" data-kanban-card="f4">Office lease</article>
+              </section>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;kanban&quot; data-kanban id=&quot;docs-kb-flow&quot; aria-label=&quot;Approval flow&quot;&gt;
+  &lt;section class=&quot;kanban-column&quot; data-kanban-column=&quot;draft&quot; data-kanban-drag-to=&quot;legal&quot;&gt;
+    &lt;h3 data-kanban-column-title&gt;Draft&lt;/h3&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;f1&quot;&gt;Supplier agreement&lt;/article&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;f2&quot;&gt;Contractor terms&lt;/article&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;kanban-column&quot; data-kanban-column=&quot;legal&quot; data-kanban-drag-to=&quot;draft,signed&quot;&gt;
+    &lt;h3 data-kanban-column-title&gt;With legal&lt;/h3&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;f3&quot;&gt;Data processing addendum&lt;/article&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;kanban-column&quot; data-kanban-column=&quot;signed&quot; data-kanban-drag-to=&quot;&quot;&gt;
+    &lt;h3 data-kanban-column-title&gt;Signed&lt;/h3&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;f4&quot;&gt;Office lease&lt;/article&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">An empty <code>data-kanban-drag-to</code> is not the same as no attribute</p>
+              <p><code>data-kanban-drag-to=&quot;&quot;</code> means &ldquo;nothing leaves this column&rdquo;, which is how the terminal column above is written. Leaving the attribute off entirely means &ldquo;no restriction&rdquo;. They are opposites, and an attribute reader that tested the string for truthiness would quietly turn the first into the second &mdash; a locked column with free movement, which is the failure you would least want to be silent.</p>
+            </div>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The keyboard honours the same list</p>
+              <p>Arrow keys step <em>over</em> a column that will not take the card rather than stopping at it, so a restricted board is no harder to use from the keyboard than from a mouse. When every other column is refused, the card simply stays put and the live region says so.</p>
+            </div>
+          </div>
+        <h2 id="add">The add button</h2>
+          <p><code>data-kanban-add-button</code> puts a <code>+</code> in every column header. The component does not decide what it does: it dispatches <code>kanban:button</code> and stops, because only the page knows where a new card&rsquo;s text comes from.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="kanban" data-kanban id="docs-kb-add" aria-label="Backlog" data-kanban-add-button>
+              <section class="kanban-column" data-kanban-column="ideas">
+                <h3 data-kanban-column-title>Ideas</h3>
+                <article class="kanban-card" data-kanban-card="i1">Keyboard shortcuts panel</article>
+              </section>
+              <section class="kanban-column" data-kanban-column="next">
+                <h3 data-kanban-column-title>Next up</h3>
+                <article class="kanban-card" data-kanban-card="i2">Bulk actions on the table</article>
+              </section>
+              <section class="kanban-column" data-kanban-column="later">
+                <h3 data-kanban-column-title>Later</h3>
+              </section>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;kanban&quot; data-kanban id=&quot;docs-kb-add&quot; aria-label=&quot;Backlog&quot; data-kanban-add-button&gt;
+  &lt;section class=&quot;kanban-column&quot; data-kanban-column=&quot;ideas&quot;&gt;
+    &lt;h3 data-kanban-column-title&gt;Ideas&lt;/h3&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;i1&quot;&gt;Keyboard shortcuts panel&lt;/article&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;kanban-column&quot; data-kanban-column=&quot;next&quot;&gt;
+    &lt;h3 data-kanban-column-title&gt;Next up&lt;/h3&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;i2&quot;&gt;Bulk actions on the table&lt;/article&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;kanban-column&quot; data-kanban-column=&quot;later&quot;&gt;
+    &lt;h3 data-kanban-column-title&gt;Later&lt;/h3&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Handling it</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">document.getElementById(&#x27;backlog&#x27;).addEventListener(&#x27;kanban:button&#x27;, (e) =&gt; {
+  const title = prompt(&#x27;New card&#x27;);
+  if (!title) return;
+  e.detail.board.addCard(e.detail.column, { id: &#x27;c&#x27; + Date.now(), title: title });
+});</code></pre></div>
+        </div>
+        <h2 id="reorder">Dragging the columns</h2>
+          <p><code>data-kanban-drag-columns</code> lets the columns themselves be rearranged, by their headers. It is <strong>off by default</strong>: on most boards the column order is the process and should not move, and picking up a whole column while reaching for a card is a bad surprise.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="kanban" data-kanban id="docs-kb-cols" aria-label="Release stages" data-kanban-drag-columns>
+              <section class="kanban-column" data-kanban-column="spec">
+                <h3 data-kanban-column-title>Spec</h3>
+                <article class="kanban-card" data-kanban-card="c1">Scope the import</article>
+              </section>
+              <section class="kanban-column" data-kanban-column="build">
+                <h3 data-kanban-column-title>Build</h3>
+                <article class="kanban-card" data-kanban-card="c2">Parser</article>
+                <article class="kanban-card" data-kanban-card="c3">Validation</article>
+              </section>
+              <section class="kanban-column" data-kanban-column="qa">
+                <h3 data-kanban-column-title>QA</h3>
+                <article class="kanban-card" data-kanban-card="c4">Fixture set</article>
+              </section>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;kanban&quot; data-kanban id=&quot;docs-kb-cols&quot; aria-label=&quot;Release stages&quot; data-kanban-drag-columns&gt;
+  &lt;section class=&quot;kanban-column&quot; data-kanban-column=&quot;spec&quot;&gt;
+    &lt;h3 data-kanban-column-title&gt;Spec&lt;/h3&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;c1&quot;&gt;Scope the import&lt;/article&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;kanban-column&quot; data-kanban-column=&quot;build&quot;&gt;
+    &lt;h3 data-kanban-column-title&gt;Build&lt;/h3&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;c2&quot;&gt;Parser&lt;/article&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;c3&quot;&gt;Validation&lt;/article&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;kanban-column&quot; data-kanban-column=&quot;qa&quot;&gt;
+    &lt;h3 data-kanban-column-title&gt;QA&lt;/h3&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;c4&quot;&gt;Fixture set&lt;/article&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="html">Cards with more than a line of text</h2>
+          <p><code>data-kanban-html</code> says the card bodies are markup the page wrote, so they are passed through rather than escaped. <code>.kanban-card__title</code> and <code>.kanban-card__meta</code> are styled for it.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="kanban" data-kanban data-kanban-html id="docs-kb-rich" aria-label="Support queue">
+              <section class="kanban-column" data-kanban-column="new">
+                <h3 data-kanban-column-title>New</h3>
+                <article class="kanban-card" data-kanban-card="s1">
+                  <span class="kanban-card__title">Export fails over 10k rows</span>
+                  <span class="kanban-card__meta"><span class="badge badge--danger">High</span><span>#4812</span></span>
+                </article>
+                <article class="kanban-card" data-kanban-card="s2">
+                  <span class="kanban-card__title">SSO loop on Safari</span>
+                  <span class="kanban-card__meta"><span class="badge badge--warning">Medium</span><span>#4815</span></span>
+                </article>
+              </section>
+              <section class="kanban-column" data-kanban-column="fixed">
+                <h3 data-kanban-column-title>Fixed</h3>
+                <article class="kanban-card" data-kanban-card="s3">
+                  <span class="kanban-card__title">Timezone off by one</span>
+                  <span class="kanban-card__meta"><span class="badge badge--success">Shipped</span><span>#4771</span></span>
+                </article>
+              </section>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;kanban&quot; data-kanban data-kanban-html id=&quot;docs-kb-rich&quot; aria-label=&quot;Support queue&quot;&gt;
+  &lt;section class=&quot;kanban-column&quot; data-kanban-column=&quot;new&quot;&gt;
+    &lt;h3 data-kanban-column-title&gt;New&lt;/h3&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;s1&quot;&gt;
+      &lt;span class=&quot;kanban-card__title&quot;&gt;Export fails over 10k rows&lt;/span&gt;
+      &lt;span class=&quot;kanban-card__meta&quot;&gt;&lt;span class=&quot;badge badge--danger&quot;&gt;High&lt;/span&gt;&lt;span&gt;#4812&lt;/span&gt;&lt;/span&gt;
+    &lt;/article&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;s2&quot;&gt;
+      &lt;span class=&quot;kanban-card__title&quot;&gt;SSO loop on Safari&lt;/span&gt;
+      &lt;span class=&quot;kanban-card__meta&quot;&gt;&lt;span class=&quot;badge badge--warning&quot;&gt;Medium&lt;/span&gt;&lt;span&gt;#4815&lt;/span&gt;&lt;/span&gt;
+    &lt;/article&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;kanban-column&quot; data-kanban-column=&quot;fixed&quot;&gt;
+    &lt;h3 data-kanban-column-title&gt;Fixed&lt;/h3&gt;
+    &lt;article class=&quot;kanban-card&quot; data-kanban-card=&quot;s3&quot;&gt;
+      &lt;span class=&quot;kanban-card__title&quot;&gt;Timezone off by one&lt;/span&gt;
+      &lt;span class=&quot;kanban-card__meta&quot;&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Shipped&lt;/span&gt;&lt;span&gt;#4771&lt;/span&gt;&lt;/span&gt;
+    &lt;/article&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="security">Titles are escaped, and why that matters here</h2>
+          <p>jKanban writes card and column titles into the DOM with <code>innerHTML</code>, raw, in four places. That is fine for a demo with hard-coded strings and it is not fine for a kanban, because a kanban&rsquo;s entire content is text that somebody typed into a box. A card called <code>&lt;img src=x onerror=&hellip;&gt;</code> would run on render.</p>
+          <p>So every title goes through an escape on the way in, before jKanban ever sees it. The entities render as the characters they stand for and nothing executes. <code>data-kanban-html</code> is the opt-out, and it is the switch you should be able to point at in a review.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Source</th><th scope="col">Default</th><th scope="col">With <code>data-kanban-html</code></th></tr></thead>
+              <tbody>
+                <tr><td>Markup, <code>[data-kanban-card]</code></td><td><code>textContent</code> is used</td><td><code>innerHTML</code> is used</td></tr>
+                <tr><td><code>boards</code> option</td><td>escaped</td><td>passed through</td></tr>
+                <tr><td><code>.addCard()</code></td><td>escaped</td><td>passed through</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--danger">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Set <code>data-kanban-html</code> only on a board whose card text you control</p>
+              <p>It is the one switch that turns the escaping off, and the escaping is what stops a card title being a script. A board showing ticket subjects, customer names, comment text or anything else that arrived from a user should not have it.</p>
+              <p>If you need both &mdash; markup you wrote wrapped around text you did not &mdash; escape the untrusted part yourself with <code>Kanban.escape(value)</code> and build the card HTML around the result.</p>
+            </div>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Mixing trusted markup with untrusted text</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">board.addCard(&#x27;new&#x27;, {
+  id: ticket.id,
+  title: &#x27;&lt;span class=&quot;kanban-card__title&quot;&gt;&#x27; + Kanban.escape(ticket.subject) + &#x27;&lt;/span&gt;&#x27; +
+         &#x27;&lt;span class=&quot;kanban-card__meta&quot;&gt;&lt;span&gt;#&#x27; + Kanban.escape(ticket.ref) + &#x27;&lt;/span&gt;&lt;/span&gt;&#x27;
+});
+// on a board with data-kanban-html set</code></pre></div>
+        </div>
+        <h2 id="keyboard">The keyboard</h2>
+          <p>jKanban has none. No <code>keydown</code>, no <code>tabindex</code>, no <code>role</code> and no <code>aria-</code> anything &mdash; a stock board can only be operated with a pointer. The whole keyboard layer below is the kit&rsquo;s, and it is the same model the <a href="dragdrop.html">drag-and-drop</a> component uses, so a board built either way behaves the same.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Key</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>Tab</kbd></td><td>Moves between cards, and out of the board</td></tr>
+                <tr><td><kbd>Space</kbd> / <kbd>Enter</kbd></td><td>Picks the card up, or puts it down</td></tr>
+                <tr><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>Moves a held card to the next column that will take it</td></tr>
+                <tr><td><kbd>&uarr;</kbd> <kbd>&darr;</kbd></td><td>Moves a held card within its column</td></tr>
+                <tr><td><kbd>Esc</kbd></td><td>Puts a held card back exactly where it came from</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A held card is moved in the DOM as it goes rather than at the end, so what is announced is always what is on screen. A live region reports every step &mdash; &ldquo;In progress, 2 of 3&rdquo; &mdash; and the column a card would land in is outlined while it is held.</p>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Escape restores the position, not just the column</p>
+              <p>Picking a card up remembers the element it sat in front of, so cancel puts it back at its old index rather than on the end of its old column. A cancelled move leaves the board byte-identical to how it started, which is the only behaviour worth calling a cancel.</p>
+            </div>
+          </div>
+        <h2 id="mobile">Dragging on a phone</h2>
+          <p>It works, which it does not in a stock jKanban. Line 80 of <code>jkanban.js</code> reads:</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">jkanban.js, line 80</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">if (window.innerWidth &gt; self.options.responsive) {
+  //Init Drag Board
+  self.drakeBoard = self.dragula(...)
+  //Init Drag Item
+  self.drake = self.dragula(...)
+}</code></pre></div>
+        </div>
+          <p>Every line of drag setup is inside that test, and <code>responsive</code> defaults to <code>'700'</code>. So on a narrow window neither drake is ever constructed and the board is simply inert &mdash; not a reduced drag, none, with <code>instance.drake</code> left <code>undefined</code> for anything that goes looking. It is also measured once, at init, so a desktop window dragged narrow keeps working and a narrow one widened never starts.</p>
+          <p>The component passes <code>responsive: 0</code>, which makes the test <code>innerWidth &gt; 0</code> and always true. Touch works from there, because dragula has handled touch since 3.x. The keyboard path is unaffected either way.</p>
+        <h2 id="attributes">Attributes</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-kanban</code></td><td>&mdash;</td><td>Marks the board root. Required</td></tr>
+                <tr><td><code>data-kanban-column</code></td><td>&mdash;</td><td>On a child, its column id. Required</td></tr>
+                <tr><td><code>data-kanban-card</code></td><td>&mdash;</td><td>On a descendant of a column, its card id</td></tr>
+                <tr><td><code>data-kanban-column-title</code></td><td>&mdash;</td><td>On a child of a column, the element holding its title</td></tr>
+                <tr><td><code>data-kanban-title</code></td><td>&mdash;</td><td>On a column, its title as a string</td></tr>
+                <tr><td><code>data-kanban-drag-to</code></td><td>unrestricted</td><td>Comma-separated column ids this column&rsquo;s cards may move to. Empty means none</td></tr>
+                <tr><td><code>data-kanban-card-class</code></td><td>&mdash;</td><td>Comma-separated classes for one card</td></tr>
+                <tr><td><code>data-kanban-html</code></td><td><code>false</code></td><td>Treat titles as HTML instead of escaping them</td></tr>
+                <tr><td><code>data-kanban-drag-cards</code></td><td><code>true</code></td><td>Card dragging</td></tr>
+                <tr><td><code>data-kanban-drag-columns</code></td><td><code>false</code></td><td>Column dragging</td></tr>
+                <tr><td><code>data-kanban-add-button</code></td><td><code>false</code></td><td>A + in every column header</td></tr>
+                <tr><td><code>data-kanban-add-label</code></td><td><code>+</code></td><td>What that button says</td></tr>
+                <tr><td><code>data-kanban-counts</code></td><td><code>true</code></td><td>The card count beside each title</td></tr>
+                <tr><td><code>data-kanban-keyboard</code></td><td><code>true</code></td><td>The keyboard layer</td></tr>
+                <tr><td><code>data-kanban-column-width</code></td><td>CSS</td><td>Overrides <code>--kanban-column-w</code> via jKanban</td></tr>
+                <tr><td><code>data-kanban-gutter</code></td><td>CSS</td><td>Overrides <code>--kanban-gap</code> via jKanban</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="options">Options</h2>
+          <p><code>Kanban.create(el, options)</code> takes the same names without the prefix, plus six with no attribute form.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>boards</code></td><td>array</td><td>The board as data, instead of reading the markup</td></tr>
+                <tr><td><code>announce</code></td><td>boolean</td><td>The live region. Default <code>true</code></td></tr>
+                <tr><td><code>onDrop</code></td><td>function</td><td><code>(board, detail)</code> after any move</td></tr>
+                <tr><td><code>onChange</code></td><td>function</td><td><code>(board, columns)</code> after any change</td></tr>
+                <tr><td><code>options</code></td><td>object</td><td>Raw jKanban options, merged over ours. See <a href="#escape">the escape hatch</a></td></tr>
+                <tr><td><code>jKanban</code></td><td>function</td><td>The library itself, when it is not on <code>window</code>. Not given, <code>Kanban.defaults.jKanban</code> is used, then <code>window.jKanban</code>; with neither, an error names the package to install</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Building one from data</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Kanban } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Kanban
+
+Kanban.create(&#x27;#board&#x27;, {
+  boards: [
+    { id: &#x27;todo&#x27;,  title: &#x27;To do&#x27;,  item: [{ id: &#x27;t1&#x27;, title: &#x27;Audit the empty states&#x27; }] },
+    { id: &#x27;doing&#x27;, title: &#x27;Doing&#x27;,  item: [], dragTo: [&#x27;todo&#x27;, &#x27;done&#x27;] },
+    { id: &#x27;done&#x27;,  title: &#x27;Done&#x27;,   item: [] }
+  ],
+  addButton: true,
+  onChange: (board, columns) =&gt; {
+    fetch(&#x27;/board&#x27;, { method: &#x27;PUT&#x27;, body: JSON.stringify(columns) });
+  }
+});</code></pre></div>
+        </div>
+        <h2 id="api">API</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Call</th><th scope="col">Returns</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>Kanban()</code></td><td>array</td><td>Builds every <code>[data-kanban]</code> on the page</td></tr>
+                <tr><td><code>Kanban.create(el, options)</code></td><td>instance</td><td>Builds one; takes an element or a selector</td></tr>
+                <tr><td><code>Kanban.get(el)</code></td><td>instance</td><td>The instance on <code>el</code>, or the one around it</td></tr>
+                <tr><td><code>Kanban.all()</code></td><td>array</td><td>Every instance on the page</td></tr>
+                <tr><td><code>Kanban.escape(s)</code></td><td>string</td><td>The escaper the component uses on titles</td></tr>
+                <tr><td><code>Kanban.library</code></td><td>object</td><td>The library: <code>Kanban.defaults.jKanban</code> when set, otherwise <code>window.jKanban</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Instance</th><th scope="col">Returns</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.addCard(columnId, card)</code></td><td>self</td><td><code>{ id, title, class }</code></td></tr>
+                <tr><td><code>.removeCard(id)</code></td><td>self</td><td>Takes an id or an element</td></tr>
+                <tr><td><code>.moveCard(id, columnId, index)</code></td><td>self</td><td>Moves the card&rsquo;s own node, keeping anything bound to it</td></tr>
+                <tr><td><code>.cards(columnId)</code></td><td>array</td><td>Card elements; all of them when called with nothing</td></tr>
+                <tr><td><code>.column(id)</code></td><td>element</td><td>The column</td></tr>
+                <tr><td><code>.counts()</code></td><td>object</td><td><code>{ columnId: n }</code>, read from the DOM</td></tr>
+                <tr><td><code>.toJSON()</code></td><td>array</td><td>The board as data, read from the DOM</td></tr>
+                <tr><td><code>.destroy()</code></td><td><code>null</code></td><td>Unbinds and restores the original markup</td></tr>
+                <tr><td><code>.kanban</code></td><td>object</td><td>The jKanban instance</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title"><code>toJSON()</code> and <code>counts()</code> read the DOM, never <code>kanban.options.boards</code></p>
+              <p>jKanban&rsquo;s <code>options.boards</code> is the configuration it was built from and it is <em>not</em> updated when a card is dragged (jkanban issue #163). Reading it back gives you the board as it was at page load, which looks right until the first drag and is then quietly wrong forever. The DOM is the only thing that is true, so that is what these two walk.</p>
+            </div>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title"><code>.moveCard()</code> is not <code>jKanban.moveElement()</code></p>
+              <p>The library&rsquo;s version goes through <code>removeElement</code> followed by <code>addElement</code>, which rebuilds the card from a data object &mdash; so the original element, and any listener or expando on it, is thrown away, and the card always lands on the end. <code>.moveCard()</code> moves the existing node and takes an index.</p>
+              <p>For the same reason, note that <code>addElement</code> in 1.3.1 takes <code>(boardID, element)</code> and has no third position argument, whatever the README on the project&rsquo;s master branch says.</p>
+            </div>
+          </div>
+        <h2 id="events">Events</h2>
+          <p>All of them bubble from the board root, so one listener on a container catches every board inside it.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Detail</th><th scope="col">When</th></tr></thead>
+              <tbody>
+                <tr><td><code>kanban:dragstart</code></td><td><code>{ board, card, from }</code></td><td>A pointer drag began</td></tr>
+                <tr><td><code>kanban:beforedrop</code></td><td><code>{ board, card, from, to }</code></td><td>Before a drop lands. <code>preventDefault()</code> cancels it</td></tr>
+                <tr><td><code>kanban:drop</code></td><td><code>{ board, card, from, to, index, by }</code></td><td>A card landed</td></tr>
+                <tr><td><code>kanban:change</code></td><td><code>{ board, columns }</code></td><td>The board changed, however</td></tr>
+                <tr><td><code>kanban:add</code></td><td><code>{ board, card, column }</code></td><td><code>.addCard()</code></td></tr>
+                <tr><td><code>kanban:remove</code></td><td><code>{ board, card, column }</code></td><td><code>.removeCard()</code></td></tr>
+                <tr><td><code>kanban:click</code></td><td><code>{ board, card, column }</code></td><td>A card was clicked</td></tr>
+                <tr><td><code>kanban:button</code></td><td><code>{ board, column }</code></td><td>The add button</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>by</code> on <code>kanban:drop</code> is <code>'pointer'</code>, <code>'keyboard'</code> or <code>'api'</code>, so a listener can tell a person&rsquo;s drag from a scripted one without guessing. <code>index</code> is the card&rsquo;s position in the column it landed in, counted from zero.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Vetoing a drop</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">document.addEventListener(&#x27;kanban:beforedrop&#x27;, (e) =&gt; {
+  if (e.detail.to === &#x27;done&#x27; &amp;&amp; !allChecksPassed(e.detail.card)) {
+    e.preventDefault();          // the card springs back
+  }
+});</code></pre></div>
+        </div>
+        <h2 id="theming">Theming</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">Is</th></tr></thead>
+              <tbody>
+                <tr><td><code>--kanban-column-w</code></td><td><code>272px</code></td><td>Column width</td></tr>
+                <tr><td><code>--kanban-gap</code></td><td><code>16px</code></td><td>Space between columns</td></tr>
+                <tr><td><code>--kanban-radius</code></td><td><code>12px</code></td><td>Column rounding</td></tr>
+                <tr><td><code>--kanban-card-radius</code></td><td><code>10px</code></td><td>Card rounding</td></tr>
+                <tr><td><code>--kanban-column-bg</code></td><td><code>var(--soft)</code></td><td>Column background</td></tr>
+                <tr><td><code>--kanban-card-bg</code></td><td><code>var(--surface)</code></td><td>Card background</td></tr>
+                <tr><td><code>--kanban-line</code></td><td><code>var(--line)</code></td><td>Borders</td></tr>
+                <tr><td><code>--kanban-accent</code></td><td><code>var(--primary)</code></td><td>Focus, hover and the held-card ring</td></tr>
+                <tr><td><code>--kanban-dim</code></td><td>45% ink / 55% muted</td><td>The count and the add glyph</td></tr>
+                <tr><td><code>--kanban-card-pad</code></td><td><code>12px</code></td><td>Card padding</td></tr>
+                <tr><td><code>--kanban-card-gap</code></td><td><code>8px</code></td><td>Space between cards</td></tr>
+                <tr><td><code>--kanban-list-min</code></td><td><code>48px</code></td><td>Floor under an empty column, so it stays a drop target</td></tr>
+                <tr><td><code>--kanban-list-max</code></td><td><code>60vh</code></td><td>Where a column starts scrolling on its own</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Three modifiers: <code>.kanban--compact</code>, <code>.kanban--wide</code> and <code>.kanban--fill</code>, the last of which spreads the columns to fill the container instead of scrolling sideways.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why column width and margin carry <code>!important</code></p>
+              <p>jKanban writes <code>style.width</code>, <code>style.marginLeft</code> and <code>style.marginRight</code> onto every column from its <code>widthBoard</code> and <code>gutter</code> options, and an inline style beats any stylesheet. Without those three flags the column width could only be changed by passing a JavaScript option, which is not how anything else in this kit is themed. They buy back <code>--kanban-column-w</code> and <code>--kanban-gap</code>.</p>
+            </div>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The surfaces are shared with the other board on purpose</p>
+              <p><code>--kanban-column-w</code>, the gap, the radii, <code>--soft</code>, <code>--surface</code> and <code>--line</code> are the same values <code>dragdrop.css</code> uses for <code>.dnd-column</code> and <code>.dnd-card</code>. A page may well show one board of each kind. If you change one, look at the other.</p>
+            </div>
+          </div>
+        <h2 id="accessibility">Accessibility</h2>
+          <p>All of this is the kit&rsquo;s; none of it comes from the library.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Element</th><th scope="col">Gets</th></tr></thead>
+              <tbody>
+                <tr><td>The board root</td><td><code>role=&quot;group&quot;</code> and the <code>aria-label</code> you gave it</td></tr>
+                <tr><td>Each column</td><td><code>role=&quot;group&quot;</code>, <code>aria-labelledby</code> its title</td></tr>
+                <tr><td>The column header</td><td><code>role=&quot;none&quot;</code> &mdash; see below</td></tr>
+                <tr><td>The card list</td><td><code>role=&quot;list&quot;</code>, <code>aria-label</code> with the title and the count</td></tr>
+                <tr><td>Each card</td><td><code>role=&quot;listitem&quot;</code>, <code>aria-roledescription=&quot;card&quot;</code>, <code>tabindex=&quot;0&quot;</code>, and a label ending &ldquo;Space to pick up&rdquo;</td></tr>
+                <tr><td>A held card</td><td><code>aria-grabbed=&quot;true&quot;</code></td></tr>
+                <tr><td>The board</td><td>A polite live region describing every keyboard move</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The column header had to be given <code>role=&quot;none&quot;</code></p>
+              <p>jKanban builds it as a bare <code>&lt;header&gt;</code> inside a <code>&lt;div&gt;</code>. A <code>&lt;header&gt;</code> that is not inside an <code>article</code>, <code>aside</code>, <code>nav</code> or <code>section</code> is a <code>banner</code> landmark &mdash; the page-level one, of which a document is meant to have exactly one.</p>
+              <p>A four-column board therefore announced four banners, and the page you are reading would have had twenty. That turns the landmark list into noise and buries the real banner. <code>role=&quot;none&quot;</code> drops the element&rsquo;s own semantics while its children keep theirs, and the column itself becomes the labelled group the header was standing in for.</p>
+            </div>
+          </div>
+        <h2 id="motion">Reduced motion</h2>
+          <p>The card and column transitions and the 2&deg; tilt on a dragged clone are switched off inside <code>@media (prefers-reduced-motion: reduce)</code>. Nothing listens for the end of any of them, so switching them off costs only the movement &mdash; unlike <a href="lightbox.html#motion">Lightbox</a>, where an <code>animationend</code> carries the component&rsquo;s own bookkeeping and the reduced-motion block has to leave it alone.</p>
+        <h2 id="maintenance">The state of the library</h2>
+          <p>Worth knowing before you build something large on it. jKanban 1.3.1 was published in December 2020 and is the latest release; the project has 29 open issues and four open pull requests, and recent issues have no maintainer replies. It is not abandoned in the sense of being broken &mdash; it does what it does &mdash; but no fix is coming from upstream.</p>
+          <p>That is part of why this wrapper is as thick as it is. The escaping, the keyboard layer, the landmark fix and the lifted drag gate are all things that would otherwise be filed as issues and wait. They live here instead, in <code>kanban.js</code>, where they are this kit&rsquo;s to maintain.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Worked around here</th><th scope="col">Where</th></tr></thead>
+              <tbody>
+                <tr><td>Titles written with <code>innerHTML</code></td><td><code>esc()</code>, applied to every title on the way in</td></tr>
+                <tr><td>No dragging below 700px</td><td><code>responsive: 0</code></td></tr>
+                <tr><td>No keyboard, no ARIA</td><td>The keyboard layer and <code>paint()</code></td></tr>
+                <tr><td><code>&lt;header&gt;</code> as a <code>banner</code> landmark</td><td><code>role=&quot;none&quot;</code> in <code>paint()</code></td></tr>
+                <tr><td><code>enableAllBoards()</code> runs document-wide</td><td>Replaced on the instance with a scoped version</td></tr>
+                <tr><td><code>options.boards</code> goes stale after a drag</td><td>Never read back; the DOM is the source</td></tr>
+                <tr><td>Selectors built by string concatenation</td><td>Ids with quotes or brackets are refused with a warning</td></tr>
+                <tr><td><code>dragTo: null</code> throws on every drag</td><td>The key is omitted rather than set to null</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--danger">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title"><code>dragTo: null</code> is the one to know about if you bypass the wrapper</p>
+              <p>jKanban guards the option with <code>if (boardJSON.dragTo !== undefined)</code> and then calls <code>.indexOf</code> on it. A <code>null</code> passes that guard and throws out of dragula&rsquo;s drag handler &mdash; on every pointer drag from any column without a restriction, which is most of them. The key has to be absent, not empty. The component deletes it rather than passing null, including from a <code>boards</code> array you supply yourself.</p>
+            </div>
+          </div>
+        <h2 id="escape">The escape hatch</h2>
+          <p><code>options</code> is merged over everything the component built, last, so any jKanban option can be set directly.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Reaching the library directly</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">Kanban.create(&#x27;#board&#x27;, {
+  options: {
+    // raw jKanban options, merged over ours
+    itemHandleOptions: { enabled: true },
+    context: (el, e) =&gt; { e.preventDefault(); openMenu(el); },
+    dragendBoard: (el) =&gt; { saveColumnOrder(); }
+  }
+});
+
+// and afterwards, the library object itself
+const board = Kanban.get(&#x27;#board&#x27;);
+board.kanban.addForm(&#x27;todo&#x27;, myFormElement);
+board.kanban.drake.cancel(true);</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Two options the wrapper sets for a reason</p>
+              <p>Overriding <code>responsive</code> puts the 700px drag gate back, and overriding <code>element</code> points jKanban at something that is not your board. Everything else is fair game.</p>
+              <p>Setting <code>boards</code> through the hatch also bypasses the escaping, because the escaping happens to the array the component built. Use the top-level <code>boards</code> option instead.</p>
+            </div>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script src="../../vendor/jkanban/jkanban.js"></script>
+<script type="module">
+import { Kanban } from '../../kanban/kanban.js';
+
+Kanban();
+document.addEventListener('DOMContentLoaded', function () {
+  var adds = 0;
+  var backlog = document.getElementById('docs-kb-add');
+  if (!backlog) return;
+  backlog.addEventListener('kanban:button', function (e) {
+    adds += 1;
+    e.detail.board.addCard(e.detail.column, { id: 'docs-new-' + adds, title: 'New card ' + adds });
+  });
+});
+</script>
+</body>
+</html>

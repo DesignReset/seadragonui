@@ -1,0 +1,402 @@
+/* Calendar component — FullCalendar, wearing the kit's clothes
+   Plain CSS. The kit's own classes are in Tailwind's `components` layer so
+   utilities on the same elements still win.
+
+   THIS FILE OVERRIDES NO VENDOR RULES, AND THAT IS THE WHOLE POINT. Every
+   other third-party component here — Leaflet, flatpickr — is dressed by
+   writing rules that beat the library's own. That is impossible with
+   FullCalendar 7 and it would be wrong to try:
+
+     .fc-5r { z-index: 0 !important; }          <- skeleton.css
+     .fc-classic-0Bj { border-color: ... }      <- theme.css
+
+   The class names are generated, not semantic. `.fc-classic-0Bj` is not a
+   contract; it is a build artefact that will be a different string in the
+   next patch release. Anything written against it would break silently on a
+   version bump, which is worse than not having written it. On top of that
+   skeleton.css marks 158 of its 174 declarations !important, deliberately,
+   to protect a stacking order — so even a correctly guessed selector would
+   not win there. (theme.css uses no !important at all; the hashed names are
+   the whole barrier on that side.)
+
+   What IS a contract is the palette: the twenty-eight custom properties the
+   package reads and does not define. So this file defines all twenty-eight,
+   from the kit's own tokens, and touches nothing else. The look is
+   controlled entirely through variables.
+
+   COUNT THEM IN theme.js TOO, NOT JUST THE TWO STYLESHEETS. Three of the
+   twenty-eight — --fc-classic-event, --fc-classic-event-contrast and
+   --fc-classic-background-event — appear in no .css file at all; the theme
+   hands them to FullCalendar as options and FullCalendar writes them into
+   each event's inline style. An audit that greps only the CSS concludes
+   they are dead, and removing them silently breaks the text colour on every
+   filled event.
+
+   Four more are read AND defined by the package, so they are left alone.
+   --fc-classic-border-style, --fc-popover-z and --fc-sticky-header-footer-z
+   are structure, not colour. --fc-classic-ring-color looks like a colour
+   worth setting and is a trap: the theme sets it per-context to the surface
+   colour, as the hairline that cuts one event out from the one behind it.
+   Given a value at :root it becomes a stray coloured outline everywhere the
+   theme has not overridden it. It already falls back to currentcolor.
+
+   WHICH IS WHY palette.css IS NOT VENDORED. The theme ships its own
+   defaults — Tailwind slate buttons, #3788d8 events, a yellow today — and
+   every one of them would have to be overridden. Defining the set here
+   instead is the same number of lines without the fight, and the same call
+   the kit made on MarkerCluster.Default.css and monthSelect/style.css.
+
+   Markup:
+     <link rel="stylesheet" href="../seadragonui/vendor/fullcalendar/skeleton.css">
+     <link rel="stylesheet" href="../seadragonui/vendor/fullcalendar/theme.css">
+     <link rel="stylesheet" href="../seadragonui/calendar/calendar.css">
+
+     <div class="calendar" data-calendar data-calendar-view="dayGridMonth">
+       <div class="calendar-head">
+         <div class="calendar-tools" data-calendar-toolbar></div>
+       </div>
+       <div class="calendar-frame">
+         <div class="calendar-canvas" data-calendar-canvas></div>
+       </div>
+       <script type="application/json" data-calendar-data>
+         { "events": [ { "title": "Standup", "start": "2026-12-07T09:30" } ] }
+       </script>
+     </div>
+
+   LOAD ORDER: skeleton.css, then theme.css, then this. The first two are
+   FullCalendar's and must be in that order; this one only defines variables,
+   so it would work anywhere, but it is kept last for the same reason as
+   every other component file.
+
+   DARK MODE IS NOT FULLCALENDAR'S. The theme ships a dark block keyed on
+   [data-color-scheme="dark"]. The kit puts `.dark` on <html> and nothing
+   ever sets data-color-scheme, so that block is inert and the `.dark`
+   section below is the only one that fires. One mechanism, not two. */
+
+:root {
+  /* ---- The kit's own chrome ---------------------------------------------- */
+  --calendar-radius: 12px;
+  --calendar-gap: 14px;
+  --calendar-head-gap: 10px;
+  --calendar-veil: color-mix(in oklab, var(--surface) 72%, transparent);
+
+  /* Event tones, the same six families Charts and Maps draw from, so a
+     calendar and a chart of the same data agree on what "warning" looks
+     like. Applied with data-calendar-tone or an event's `tone` field. */
+  --calendar-tone-1: var(--primary);
+  --calendar-tone-2: var(--info);
+  --calendar-tone-3: var(--success);
+  --calendar-tone-4: var(--warning);
+  --calendar-tone-5: var(--danger);
+  --calendar-tone-6: var(--secondary);
+
+  /* ---- The palette theme.css reads --------------------------------------- */
+
+  /* Buttons. FullCalendar's own toolbar is switched off by calendar.js in
+     favour of the kit's, so these only reach the handful of buttons inside
+     the grid — "+2 more", the popover close. */
+  --fc-classic-button: var(--surface);
+  --fc-classic-button-border: var(--line);
+  --fc-classic-button-strong: var(--soft);
+  --fc-classic-button-strong-border: var(--muted);
+  --fc-classic-button-outline: color-mix(in oklab, var(--primary) 45%, transparent);
+  --fc-classic-button-foreground: var(--ink);
+
+  /* Only ever a border-color and an outline-color in theme.css, never a
+     fill — so unlike the kit's own filled-primary classes this one needs no
+     matching ink. */
+  --fc-classic-primary: var(--primary);
+
+  /* The ink on a filled event, which is the one place a tone IS a fill.
+     Mine, not FullCalendar's: the same flip .badge--solid and .chip--solid
+     make, because every tone is a -700 step in light and a pale -300 in
+     dark. */
+  --calendar-event-ink: #fff;
+
+  /* Events. These three are the ones that actually paint an event, and they
+     are referenced from theme.js rather than from either stylesheet:
+
+       eventColor:           "var(--fc-classic-event)"
+       eventContrastColor:   "var(--fc-classic-event-contrast)"
+       backgroundEventColor: "var(--fc-classic-background-event)"
+
+     WORTH KNOWING BEFORE DELETING ONE AS UNUSED. Grepping the two .css files
+     finds no reference to any of them, which makes them look dead. They are
+     not: the theme passes them to FullCalendar as options, FullCalendar
+     writes them into each event's inline style, and leaving one undefined
+     makes the whole declaration invalid at computed-value time. The visible
+     result for --fc-classic-event-contrast is a filled event that inherits
+     --ink, which in dark mode is pale text on a pale fill at a contrast
+     ratio of about 1.5. Nothing errors. */
+  --fc-classic-event: var(--calendar-tone-1);
+  --fc-classic-event-contrast: var(--calendar-event-ink);
+  --fc-classic-background-event: var(--calendar-tone-1);
+
+  --fc-classic-background-event-opacity: 15%;
+  --fc-classic-background-event-foreground-opacity: 50%;
+
+  /* The backstop under the three above. FullCalendar reads these two on the
+     event element itself, with no fallback; with theme.js loaded it always
+     writes them inline, so these only matter if an event somehow arrives
+     without them — but "unpainted" is a bad failure mode for the price of
+     two lines.
+
+     Inline styles are also why there are no `.calendar-tone-N` classes in
+     this file: a class could never beat the inline variable. calendar.js
+     passes a tone as the event's own `color`, which is the supported way
+     in. See the note at the foot of this file. */
+  --fc-event-color: var(--calendar-tone-1);
+  --fc-event-contrast-color: var(--calendar-event-ink);
+
+  /* Today is a wash, not a fill: it has to sit under events without
+     fighting them, so it is weak on purpose. */
+  --fc-classic-today: color-mix(in oklab, var(--primary) 8%, transparent);
+  --fc-classic-highlight: color-mix(in oklab, var(--primary) 18%, transparent);
+  --fc-classic-now: var(--danger);
+
+  --fc-classic-small-dot-width: 8px;
+  --fc-classic-large-dot-width: 10px;
+
+  --fc-classic-background: var(--surface);
+  --fc-classic-faint: color-mix(in oklab, var(--ink) 4%, transparent);
+  --fc-classic-muted: color-mix(in oklab, var(--ink) 8%, transparent);
+  --fc-classic-strong: color-mix(in oklab, var(--ink) 14%, transparent);
+
+  --fc-classic-foreground: var(--ink);
+  --fc-classic-faint-foreground: color-mix(in oklab, var(--muted) 65%, transparent);
+  --fc-classic-muted-foreground: var(--muted);
+
+  --fc-classic-border: var(--line);
+  /* The same 3:1 mix the kit's controls use. A calendar is a grid of cells
+     and the lines between them are the only thing saying where one day ends,
+     so they are held to the same bar as a field's edge. */
+  --fc-classic-strong-border: color-mix(in oklab, var(--muted) 75%, var(--line));
+}
+
+.dark {
+  --calendar-event-ink: var(--page);
+
+  --fc-classic-button: var(--surface);
+  --fc-classic-button-strong: var(--soft);
+
+  --fc-classic-today: color-mix(in oklab, var(--primary) 12%, transparent);
+  --fc-classic-highlight: color-mix(in oklab, var(--primary) 24%, transparent);
+
+  --fc-classic-faint: color-mix(in oklab, var(--ink) 5%, transparent);
+  --fc-classic-muted: color-mix(in oklab, var(--ink) 10%, transparent);
+  --fc-classic-strong: color-mix(in oklab, var(--ink) 16%, transparent);
+
+  --fc-classic-faint-foreground: color-mix(in oklab, var(--muted) 70%, transparent);
+}
+
+@layer components {
+
+  /* ---- The shell --------------------------------------------------------- */
+
+  .calendar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--calendar-gap);
+    min-width: 0;
+  }
+
+  .calendar-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--calendar-head-gap);
+  }
+
+  .calendar-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    /* The month name changes length as you page through the year, and a
+       centred title that shifts sideways on every click is worse than one
+       that does not move. */
+    min-width: 11ch;
+  }
+
+  .calendar-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ---- The view switcher ------------------------------------------------- */
+
+  /* A segmented control rather than six loose buttons: these are one choice
+     with several answers, and they should look like it. */
+  .calendar-views {
+    display: inline-flex;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--soft);
+  }
+
+  .calendar-view {
+    appearance: none;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    padding: 5px 11px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    /* Not plain --muted. The label is 13px semibold, so it is normal-size
+       text for contrast purposes and owes 4.5:1 — and --muted on --soft
+       measures 4.32 in light mode, which misses. Darkening it a little
+       against --ink takes it to about 6:1 and still reads as the quieter of
+       the two states. */
+    color: color-mix(in oklab, var(--muted) 78%, var(--ink));
+    cursor: pointer;
+    transition: background-color .12s ease, color .12s ease;
+  }
+
+  .calendar-view:hover { color: var(--ink); }
+  .calendar-view:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+  .calendar-view[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .08);
+  }
+
+  /* ---- The frame --------------------------------------------------------- */
+
+  .calendar-frame {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--calendar-radius);
+    background: var(--surface);
+    /* The grid draws its own edges right up to the corner, so without this
+       the square corners of the table poke through the rounded frame. */
+    overflow: hidden;
+  }
+
+  /* The calendar's HEIGHT IS NOT SET HERE. FullCalendar measures its own
+     container and writes heights onto its rows, so a height in this file and
+     a `height` option would be two mechanisms for one thing — the same
+     mistake the dark-mode note at the top is about. calendar.js owns it:
+     height: 'auto' by default, or data-calendar-height="640". */
+  .calendar-canvas { min-height: 120px; }
+
+  /* Flush: no frame at all, for a calendar already inside a card. */
+  .calendar--flush .calendar-frame {
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  /* ---- States ------------------------------------------------------------ */
+
+  /* The same veil Charts and Maps use, down to the class names, so the three
+     of them look identical while they wait. */
+  .calendar-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    background: var(--calendar-veil);
+    backdrop-filter: blur(1px);
+  }
+
+  .calendar-empty {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .calendar-empty__title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .calendar-empty__hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 42ch;
+  }
+
+  .calendar-empty--error .calendar-empty__title { color: var(--danger); }
+
+  /* ---- The hidden list --------------------------------------------------- */
+
+  /* A month grid is a table of boxes to a sighted reader and a thicket of
+     nested divs to everything else. Every calendar carries the same events
+     as an ordinary list, off-screen, for the same reason every map here
+     carries a list of its places. */
+  .calendar-list {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* ---- Event tones: there is nothing to write here --------------------------
+   Worth a note, because the obvious thing does not work. A tone cannot be a
+   class, because FullCalendar writes --fc-event-color inline on the event
+   element and no class beats an inline style. So calendar.js hands the tone
+   to FullCalendar as the event's own `color`:
+
+     { "title": "Deploy", "start": "...", "tone": 4 }
+         -> color: 'var(--calendar-tone-4)'
+
+   A variable reference is a perfectly good colour string, which means the
+   inline style still resolves against the element and still follows .dark
+   with no redraw. The tone tokens at the top of this file are the whole
+   mechanism; this section is a signpost, not code. */
+
+/* ---- Print ---------------------------------------------------------------- */
+
+@media print {
+  .calendar-veil,
+  .calendar-views,
+  .calendar-tools { display: none !important; }
+  .calendar-frame {
+    border-color: #999;
+    overflow: visible;
+  }
+  /* The off-screen list is the only form of a calendar that survives being
+     printed from a narrow column, so on paper it comes back. */
+  .calendar-list {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 12px 0 0;
+    clip-path: none;
+    white-space: normal;
+  }
+}
+
+/* ---- Reduced motion -------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-view,
+  .calendar-veil {
+    transition: none !important;
+    animation: none !important;
+  }
+}

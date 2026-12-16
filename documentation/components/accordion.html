@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accordion | Cork Admin Docs</title>
+  <meta name="description" content="The accordion component: markup, variants, icons and slots, sizes, states, nesting, the JavaScript plugin API and its accessibility behaviour.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../accordion/accordion.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/accordion.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Accordion</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A list of headers, each with a panel that slides open underneath &mdash; driven by the Accordion JavaScript plugin, not a CSS trick.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/accordion.html and
+             seadragonui/accordion/. The examples below are copies of that
+             markup: change the component first, then update this page.
+             ================================================================== -->
+        <section>
+          <h2 id="default">Default</h2>
+
+          <p>One panel open at a time, the previous one closing as the next opens. Each item needs three things: an item wrapper, a trigger and a panel. The heading around the trigger is what puts the accordion in the document outline &mdash; pick the level that fits the page, the component adds no size of its own.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+          <div class="accordion" data-accordion>
+            <div class="accordion-item" data-accordion-item data-accordion-open>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">What is in the kit?</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Foundations first &mdash; colors, typography, shadows and the grid &mdash; then the components
+                    built on top of them, and a set of extras for the parts of an app that are never quite generic.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Can I use it with my own build?</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Yes. Every plugin is a plain script with no dependencies and a global factory function, and the
+                    styles sit in Tailwind&rsquo;s <code class="rounded bg-soft px-1.5 py-0.5 text-xs">components</code> layer so your utility classes still win.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Does it work without JavaScript?</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>The panels carry <code class="rounded bg-soft px-1.5 py-0.5 text-xs">hidden</code> in the markup, so without the script the content is collapsed
+                    and unreachable. If the text must be readable either way, leave the first panel open.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="accordion" data-accordion&gt;
+  &lt;div class="accordion-item" data-accordion-item data-accordion-open&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;What is in the kit?&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Foundations first &amp;mdash; colors, typography, shadows and the grid &amp;mdash; then the components
+          built on top of them, and a set of extras for the parts of an app that are never quite generic.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Can I use it with my own build?&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Yes. Every plugin is a plain script with no dependencies and a global factory function, and the
+          styles sit in Tailwind&amp;rsquo;s &lt;code class="rounded bg-soft px-1.5 py-0.5 text-xs"&gt;components&lt;/code&gt; layer so your utility classes still win.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Does it work without JavaScript?&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;The panels carry &lt;code class="rounded bg-soft px-1.5 py-0.5 text-xs"&gt;hidden&lt;/code&gt; in the markup, so without the script the content is collapsed
+          and unreachable. If the text must be readable either way, leave the first panel open.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <p>Load the stylesheet and the plugin, then call <code>Accordion()</code> once: it wires every <code>[data-accordion]</code> on the page.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="true" tabindex="0">JavaScript</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy the setup snippet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code">
+            <pre><code>&lt;link rel="stylesheet" href="../../seadragonui/accordion/accordion.css"&gt;
+
+&lt;script src="../../seadragonui/dist/seadragonui.global.js"&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Accordion();&lt;/script&gt;
+
+&lt;!-- With a bundler, in your own JS instead:
+     import { Accordion } from &#x27;seadragonui&#x27;;   // or &#x27;seadragonui/accordion&#x27;
+     Accordion(); --&gt;</code></pre>
+          </div>
+        </div>
+        <div class="docs-callout docs-callout--success">
+          <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <div class="docs-callout__body">
+            <p class="docs-callout__title">The plugin writes the ARIA</p>
+            <p>Ids, <code>aria-expanded</code>, <code>aria-controls</code>, <code>role="region"</code> and <code>aria-labelledby</code> are all added on initialisation, which is why the markup above stays this short.</p>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="one-panel-or-many">One panel or many</h2>
+
+          <p>Single is the default: opening a panel closes the one before it, which keeps a long list scannable.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+          <div class="accordion accordion--sm" data-accordion>
+            <div class="accordion-item" data-accordion-item data-accordion-open>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Shipping</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Dispatched within two working days, tracked the whole way.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Returns</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Thirty days, unused, in the original packaging.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Warranty</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Two years on parts and labour, registration optional.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="accordion accordion--sm" data-accordion&gt;
+  &lt;div class="accordion-item" data-accordion-item data-accordion-open&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Shipping&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Dispatched within two working days, tracked the whole way.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Returns&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Thirty days, unused, in the original packaging.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Warranty&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Two years on parts and labour, registration optional.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <p>Add <code>data-accordion-multiple</code> when the panels are meant to be compared side by side and the reader should decide what stays open.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+          <div class="accordion accordion--sm" data-accordion data-accordion-multiple="true">
+            <div class="accordion-item" data-accordion-item data-accordion-open>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Shipping</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Dispatched within two working days, tracked the whole way.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item data-accordion-open>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Returns</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Thirty days, unused, in the original packaging.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Warranty</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Two years on parts and labour, registration optional.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="accordion accordion--sm" data-accordion data-accordion-multiple="true"&gt;
+  &lt;div class="accordion-item" data-accordion-item data-accordion-open&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Shipping&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Dispatched within two working days, tracked the whole way.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item data-accordion-open&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Returns&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Thirty days, unused, in the original packaging.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Warranty&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Two years on parts and labour, registration optional.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <div class="docs-callout docs-callout--info">
+          <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <div class="docs-callout__body">
+            <p class="docs-callout__title">Open all is a multiple-only move</p>
+            <p><code>openAll()</code> returns without doing anything on a single accordion, so one set of controls can drive both.</p>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="variants">Variants</h2>
+
+          <p>Three modifier classes on the container, with no change to the items inside.</p>
+          <h3 id="variant-separated">Separated</h3>
+          <p><code>accordion--separated</code> turns each item into its own card, and tints the border of the one that is open.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+          <div class="accordion accordion--separated accordion--sm" data-accordion>
+            <div class="accordion-item" data-accordion-item data-accordion-open>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Billing</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Monthly or yearly, switch whenever &mdash; the change is prorated.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Invoices</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Every invoice is kept as a PDF under Billing history.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="accordion accordion--separated accordion--sm" data-accordion&gt;
+  &lt;div class="accordion-item" data-accordion-item data-accordion-open&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Billing&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Monthly or yearly, switch whenever &amp;mdash; the change is prorated.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Invoices&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Every invoice is kept as a PDF under Billing history.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <h3 id="variant-flush">Flush</h3>
+          <p><code>accordion--flush</code> drops the shell and the side padding, for use inside a card or a sidebar that already has a border.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+          <div class="accordion accordion--flush accordion--sm" data-accordion>
+            <div class="accordion-item" data-accordion-item data-accordion-open>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Billing</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Monthly or yearly, switch whenever &mdash; the change is prorated.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Invoices</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Every invoice is kept as a PDF under Billing history.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="accordion accordion--flush accordion--sm" data-accordion&gt;
+  &lt;div class="accordion-item" data-accordion-item data-accordion-open&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Billing&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Monthly or yearly, switch whenever &amp;mdash; the change is prorated.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Invoices&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Every invoice is kept as a PDF under Billing history.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <h3 id="variant-filled">Filled</h3>
+          <p><code>accordion--filled</code> keeps a tint on the header while its panel is open.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+          <div class="accordion accordion--filled" data-accordion>
+            <div class="accordion-item" data-accordion-item data-accordion-open>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Who can see my workspace?</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Only the people you invite. Workspaces are private until you create a share link, and a link can
+                    be revoked at any time.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Where is my data stored?</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>In the region you pick when the workspace is created, and it never leaves it.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="accordion accordion--filled" data-accordion&gt;
+  &lt;div class="accordion-item" data-accordion-item data-accordion-open&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Who can see my workspace?&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Only the people you invite. Workspaces are private until you create a share link, and a link can
+          be revoked at any time.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Where is my data stored?&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;In the region you pick when the workspace is created, and it never leaves it.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="icons-and-slots">Icons and slots</h2>
+
+          <p>The icon is yours to supply &mdash; the CSS only animates it. A chevron on <code>accordion-icon</code> rotates; a plus on <code>accordion-icon--plus</code> loses its vertical stroke and becomes a minus. Three more slots sit in the trigger: <code>accordion-lead</code> before the title, <code>accordion-meta</code> after it, and <code>accordion-subtitle</code> under it.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+          <div class="accordion" data-accordion data-accordion-multiple="true">
+            <div class="accordion-item" data-accordion-item data-accordion-open>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-lead" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+                </span>
+                <span class="accordion-title">
+                  Release notes
+                  <span class="accordion-subtitle">What changed in 6.0</span>
+                </span>
+                <span class="accordion-meta">3 items</span>
+                <svg class="accordion-icon accordion-icon--plus" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="accordion-icon-v" d="M10 5v10"/><path d="M5 10h10"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <ul>
+                    <li>Accordion, dropdown and theme-switch plugins</li>
+                    <li>Foundations rebuilt on the Tailwind breakpoints</li>
+                    <li>Five color themes, each with a dark mode</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-lead" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 4.4 3.4 7.4 8 8 4.6-.6 8-3.6 8-8V7l-8-4Z"/></svg>
+                </span>
+                <span class="accordion-title">
+                  Security
+                  <span class="accordion-subtitle">Sessions, keys and audit log</span>
+                </span>
+                <span class="accordion-meta">updated</span>
+                <svg class="accordion-icon accordion-icon--plus" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="accordion-icon-v" d="M10 5v10"/><path d="M5 10h10"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Sessions expire after thirty days of inactivity, API keys are shown once and stored hashed, and
+                    every change to a workspace is written to the audit log.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="accordion" data-accordion data-accordion-multiple="true"&gt;
+  &lt;div class="accordion-item" data-accordion-item data-accordion-open&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-lead" aria-hidden="true"&gt;
+        &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M4 7h16M4 12h16M4 17h10"/&gt;&lt;/svg&gt;
+      &lt;/span&gt;
+      &lt;span class="accordion-title"&gt;
+        Release notes
+        &lt;span class="accordion-subtitle"&gt;What changed in 6.0&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class="accordion-meta"&gt;3 items&lt;/span&gt;
+      &lt;svg class="accordion-icon accordion-icon--plus" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"&gt;&lt;path class="accordion-icon-v" d="M10 5v10"/&gt;&lt;path d="M5 10h10"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;ul&gt;
+          &lt;li&gt;Accordion, dropdown and theme-switch plugins&lt;/li&gt;
+          &lt;li&gt;Foundations rebuilt on the Tailwind breakpoints&lt;/li&gt;
+          &lt;li&gt;Five color themes, each with a dark mode&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-lead" aria-hidden="true"&gt;
+        &lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M12 3 4 7v6c0 4.4 3.4 7.4 8 8 4.6-.6 8-3.6 8-8V7l-8-4Z"/&gt;&lt;/svg&gt;
+      &lt;/span&gt;
+      &lt;span class="accordion-title"&gt;
+        Security
+        &lt;span class="accordion-subtitle"&gt;Sessions, keys and audit log&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class="accordion-meta"&gt;updated&lt;/span&gt;
+      &lt;svg class="accordion-icon accordion-icon--plus" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"&gt;&lt;path class="accordion-icon-v" d="M10 5v10"/&gt;&lt;path d="M5 10h10"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Sessions expire after thirty days of inactivity, API keys are shown once and stored hashed, and
+          every change to a workspace is written to the audit log.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="sizes">Sizes</h2>
+
+          <p>Three steps, set on the container: <code>accordion--sm</code> for dense lists in a panel or a sidebar, the default for page content, and <code>accordion--lg</code> for a marketing FAQ where the headers carry the page.</p>
+          <h3 id="size-sm">Small</h3>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+          <div class="accordion accordion--sm" data-accordion>
+            <div class="accordion-item" data-accordion-item data-accordion-open>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Small</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>14px header, tighter padding. Fits a 280px rail.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Second panel</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Every size uses the same markup &mdash; only the container class changes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="accordion accordion--sm" data-accordion&gt;
+  &lt;div class="accordion-item" data-accordion-item data-accordion-open&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Small&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;14px header, tighter padding. Fits a 280px rail.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Second panel&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Every size uses the same markup &amp;mdash; only the container class changes.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <h3 id="size-default">Default</h3>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+          <div class="accordion" data-accordion>
+            <div class="accordion-item" data-accordion-item data-accordion-open>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Default</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>15px header &mdash; the one to reach for.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Second panel</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Every size uses the same markup &mdash; only the container class changes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="accordion" data-accordion&gt;
+  &lt;div class="accordion-item" data-accordion-item data-accordion-open&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Default&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;15px header &amp;mdash; the one to reach for.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Second panel&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Every size uses the same markup &amp;mdash; only the container class changes.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <h3 id="size-lg">Large</h3>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+          <div class="accordion accordion--lg" data-accordion>
+            <div class="accordion-item" data-accordion-item data-accordion-open>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Large</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>17px header for a landing-page FAQ.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Second panel</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Every size uses the same markup &mdash; only the container class changes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="accordion accordion--lg" data-accordion&gt;
+  &lt;div class="accordion-item" data-accordion-item data-accordion-open&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Large&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;17px header for a landing-page FAQ.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Second panel&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Every size uses the same markup &amp;mdash; only the container class changes.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="states">States</h2>
+
+          <p><code>data-accordion-open</code> opens an item on load &mdash; in single mode the first one marked wins.</p>
+          <h3 id="state-disabled">Disabled</h3>
+          <p><code>data-accordion-disabled</code> takes an item out of play, including out of the arrow-key order. The plugin also sets <code>disabled</code> on the button, so it is skipped by <kbd>Tab</kbd> too.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+          <div class="accordion accordion--sm" data-accordion>
+            <div class="accordion-item" data-accordion-item data-accordion-open>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Free plan</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>One project, one editor, community support.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item data-accordion-disabled>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Team plan</span>
+                <span class="accordion-meta">soon</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Not announced yet.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Enterprise</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>SSO, audit log and a named contact.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="accordion accordion--sm" data-accordion&gt;
+  &lt;div class="accordion-item" data-accordion-item data-accordion-open&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Free plan&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;One project, one editor, community support.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item data-accordion-disabled&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Team plan&lt;/span&gt;
+      &lt;span class="accordion-meta"&gt;soon&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Not announced yet.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Enterprise&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;SSO, audit log and a named contact.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <h3 id="state-collapsible">Always one open</h3>
+          <p><code>data-accordion-collapsible="false"</code> keeps the open panel open, so the reader always has something in front of them.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+          <div class="accordion accordion--sm" data-accordion data-accordion-collapsible="false">
+            <div class="accordion-item" data-accordion-item data-accordion-open>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Step one</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Clicking the open header does nothing &mdash; open another to move on.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Step two</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Useful for a wizard, or any list that should never be fully closed.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Step three</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Still closes when a sibling opens.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="accordion accordion--sm" data-accordion data-accordion-collapsible="false"&gt;
+  &lt;div class="accordion-item" data-accordion-item data-accordion-open&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Step one&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Clicking the open header does nothing &amp;mdash; open another to move on.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Step two&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Useful for a wizard, or any list that should never be fully closed.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Step three&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Still closes when a sibling opens.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="nested">Nested</h2>
+
+          <p>An accordion inside a panel is its own instance with its own options. Each one claims only the items whose nearest <code>data-accordion</code> is itself, so the inner headers never close the outer ones. The outer panel is left at <code>height: auto</code> once it has opened, so it grows with whatever the inner one does.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+          <div class="accordion" data-accordion>
+            <div class="accordion-item" data-accordion-item data-accordion-open>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Account</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Everything tied to the person signed in.</p>
+                  <div class="accordion accordion--flush accordion--sm" data-accordion data-accordion-multiple="true">
+                    <div class="accordion-item" data-accordion-item>
+                      <h4 class="accordion-heading">
+                        <button type="button" class="accordion-trigger" data-accordion-trigger>
+                        <span class="accordion-title">Profile</span>
+                        <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                        </button>
+                      </h4>
+                      <div class="accordion-panel" data-accordion-panel hidden>
+                        <div class="accordion-body">
+                          <p>Name, avatar and the email other people see.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="accordion-item" data-accordion-item>
+                      <h4 class="accordion-heading">
+                        <button type="button" class="accordion-trigger" data-accordion-trigger>
+                        <span class="accordion-title">Notifications</span>
+                        <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                        </button>
+                      </h4>
+                      <div class="accordion-panel" data-accordion-panel hidden>
+                        <div class="accordion-body">
+                          <p>Per project, and a daily digest instead of every event.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item" data-accordion-item>
+              <h3 class="accordion-heading">
+                <button type="button" class="accordion-trigger" data-accordion-trigger>
+                <span class="accordion-title">Workspace</span>
+                <svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                </button>
+              </h3>
+              <div class="accordion-panel" data-accordion-panel hidden>
+                <div class="accordion-body">
+                  <p>Members, roles and billing live here.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="accordion" data-accordion&gt;
+  &lt;div class="accordion-item" data-accordion-item data-accordion-open&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Account&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Everything tied to the person signed in.&lt;/p&gt;
+        &lt;div class="accordion accordion--flush accordion--sm" data-accordion data-accordion-multiple="true"&gt;
+          &lt;div class="accordion-item" data-accordion-item&gt;
+            &lt;h4 class="accordion-heading"&gt;
+              &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+              &lt;span class="accordion-title"&gt;Profile&lt;/span&gt;
+              &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+              &lt;/button&gt;
+            &lt;/h4&gt;
+            &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+              &lt;div class="accordion-body"&gt;
+                &lt;p&gt;Name, avatar and the email other people see.&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class="accordion-item" data-accordion-item&gt;
+            &lt;h4 class="accordion-heading"&gt;
+              &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+              &lt;span class="accordion-title"&gt;Notifications&lt;/span&gt;
+              &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+              &lt;/button&gt;
+            &lt;/h4&gt;
+            &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+              &lt;div class="accordion-body"&gt;
+                &lt;p&gt;Per project, and a daily digest instead of every event.&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item" data-accordion-item&gt;
+    &lt;h3 class="accordion-heading"&gt;
+      &lt;button type="button" class="accordion-trigger" data-accordion-trigger&gt;
+      &lt;span class="accordion-title"&gt;Workspace&lt;/span&gt;
+      &lt;svg class="accordion-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/h3&gt;
+    &lt;div class="accordion-panel" data-accordion-panel hidden&gt;
+      &lt;div class="accordion-body"&gt;
+        &lt;p&gt;Members, roles and billing live here.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="plugin-api">Plugin API</h2>
+
+          <p><code>Accordion()</code> initialises every <code>[data-accordion]</code> under its root and returns the instances; <code>Accordion.create(el, options)</code> does one on its own, and <code>Accordion.get(el)</code> hands back the instance already attached to an element. A data attribute on the container always beats the option passed in JavaScript, so one call can serve a page of accordions that each behave differently.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="true" tabindex="0">JavaScript</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy the JavaScript"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code">
+            <pre><code>import { Accordion } from 'seadragonui';   // from a script tag: SeadragonUI.Accordion
+
+// every accordion on the page, with shared defaults
+Accordion({
+  multiple: false,
+  collapsible: true,
+  duration: 260,
+  onOpen: (item, acc) =&gt; {
+    // acc.items holds one record per item, so find the one whose el this is
+    console.log(acc.items.findIndex((entry) =&gt; entry.el === item));
+  }
+});
+
+// one accordion, kept for later
+const faq = Accordion.create(document.getElementById('faq'), { multiple: true });
+faq.open(0);                 // by index
+faq.toggle('#shipping');     // by selector
+faq.closeAll();
+
+// react to a panel opening - the event bubbles from the item
+document.getElementById('faq').addEventListener('accordion:open', (e) =&gt; {
+  console.log(e.detail.index, e.detail.item);
+});</code></pre>
+          </div>
+        </div>
+          <h3 id="api-options">Options</h3>
+        <div class="docs-tablewrap">
+          <table class="docs-table">
+            <thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>root</code></td><td>Element</td><td><code>document</code></td><td>Where to look for <code>[data-accordion]</code>. Pass a container to initialise only part of the page.</td></tr>
+              <tr><td><code>multiple</code></td><td>Boolean</td><td><code>false</code></td><td>Keep several panels open at once. Off, opening one closes the rest.</td></tr>
+              <tr><td><code>collapsible</code></td><td>Boolean</td><td><code>true</code></td><td>Allow clicking an open header to close it. Off, something is always open.</td></tr>
+              <tr><td><code>duration</code></td><td>Number</td><td><code>260</code></td><td>Slide duration in ms. <code>0</code> switches panels instantly.</td></tr>
+              <tr><td><code>openIndex</code></td><td>Number / Array</td><td><code>null</code></td><td>Index, or indexes, to open on load &mdash; the JavaScript twin of <code>data-accordion-open</code>.</td></tr>
+              <tr><td><code>onOpen</code></td><td>Function</td><td><code>null</code></td><td>Called with <code>(item, instance)</code> after a panel opens.</td></tr>
+              <tr><td><code>onClose</code></td><td>Function</td><td><code>null</code></td><td>Called with <code>(item, instance)</code> after a panel closes.</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3 id="api-attributes">Classes &amp; attributes</h3>
+        <div class="docs-tablewrap">
+          <table class="docs-table">
+            <thead><tr><th scope="col">Class / attribute</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>.accordion</code></td><td>Class</td><td>&mdash;</td><td>The container. Add <code>--separated</code>, <code>--flush</code>, <code>--filled</code>, <code>--sm</code> or <code>--lg</code> alongside it.</td></tr>
+              <tr><td><code>.accordion-item</code></td><td>Class</td><td>&mdash;</td><td>One header plus panel pair.</td></tr>
+              <tr><td><code>.accordion-trigger</code></td><td>Class</td><td>&mdash;</td><td>The header button. Takes the optional <code>.accordion-lead</code>, <code>.accordion-subtitle</code> and <code>.accordion-meta</code> slots.</td></tr>
+              <tr><td><code>.accordion-panel</code></td><td>Class</td><td>&mdash;</td><td>The collapsing region; <code>.accordion-body</code> holds its padding.</td></tr>
+              <tr><td><code>.accordion-icon</code></td><td>Class</td><td>&mdash;</td><td>Rotates 180&deg; when the item opens. With <code>--plus</code>, the <code>.accordion-icon-v</code> stroke collapses into a minus instead.</td></tr>
+              <tr><td><code>data-accordion</code></td><td>Attribute</td><td>&mdash;</td><td>Marks the accordion. Required &mdash; it is what the plugin looks for.</td></tr>
+              <tr><td><code>data-accordion-item</code></td><td>Attribute</td><td>&mdash;</td><td>Marks an item.</td></tr>
+              <tr><td><code>data-accordion-trigger</code></td><td>Attribute</td><td>&mdash;</td><td>Marks the header button; gets the id, <code>aria-expanded</code> and <code>aria-controls</code>.</td></tr>
+              <tr><td><code>data-accordion-panel</code></td><td>Attribute</td><td>&mdash;</td><td>Marks the panel. Ship it with <code>hidden</code>.</td></tr>
+              <tr><td><code>data-accordion-open</code></td><td>Attribute</td><td><code>false</code></td><td>That item starts open.</td></tr>
+              <tr><td><code>data-accordion-disabled</code></td><td>Attribute</td><td><code>false</code></td><td>That item cannot be opened, and the arrow keys skip it.</td></tr>
+              <tr><td><code>data-accordion-multiple</code></td><td>Attribute</td><td><code>false</code></td><td>Per-accordion override of <code>multiple</code>.</td></tr>
+              <tr><td><code>data-accordion-collapsible</code></td><td>Attribute</td><td><code>true</code></td><td>Per-accordion override of <code>collapsible</code>.</td></tr>
+              <tr><td><code>data-accordion-duration</code></td><td>Attribute</td><td><code>260</code></td><td>Per-accordion override of <code>duration</code>, in ms.</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3 id="api-methods">Instance methods</h3>
+        <div class="docs-tablewrap">
+          <table class="docs-table">
+            <thead><tr><th scope="col">Method</th><th scope="col">Returns</th><th scope="col">Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>open(t)</code></td><td>&mdash;</td><td>Opens an item by index, element or selector.</td></tr>
+              <tr><td><code>close(t)</code></td><td>&mdash;</td><td>Closes an item.</td></tr>
+              <tr><td><code>toggle(t)</code></td><td>&mdash;</td><td>Opens or closes, honouring <code>collapsible</code>.</td></tr>
+              <tr><td><code>openAll()</code></td><td>&mdash;</td><td>Opens every item &mdash; only in multiple mode.</td></tr>
+              <tr><td><code>closeAll()</code></td><td>&mdash;</td><td>Closes every item.</td></tr>
+              <tr><td><code>isOpen(t)</code></td><td>Boolean</td><td>Whether that item is open.</td></tr>
+              <tr><td><code>refresh()</code></td><td>&mdash;</td><td>Re-reads the markup after items were added or removed.</td></tr>
+              <tr><td><code>destroy()</code></td><td>&mdash;</td><td>Removes the listeners and the inline heights.</td></tr>
+              <tr><td><code>el</code> / <code>items</code></td><td>Element / Array</td><td>The container, and one record per item in document order. Each record&rsquo;s <code>el</code> is the item element.</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3 id="api-events">Events</h3>
+        <div class="docs-tablewrap">
+          <table class="docs-table">
+            <thead><tr><th scope="col">Event</th><th scope="col">Fired on</th><th scope="col">Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>accordion:open</code></td><td>the item (bubbles)</td><td>After a panel opens. <code>detail</code> carries <code>{ accordion, item, index }</code>.</td></tr>
+              <tr><td><code>accordion:close</code></td><td>the item (bubbles)</td><td>After a panel closes, with the same <code>detail</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="accessibility">Accessibility</h2>
+
+          <p>The pattern follows the ARIA authoring practices for an accordion: a real <code>&lt;button&gt;</code> inside a heading, a labelled region for the panel, and state that says whether it is open.</p>
+          <ul><li>The trigger gets <code>aria-expanded</code> and <code>aria-controls</code>; the panel gets <code>role="region"</code> and <code>aria-labelledby</code>, both pointing at generated ids.</li><li>Put the trigger inside a heading of the level that fits the page, so the accordion reads as part of the outline rather than a row of buttons.</li><li>Leave <code>hidden</code> on the panels you ship: that is what keeps collapsed content out of the tab order and out of a screen reader&rsquo;s way.</li><li>Motion is dropped automatically under <code>prefers-reduced-motion</code>.</li></ul>
+        <div class="docs-tablewrap">
+          <table class="docs-table">
+            <thead><tr><th scope="col">Key</th><th scope="col">Where</th><th scope="col">What happens</th></tr></thead>
+            <tbody>
+              <tr><td><kbd>Enter</kbd> / <kbd>Space</kbd></td><td>header</td><td>Opens or closes that panel.</td></tr>
+              <tr><td><kbd>&darr;</kbd></td><td>header</td><td>Moves to the next enabled header, wrapping at the end.</td></tr>
+              <tr><td><kbd>&uarr;</kbd></td><td>header</td><td>Moves to the previous enabled header.</td></tr>
+              <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>header</td><td>First or last enabled header.</td></tr>
+              <tr><td><kbd>Tab</kbd></td><td>anywhere</td><td>Walks the page as usual &mdash; a closed panel is <code>hidden</code>, so nothing inside it can be focused.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="docs-callout docs-callout--success">
+          <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <div class="docs-callout__body">
+            <p class="docs-callout__title">Already handled for you</p>
+            <p><code>main.css</code> sets a visible <code>:focus-visible</code> ring on everything, and the accordion trigger is a real <code>&lt;button&gt;</code>, so keyboard focus is covered.</p>
+          </div>
+        </div>
+        </section>
+
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { Accordion } from '../../accordion/accordion.js';
+
+  Accordion();
+</script>
+</body>
+</html>

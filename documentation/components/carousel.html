@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carousel | Cork Admin Docs</title>
+  <meta name="description" content="A row of slides you scroll through - built on a real scroll container, so the swipe, the momentum and the right-to-left are the browser's and the arrows, dots and words are the script's.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../carousel/carousel.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/carousel.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Carousel</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A row of slides you scroll through &mdash; built on a real scroll container, so the swipe, the momentum and the right-to-left are the browser&rsquo;s and the arrows, dots and words are the script&rsquo;s.</p>
+      </header>
+
+            <article class="docs-prose">
+        <!-- =====================================================================
+             CAROUSEL
+             
+             The track is a scroll container, not a transform. Everything this page
+             says about swiping, momentum, the wheel, RTL and smooth scrolling is the
+             browser's work, not the script's; the script does the arrows, the dots
+             and the words.
+             
+             Every example on this page is live. carousel.js is loaded at the bottom
+             and Carousel() is called once, which picks up every [data-carousel] in
+             the document.
+             ================================================================== -->
+        <h2 id="anatomy">Anatomy</h2>
+          <p>A carousel is a row of slides you can scroll through one at a time. The row itself is an ordinary scroll container with snap points; the arrows, the dots and the announcement are what the script adds around it.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <section class="carousel" data-carousel
+                     aria-roledescription="carousel" aria-label="Product highlights">
+              <div class="carousel-frame">
+                <ul class="carousel-track" tabindex="0" role="group" aria-label="Slides">
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Slide 1</div>
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Slide 2</div>
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Slide 3</div>
+                  </li>
+                </ul>
+
+                <button class="carousel-arrow carousel-arrow--prev" type="button" data-carousel-prev>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
+                  <span class="sr-only">Previous slide</span>
+                </button>
+                <button class="carousel-arrow carousel-arrow--next" type="button" data-carousel-next>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg>
+                  <span class="sr-only">Next slide</span>
+                </button>
+              </div>
+
+              <div class="carousel-dots" data-carousel-dots></div>
+              <p class="sr-only" role="status" data-carousel-status></p>
+            </section>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;section class=&quot;carousel&quot; data-carousel
+         aria-roledescription=&quot;carousel&quot; aria-label=&quot;Product highlights&quot;&gt;
+  &lt;div class=&quot;carousel-frame&quot;&gt;
+    &lt;ul class=&quot;carousel-track&quot; tabindex=&quot;0&quot; role=&quot;group&quot; aria-label=&quot;Slides&quot;&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 3&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Slide 1&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;2 of 3&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Slide 2&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;3 of 3&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Slide 3&lt;/div&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;button class=&quot;carousel-arrow carousel-arrow--prev&quot; type=&quot;button&quot; data-carousel-prev&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Previous slide&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class=&quot;carousel-arrow carousel-arrow--next&quot; type=&quot;button&quot; data-carousel-next&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Next slide&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;carousel-dots&quot; data-carousel-dots&gt;&lt;/div&gt;
+  &lt;p class=&quot;sr-only&quot; role=&quot;status&quot; data-carousel-status&gt;&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The scrolling is not in the script</p>
+              <p><code>overflow-x: auto</code> plus <code>scroll-snap-type: x mandatory</code> gives you touch swipe with the platform&rsquo;s own momentum, trackpad swipe, the wheel, a scrollbar, smooth scrolling and right-to-left &mdash; all of it from the browser, all of it already correct on hardware nobody here owns. Delete <code>carousel.js</code> and what is left is a strip you can still swipe; the arrows and dots simply stop responding.</p>
+              <p>A carousel built on <code>transform: translateX()</code> has to re-implement every one of those, and shows a blank component when its script fails to load.</p>
+            </div>
+          </div>
+          <p>The elements, from the outside in:</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Element</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>.carousel</code></td><td>The root, and the element <code>data-carousel</code> goes on. Everything the script looks for, it looks for inside here.</td></tr>
+                <tr><td><code>.carousel-frame</code></td><td>The track and the arrows, and nothing else. The arrows are centred with <code>top: 50%</code>, and the root also holds the dots and the bar, so against the root 50% is half a dot row below the middle of the slides.</td></tr>
+                <tr><td><code>.carousel-track</code></td><td>The scroll container. It carries <code>tabindex=&quot;0&quot;</code>, and has to &mdash; see <a href="#accessibility">Accessibility</a>.</td></tr>
+                <tr><td><code>.carousel-slide</code></td><td>One slide. It works its own width out from <code>--carousel-per-view</code>; you give it content, not a width.</td></tr>
+                <tr><td><code>.carousel-arrow</code></td><td>Previous and next, with <code>--prev</code> and <code>--next</code> placing them. Disabled at the ends unless the carousel loops.</td></tr>
+                <tr><td><code>.carousel-dots</code>, <code>.carousel-dot</code></td><td>One dot per slide. The dots are generated; the container is not.</td></tr>
+                <tr><td><code>.carousel-count</code></td><td>The visible position readout. Never a live region &mdash; see <a href="#position">Saying where you are</a>.</td></tr>
+                <tr><td><code>.carousel-thumbs</code>, <code>.carousel-thumb</code></td><td>A strip of pictures of the slides, written out by hand.</td></tr>
+                <tr><td><code>.carousel-play</code></td><td>Starts and stops autoplay. One button, two icons.</td></tr>
+                <tr><td><code>.carousel-bar</code></td><td>A three-column row under the slides: counter, dots, play button.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="per-view">More than one at a time</h2>
+          <p><code>--carousel-per-view</code> is how many slides fit at once, and each slide works out its own width from it and the gap:</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">seadragonui/carousel/carousel.css</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-css">.carousel-slide {
+  width: calc(
+    (100% - (var(--carousel-per-view) - 1) * var(--carousel-gap))
+    / var(--carousel-per-view)
+  );
+}</code></pre></div>
+        </div>
+          <p>One number in and every slide is sized, with nothing to redo when the gap changes. It is an ordinary custom property, so it takes a breakpoint like anything else &mdash; and because 1 is the default, only the steps away from it need writing.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <section class="carousel sm:[--carousel-per-view:2] lg:[--carousel-per-view:3]"
+                     data-carousel
+                     aria-roledescription="carousel" aria-label="Recent reports">
+              <div class="carousel-frame">
+                <ul class="carousel-track" tabindex="0" role="group" aria-label="Reports">
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 6">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Report 1</div>
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 6">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Report 2</div>
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 6">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Report 3</div>
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 6">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Report 4</div>
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 6">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Report 5</div>
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="6 of 6">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Report 6</div>
+                  </li>
+                </ul>
+
+                <button class="carousel-arrow carousel-arrow--prev" type="button" data-carousel-prev>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
+                  <span class="sr-only">Previous slide</span>
+                </button>
+                <button class="carousel-arrow carousel-arrow--next" type="button" data-carousel-next>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg>
+                  <span class="sr-only">Next slide</span>
+                </button>
+              </div>
+
+              <div class="carousel-dots" data-carousel-dots></div>
+              <p class="sr-only" role="status" data-carousel-status></p>
+            </section>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;section class=&quot;carousel sm:[--carousel-per-view:2] lg:[--carousel-per-view:3]&quot;
+         data-carousel
+         aria-roledescription=&quot;carousel&quot; aria-label=&quot;Recent reports&quot;&gt;
+  &lt;div class=&quot;carousel-frame&quot;&gt;
+    &lt;ul class=&quot;carousel-track&quot; tabindex=&quot;0&quot; role=&quot;group&quot; aria-label=&quot;Reports&quot;&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 6&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Report 1&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;2 of 6&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Report 2&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;3 of 6&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Report 3&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;4 of 6&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Report 4&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;5 of 6&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Report 5&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;6 of 6&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Report 6&lt;/div&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;button class=&quot;carousel-arrow carousel-arrow--prev&quot; type=&quot;button&quot; data-carousel-prev&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Previous slide&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class=&quot;carousel-arrow carousel-arrow--next&quot; type=&quot;button&quot; data-carousel-next&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Next slide&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;carousel-dots&quot; data-carousel-dots&gt;&lt;/div&gt;
+  &lt;p class=&quot;sr-only&quot; role=&quot;status&quot; data-carousel-status&gt;&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A fraction is allowed, and often what you want</p>
+              <p><code>--carousel-per-view: 1.35</code> makes each slide about three quarters of the track, so the next one shows at the edge and the strip reads as something that continues. A whole number makes it read as a page.</p>
+            </div>
+          </div>
+        <h2 id="center">Centred slides</h2>
+          <p><code>.carousel--center</code> brings each slide to the middle of the track rather than its leading edge, so the ones beside it peek in equally.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <section class="carousel carousel--center" style="--carousel-per-view: 1.4"
+                     data-carousel data-carousel-loop
+                     aria-roledescription="carousel" aria-label="Customer quotes">
+              <div class="carousel-frame">
+                <ul class="carousel-track" tabindex="0" role="group" aria-label="Quotes">
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Quote 1</div>
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Quote 2</div>
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Quote 3</div>
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Quote 4</div>
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Quote 5</div>
+                  </li>
+                </ul>
+
+                <button class="carousel-arrow carousel-arrow--prev" type="button" data-carousel-prev>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
+                  <span class="sr-only">Previous slide</span>
+                </button>
+                <button class="carousel-arrow carousel-arrow--next" type="button" data-carousel-next>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg>
+                  <span class="sr-only">Next slide</span>
+                </button>
+              </div>
+
+              <div class="carousel-dots" data-carousel-dots></div>
+              <p class="sr-only" role="status" data-carousel-status></p>
+            </section>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;section class=&quot;carousel carousel--center&quot; style=&quot;--carousel-per-view: 1.4&quot;
+         data-carousel data-carousel-loop
+         aria-roledescription=&quot;carousel&quot; aria-label=&quot;Customer quotes&quot;&gt;
+  &lt;div class=&quot;carousel-frame&quot;&gt;
+    &lt;ul class=&quot;carousel-track&quot; tabindex=&quot;0&quot; role=&quot;group&quot; aria-label=&quot;Quotes&quot;&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 5&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Quote 1&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;2 of 5&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Quote 2&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;3 of 5&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Quote 3&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;4 of 5&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Quote 4&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;5 of 5&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Quote 5&lt;/div&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;button class=&quot;carousel-arrow carousel-arrow--prev&quot; type=&quot;button&quot; data-carousel-prev&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Previous slide&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class=&quot;carousel-arrow carousel-arrow--next&quot; type=&quot;button&quot; data-carousel-next&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Next slide&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;carousel-dots&quot; data-carousel-dots&gt;&lt;/div&gt;
+  &lt;p class=&quot;sr-only&quot; role=&quot;status&quot; data-carousel-status&gt;&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+            </div>
+        </div>
+          <p>The first and last slides are the interesting part. A scroll container cannot scroll past its own content, so with the slides packed edge to edge there is no scroll position at which slide one is in the middle: it would sit flush against the left while every other slide came to the centre, which looks like a bug and is one. The modifier gives those two slides a margin of exactly the room they are short of.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">seadragonui/carousel/carousel.css</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-css">.carousel--center {
+  --carousel-edge: calc(
+    (100% - (100% - (var(--carousel-per-view) - 1) * var(--carousel-gap))
+            / var(--carousel-per-view)) / 2
+  );
+}
+
+.carousel--center .carousel-slide:first-child { margin-inline-start: var(--carousel-edge); }
+.carousel--center .carousel-slide:last-child { margin-inline-end: var(--carousel-edge); }</code></pre></div>
+        </div>
+          <p>A percentage margin on a flex item resolves against the flex container&rsquo;s content box, which is the same base the slide&rsquo;s own width uses, so the two agree and nothing here is circular. At <code>--carousel-per-view: 1</code> the leftover is zero and the margins disappear on their own, which is why this can live on the modifier instead of behind a second one.</p>
+        <h2 id="arrows">Arrows</h2>
+          <p><code>--prev</code> and <code>--next</code> place the two buttons with <code>inset-inline-start</code> and <code>inset-inline-end</code>, so in a right-to-left document they swap sides without being told to. The chevron inside does not follow the writing direction on its own &mdash; it is a glyph pointing somewhere &mdash; so the stylesheet flips it:</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">seadragonui/carousel/carousel.css</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-css">[dir=&quot;rtl&quot;] .carousel-arrow &gt; svg { transform: scaleX(-1); }</code></pre></div>
+        </div>
+          <p>At an end with no loop there is nowhere to go, and the script disables the button rather than leaving it to be pressed for nothing. That takes it out of the tab order, which is right here: the track beside it is focusable and still takes the arrow keys.</p>
+          <p><code>.carousel--arrows-out</code> pads the frame so the buttons sit beside the slides rather than over them, for a carousel whose slides run to the edge of their column.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <section class="carousel carousel--arrows-out" data-carousel
+                     aria-roledescription="carousel" aria-label="Case studies">
+              <div class="carousel-frame">
+                <ul class="carousel-track" tabindex="0" role="group" aria-label="Case studies">
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Study 1</div>
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Study 2</div>
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Study 3</div>
+                  </li>
+                </ul>
+
+                <button class="carousel-arrow carousel-arrow--prev" type="button" data-carousel-prev>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
+                  <span class="sr-only">Previous slide</span>
+                </button>
+                <button class="carousel-arrow carousel-arrow--next" type="button" data-carousel-next>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg>
+                  <span class="sr-only">Next slide</span>
+                </button>
+              </div>
+
+              <p class="sr-only" role="status" data-carousel-status></p>
+            </section>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;section class=&quot;carousel carousel--arrows-out&quot; data-carousel
+         aria-roledescription=&quot;carousel&quot; aria-label=&quot;Case studies&quot;&gt;
+  &lt;div class=&quot;carousel-frame&quot;&gt;
+    &lt;ul class=&quot;carousel-track&quot; tabindex=&quot;0&quot; role=&quot;group&quot; aria-label=&quot;Case studies&quot;&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 3&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Study 1&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;2 of 3&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Study 2&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;3 of 3&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Study 3&lt;/div&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;button class=&quot;carousel-arrow carousel-arrow--prev&quot; type=&quot;button&quot; data-carousel-prev&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Previous slide&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class=&quot;carousel-arrow carousel-arrow--next&quot; type=&quot;button&quot; data-carousel-next&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Next slide&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;p class=&quot;sr-only&quot; role=&quot;status&quot; data-carousel-status&gt;&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="dots">Dots and thumbnails</h2>
+          <p>Dots are generated into <code>[data-carousel-dots]</code>, one per slide, because one per slide is arithmetic and a hand-written row is a count waiting to disagree with the slides. Put children in that container yourself and the script leaves them alone and wires those instead.</p>
+          <p>The active one is marked with <code>aria-current=&quot;true&quot;</code>, and that same attribute is what colours it &mdash; the thing a screen reader reads and the thing you see cannot get out of step, because they are one declaration:</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">seadragonui/carousel/carousel.css</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-css">.carousel-dot[aria-current=&quot;true&quot;]::before {
+  width: calc(var(--carousel-dot-size) * 2.2);
+  background: var(--carousel-accent);
+}</code></pre></div>
+        </div>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The dot you press is bigger than the dot you see</p>
+              <p>The visible dot is 10px, drawn with <code>::before</code>. The button around it is 24px square, because a 10px target is below every pointer-target minimum there is. The row still looks like dots.</p>
+            </div>
+          </div>
+          <p>Thumbnails are written out by hand, because a thumbnail is a picture of its slide and only the page knows which. Mark each one <code>data-carousel-thumb</code>, in slide order, and give the image an empty <code>alt</code>: the button already has a label, and a picture described twice is a picture announced twice.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <section class="carousel" data-carousel
+                     aria-roledescription="carousel" aria-label="Gallery">
+              <div class="carousel-frame">
+                <ul class="carousel-track" tabindex="0" role="group" aria-label="Photographs">
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+                    <img class="block aspect-[16/9] w-full object-cover" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YzljN2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjUwNGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4="
+                         alt="Lakeside at dusk, view 1" width="320" height="180">
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+                    <img class="block aspect-[16/9] w-full object-cover" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5YzdhOGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTM2NTAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4="
+                         alt="Lakeside at dusk, view 2" width="320" height="180">
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+                    <img class="block aspect-[16/9] w-full object-cover" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWEyNGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YjRhMWYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4="
+                         alt="Lakeside at dusk, view 3" width="320" height="180">
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+                    <img class="block aspect-[16/9] w-full object-cover" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YTkwOWMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjQ1NGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4="
+                         alt="Lakeside at dusk, view 4" width="320" height="180">
+                  </li>
+                </ul>
+
+                <button class="carousel-arrow carousel-arrow--prev" type="button" data-carousel-prev>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
+                  <span class="sr-only">Previous slide</span>
+                </button>
+                <button class="carousel-arrow carousel-arrow--next" type="button" data-carousel-next>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg>
+                  <span class="sr-only">Next slide</span>
+                </button>
+              </div>
+
+              <div class="carousel-thumbs" role="group" aria-label="Choose a photograph">
+                <button class="carousel-thumb" type="button" data-carousel-thumb aria-label="Go to slide 1">
+                  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YzljN2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjUwNGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="" width="320" height="180">
+                </button>
+                <button class="carousel-thumb" type="button" data-carousel-thumb aria-label="Go to slide 2">
+                  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5YzdhOGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTM2NTAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="" width="320" height="180">
+                </button>
+                <button class="carousel-thumb" type="button" data-carousel-thumb aria-label="Go to slide 3">
+                  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWEyNGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YjRhMWYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="" width="320" height="180">
+                </button>
+                <button class="carousel-thumb" type="button" data-carousel-thumb aria-label="Go to slide 4">
+                  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YTkwOWMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjQ1NGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="" width="320" height="180">
+                </button>
+              </div>
+
+              <p class="sr-only" role="status" data-carousel-status></p>
+            </section>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;section class=&quot;carousel&quot; data-carousel
+         aria-roledescription=&quot;carousel&quot; aria-label=&quot;Gallery&quot;&gt;
+  &lt;div class=&quot;carousel-frame&quot;&gt;
+    &lt;ul class=&quot;carousel-track&quot; tabindex=&quot;0&quot; role=&quot;group&quot; aria-label=&quot;Photographs&quot;&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 4&quot;&gt;
+        &lt;img class=&quot;block aspect-[16/9] w-full object-cover&quot; src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YzljN2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjUwNGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=&quot;
+             alt=&quot;Lakeside at dusk, view 1&quot; width=&quot;320&quot; height=&quot;180&quot;&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;2 of 4&quot;&gt;
+        &lt;img class=&quot;block aspect-[16/9] w-full object-cover&quot; src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5YzdhOGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTM2NTAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=&quot;
+             alt=&quot;Lakeside at dusk, view 2&quot; width=&quot;320&quot; height=&quot;180&quot;&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;3 of 4&quot;&gt;
+        &lt;img class=&quot;block aspect-[16/9] w-full object-cover&quot; src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWEyNGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YjRhMWYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=&quot;
+             alt=&quot;Lakeside at dusk, view 3&quot; width=&quot;320&quot; height=&quot;180&quot;&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;4 of 4&quot;&gt;
+        &lt;img class=&quot;block aspect-[16/9] w-full object-cover&quot; src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YTkwOWMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjQ1NGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=&quot;
+             alt=&quot;Lakeside at dusk, view 4&quot; width=&quot;320&quot; height=&quot;180&quot;&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;button class=&quot;carousel-arrow carousel-arrow--prev&quot; type=&quot;button&quot; data-carousel-prev&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Previous slide&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class=&quot;carousel-arrow carousel-arrow--next&quot; type=&quot;button&quot; data-carousel-next&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Next slide&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;carousel-thumbs&quot; role=&quot;group&quot; aria-label=&quot;Choose a photograph&quot;&gt;
+    &lt;button class=&quot;carousel-thumb&quot; type=&quot;button&quot; data-carousel-thumb aria-label=&quot;Go to slide 1&quot;&gt;
+      &lt;img src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YzljN2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjUwNGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=&quot; alt=&quot;&quot; width=&quot;320&quot; height=&quot;180&quot;&gt;
+    &lt;/button&gt;
+    &lt;button class=&quot;carousel-thumb&quot; type=&quot;button&quot; data-carousel-thumb aria-label=&quot;Go to slide 2&quot;&gt;
+      &lt;img src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5YzdhOGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTM2NTAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=&quot; alt=&quot;&quot; width=&quot;320&quot; height=&quot;180&quot;&gt;
+    &lt;/button&gt;
+    &lt;button class=&quot;carousel-thumb&quot; type=&quot;button&quot; data-carousel-thumb aria-label=&quot;Go to slide 3&quot;&gt;
+      &lt;img src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjOWEyNGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YjRhMWYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=&quot; alt=&quot;&quot; width=&quot;320&quot; height=&quot;180&quot;&gt;
+    &lt;/button&gt;
+    &lt;button class=&quot;carousel-thumb&quot; type=&quot;button&quot; data-carousel-thumb aria-label=&quot;Go to slide 4&quot;&gt;
+      &lt;img src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3YTkwOWMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNjQ1NGEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjI1MiIgY3k9IjQ2IiByPSIyMCIgZmlsbD0iI2YzZWZlNiIgb3BhY2l0eT0iLjg1Ii8+PHBhdGggZD0iTTAgMTQ4bDY0LTQ0IDUyIDI4IDYwLTQ4IDcyIDQ2IDcyLTM0djM4eiIgZmlsbD0iIzJjNDAzOCIgb3BhY2l0eT0iLjU1Ii8+PHBhdGggZD0iTTAgMTY2bDgwLTI4IDY0IDIwIDY4LTI2IDEwOCAyNnYyMkgweiIgZmlsbD0iIzFmMmUyOCIgb3BhY2l0eT0iLjciLz48L3N2Zz4=&quot; alt=&quot;&quot; width=&quot;320&quot; height=&quot;180&quot;&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;p class=&quot;sr-only&quot; role=&quot;status&quot; data-carousel-status&gt;&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+            </div>
+        </div>
+        <h2 id="position">Saying where you are</h2>
+          <p>There are two hooks for this and they do different jobs. Neither is required; both are filled if they are there.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Hook</th><th scope="col">What it is for</th></tr></thead>
+              <tbody>
+                <tr><td><code>[data-carousel-count]</code></td><td>The readout you can see. It is written on every change, and it never announces &mdash; it is text, not a live region.</td></tr>
+                <tr><td><code>[data-carousel-current]</code>, <code>[data-carousel-total]</code></td><td>The same readout split in two, so the page can render the starting value itself and so the separator can be styled. Use these or the one above, not both.</td></tr>
+                <tr><td><code>[data-carousel-status]</code></td><td>Usually <code>.sr-only</code> with <code>role=&quot;status&quot;</code>. Gets a sentence when the slide changes, and is the only thing here that announces.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Nothing in the DOM changes when a scroll container scrolls</p>
+              <p>Which is why the status element exists at all. A live region on the track would never fire: no element is added, removed or rewritten when the slides move, because the slides do not move &mdash; the viewport over them does. The script writes a sentence into a separate element, and that write is the event.</p>
+            </div>
+          </div>
+          <p>Write the counter so that it reads as a sentence. &ldquo;3 / 7&rdquo; is fine to look at and is &ldquo;three slash seven&rdquo; to listen to:</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Counter markup</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;p class=&quot;carousel-count&quot;&gt;
+  &lt;span class=&quot;sr-only&quot;&gt;Slide&amp;nbsp;&lt;/span&gt;&lt;span data-carousel-current&gt;1&lt;/span&gt;&lt;span
+  aria-hidden=&quot;true&quot;&gt; / &lt;/span&gt;&lt;span class=&quot;sr-only&quot;&gt;&amp;nbsp;of&amp;nbsp;&lt;/span&gt;&lt;span
+  data-carousel-total&gt;4&lt;/span&gt;
+&lt;/p&gt;</code></pre></div>
+        </div>
+          <p>The non-breaking spaces are load-bearing. Assistive technology joins adjacent text without adding one, so <code>of</code> with no space either side of it comes out as &ldquo;Slide 2of 4&rdquo;.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">One move, one sentence</p>
+              <p>A jump of several slides &mdash; <kbd>End</kbd>, or a dot four along &mdash; scrolls through the slides between, and the position is measured from the scroll offset, so each one it passes is a change. The status is therefore written when the scrolling stops rather than while it is moving; a polite live region handed three sentences in half a second may read all three.</p>
+              <p>The dots, the arrows and the counter still update on every frame. Those are watched rather than listened to, and a dot that lags the slides is worse than one that flickers.</p>
+            </div>
+          </div>
+        <h2 id="autoplay">Autoplay</h2>
+          <p><code>data-carousel-autoplay</code> rotates the carousel on its own, every <code>data-carousel-interval</code> milliseconds. It always wraps, whether or not the carousel loops, because a slideshow that reaches the end and stops has stopped for good.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <section class="carousel" data-carousel
+                     data-carousel-autoplay data-carousel-interval="5000"
+                     aria-roledescription="carousel" aria-label="Featured stories">
+              <div class="carousel-frame">
+                <ul class="carousel-track" tabindex="0" role="group" aria-label="Stories">
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Story 1</div>
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Story 2</div>
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Story 3</div>
+                  </li>
+                  <li class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+                    <div class="grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted">Story 4</div>
+                  </li>
+                </ul>
+
+                <button class="carousel-arrow carousel-arrow--prev" type="button" data-carousel-prev>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
+                  <span class="sr-only">Previous slide</span>
+                </button>
+                <button class="carousel-arrow carousel-arrow--next" type="button" data-carousel-next>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg>
+                  <span class="sr-only">Next slide</span>
+                </button>
+              </div>
+
+              <div class="carousel-bar">
+                <p class="carousel-count">
+                  <span class="sr-only">Slide&nbsp;</span><span data-carousel-current>1</span><span aria-hidden="true"> / </span><span class="sr-only">&nbsp;of&nbsp;</span><span data-carousel-total>4</span>
+                </p>
+
+                <div class="carousel-dots" data-carousel-dots></div>
+
+                <button class="carousel-play" type="button" data-carousel-play>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-carousel-icon="play"><path d="M8 5.5v13l11-6.5z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-carousel-icon="pause"><path d="M7.5 5h3.5v14H7.5zM13 5h3.5v14H13z"/></svg>
+                </button>
+              </div>
+
+              <p class="sr-only" role="status" data-carousel-status></p>
+            </section>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;section class=&quot;carousel&quot; data-carousel
+         data-carousel-autoplay data-carousel-interval=&quot;5000&quot;
+         aria-roledescription=&quot;carousel&quot; aria-label=&quot;Featured stories&quot;&gt;
+  &lt;div class=&quot;carousel-frame&quot;&gt;
+    &lt;ul class=&quot;carousel-track&quot; tabindex=&quot;0&quot; role=&quot;group&quot; aria-label=&quot;Stories&quot;&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;1 of 4&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Story 1&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;2 of 4&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Story 2&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;3 of 4&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Story 3&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;carousel-slide&quot; role=&quot;group&quot; aria-roledescription=&quot;slide&quot; aria-label=&quot;4 of 4&quot;&gt;
+        &lt;div class=&quot;grid aspect-[16/9] place-items-center bg-soft text-xl font-semibold text-muted&quot;&gt;Story 4&lt;/div&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;button class=&quot;carousel-arrow carousel-arrow--prev&quot; type=&quot;button&quot; data-carousel-prev&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 7-5 5 5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Previous slide&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class=&quot;carousel-arrow carousel-arrow--next&quot; type=&quot;button&quot; data-carousel-next&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m10 7 5 5-5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Next slide&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;carousel-bar&quot;&gt;
+    &lt;p class=&quot;carousel-count&quot;&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Slide&amp;nbsp;&lt;/span&gt;&lt;span data-carousel-current&gt;1&lt;/span&gt;&lt;span aria-hidden=&quot;true&quot;&gt; / &lt;/span&gt;&lt;span class=&quot;sr-only&quot;&gt;&amp;nbsp;of&amp;nbsp;&lt;/span&gt;&lt;span data-carousel-total&gt;4&lt;/span&gt;
+    &lt;/p&gt;
+
+    &lt;div class=&quot;carousel-dots&quot; data-carousel-dots&gt;&lt;/div&gt;
+
+    &lt;button class=&quot;carousel-play&quot; type=&quot;button&quot; data-carousel-play&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot; data-carousel-icon=&quot;play&quot;&gt;&lt;path d=&quot;M8 5.5v13l11-6.5z&quot;/&gt;&lt;/svg&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot; data-carousel-icon=&quot;pause&quot;&gt;&lt;path d=&quot;M7.5 5h3.5v14H7.5zM13 5h3.5v14H13z&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;p class=&quot;sr-only&quot; role=&quot;status&quot; data-carousel-status&gt;&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-callout docs-callout--danger">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">No pause button, no autoplay</p>
+              <p>Anything that moves by itself for more than five seconds needs a visible control that stops it, and a carousel is the example that rule was written for. Ask for autoplay with no <code>[data-carousel-play]</code> anywhere in the root and the script refuses to start it and says so in the console.</p>
+              <p>That is louder than a line in these docs, and it fails towards a carousel that sits still rather than one that cannot be stopped.</p>
+            </div>
+          </div>
+          <p>It also stops on its own, in five situations:</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">When</th><th scope="col">What happens</th></tr></thead>
+              <tbody>
+                <tr><td>The pointer is over the carousel</td><td>The timer is suspended. The button still says Pause, because the reader has not pressed it and it carries on the moment the pointer leaves.</td></tr>
+                <tr><td>Focus lands anywhere inside it</td><td>The same. Tabbing to an arrow should not mean racing the slideshow.</td></tr>
+                <tr><td>The tab goes to the background</td><td>The same. Nothing is gained by rotating a carousel nobody is looking at, and coming back to find it four slides on is a lost place for no reason.</td></tr>
+                <tr><td>The reader swipes, scrolls or presses a key</td><td>Stopped, not suspended: <code>carousel:pause</code> fires with cause <code>interaction</code> and it stays stopped. They have taken it over.</td></tr>
+                <tr><td><code>prefers-reduced-motion: reduce</code></td><td>It never starts. See <a href="#reduced-motion">Reduced motion</a>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>While it is rotating, the status element stays empty. A sentence every five seconds, forever, is not information; press pause and every move after that is announced.</p>
+        <h2 id="loop">Looping</h2>
+          <p><code>data-carousel-loop</code> means wrap-around: Next on the last slide goes back to the first, and you watch it travel the whole way. It also stops the arrows from ever being disabled.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">There is no seamless infinite loop here, and there will not be</p>
+              <p>You cannot scroll past the end of a scroll container, so the only way to fake continuity is to clone the slides at both ends &mdash; and the clones are real elements. A screen reader reads them out, <kbd>Tab</kbd> lands in them, and a carousel of three slides announces six. That is a worse bug than a visible rewind, so the kit takes the rewind.</p>
+              <p>If the seam matters more than the markup, this is the wrong component and a transform-based carousel is the right one.</p>
+            </div>
+          </div>
+        <h2 id="keyboard">Keyboard</h2>
+          <p>Everything below happens with the track focused.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>Tab</kbd></td><td>Moves into the track, then on to the arrows, dots and any focusable content in the current slide.</td></tr>
+                <tr><td><kbd>&rarr;</kbd> <kbd>&darr;</kbd></td><td>Next slide.</td></tr>
+                <tr><td><kbd>&larr;</kbd> <kbd>&uarr;</kbd></td><td>Previous slide. In a right-to-left page <kbd>&larr;</kbd> and <kbd>&rarr;</kbd> swap.</td></tr>
+                <tr><td><kbd>Home</kbd></td><td>First slide.</td></tr>
+                <tr><td><kbd>End</kbd></td><td>Last slide.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The arrow keys are taken over, and that is not fighting the browser</p>
+              <p>A focused scroll container scrolls about 40px per arrow press. Under <code>scroll-snap-type: x mandatory</code> it then snaps straight back to the slide it started on, so the key appears to do nothing at all. One slide per press is what the key was reaching for.</p>
+            </div>
+          </div>
+        <h2 id="options">Options</h2>
+          <p><code>Carousel(options)</code> initialises every <code>[data-carousel]</code> on the page with the same options; <code>Carousel.create(el, options)</code> does one.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Defaults</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Carousel } from 'seadragonui';   // from a script tag: SeadragonUI.Carousel
+
+Carousel({
+  root:     null,   // where to look for [data-carousel]; document by default
+  loop:     false,  // wrap around at the ends
+  autoplay: false,  // rotate on its own
+  interval: 5000,   // ms between slides when it does
+  pauseOn:  true,   // stop on hover and on focus within
+  onChange: null    // (instance, detail) =&gt; {}
+});</code></pre></div>
+        </div>
+          <p>Three of those can be set per carousel, in the markup, which is where something that differs from one carousel to the next belongs. The markup wins over the call.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-carousel-loop</code></td><td>Turns looping on. Present with no value means true; <code>=&quot;false&quot;</code> turns it off again.</td></tr>
+                <tr><td><code>data-carousel-autoplay</code></td><td>Turns autoplay on, the same way.</td></tr>
+                <tr><td><code>data-carousel-interval</code></td><td>Milliseconds between slides. Ignored if it is not a positive number.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="methods">Methods</h2>
+          <p><code>Carousel.get(el)</code> returns the instance from the root or from anything inside it.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Member</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>index()</code></td><td>Which slide is at the snap line, measured now.</td></tr>
+                <tr><td><code>count()</code></td><td>How many slides there are.</td></tr>
+                <tr><td><code>playing()</code></td><td>Whether autoplay is running.</td></tr>
+                <tr><td><code>goTo(i)</code></td><td>Scrolls to slide <code>i</code>, zero-based. Clamped, or wrapped if the carousel loops.</td></tr>
+                <tr><td><code>next()</code>, <code>prev()</code></td><td>One slide either way.</td></tr>
+                <tr><td><code>play()</code>, <code>pause()</code></td><td>Start and stop autoplay. <code>play()</code> returns <code>false</code> and does nothing under reduced motion.</td></tr>
+                <tr><td><code>destroy()</code></td><td>Unbinds everything, removes the dots it generated, and forgets the instance. Dots the page wrote itself are left where they are.</td></tr>
+                <tr><td><code>el</code>, <code>track</code>, <code>slides</code></td><td>The elements, if you need them.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The position is measured, never remembered</p>
+              <p>There is no stored index kept in step with the scroll offset, because the scroll offset is the truth and a copy of it is something a swipe can invalidate between frames. <code>index()</code> asks which slide is nearest the snap line right now, from <code>getBoundingClientRect()</code> &mdash; which is also why it needs no special case for right-to-left: the rectangles come back in the direction the document actually runs.</p>
+            </div>
+          </div>
+        <h2 id="events">Events</h2>
+          <p>All three bubble from the root, so one listener on a container can watch every carousel inside it.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Fires</th><th scope="col"><code>detail</code></th></tr></thead>
+              <tbody>
+                <tr><td><code>carousel:change</code></td><td>When the slide at the snap line changes.</td><td><code>{ carousel, index, previous, cause }</code></td></tr>
+                <tr><td><code>carousel:play</code></td><td>When autoplay starts.</td><td><code>{ carousel }</code></td></tr>
+                <tr><td><code>carousel:pause</code></td><td>When autoplay stops.</td><td><code>{ carousel, cause }</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Listening</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">document.addEventListener(&#x27;carousel:change&#x27;, (e) =&gt; {
+  const slide = e.detail.carousel.slides[e.detail.index];
+  const video = slide.querySelector(&#x27;video&#x27;);
+  if (video) video.play();
+});</code></pre></div>
+        </div>
+          <p><code>cause</code> says what moved it, and is the same for every change in one move &mdash; a jump from the first slide to the fifth fires four changes, all of them <code>key</code> if that is what started it.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Cause</th><th scope="col">Came from</th></tr></thead>
+              <tbody>
+                <tr><td><code>next</code>, <code>prev</code></td><td>An arrow button.</td></tr>
+                <tr><td><code>dot</code>, <code>thumb</code></td><td>A dot or a thumbnail.</td></tr>
+                <tr><td><code>key</code></td><td>An arrow, <kbd>Home</kbd> or <kbd>End</kbd>.</td></tr>
+                <tr><td><code>autoplay</code></td><td>The timer.</td></tr>
+                <tr><td><code>api</code></td><td><code>goTo()</code>, <code>next()</code> or <code>prev()</code>.</td></tr>
+                <tr><td><code>scroll</code></td><td>A swipe, the wheel, the scrollbar &mdash; anything the browser did without the script being asked.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>carousel:pause</code> carries a cause too: <code>button</code> for the play button, <code>interaction</code> for a swipe, a key or a dot, <code>api</code> for <code>pause()</code>, and <code>destroy</code>.</p>
+        <h2 id="accessibility">Accessibility</h2>
+        <h3 id="a11y-pattern">The pattern</h3>
+          <p>This is the APG <em>basic</em> carousel: a section with <code>aria-roledescription=&quot;carousel&quot;</code> and a label, holding slides that are each <code>role=&quot;group&quot;</code> with <code>aria-roledescription=&quot;slide&quot;</code> and a label of the form &ldquo;1 of 3&rdquo;. Give the root a real label: &ldquo;Carousel&rdquo; is what the roledescription already says, so the label is what this one is <em>of</em>.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The dots are not tabs, and cannot be</p>
+              <p>The tabbed carousel pattern needs the slides to be <code>role=&quot;tabpanel&quot;</code> with exactly one of them shown at a time. Every slide here lives in one scroll container and several are visible at once by design, so that pattern does not describe this component and claiming it would describe it wrongly.</p>
+              <p>So the dots and thumbnails are plain buttons, and the one you are on is marked <code>aria-current=&quot;true&quot;</code>.</p>
+            </div>
+          </div>
+        <h3 id="a11y-track">Why the track is focusable</h3>
+          <p>Content you can only reach by scrolling is content a keyboard cannot reach unless the scroller itself takes focus &mdash; which is why browsers are moving towards making scroll containers focusable by default, and why <code>tabindex=&quot;0&quot;</code> is here in the meantime.</p>
+          <p>Once it is focusable it needs a name and a role, or tabbing into it announces nothing at all. That is the trade in the markup: the <code>&lt;ul&gt;</code> carries <code>role=&quot;group&quot;</code> and an <code>aria-label</code>, and gives up being announced as a list to get it. The slides are groups in their own right, so little is lost.</p>
+        <h3 id="a11y-focus">Focus inside a slide</h3>
+          <p>A link or a button in an off-screen slide is still in the tab order, and tabbing to it scrolls the track to bring it into view &mdash; the browser does that on its own, and the script picks the move up like any other scroll. Nothing is hidden from the keyboard, which is the other half of the reason there are no cloned slides.</p>
+        <h2 id="reduced-motion">Reduced motion</h2>
+          <p>Autoplay never starts. Not slowed, not shortened &mdash; a carousel that rotates on its own is the thing this preference is about, and the play button is still there for a reader who wants it anyway.</p>
+          <p>Scrolling becomes instant rather than smooth, so pressing Next jumps to the next slide instead of sliding to it, and the transitions on the arrows, dots, thumbnails and play button come off.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">seadragonui/carousel/carousel.css</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-css">@media (prefers-reduced-motion: reduce) {
+  .carousel-track { scroll-behavior: auto; }
+  .carousel-dot::before,
+  .carousel-arrow,
+  .carousel-thumb,
+  .carousel-play { transition: none; }
+}</code></pre></div>
+        </div>
+          <p>A reader&rsquo;s own swipe still scrolls the way their browser scrolls, which is theirs to decide and not this component&rsquo;s.</p>
+        <h2 id="custom-properties">Custom properties</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>--carousel-gap</code></td><td><code>16px</code></td><td>Between slides. Part of the width arithmetic, so changing it resizes the slides.</td></tr>
+                <tr><td><code>--carousel-per-view</code></td><td><code>1</code></td><td>How many slides fit at once. Fractions allowed.</td></tr>
+                <tr><td><code>--carousel-radius</code></td><td><code>12px</code></td><td>The corner of a slide.</td></tr>
+                <tr><td><code>--carousel-arrow-size</code></td><td><code>36px</code></td><td>The arrow buttons, and <code>.icon-btn</code>&rsquo;s size, so an arrow sits level with the kit&rsquo;s other round controls.</td></tr>
+                <tr><td><code>--carousel-dot-size</code></td><td><code>10px</code></td><td>The dot you see. The button around it stays 24px.</td></tr>
+                <tr><td><code>--carousel-accent</code></td><td><code>var(--primary)</code></td><td>The active dot and the active thumbnail&rsquo;s border.</td></tr>
+                <tr><td><code>--carousel-thumb-w</code></td><td><code>88px</code></td><td>A thumbnail&rsquo;s width.</td></tr>
+                <tr><td><code>--carousel-edge</code></td><td>&mdash;</td><td>Set by <code>--center</code>, not by you: the margin the first and last slides need in order to reach the middle.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="classes">Classes</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">On</th><th scope="col">Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.carousel</code></td><td>The root</td><td>The component.</td></tr>
+                <tr><td><code>.carousel--center</code></td><td>The root</td><td>Slides come to the middle, first and last included.</td></tr>
+                <tr><td><code>.carousel--arrows-out</code></td><td>The root</td><td>Pads the frame so the arrows sit beside the slides.</td></tr>
+                <tr><td><code>.carousel--scrollbar</code></td><td>The root</td><td>Puts the scrollbar back, for a strip meant to be scrolled rather than stepped through.</td></tr>
+                <tr><td><code>.carousel-frame</code></td><td>A div</td><td>The track and the arrows.</td></tr>
+                <tr><td><code>.carousel-track</code></td><td><code>&lt;ul&gt;</code></td><td>The scroll container.</td></tr>
+                <tr><td><code>.carousel-slide</code></td><td><code>&lt;li&gt;</code></td><td>One slide.</td></tr>
+                <tr><td><code>.carousel-arrow</code></td><td><code>&lt;button&gt;</code></td><td>An arrow.</td></tr>
+                <tr><td><code>.carousel-arrow--prev</code>, <code>--next</code></td><td>An arrow</td><td>Which side it is on.</td></tr>
+                <tr><td><code>.carousel-dots</code></td><td>A div</td><td>The dot row. The script fills it.</td></tr>
+                <tr><td><code>.carousel-dot</code></td><td><code>&lt;button&gt;</code></td><td>One dot. Generated.</td></tr>
+                <tr><td><code>.carousel-count</code></td><td>A <code>&lt;p&gt;</code></td><td>The visible readout.</td></tr>
+                <tr><td><code>.carousel-thumbs</code></td><td>A div</td><td>The thumbnail strip.</td></tr>
+                <tr><td><code>.carousel-thumb</code></td><td><code>&lt;button&gt;</code></td><td>One thumbnail.</td></tr>
+                <tr><td><code>.carousel-play</code></td><td><code>&lt;button&gt;</code></td><td>Starts and stops autoplay.</td></tr>
+                <tr><td><code>.carousel-bar</code></td><td>A div</td><td>Counter, dots and play button in one row.</td></tr>
+                <tr><td><code>.is-playing</code></td><td>The root</td><td>Set by the script while autoplay runs. It is what swaps the play icon for the pause icon.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="assets">Assets</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">File</th><th scope="col">What it holds</th></tr></thead>
+              <tbody>
+                <tr><td><code>seadragonui/carousel/carousel.css</code></td><td>The whole component. No dependency on any other component stylesheet.</td></tr>
+                <tr><td><code>seadragonui/carousel/carousel.js</code></td><td>The arrows, dots, thumbnails, counter, announcement and autoplay. No dependencies.</td></tr>
+                <tr><td><code>html/components/carousel.html</code></td><td>The production markup: five carousels, each between a pair of comment markers.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">On the page</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;../seadragonui/carousel/carousel.css&quot;&gt;
+
+&lt;script src=&quot;../seadragonui/dist/seadragonui.global.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Carousel();&lt;/script&gt;
+
+&lt;!-- With a bundler, in your own JS instead:
+     import { Carousel } from &#x27;seadragonui&#x27;;   // or &#x27;seadragonui/carousel&#x27;
+     Carousel(); --&gt;</code></pre></div>
+        </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { Carousel } from '../../carousel/carousel.js';
+
+  Carousel();
+</script>
+</body>
+</html>

@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dropdown | Cork Admin Docs</title>
+  <meta name="description" content="The dropdown menu component: markup, alignment, menu content, checkable items, states, the JavaScript plugin API and its keyboard behaviour.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../dropdown/dropdown.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/dropdown.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Dropdown</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">A button that opens a short menu beside it &mdash; actions, a filter, an account menu &mdash; driven by the Dropdown JavaScript plugin.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/dropdown.html and
+             seadragonui/dropdown/. The examples below are copies of that
+             markup: change the component first, then update this page.
+             ================================================================== -->
+        <section>
+          <h2 id="default">Default</h2>
+
+          <p>A dropdown is three elements: a wrapper that gives the menu something to hang off, a toggle button, and the menu itself. Ship the menu with <code>hidden</code> &mdash; the plugin takes it from there.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview docs-example__preview--overlay" data-example-panel="preview">
+          <div class="dropdown" data-dropdown>
+            <button type="button" class="btn btn-outline" data-dropdown-toggle>
+              Options
+              <svg class="dropdown-caret size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+            </button>
+            <div class="dropdown-menu" data-dropdown-menu role="menu" aria-label="Options" hidden>
+              <p class="dropdown-header" role="presentation">Account</p>
+              <button type="button" class="dropdown-item" role="menuitem">Profile</button>
+              <button type="button" class="dropdown-item" role="menuitem">Settings</button>
+              <div class="dropdown-divider" role="separator"></div>
+              <button type="button" class="dropdown-item" role="menuitem">Sign out</button>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="dropdown" data-dropdown&gt;
+  &lt;button type="button" class="btn btn-outline" data-dropdown-toggle&gt;
+    Options
+    &lt;svg class="dropdown-caret size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class="dropdown-menu" data-dropdown-menu role="menu" aria-label="Options" hidden&gt;
+    &lt;p class="dropdown-header" role="presentation"&gt;Account&lt;/p&gt;
+    &lt;button type="button" class="dropdown-item" role="menuitem"&gt;Profile&lt;/button&gt;
+    &lt;button type="button" class="dropdown-item" role="menuitem"&gt;Settings&lt;/button&gt;
+    &lt;div class="dropdown-divider" role="separator"&gt;&lt;/div&gt;
+    &lt;button type="button" class="dropdown-item" role="menuitem"&gt;Sign out&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <p>Load the stylesheet and the plugin, then call <code>Dropdown()</code> once: it wires every <code>[data-dropdown]</code> on the page.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="true" tabindex="0">HTML</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy the setup snippet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code">
+            <pre><code>&lt;link rel="stylesheet" href="../../seadragonui/dropdown/dropdown.css"&gt;
+
+&lt;script src="../../seadragonui/vendor/floating-ui/floating-ui.core.umd.min.js"&gt;&lt;/script&gt;
+&lt;script src="../../seadragonui/vendor/floating-ui/floating-ui.dom.umd.min.js"&gt;&lt;/script&gt;
+&lt;script src="../../seadragonui/dist/seadragonui.global.js"&gt;&lt;/script&gt;
+&lt;script&gt;SeadragonUI.Dropdown();&lt;/script&gt;
+
+&lt;!-- With a bundler (npm i @floating-ui/dom), in your own JS instead:
+     import * as FloatingUIDOM from '@floating-ui/dom';
+     import { Anchor, Dropdown } from 'seadragonui';
+     Anchor.defaults.FloatingUIDOM = FloatingUIDOM;   // once, for every component
+     Dropdown(); --&gt;</code></pre>
+          </div>
+        </div>
+        <div class="docs-callout docs-callout--success">
+          <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <div class="docs-callout__body">
+            <p class="docs-callout__title">The plugin writes the ARIA</p>
+            <p>The menu gets an id if it has none, and the toggle gets <code>aria-haspopup="menu"</code>, <code>aria-controls</code> and an <code>aria-expanded</code> that tracks the state. You supply <code>role="menu"</code> on the menu and a <code>role</code> on each item.</p>
+          </div>
+        </div>
+        <div class="docs-callout docs-callout--info">
+          <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <div class="docs-callout__body">
+            <p class="docs-callout__title">One at a time</p>
+            <p>Opening a dropdown closes any other one on the page, and so does a click outside it or the <kbd>Esc</kbd> key.</p>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="alignment">Alignment</h2>
+
+          <p>The menu hangs from the left edge of the toggle by default. Add <code>data-dropdown-align="end"</code> when the toggle sits on the right of the page &mdash; a row action, a toolbar &mdash; and the menu lines up with its right edge instead.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview docs-example__preview--overlay" data-example-panel="preview">
+          <div class="flex justify-end">
+            <div class="dropdown" data-dropdown data-dropdown-align="end">
+              <button type="button" class="btn btn-outline" data-dropdown-toggle>
+                Row actions
+                <svg class="dropdown-caret size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+              </button>
+              <div class="dropdown-menu" data-dropdown-menu role="menu" aria-label="Row actions" hidden>
+                <button type="button" class="dropdown-item" role="menuitem">Rename</button>
+                <button type="button" class="dropdown-item" role="menuitem">Duplicate</button>
+                <div class="dropdown-divider" role="separator"></div>
+                <button type="button" class="dropdown-item" role="menuitem">Delete</button>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="flex justify-end"&gt;
+  &lt;div class="dropdown" data-dropdown data-dropdown-align="end"&gt;
+    &lt;button type="button" class="btn btn-outline" data-dropdown-toggle&gt;
+      Row actions
+      &lt;svg class="dropdown-caret size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;div class="dropdown-menu" data-dropdown-menu role="menu" aria-label="Row actions" hidden&gt;
+      &lt;button type="button" class="dropdown-item" role="menuitem"&gt;Rename&lt;/button&gt;
+      &lt;button type="button" class="dropdown-item" role="menuitem"&gt;Duplicate&lt;/button&gt;
+      &lt;div class="dropdown-divider" role="separator"&gt;&lt;/div&gt;
+      &lt;button type="button" class="dropdown-item" role="menuitem"&gt;Delete&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <div class="docs-callout docs-callout--warning">
+          <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+          <div class="docs-callout__body">
+            <p class="docs-callout__title">Unanchored, the menu aligns to the wrapper</p>
+            <p>The CSS placement hangs the menu off <code>.dropdown</code>, and that is a plain block element &mdash; so on its own it is as wide as its column and <code>--end</code> pins the menu to <em>that</em> right edge, which can be a long way from the button. Put it in a flex row, as above, or give it <code>inline-flex</code>, so the wrapper hugs its toggle.</p>
+            <p>Anchored, this stops being a problem: the toggle itself is the reference, so the menu lines up with the button whatever width the wrapper happens to be. The fix above is still worth doing, because it is what a page without the Floating UI scripts falls back to.</p>
+          </div>
+        </div>
+        <div class="docs-callout docs-callout--info">
+          <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <div class="docs-callout__body">
+            <p class="docs-callout__title">It is a class underneath</p>
+            <p>The attribute makes the plugin add <code>.dropdown-menu--end</code> on initialisation. Setting that class by hand works too, and is what to do if you position the menu yourself. Anchored, the class is what the fallback uses and the matching <code>bottom-end</code> placement is what actually places the menu &mdash; the plugin derives one from the other, so there is still only the one attribute to set.</p>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="positioning">Positioning</h2>
+
+          <p>There are two answers to where the menu goes, and which one you get depends on whether the Floating UI scripts are on the page.</p>
+
+          <p><code>dropdown.css</code> places the menu on its own: absolutely, below the toggle, left edges aligned. That is right in the common case and costs nothing, so it is what a page with no other scripts gets. What plain CSS cannot do is react to where the menu has <em>landed</em> &mdash; and there are three ways that bites.</p>
+
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">What an unanchored menu cannot do</p>
+              <p>A toggle near the right edge of the window opens a 13rem menu starting at that toggle&rsquo;s left edge, so the menu&rsquo;s right half is off-screen. A toggle low in a long page opens its menu downward, below the fold. And a toggle inside a scrolling ancestor &mdash; <code>.table-wrap</code> is the one in this kit, and a row-actions menu in a data table is the commonest place a dashboard puts a dropdown &mdash; has its menu clipped at that scroller&rsquo;s edge. No <code>z-index</code> fixes the third one: clipping by an <code>overflow</code> ancestor is not a stacking question, so there is no value high enough to escape it.</p>
+            </div>
+          </div>
+
+          <p>Load the two Floating UI scripts above the seadragonui one and the open menu is handed to Anchor instead, which flips it to the other side when there is no room, slides it along the side to stay in view, lifts it out of any scrolling ancestor, and keeps it true while the window and every scrollable ancestor move. <code>align</code> maps to the matching placement &mdash; <code>start</code> to <code>bottom-start</code>, <code>end</code> to <code>bottom-end</code> &mdash; so an anchored menu opens exactly where an unanchored one would, and only moves when it has to.</p>
+
+          <div class="docs-code">
+            <div class="docs-code__bar">
+              <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+                <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="true" tabindex="0">Code</button>
+              </div>
+            </div>
+            <div class="docs-code__body"><pre><code class="language-html">&lt;!-- Opens upward, right edges aligned, and still flips if that is where the room is --&gt;
+&lt;div class="dropdown" data-dropdown data-dropdown-placement="top-end"&gt;
+  &lt;button type="button" class="btn btn-outline" data-dropdown-toggle&gt;Actions&lt;/button&gt;
+  &lt;div class="dropdown-menu" data-dropdown-menu role="menu" hidden&gt;&hellip;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Keeps the plain-CSS placement even where Anchor is loaded --&gt;
+&lt;div class="dropdown" data-dropdown data-dropdown-anchor="false"&gt;&hellip;&lt;/div&gt;</code></pre></div>
+          </div>
+
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The scripts are optional, and nothing breaks without them</p>
+              <p>Where Anchor is absent the CSS placement simply stays in charge. The dropdown opens, closes, takes the arrow keys and announces itself exactly as it does otherwise &mdash; the menu is just back to being placeable off-screen. That is why the fallback is a sensible placement and not a corner of the viewport, and it is the same arrangement Tooltip and Popover use.</p>
+            </div>
+          </div>
+
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">An anchored menu is <code>position: fixed</code></p>
+              <p>That is how it escapes a scrolling ancestor, and it is set inline while the menu is open and taken off again when it closes. Two consequences worth knowing: the menu is sized to <code>max-content</code> rather than to the width its wrapper happened to offer, so a long item stops wrapping; and an ancestor with a <code>transform</code>, <code>filter</code> or <code>contain</code> makes a containing block that even a fixed element cannot leave. Anchor measures that case correctly rather than drifting, but the menu is held inside it.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="menu-content">Menu content</h2>
+
+          <p>A menu is a stack of <code>.dropdown-item</code> buttons, grouped with <code>.dropdown-header</code> labels and <code>.dropdown-divider</code> rules. Items take an icon before the label; keep it to 16px so the rows stay level.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview docs-example__preview--overlay" data-example-panel="preview">
+          <div class="dropdown" data-dropdown>
+            <button type="button" class="btn btn-outline" data-dropdown-toggle>
+              With icons
+              <svg class="dropdown-caret size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+            </button>
+            <div class="dropdown-menu" data-dropdown-menu role="menu" aria-label="Workspace" hidden>
+              <p class="dropdown-header" role="presentation">Workspace</p>
+              <button type="button" class="dropdown-item" role="menuitem">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5"/></svg>
+                Profile
+              </button>
+              <button type="button" class="dropdown-item" role="menuitem">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.2a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z"/></svg>
+                Settings
+              </button>
+              <div class="dropdown-divider" role="separator"></div>
+              <button type="button" class="dropdown-item" role="menuitem">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 17v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v2"/><path d="M19 12H9m10 0-3-3m3 3-3 3"/></svg>
+                Sign out
+              </button>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="dropdown" data-dropdown&gt;
+  &lt;button type="button" class="btn btn-outline" data-dropdown-toggle&gt;
+    With icons
+    &lt;svg class="dropdown-caret size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class="dropdown-menu" data-dropdown-menu role="menu" aria-label="Workspace" hidden&gt;
+    &lt;p class="dropdown-header" role="presentation"&gt;Workspace&lt;/p&gt;
+    &lt;button type="button" class="dropdown-item" role="menuitem"&gt;
+      &lt;svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="8" r="3.5"/&gt;&lt;path d="M5 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5"/&gt;&lt;/svg&gt;
+      Profile
+    &lt;/button&gt;
+    &lt;button type="button" class="dropdown-item" role="menuitem"&gt;
+      &lt;svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="3"/&gt;&lt;path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.2a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z"/&gt;&lt;/svg&gt;
+      Settings
+    &lt;/button&gt;
+    &lt;div class="dropdown-divider" role="separator"&gt;&lt;/div&gt;
+    &lt;button type="button" class="dropdown-item" role="menuitem"&gt;
+      &lt;svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M15 17v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v2"/&gt;&lt;path d="M19 12H9m10 0-3-3m3 3-3 3"/&gt;&lt;/svg&gt;
+      Sign out
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <p>Use a <code>&lt;button&gt;</code> for an action and an <code>&lt;a&gt;</code> for navigation &mdash; the plugin only looks at the <code>role</code>, so both work.</p>
+        </section>
+
+        <section>
+          <h2 id="checkable-items">Checkable items</h2>
+
+          <p>Give an item <code>role="menuitemradio"</code> (one of a set) or <code>role="menuitemcheckbox"</code> (independent), plus <code>aria-checked</code>, and add a <code>.dropdown-check</code> mark. The mark is hidden until <code>aria-checked</code> is <code>true</code>, so one piece of markup covers both states.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview docs-example__preview--overlay" data-example-panel="preview">
+          <div class="dropdown" data-dropdown>
+            <button type="button" class="btn btn-outline" data-dropdown-toggle>
+              Sort
+              <svg class="dropdown-caret size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+            </button>
+            <div class="dropdown-menu" data-dropdown-menu role="menu" aria-label="Sort by" hidden>
+              <p class="dropdown-header" role="presentation">Sort by</p>
+              <button type="button" class="dropdown-item" role="menuitemradio" aria-checked="true">
+                Newest first
+                <svg class="dropdown-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z"/></svg>
+              </button>
+              <button type="button" class="dropdown-item" role="menuitemradio" aria-checked="false">
+                Oldest first
+                <svg class="dropdown-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z"/></svg>
+              </button>
+              <button type="button" class="dropdown-item" role="menuitemradio" aria-checked="false">
+                Name A&ndash;Z
+                <svg class="dropdown-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z"/></svg>
+              </button>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="dropdown" data-dropdown&gt;
+  &lt;button type="button" class="btn btn-outline" data-dropdown-toggle&gt;
+    Sort
+    &lt;svg class="dropdown-caret size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class="dropdown-menu" data-dropdown-menu role="menu" aria-label="Sort by" hidden&gt;
+    &lt;p class="dropdown-header" role="presentation"&gt;Sort by&lt;/p&gt;
+    &lt;button type="button" class="dropdown-item" role="menuitemradio" aria-checked="true"&gt;
+      Newest first
+      &lt;svg class="dropdown-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type="button" class="dropdown-item" role="menuitemradio" aria-checked="false"&gt;
+      Oldest first
+      &lt;svg class="dropdown-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type="button" class="dropdown-item" role="menuitemradio" aria-checked="false"&gt;
+      Name A&amp;ndash;Z
+      &lt;svg class="dropdown-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <div class="docs-callout docs-callout--info">
+          <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <div class="docs-callout__body">
+            <p class="docs-callout__title">Opened with the keyboard, it lands on the checked item</p>
+            <p><kbd>Enter</kbd> or <kbd>Space</kbd> on the toggle moves focus straight to the checked item, so the current choice is the first thing a screen reader announces. Keeping <code>aria-checked</code> up to date is your job &mdash; the plugin reads it, it does not write it.</p>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="staying-open">Staying open on select</h2>
+
+          <p>A menu closes as soon as an item is chosen. For a column picker or a multi-select filter that is the wrong behaviour &mdash; <code>data-dropdown-close-on-select="false"</code> leaves it open until the reader clicks away or presses <kbd>Esc</kbd>.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview docs-example__preview--overlay" data-example-panel="preview">
+          <div class="dropdown" data-dropdown data-dropdown-close-on-select="false">
+            <button type="button" class="btn btn-outline" data-dropdown-toggle>
+              Columns
+              <svg class="dropdown-caret size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+            </button>
+            <div class="dropdown-menu" data-dropdown-menu role="menu" aria-label="Visible columns" hidden>
+              <p class="dropdown-header" role="presentation">Columns</p>
+              <button type="button" class="dropdown-item" role="menuitemcheckbox" aria-checked="true">
+                Status
+                <svg class="dropdown-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z"/></svg>
+              </button>
+              <button type="button" class="dropdown-item" role="menuitemcheckbox" aria-checked="true">
+                Owner
+                <svg class="dropdown-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z"/></svg>
+              </button>
+              <button type="button" class="dropdown-item" role="menuitemcheckbox" aria-checked="false">
+                Due date
+                <svg class="dropdown-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z"/></svg>
+              </button>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="dropdown" data-dropdown data-dropdown-close-on-select="false"&gt;
+  &lt;button type="button" class="btn btn-outline" data-dropdown-toggle&gt;
+    Columns
+    &lt;svg class="dropdown-caret size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class="dropdown-menu" data-dropdown-menu role="menu" aria-label="Visible columns" hidden&gt;
+    &lt;p class="dropdown-header" role="presentation"&gt;Columns&lt;/p&gt;
+    &lt;button type="button" class="dropdown-item" role="menuitemcheckbox" aria-checked="true"&gt;
+      Status
+      &lt;svg class="dropdown-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type="button" class="dropdown-item" role="menuitemcheckbox" aria-checked="true"&gt;
+      Owner
+      &lt;svg class="dropdown-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;button type="button" class="dropdown-item" role="menuitemcheckbox" aria-checked="false"&gt;
+      Due date
+      &lt;svg class="dropdown-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z"/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="states">States</h2>
+
+          <p>Put <code>disabled</code> on an item button (or <code>aria-disabled="true"</code> on a link) and the plugin drops it from the arrow-key order, so it can be neither clicked nor focused.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview docs-example__preview--overlay" data-example-panel="preview">
+          <div class="dropdown" data-dropdown>
+            <button type="button" class="btn btn-outline" data-dropdown-toggle>
+              File
+              <svg class="dropdown-caret size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+            </button>
+            <div class="dropdown-menu" data-dropdown-menu role="menu" aria-label="File actions" hidden>
+              <button type="button" class="dropdown-item" role="menuitem">Open</button>
+              <button type="button" class="dropdown-item" role="menuitem">Share</button>
+              <button type="button" class="dropdown-item" role="menuitem" disabled>Move to archive</button>
+              <div class="dropdown-divider" role="separator"></div>
+              <button type="button" class="dropdown-item" role="menuitem">Delete</button>
+            </div>
+          </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code>&lt;div class="dropdown" data-dropdown&gt;
+  &lt;button type="button" class="btn btn-outline" data-dropdown-toggle&gt;
+    File
+    &lt;svg class="dropdown-caret size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class="dropdown-menu" data-dropdown-menu role="menu" aria-label="File actions" hidden&gt;
+    &lt;button type="button" class="dropdown-item" role="menuitem"&gt;Open&lt;/button&gt;
+    &lt;button type="button" class="dropdown-item" role="menuitem"&gt;Share&lt;/button&gt;
+    &lt;button type="button" class="dropdown-item" role="menuitem" disabled&gt;Move to archive&lt;/button&gt;
+    &lt;div class="dropdown-divider" role="separator"&gt;&lt;/div&gt;
+    &lt;button type="button" class="dropdown-item" role="menuitem"&gt;Delete&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <p>While the menu is open the wrapper carries <code>.is-open</code>, which is what flips the <code>.dropdown-caret</code> chevron. Style your own open-state cues against that class.</p>
+        </section>
+
+        <section>
+          <h2 id="plugin-api">Plugin API</h2>
+
+          <p><code>Dropdown()</code> initialises every <code>[data-dropdown]</code> under its root and returns the instances; <code>Dropdown.create(el, options)</code> does one on its own. A data attribute on the wrapper always beats the option passed in JavaScript, so one call can serve a page of dropdowns that each behave differently.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="true" tabindex="0">JavaScript</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy the JavaScript"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code">
+            <pre><code>import { Dropdown } from 'seadragonui';   // from a script tag: SeadragonUI.Dropdown
+
+// every dropdown on the page, with shared defaults
+Dropdown({
+  closeOnSelect: true,
+  align: 'start',
+  onOpen: (dd) =&gt; { console.log('opened', dd.el); }
+});
+
+// one dropdown, kept for later
+const menu = Dropdown.create(document.getElementById('row-actions'), { align: 'end' });
+menu.open();
+menu.isOpen();   // true
+menu.close();
+
+// react to it opening - the event fires on the dropdown element itself
+document.getElementById('row-actions').addEventListener('dropdown:open', (e) =&gt; {
+  console.log(e.detail.isOpen());
+});</code></pre>
+          </div>
+        </div>
+          <h3 id="api-options">Options</h3>
+        <div class="docs-tablewrap">
+          <table class="docs-table">
+            <thead><tr><th scope="col">Option</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>root</code></td><td>Element</td><td><code>document</code></td><td>Where to look for <code>[data-dropdown]</code>. Pass a container to initialise only part of the page.</td></tr>
+              <tr><td><code>closeOnSelect</code></td><td>Boolean</td><td><code>true</code></td><td>Close the menu after an item is chosen, and return focus to the toggle.</td></tr>
+              <tr><td><code>align</code></td><td>String</td><td><code>'start'</code></td><td><code>'start'</code> hangs the menu from the left edge of the toggle, <code>'end'</code> from the right.</td></tr>
+              <tr><td><code>placement</code></td><td>String</td><td><code>null</code></td><td>Overrides <code>align</code> outright, and can change the side as well: <code>top-start</code>, <code>bottom-end</code>, <code>right-start</code> and so on. Only read where Anchor is loaded.</td></tr>
+              <tr><td><code>offset</code></td><td>Number</td><td><code>8</code></td><td>Gap between the toggle and the menu, in px. It matches the gap the CSS fallback uses, so change both if you change one.</td></tr>
+              <tr><td><code>anchor</code></td><td>Boolean</td><td><code>true</code></td><td><code>false</code> keeps the plain-CSS placement even where Anchor is loaded. Hand-positioning a menu yourself is the reason to reach for it.</td></tr>
+              <tr><td><code>onOpen</code></td><td>Function</td><td><code>null</code></td><td>Called with the instance after the menu opens.</td></tr>
+              <tr><td><code>onClose</code></td><td>Function</td><td><code>null</code></td><td>Called with the instance after the menu closes.</td></tr>
+              <tr><td><code>FloatingUIDOM</code></td><td>Object</td><td><code>null</code></td><td>The Floating UI library, for a bundler: <code>import * as FloatingUIDOM from '@floating-ui/dom'</code>. Not given, <code>Anchor.defaults</code> is asked, then <code>window</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3 id="api-attributes">Classes &amp; attributes</h3>
+        <div class="docs-tablewrap">
+          <table class="docs-table">
+            <thead><tr><th scope="col">Class / attribute</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>.dropdown</code></td><td>Class</td><td>&mdash;</td><td>The wrapper; it is the positioning context, so the menu hangs off it.</td></tr>
+              <tr><td><code>.dropdown-menu</code></td><td>Class</td><td>&mdash;</td><td>The floating panel. <code>--end</code> flips it to the right edge, and the plugin adds that class for you when alignment is <code>end</code>.</td></tr>
+              <tr><td><code>.dropdown-item</code></td><td>Class</td><td>&mdash;</td><td>One row in the menu. Pair it with a <code>role</code> so the plugin counts it as an item.</td></tr>
+              <tr><td><code>.dropdown-header</code></td><td>Class</td><td>&mdash;</td><td>A small caps label above a group of items.</td></tr>
+              <tr><td><code>.dropdown-divider</code></td><td>Class</td><td>&mdash;</td><td>A hairline between groups.</td></tr>
+              <tr><td><code>.dropdown-check</code></td><td>Class</td><td>&mdash;</td><td>The check mark on a checkable item; it shows only while <code>aria-checked="true"</code>.</td></tr>
+              <tr><td><code>.dropdown-caret</code></td><td>Class</td><td>&mdash;</td><td>A chevron inside the toggle; it flips while the menu is open.</td></tr>
+              <tr><td><code>.is-open</code></td><td>Class</td><td>&mdash;</td><td>Added to <code>.dropdown</code> by the plugin while the menu is open. Style against it, do not set it by hand.</td></tr>
+              <tr><td><code>data-dropdown</code></td><td>Attribute</td><td>&mdash;</td><td>Marks the dropdown. Required &mdash; it is what the plugin looks for.</td></tr>
+              <tr><td><code>data-dropdown-toggle</code></td><td>Attribute</td><td>&mdash;</td><td>Marks the button; gets <code>aria-haspopup</code>, <code>aria-controls</code> and <code>aria-expanded</code>.</td></tr>
+              <tr><td><code>data-dropdown-menu</code></td><td>Attribute</td><td>&mdash;</td><td>Marks the menu. Ship it with <code>hidden</code>.</td></tr>
+              <tr><td><code>data-dropdown-align</code></td><td>Attribute</td><td><code>start</code></td><td>Per-dropdown override of <code>align</code>; <code>end</code> right-aligns the menu.</td></tr>
+              <tr><td><code>data-dropdown-close-on-select</code></td><td>Attribute</td><td><code>true</code></td><td>Per-dropdown override of <code>closeOnSelect</code>; <code>false</code> keeps the menu open.</td></tr>
+              <tr><td><code>data-dropdown-placement</code></td><td>Attribute</td><td>&mdash;</td><td>Per-dropdown override of <code>placement</code>, e.g. <code>top-end</code>.</td></tr>
+              <tr><td><code>data-dropdown-offset</code></td><td>Attribute</td><td><code>8</code></td><td>Per-dropdown override of <code>offset</code>.</td></tr>
+              <tr><td><code>data-dropdown-anchor</code></td><td>Attribute</td><td><code>true</code></td><td>Per-dropdown override of <code>anchor</code>; <code>false</code> keeps the CSS placement.</td></tr>
+              <tr><td><code>data-placement</code></td><td>Attribute</td><td>&mdash;</td><td>Written on the menu by Anchor while it is open, holding the placement that was actually used after any flip. The CSS reads it to pick the corner the menu grows from. Do not set it by hand.</td></tr>
+              <tr><td><code>data-anchor-hidden</code></td><td>Attribute</td><td>&mdash;</td><td>Written on the menu by Anchor when the toggle has been scrolled out of its own clipping ancestor, so there is nothing on screen for the menu to belong to. The CSS hides it while it is there.</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3 id="api-methods">Instance methods</h3>
+        <div class="docs-tablewrap">
+          <table class="docs-table">
+            <thead><tr><th scope="col">Method</th><th scope="col">Returns</th><th scope="col">Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>open()</code></td><td>&mdash;</td><td>Opens the menu. Pass <code>'first'</code>, <code>'last'</code> or <code>'checked'</code> to move focus to that item.</td></tr>
+              <tr><td><code>close()</code></td><td>&mdash;</td><td>Closes the menu. Pass <code>true</code> to return focus to the toggle.</td></tr>
+              <tr><td><code>toggle()</code></td><td>&mdash;</td><td>Opens or closes.</td></tr>
+              <tr><td><code>isOpen()</code></td><td>Boolean</td><td>Whether the menu is open.</td></tr>
+              <tr><td><code>destroy()</code></td><td>&mdash;</td><td>Removes every listener, including the document-level ones.</td></tr>
+              <tr><td><code>el</code></td><td>Element</td><td>The <code>.dropdown</code> wrapper.</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3 id="api-events">Events</h3>
+        <div class="docs-tablewrap">
+          <table class="docs-table">
+            <thead><tr><th scope="col">Event</th><th scope="col">Fired on</th><th scope="col">Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>dropdown:open</code></td><td>the <code>[data-dropdown]</code> element</td><td>After the menu opens. <code>detail</code> is the instance, so <code>e.detail.close()</code> works.</td></tr>
+              <tr><td><code>dropdown:close</code></td><td>the <code>[data-dropdown]</code> element</td><td>After the menu closes, with the same <code>detail</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="docs-callout docs-callout--warning">
+          <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+          <div class="docs-callout__body">
+            <p class="docs-callout__title">These events do not bubble</p>
+            <p>Both fire on the <code>[data-dropdown]</code> element itself, so a listener has to sit on that element &mdash; one on <code>document</code> will never hear them.</p>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="accessibility">Accessibility</h2>
+
+          <p>The pattern follows the ARIA authoring practices for a menu button: a real <code>&lt;button&gt;</code> that owns the menu, a <code>role="menu"</code> container, and roving focus through the items.</p>
+          <ul><li>Give the menu an <code>aria-label</code> &mdash; "Options" is rarely enough once a page has three of them.</li><li>Every row needs a role: <code>menuitem</code>, <code>menuitemradio</code> or <code>menuitemcheckbox</code>. A row without one is invisible to the keyboard handling.</li><li>Focus returns to the toggle when the menu closes on <kbd>Esc</kbd> or on a selection, so the reader never loses their place.</li><li>The opening animation is dropped under <code>prefers-reduced-motion</code>.</li></ul>
+        <div class="docs-tablewrap">
+          <table class="docs-table">
+            <thead><tr><th scope="col">Key</th><th scope="col">Where</th><th scope="col">What happens</th></tr></thead>
+            <tbody>
+              <tr><td><kbd>Enter</kbd> / <kbd>Space</kbd></td><td>toggle</td><td>Opens the menu and moves focus to the checked item, or the first one.</td></tr>
+              <tr><td><kbd>&darr;</kbd> / <kbd>&uarr;</kbd></td><td>toggle</td><td>Opens the menu on its first or last item.</td></tr>
+              <tr><td><kbd>&darr;</kbd> / <kbd>&uarr;</kbd></td><td>menu</td><td>Moves between items, wrapping at either end.</td></tr>
+              <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>menu</td><td>First or last item.</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td>anywhere</td><td>Closes the menu and returns focus to the toggle.</td></tr>
+              <tr><td><kbd>Tab</kbd></td><td>menu</td><td>Closes the menu and carries on through the page.</td></tr>
+              <tr><td>Click outside</td><td>&mdash;</td><td>Closes the menu.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="docs-callout docs-callout--success">
+          <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <div class="docs-callout__body">
+            <p class="docs-callout__title">Already handled for you</p>
+            <p><code>main.css</code> sets a visible <code>:focus-visible</code> ring on everything, and both the toggle and the items are real <code>&lt;button&gt;</code> elements, so keyboard focus is covered.</p>
+          </div>
+        </div>
+        </section>
+
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script src="../../vendor/floating-ui/floating-ui.core.umd.min.js"></script>
+<script src="../../vendor/floating-ui/floating-ui.dom.umd.min.js"></script>
+<script type="module">
+  import { Dropdown } from '../../dropdown/dropdown.js';
+
+  Dropdown();
+</script>
+</body>
+</html>

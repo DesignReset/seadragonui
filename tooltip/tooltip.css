@@ -1,0 +1,207 @@
+/* Tooltip component — a short description, on hover and on focus
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   Markup:
+     <span class="tip" data-tip>
+       <button class="btn btn-outline" type="button">Publish</button>
+       <span class="tip-bubble" role="tooltip">
+         Goes live straight away
+         <span class="tip-arrow" aria-hidden="true"></span>
+       </span>
+     </span>
+
+   WHAT A TOOLTIP IS: a description of something that is already labelled. It
+   is not a label — a button whose only text is in its tooltip has no name
+   until you hover it, which leaves it nameless to anyone who cannot. And it
+   is not a place for anything you can click: a tooltip cannot be reached by
+   keyboard or by touch, so a link inside one is a link nobody can follow.
+   Those two belong to the Popover.
+
+   WCAG 1.4.13 IS THE WHOLE DESIGN, and it is the part tooltips usually get
+   wrong. Content shown on hover has to be:
+     dismissible  Escape closes it, without moving the focus. Handled in
+                  tooltip.js, because CSS cannot hear a key.
+     hoverable    the pointer can travel onto the bubble and stay there, so a
+                  long description can be read and its text selected. The
+                  bubble is a child of the wrapper, so hovering it keeps
+                  .tip:hover true; the gap in between is bridged by a
+                  transparent ::after, or the pointer would cross dead ground
+                  and the bubble would vanish on the way.
+     persistent   it stays until it is dismissed, the pointer leaves or the
+                  focus moves. There is no timeout anywhere in this component,
+                  and adding one would break this.
+
+   IT WORKS WITH NO SCRIPT. Hover and focus-within reveal the bubble in CSS,
+   placed above the trigger and centred. tooltip.js adds three things: the
+   collision handling that flips and shifts it near an edge, Escape, and the
+   aria-describedby wiring. When it is present it takes over the showing too,
+   and the CSS-only rules step aside on [data-tip-ready] — otherwise both
+   would be reaching for the same element and the grace period that lets the
+   pointer cross the gap would fight :hover.
+
+   WHERE IT CAN STILL BE COVERED: once positioned it is position:fixed, which
+   lifts it out of every scrolling and clipping ancestor, and z-index 110 puts
+   it over the modal at 90. It cannot rise over the browser's top layer,
+   though, so a tooltip on a trigger inside a native popover can be overlapped
+   by that popover's own panel. If you need one there, give the bubble
+   popover="manual" and show it with showPopover(). */
+
+:root {
+  --tip-bg: var(--ink);
+  --tip-fg: var(--page);
+  --tip-radius: 7px;
+  --tip-pad: 6px 9px;
+  --tip-size: 12px;
+  --tip-max: 16rem;
+  --tip-arrow: 8px;
+  --tip-gap: 8px;
+}
+
+@layer components {
+
+  /* ---- The wrapper ------------------------------------------------------ */
+  /* inline-flex rather than inline, so the wrapper is exactly the size of the
+     trigger — an inline wrapper around a button is taller than the button and
+     the tooltip would sit off the top of it. */
+  .tip {
+    position: relative;
+    display: inline-flex;
+    max-width: 100%;
+  }
+
+  /* ---- The bubble ------------------------------------------------------- */
+  /* Inverted: --ink behind --page. That is the one pairing that is already
+     the sharpest contrast the theme has, and it swaps round on its own in
+     dark mode, where --ink is the light one. */
+  .tip-bubble {
+    position: absolute;
+    bottom: calc(100% + var(--tip-gap));
+    left: 50%;
+    z-index: 110;
+
+    box-sizing: border-box;
+    width: max-content;
+    max-width: var(--tip-max);
+    padding: var(--tip-pad);
+    border-radius: var(--tip-radius);
+    background: var(--tip-bg);
+    color: var(--tip-fg);
+    font-size: var(--tip-size);
+    font-weight: 500;
+    line-height: 1.45;
+    text-align: start;
+    box-shadow: 0 6px 18px -6px rgb(0 0 0 / .3);
+
+    /* Hidden with visibility rather than display, for two reasons: a
+       transition needs both ends to exist, and Anchor has to be able to
+       measure the bubble before it is shown. The element stays in the
+       accessibility tree's reach either way — aria-describedby reads a
+       hidden target. */
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .12s ease, transform .12s ease, visibility .12s;
+    transform: translateY(2px);
+    pointer-events: none;
+  }
+
+  /* The `translate` property, not a transform: Anchor clears this when it
+     takes over the position, and `transform` is left free for the entry
+     animation. In a rule of its own, under a different selector, because
+     Lightning CSS (what Tailwind and Vite minify with) drops it or folds it
+     into the transform when the two share a rule. */
+  :where(.tip-bubble) { translate: -50% 0; }
+
+  /* The bubble is a child of the wrapper, so the pointer being on it still
+     counts as being on the wrapper — but only if it can get there. This is
+     the bridge across --tip-gap: transparent, no paint, purely something for
+     the pointer to be over. Only in the CSS-only mode, where the placement is
+     always above; with the script the grace period does this job and the
+     bubble can be on any side. */
+  .tip:not([data-tip-ready]) > .tip-bubble::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: var(--tip-gap);
+  }
+
+  /* ---- Shown ------------------------------------------------------------ */
+  /* No script: hover, or focus anywhere inside. :focus-within rather than
+     :focus, because the trigger is the child. */
+  .tip:not([data-tip-ready]):hover > .tip-bubble,
+  .tip:not([data-tip-ready]):focus-within > .tip-bubble,
+  /* With the script: it owns the state, including the grace period that lets
+     the pointer cross to the bubble. */
+  .tip-bubble[data-tip-open] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;                  /* so it can be hovered and read */
+  }
+
+  /* ---- The arrow -------------------------------------------------------- */
+  /* A rotated square, half of it tucked under the bubble, so it is one shape
+     in one colour and picks up --tip-bg automatically. Anchor sets its offset
+     along the edge and pulls it out on whichever side faces the trigger; the
+     rule below is the resting position for the CSS-only placement. */
+  .tip-arrow {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: var(--tip-arrow);
+    height: var(--tip-arrow);
+    translate: -50% -50%;
+    rotate: 45deg;
+    background: var(--tip-bg);
+  }
+
+  /* Once Anchor has placed it, the arrow's position comes from inline styles
+     and these have to get out of the way — the translate especially, which
+     would otherwise shift it by half its width on every side. */
+  .tip-bubble[data-placement] .tip-arrow {
+    top: auto;
+    left: auto;
+    translate: none;
+  }
+
+  /* The reference has scrolled out of its own clipping ancestor, so the
+     bubble would be pointing at something that is no longer on screen.
+     visibility, not display, so it stays measurable for the next update. */
+  .tip-bubble[data-anchor-hidden] { visibility: hidden; }
+
+  /* ---- Variants --------------------------------------------------------- */
+  /* Wider, for a description that is a sentence rather than a phrase. Past
+     about 320px a tooltip is a paragraph in a box and wants to be a popover
+     instead — one you can scroll, select in and tab into. */
+  .tip--wide { --tip-max: 20rem; }
+
+  .tip--sm {
+    --tip-size: 11.5px;
+    --tip-pad: 4px 7px;
+    --tip-arrow: 7px;
+  }
+
+  /* ---- A hinted trigger ------------------------------------------------- */
+  /* For the case the tooltip exists to serve: a word in running text that
+     needs a note. The underline is what says there is something there, since
+     a tooltip that only appears on hover is invisible until the pointer
+     happens to land on it. tabindex="0" belongs on this in the markup, or
+     the note is pointer-only. */
+  .tip-hint {
+    text-decoration: underline dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--muted);
+    cursor: help;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tip-bubble { transition: opacity .12s ease, visibility .12s; transform: none; }
+  }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  /* None of its own. The trigger is whatever the page put inside the wrapper
+     — a .btn, a link, a .tip-hint — and each already rings itself. A ring on
+     the wrapper would draw a second one around the first. */
+}

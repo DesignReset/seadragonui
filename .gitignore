@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+
+# Build output. These files are generated from the source files below, so
+# git keeps the sources and not the results. Committing them would mean every
+# source change also shows up as a large, unreadable diff in the generated
+# file, and the two can get out of step if someone forgets to rebuild.
+#
+# dist/            Written by `npm run build` (tsup + build-types.mjs +
+#                  build:css) from index.js, <name>/<name>.js, the .d.ts files
+#                  and ui-package.css. It is what npm users install.
+#                  Ignored by git, but still PUBLISHED: package.json "files"
+#                  lists "dist", and "files" wins over .gitignore for npm.
+#                  So always run `npm run build` before `npm pack`/publish.
+#
+# seadragonui.css  Written by `npm run ui:build` (or ui:dev) from ui-main.css:
+#                  Tailwind's utilities without the component styles. Only
+#                  the html/ and documentation/ pages use it, and they link
+#                  each component's CSS on their own. Not published (npm
+#                  users get dist/seadragonui.css instead). The leading "/"
+#                  ignores only the copy in this folder, not any file of
+#                  that name elsewhere.
+#
+# After cloning, run `npm install`, `npm run build` and `npm run ui:build`,
+# or the docs and html/ pages will load missing files.
+#
+# NOT ignored, on purpose: ui-main.css and ui-package.css. They are hand-
+# written sources, not build output, and both are published.
+#   ui-main.css     Tailwind entry: theme, base styles, utilities. Builds
+#                   seadragonui.css and dist/seadragonui.base.css
+#                   (seadragonui/base.css), and is the start of ui-package.css.
+#   ui-package.css  Entry for the published stylesheet: ui-main.css plus one
+#                   @import per component. build:css turns it into
+#                   dist/seadragonui.css (seadragonui/style.css), and Tailwind
+#                   users import it as is (seadragonui/tailwind.css). A new
+#                   component needs a line here, like it needs one in index.js.
+dist/
+/seadragonui.css
+
+# npm pack output
+*.tgz
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Environment files
+.env
+.env.*
+
+# Caches and coverage
+.cache/
+.eslintcache
+*.tsbuildinfo
+coverage/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

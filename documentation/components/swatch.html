@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colour swatch | Cork Admin Docs</title>
+  <meta name="description" content="The colour swatch component: a form control built on real radio and checkbox inputs, with sizes, shapes, two-tone options and out-of-stock states.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../swatch/swatch.css">
+  <link rel="stylesheet" href="../../checkbox/checkbox.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/swatch.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Colour swatch</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">The colour you pick when you are choosing a dress &mdash; a form control built on real inputs, not a palette.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/swatch.html and
+             seadragonui/swatch/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+        <section>
+          <h2 id="overview">Overview</h2>
+
+          <p>A colour swatch is a <strong>form control</strong>: the colour you pick when you are choosing a dress, next to the size you pick. Each option is a real radio or checkbox under a label, so the keyboard, the form value and the label association come from the browser, exactly as they do for the <a href="checkbox.html">checkbox</a>.</p>
+
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Not the colour palette</p>
+              <p>The <a href="../foundations/colors.html">Foundations colours</a> page documents the kit&rsquo;s own scales, and has its own <code>.swatch</code> in <code>seadragonui/_base/_colors-structure/</code>. That one is a reference chart; this one is a control someone fills in. Different job, different file, and neither page loads the other&rsquo;s stylesheet.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="basic-usage">Basic usage</h2>
+
+          <p>Radio inputs when one colour may be chosen, which is the usual case. The colour itself comes from <code>--swatch-color</code> at the call site, because it is product data rather than design &mdash; there is no <code>swatch--navy</code> and there should not be.</p>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Page setup</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;seadragonui/seadragonui.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;seadragonui/swatch/swatch.css&quot;&gt;</code></pre></div>
+        </div>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <fieldset class="swatch-group" data-swatch-group>
+              <legend class="swatch-group__legend">
+                Colour: <span class="swatch-group__value" data-swatch-value>Ecru</span>
+              </legend>
+              <div class="swatch-set">
+                <label class="swatch" style="--swatch-color: #f1ede5">
+                  <input class="swatch-input" type="radio" name="sw-basic" value="ecru" checked>
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Ecru</span>
+                </label>
+                <label class="swatch" style="--swatch-color: #1d3a6b">
+                  <input class="swatch-input" type="radio" name="sw-basic" value="navy">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Navy</span>
+                </label>
+                <label class="swatch" style="--swatch-color: #4f6b55">
+                  <input class="swatch-input" type="radio" name="sw-basic" value="moss">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Moss</span>
+                </label>
+                <label class="swatch" style="--swatch-color: #8c2f2a">
+                  <input class="swatch-input" type="radio" name="sw-basic" value="brick">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Brick</span>
+                </label>
+                <label class="swatch" style="--swatch-color: #c9a66b">
+                  <input class="swatch-input" type="radio" name="sw-basic" value="sand">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Sand</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;fieldset class=&quot;swatch-group&quot; data-swatch-group&gt;
+  &lt;legend class=&quot;swatch-group__legend&quot;&gt;
+    Colour: &lt;span class=&quot;swatch-group__value&quot; data-swatch-value&gt;Ecru&lt;/span&gt;
+  &lt;/legend&gt;
+  &lt;div class=&quot;swatch-set&quot;&gt;
+    &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #f1ede5&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-basic&quot; value=&quot;ecru&quot; checked&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Ecru&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #1d3a6b&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-basic&quot; value=&quot;navy&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Navy&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #4f6b55&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-basic&quot; value=&quot;moss&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Moss&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #8c2f2a&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-basic&quot; value=&quot;brick&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Brick&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #c9a66b&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-basic&quot; value=&quot;sand&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Sand&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The name is not optional</p>
+              <p>A swatch is a square of colour and nothing else. Without the <code>sr-only</code> name it is unusable to anyone not looking at it, and ambiguous to anyone who is &mdash; <em>navy</em> and <em>midnight</em> are the same square. Every example on this page carries one, and so should every swatch you ship.</p>
+            </div>
+          </div>
+
+          <p>Swap <code>type="radio"</code> for <code>type="checkbox"</code> where several may be chosen. Nothing else changes, because the styling hangs off <code>:checked</code> either way.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <fieldset class="swatch-group">
+              <legend class="swatch-group__legend">Colours to print in</legend>
+              <div class="swatch-set">
+                <label class="swatch" style="--swatch-color: #f1ede5">
+                  <input class="swatch-input" type="checkbox" name="sw-multi" value="ecru">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Ecru</span>
+                </label>
+                <label class="swatch" style="--swatch-color: #1d3a6b">
+                  <input class="swatch-input" type="checkbox" name="sw-multi" value="navy">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Navy</span>
+                </label>
+                <label class="swatch" style="--swatch-color: #4f6b55">
+                  <input class="swatch-input" type="checkbox" name="sw-multi" value="moss">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Moss</span>
+                </label>
+                <label class="swatch" style="--swatch-color: #8c2f2a">
+                  <input class="swatch-input" type="checkbox" name="sw-multi" value="brick">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Brick</span>
+                </label>
+                <label class="swatch" style="--swatch-color: #c9a66b">
+                  <input class="swatch-input" type="checkbox" name="sw-multi" value="sand">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Sand</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;fieldset class=&quot;swatch-group&quot;&gt;
+  &lt;legend class=&quot;swatch-group__legend&quot;&gt;Colours to print in&lt;/legend&gt;
+  &lt;div class=&quot;swatch-set&quot;&gt;
+    &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #f1ede5&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;checkbox&quot; name=&quot;sw-multi&quot; value=&quot;ecru&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Ecru&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #1d3a6b&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;checkbox&quot; name=&quot;sw-multi&quot; value=&quot;navy&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Navy&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #4f6b55&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;checkbox&quot; name=&quot;sw-multi&quot; value=&quot;moss&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Moss&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #8c2f2a&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;checkbox&quot; name=&quot;sw-multi&quot; value=&quot;brick&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Brick&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #c9a66b&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;checkbox&quot; name=&quot;sw-multi&quot; value=&quot;sand&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Sand&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="selected">The selected state</h2>
+
+          <p>The ring is drawn <strong>outside</strong> the square, in the page&rsquo;s own ink rather than in the colour, so the mark is visible whatever the swatch is &mdash; including white, and including a swatch the same hue as the accent. The border of the square itself is mixed from the swatch, so a white one still has an edge and a black one is not ringed in something lighter than it.</p>
+
+          <p>For a set where the ring alone is doing too much work, <code>swatch--tick</code> adds a tick. It is drawn in <code>--swatch-ink</code>, which is white by default &mdash; set it to a dark value on a light swatch, as the third one below does.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="swatch-set">
+              <label class="swatch swatch--tick" style="--swatch-color: #1d3a6b">
+                <input class="swatch-input" type="radio" name="sw-tick" value="navy" checked>
+                <span class="swatch-chip" aria-hidden="true"></span>
+                <span class="sr-only">Navy</span>
+              </label>
+              <label class="swatch swatch--tick" style="--swatch-color: #4f6b55">
+                <input class="swatch-input" type="radio" name="sw-tick" value="moss">
+                <span class="swatch-chip" aria-hidden="true"></span>
+                <span class="sr-only">Moss</span>
+              </label>
+              <label class="swatch swatch--tick" style="--swatch-color: #f1ede5; --swatch-ink: #1d2128">
+                <input class="swatch-input" type="radio" name="sw-tick" value="ecru">
+                <span class="swatch-chip" aria-hidden="true"></span>
+                <span class="sr-only">Ecru</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;swatch-set&quot;&gt;
+  &lt;label class=&quot;swatch swatch--tick&quot; style=&quot;--swatch-color: #1d3a6b&quot;&gt;
+    &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-tick&quot; value=&quot;navy&quot; checked&gt;
+    &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Navy&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;swatch swatch--tick&quot; style=&quot;--swatch-color: #4f6b55&quot;&gt;
+    &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-tick&quot; value=&quot;moss&quot;&gt;
+    &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Moss&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;swatch swatch--tick&quot; style=&quot;--swatch-color: #f1ede5; --swatch-ink: #1d2128&quot;&gt;
+    &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-tick&quot; value=&quot;ecru&quot;&gt;
+    &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Ecru&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="sizes-and-shape">Sizes and shape</h2>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-col gap-4">
+              <div class="swatch-set">
+                <label class="swatch swatch--sm" style="--swatch-color: #f1ede5">
+                  <input class="swatch-input" type="radio" name="sw-sm" value="ecru">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Ecru</span>
+                </label>
+                <label class="swatch swatch--sm" style="--swatch-color: #1d3a6b">
+                  <input class="swatch-input" type="radio" name="sw-sm" value="navy">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Navy</span>
+                </label>
+                <label class="swatch swatch--sm" style="--swatch-color: #4f6b55">
+                  <input class="swatch-input" type="radio" name="sw-sm" value="moss">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Moss</span>
+                </label>
+              </div>
+              <div class="swatch-set">
+                <label class="swatch" style="--swatch-color: #f1ede5">
+                  <input class="swatch-input" type="radio" name="sw-md" value="ecru">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Ecru</span>
+                </label>
+                <label class="swatch" style="--swatch-color: #1d3a6b">
+                  <input class="swatch-input" type="radio" name="sw-md" value="navy">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Navy</span>
+                </label>
+                <label class="swatch" style="--swatch-color: #4f6b55">
+                  <input class="swatch-input" type="radio" name="sw-md" value="moss">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Moss</span>
+                </label>
+              </div>
+              <div class="swatch-set">
+                <label class="swatch swatch--lg" style="--swatch-color: #f1ede5">
+                  <input class="swatch-input" type="radio" name="sw-lg" value="ecru">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Ecru</span>
+                </label>
+                <label class="swatch swatch--lg" style="--swatch-color: #1d3a6b">
+                  <input class="swatch-input" type="radio" name="sw-lg" value="navy">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Navy</span>
+                </label>
+                <label class="swatch swatch--lg" style="--swatch-color: #4f6b55">
+                  <input class="swatch-input" type="radio" name="sw-lg" value="moss">
+                  <span class="swatch-chip" aria-hidden="true"></span>
+                  <span class="sr-only">Moss</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-col gap-4&quot;&gt;
+  &lt;div class=&quot;swatch-set&quot;&gt;
+    &lt;label class=&quot;swatch swatch--sm&quot; style=&quot;--swatch-color: #f1ede5&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-sm&quot; value=&quot;ecru&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Ecru&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;swatch swatch--sm&quot; style=&quot;--swatch-color: #1d3a6b&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-sm&quot; value=&quot;navy&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Navy&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;swatch swatch--sm&quot; style=&quot;--swatch-color: #4f6b55&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-sm&quot; value=&quot;moss&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Moss&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;swatch-set&quot;&gt;
+    &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #f1ede5&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-md&quot; value=&quot;ecru&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Ecru&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #1d3a6b&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-md&quot; value=&quot;navy&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Navy&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #4f6b55&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-md&quot; value=&quot;moss&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Moss&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;swatch-set&quot;&gt;
+    &lt;label class=&quot;swatch swatch--lg&quot; style=&quot;--swatch-color: #f1ede5&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-lg&quot; value=&quot;ecru&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Ecru&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;swatch swatch--lg&quot; style=&quot;--swatch-color: #1d3a6b&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-lg&quot; value=&quot;navy&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Navy&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;swatch swatch--lg&quot; style=&quot;--swatch-color: #4f6b55&quot;&gt;
+      &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-lg&quot; value=&quot;moss&quot;&gt;
+      &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;sr-only&quot;&gt;Moss&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+          <p><code>swatch--round</code> for a circle.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="swatch-set">
+              <label class="swatch swatch--round" style="--swatch-color: #f1ede5">
+                <input class="swatch-input" type="radio" name="sw-round" value="ecru" checked>
+                <span class="swatch-chip" aria-hidden="true"></span>
+                <span class="sr-only">Ecru</span>
+              </label>
+              <label class="swatch swatch--round" style="--swatch-color: #1d3a6b">
+                <input class="swatch-input" type="radio" name="sw-round" value="navy">
+                <span class="swatch-chip" aria-hidden="true"></span>
+                <span class="sr-only">Navy</span>
+              </label>
+              <label class="swatch swatch--round" style="--swatch-color: #4f6b55">
+                <input class="swatch-input" type="radio" name="sw-round" value="moss">
+                <span class="swatch-chip" aria-hidden="true"></span>
+                <span class="sr-only">Moss</span>
+              </label>
+              <label class="swatch swatch--round" style="--swatch-color: #8c2f2a">
+                <input class="swatch-input" type="radio" name="sw-round" value="brick">
+                <span class="swatch-chip" aria-hidden="true"></span>
+                <span class="sr-only">Brick</span>
+              </label>
+              <label class="swatch swatch--round" style="--swatch-color: #c9a66b">
+                <input class="swatch-input" type="radio" name="sw-round" value="sand">
+                <span class="swatch-chip" aria-hidden="true"></span>
+                <span class="sr-only">Sand</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;swatch-set&quot;&gt;
+  &lt;label class=&quot;swatch swatch--round&quot; style=&quot;--swatch-color: #f1ede5&quot;&gt;
+    &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-round&quot; value=&quot;ecru&quot; checked&gt;
+    &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Ecru&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;swatch swatch--round&quot; style=&quot;--swatch-color: #1d3a6b&quot;&gt;
+    &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-round&quot; value=&quot;navy&quot;&gt;
+    &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Navy&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;swatch swatch--round&quot; style=&quot;--swatch-color: #4f6b55&quot;&gt;
+    &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-round&quot; value=&quot;moss&quot;&gt;
+    &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Moss&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;swatch swatch--round&quot; style=&quot;--swatch-color: #8c2f2a&quot;&gt;
+    &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-round&quot; value=&quot;brick&quot;&gt;
+    &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Brick&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;swatch swatch--round&quot; style=&quot;--swatch-color: #c9a66b&quot;&gt;
+    &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-round&quot; value=&quot;sand&quot;&gt;
+    &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Sand&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+          <h3 id="two-tone">Two-tone</h3>
+
+          <p>For a product that is two colours. <code>--swatch-color</code> is the first half and <code>--swatch-color-2</code> the second &mdash; and the name says both, because a split square does not.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="swatch-set">
+              <label class="swatch swatch--duo" style="--swatch-color: #1d3a6b; --swatch-color-2: #f1ede5">
+                <input class="swatch-input" type="radio" name="sw-duo" value="navy-ecru" checked>
+                <span class="swatch-chip" aria-hidden="true"></span>
+                <span class="sr-only">Navy and ecru</span>
+              </label>
+              <label class="swatch swatch--duo" style="--swatch-color: #4f6b55; --swatch-color-2: #c9a66b">
+                <input class="swatch-input" type="radio" name="sw-duo" value="moss-sand">
+                <span class="swatch-chip" aria-hidden="true"></span>
+                <span class="sr-only">Moss and sand</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;swatch-set&quot;&gt;
+  &lt;label class=&quot;swatch swatch--duo&quot; style=&quot;--swatch-color: #1d3a6b; --swatch-color-2: #f1ede5&quot;&gt;
+    &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-duo&quot; value=&quot;navy-ecru&quot; checked&gt;
+    &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Navy and ecru&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;swatch swatch--duo&quot; style=&quot;--swatch-color: #4f6b55; --swatch-color-2: #c9a66b&quot;&gt;
+    &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-duo&quot; value=&quot;moss-sand&quot;&gt;
+    &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Moss and sand&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="out-of-stock">Out of stock</h2>
+
+          <p>Out of stock is not the same as merely unchosen, so it is the input that is <code>disabled</code>: the square is struck through and dimmed, and it cannot be picked or tabbed to. Put the reason in the name &mdash; a struck-through square says nothing to a reader who cannot see it.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="swatch-set">
+              <label class="swatch" style="--swatch-color: #f1ede5">
+                <input class="swatch-input" type="radio" name="sw-stock" value="ecru" checked>
+                <span class="swatch-chip" aria-hidden="true"></span>
+                <span class="sr-only">Ecru</span>
+              </label>
+              <label class="swatch" style="--swatch-color: #1d3a6b">
+                <input class="swatch-input" type="radio" name="sw-stock" value="navy">
+                <span class="swatch-chip" aria-hidden="true"></span>
+                <span class="sr-only">Navy</span>
+              </label>
+              <label class="swatch" style="--swatch-color: #8c2f2a">
+                <input class="swatch-input" type="radio" name="sw-stock" value="brick" disabled>
+                <span class="swatch-chip" aria-hidden="true"></span>
+                <span class="sr-only">Brick, out of stock</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;swatch-set&quot;&gt;
+  &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #f1ede5&quot;&gt;
+    &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-stock&quot; value=&quot;ecru&quot; checked&gt;
+    &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Ecru&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #1d3a6b&quot;&gt;
+    &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-stock&quot; value=&quot;navy&quot;&gt;
+    &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Navy&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #8c2f2a&quot;&gt;
+    &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-stock&quot; value=&quot;brick&quot; disabled&gt;
+    &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;sr-only&quot;&gt;Brick, out of stock&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        </section>
+
+        <section>
+          <h2 id="chosen-name">The chosen name</h2>
+
+          <p><code>swatch-group__value</code> is where the chosen colour is written out, beside the legend. There is no plugin behind it, because what belongs there is the product&rsquo;s own wording &mdash; &ldquo;Navy&rdquo;, &ldquo;Navy / Ecru&rdquo;, &ldquo;2 selected&rdquo; &mdash; and no component can guess that. These are the four lines that drive the first example on this page:</p>
+
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Writing the name</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">document.querySelectorAll(&#x27;[data-swatch-group]&#x27;).forEach((group) =&gt; {
+  const out = group.querySelector(&#x27;[data-swatch-value]&#x27;);
+  if (!out) return;
+  group.addEventListener(&#x27;change&#x27;, () =&gt; {
+    const on = group.querySelector(&#x27;.swatch-input:checked&#x27;);
+    const name = on &amp;&amp; on.parentNode.querySelector(&#x27;.sr-only&#x27;);
+    out.textContent = name ? name.textContent : &#x27;Choose one&#x27;;
+  });
+});</code></pre></div>
+        </div>
+
+          <p>The name comes from the <code>sr-only</code> span, so the visible text and the announced text cannot drift apart.</p>
+
+        </section>
+
+        <section>
+          <h2 id="in-a-form">In a form</h2>
+
+          <p>Colour and size, which is where this component earns its keep. Both are radio groups, each in its own fieldset with its own question, and the size group is the checkbox component wearing radio inputs &mdash; the mark is round or square according to the input type, which is the browser&rsquo;s own doing.</p>
+
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap gap-8">
+              <fieldset class="swatch-group" data-swatch-group>
+                <legend class="swatch-group__legend">
+                  Colour: <span class="swatch-group__value" data-swatch-value>Navy</span>
+                </legend>
+                <div class="swatch-set">
+                  <label class="swatch" style="--swatch-color: #1d3a6b">
+                    <input class="swatch-input" type="radio" name="sw-dress" value="navy" checked>
+                    <span class="swatch-chip" aria-hidden="true"></span>
+                    <span class="sr-only">Navy</span>
+                  </label>
+                  <label class="swatch" style="--swatch-color: #4f6b55">
+                    <input class="swatch-input" type="radio" name="sw-dress" value="moss">
+                    <span class="swatch-chip" aria-hidden="true"></span>
+                    <span class="sr-only">Moss</span>
+                  </label>
+                  <label class="swatch" style="--swatch-color: #c9a66b">
+                    <input class="swatch-input" type="radio" name="sw-dress" value="sand">
+                    <span class="swatch-chip" aria-hidden="true"></span>
+                    <span class="sr-only">Sand</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="checkbox-group checkbox-group--row">
+                <legend class="checkbox-group__legend">Size</legend>
+                <label class="checkbox checkbox--sm">
+                  <input class="checkbox-input" type="radio" name="sw-size" value="s">
+                  <span class="checkbox-mark" aria-hidden="true"></span>
+                  <span class="checkbox-text"><span class="checkbox-label">S</span></span>
+                </label>
+                <label class="checkbox checkbox--sm">
+                  <input class="checkbox-input" type="radio" name="sw-size" value="m" checked>
+                  <span class="checkbox-mark" aria-hidden="true"></span>
+                  <span class="checkbox-text"><span class="checkbox-label">M</span></span>
+                </label>
+                <label class="checkbox checkbox--sm">
+                  <input class="checkbox-input" type="radio" name="sw-size" value="l" disabled>
+                  <span class="checkbox-mark" aria-hidden="true"></span>
+                  <span class="checkbox-text"><span class="checkbox-label">L</span></span>
+                </label>
+              </fieldset>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap gap-8&quot;&gt;
+  &lt;fieldset class=&quot;swatch-group&quot; data-swatch-group&gt;
+    &lt;legend class=&quot;swatch-group__legend&quot;&gt;
+      Colour: &lt;span class=&quot;swatch-group__value&quot; data-swatch-value&gt;Navy&lt;/span&gt;
+    &lt;/legend&gt;
+    &lt;div class=&quot;swatch-set&quot;&gt;
+      &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #1d3a6b&quot;&gt;
+        &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-dress&quot; value=&quot;navy&quot; checked&gt;
+        &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;sr-only&quot;&gt;Navy&lt;/span&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #4f6b55&quot;&gt;
+        &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-dress&quot; value=&quot;moss&quot;&gt;
+        &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;sr-only&quot;&gt;Moss&lt;/span&gt;
+      &lt;/label&gt;
+      &lt;label class=&quot;swatch&quot; style=&quot;--swatch-color: #c9a66b&quot;&gt;
+        &lt;input class=&quot;swatch-input&quot; type=&quot;radio&quot; name=&quot;sw-dress&quot; value=&quot;sand&quot;&gt;
+        &lt;span class=&quot;swatch-chip&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;sr-only&quot;&gt;Sand&lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/fieldset&gt;
+
+  &lt;fieldset class=&quot;checkbox-group checkbox-group--row&quot;&gt;
+    &lt;legend class=&quot;checkbox-group__legend&quot;&gt;Size&lt;/legend&gt;
+    &lt;label class=&quot;checkbox checkbox--sm&quot;&gt;
+      &lt;input class=&quot;checkbox-input&quot; type=&quot;radio&quot; name=&quot;sw-size&quot; value=&quot;s&quot;&gt;
+      &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;checkbox-text&quot;&gt;&lt;span class=&quot;checkbox-label&quot;&gt;S&lt;/span&gt;&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;checkbox checkbox--sm&quot;&gt;
+      &lt;input class=&quot;checkbox-input&quot; type=&quot;radio&quot; name=&quot;sw-size&quot; value=&quot;m&quot; checked&gt;
+      &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;checkbox-text&quot;&gt;&lt;span class=&quot;checkbox-label&quot;&gt;M&lt;/span&gt;&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;checkbox checkbox--sm&quot;&gt;
+      &lt;input class=&quot;checkbox-input&quot; type=&quot;radio&quot; name=&quot;sw-size&quot; value=&quot;l&quot; disabled&gt;
+      &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;checkbox-text&quot;&gt;&lt;span class=&quot;checkbox-label&quot;&gt;L&lt;/span&gt;&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/fieldset&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">One name per group</p>
+              <p>Radio inputs are grouped by their <code>name</code> across the whole document, not by the element they sit in. Two swatch sets sharing a <code>name</code> are one control, and choosing in the second clears the first. Every example on this page uses a name of its own for that reason.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="classes">Classes</h2>
+
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>.swatch</code></td><td>The <code>&lt;label&gt;</code> around one option.</td></tr>
+                <tr><td><code>.swatch-input</code></td><td>The real radio or checkbox, made transparent over the square.</td></tr>
+                <tr><td><code>.swatch-chip</code></td><td>The square. Decoration &mdash; it carries <code>aria-hidden</code>.</td></tr>
+                <tr><td><code>.swatch--sm</code></td><td>24px instead of 32px.</td></tr>
+                <tr><td><code>.swatch--lg</code></td><td>44px.</td></tr>
+                <tr><td><code>.swatch--round</code></td><td>A circle.</td></tr>
+                <tr><td><code>.swatch--tick</code></td><td>A tick inside the square as well as the ring around it.</td></tr>
+                <tr><td><code>.swatch--duo</code></td><td>Two colours, split diagonally, from <code>--swatch-color-2</code>.</td></tr>
+                <tr><td><code>.swatch-set</code></td><td>A row of options that wraps.</td></tr>
+                <tr><td><code>.swatch-group</code></td><td>On a <code>&lt;fieldset&gt;</code>.</td></tr>
+                <tr><td><code>.swatch-group__legend</code></td><td>On its <code>&lt;legend&gt;</code>.</td></tr>
+                <tr><td><code>.swatch-group__value</code></td><td>The chosen name beside the legend. The page writes the text.</td></tr>
+                <tr><td><code>--swatch-color</code></td><td>The colour of one square. Product data, so it is set at the call site.</td></tr>
+                <tr><td><code>--swatch-color-2</code></td><td>The second half of a <code>swatch--duo</code>.</td></tr>
+                <tr><td><code>--swatch-ink</code></td><td>The tick colour on a light swatch. White by default.</td></tr>
+                <tr><td><code>--swatch-size</code></td><td>The square. 32px.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2 id="accessibility">Accessibility</h2>
+
+          <ul>
+            <li>Every option carries its name in an <code>sr-only</code> span. This is the whole accessibility story of the component: the square is a picture of the answer, and the name is the answer.</li>
+            <li>The input is transparent, not hidden, so it keeps its place in the focus order. Arrow keys move through a radio group, and the group is reached with one <kbd>Tab</kbd> &mdash; both are the browser&rsquo;s, not ours.</li>
+            <li><code>.swatch-chip</code> carries <code>aria-hidden="true"</code>, because the colour it draws is already named.</li>
+            <li>The focus ring is drawn on the square from <code>:focus-visible</code> on the input, in <code>--primary</code>, and offset so it clears the selected ring rather than merging with it.</li>
+            <li>The selected ring is <code>--ink</code> on <code>--surface</code>, which clears 3:1 as a non-text indicator in both modes whatever the swatch colour is &mdash; which is exactly why it is not drawn in the colour.</li>
+            <li>An unavailable option says so in its name (&ldquo;Brick, out of stock&rdquo;). The strike-through and the dimming are for the people who can see them; the words are for everyone.</li>
+            <li>The group is a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>, so the question is tied to the answers. The name written beside the legend is a convenience, not the label.</li>
+          </ul>
+
+        </section>
+
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script>
+  /* The chosen colour, written out beside the legend. The name comes from the
+     sr-only span, so the visible text and the announced text cannot drift. */
+  document.querySelectorAll('[data-swatch-group]').forEach(function (group) {
+    var out = group.querySelector('[data-swatch-value]');
+    if (!out) return;
+    group.addEventListener('change', function () {
+      var on = group.querySelector('.swatch-input:checked');
+      var name = on && on.parentNode.querySelector('.sr-only');
+      out.textContent = name ? name.textContent : 'Choose one';
+    });
+  });
+</script>
+</body>
+</html>

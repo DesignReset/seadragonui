@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress | Cork Admin Docs</title>
+  <meta name="description" content="The progress component: linear bars in five colours and four sizes, a split bar, an indeterminate state, and a circular ring that needs no arithmetic.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../progress/progress.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/progress.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>Progress</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">Three facts that have to agree &mdash; the bar, the readout and the ARIA &mdash; written from one number.</p>
+      </header>
+
+      <article class="docs-prose">
+        <!-- =====================================================================
+             The component itself lives in html/components/progress.html and
+             seadragonui/progress/. Every example below is the real component,
+             rendered once and escaped into the Code panel beside it.
+             ================================================================== -->
+          <p>A progress bar is three facts that have to agree: the width of the bar, the number in the readout, and <code>aria-valuenow</code>. The stylesheet draws the first from one custom property; <code>progress.js</code> exists so that one call writes all three, because keeping them in step by hand is where the bug lives.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A bar that disagrees with its ARIA is worse than no bar</p>
+              <p>A track filled to 72% above an <code>aria-valuenow</code> left at 0 is confidently wrong, to exactly the reader who cannot see the bar and has nothing else to go on. If you set the width by hand, set the attribute in the same breath.</p>
+            </div>
+          </div>
+        <h2 id="markup">Markup</h2>
+          <p>The value is a bare number, 0 to 100, in <code>--progress-pct</code> &mdash; not a width. That keeps the one number in one place, and it is the same number <code>aria-valuenow</code> carries, so the two cannot drift into different units.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="progress">
+              <div class="progress-head">
+                <span class="progress-label" id="p-storage">Storage</span>
+                <span class="progress-value">72%</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-labelledby="p-storage"
+                   aria-valuenow="72" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="--progress-pct: 72"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;progress&quot;&gt;
+  &lt;div class=&quot;progress-head&quot;&gt;
+    &lt;span class=&quot;progress-label&quot; id=&quot;p-storage&quot;&gt;Storage&lt;/span&gt;
+    &lt;span class=&quot;progress-value&quot;&gt;72%&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;progress-track&quot; role=&quot;progressbar&quot; aria-labelledby=&quot;p-storage&quot;
+       aria-valuenow=&quot;72&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+    &lt;div class=&quot;progress-bar&quot; style=&quot;--progress-pct: 72&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The role goes on the track, and the label stays outside it</p>
+              <p><code>role="progressbar"</code> belongs on <code>.progress-track</code>, the gauge&rsquo;s full extent &mdash; the thing the value is a fraction <em>of</em>. A progressbar&rsquo;s accessible name comes from <code>aria-label</code> or <code>aria-labelledby</code>, never from its contents, so putting the role on the wrapper would stop the label and the readout inside it being read as text at all. That is why they live outside the track and point in with <code>aria-labelledby</code>.</p>
+            </div>
+          </div>
+        <h2 id="sizes">Sizes and colours</h2>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="space-y-5">
+              <div class="progress-track progress-track--xs" role="progressbar" aria-label="Extra small"
+                   aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="--progress-pct: 30"></div>
+              </div>
+              <div class="progress-track progress-track--sm progress-track--info" role="progressbar" aria-label="Small"
+                   aria-valuenow="45" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="--progress-pct: 45"></div>
+              </div>
+              <div class="progress-track progress-track--success" role="progressbar" aria-label="Default"
+                   aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="--progress-pct: 60"></div>
+              </div>
+              <div class="progress-track progress-track--lg progress-track--warning" role="progressbar" aria-label="Large"
+                   aria-valuenow="78" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="--progress-pct: 78"></div>
+              </div>
+              <div class="progress-track progress-track--lg progress-track--danger" role="progressbar" aria-label="Over quota"
+                   aria-valuenow="96" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="--progress-pct: 96"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;space-y-5&quot;&gt;
+  &lt;div class=&quot;progress-track progress-track--xs&quot; role=&quot;progressbar&quot; aria-label=&quot;Extra small&quot;
+       aria-valuenow=&quot;30&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+    &lt;div class=&quot;progress-bar&quot; style=&quot;--progress-pct: 30&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;progress-track progress-track--sm progress-track--info&quot; role=&quot;progressbar&quot; aria-label=&quot;Small&quot;
+       aria-valuenow=&quot;45&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+    &lt;div class=&quot;progress-bar&quot; style=&quot;--progress-pct: 45&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;progress-track progress-track--success&quot; role=&quot;progressbar&quot; aria-label=&quot;Default&quot;
+       aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+    &lt;div class=&quot;progress-bar&quot; style=&quot;--progress-pct: 60&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;progress-track progress-track--lg progress-track--warning&quot; role=&quot;progressbar&quot; aria-label=&quot;Large&quot;
+       aria-valuenow=&quot;78&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+    &lt;div class=&quot;progress-bar&quot; style=&quot;--progress-pct: 78&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;progress-track progress-track--lg progress-track--danger&quot; role=&quot;progressbar&quot; aria-label=&quot;Over quota&quot;
+       aria-valuenow=&quot;96&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+    &lt;div class=&quot;progress-bar&quot; style=&quot;--progress-pct: 96&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Every accent clears 3:1 on the track</p>
+              <p>The track is <code>--soft</code>, a quiet step by design, so the bar&rsquo;s own colour carries the contrast. Measured across all seven accents in both themes, the worst case is <code>--muted</code> at 4.32:1 in light &mdash; comfortably over the 3:1 a non-text signal needs.</p>
+            </div>
+          </div>
+        <h2 id="split">A split bar</h2>
+          <p>One quota divided between categories. The segments butt together and the track clips the end caps, so only the outer two are rounded.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="progress">
+              <div class="progress-head">
+                <span class="progress-label">Library</span>
+                <span class="progress-value">36 GB of 50 GB</span>
+              </div>
+              <div class="progress-track progress-track--lg progress-track--split" role="img"
+                   aria-label="Library: 46% photos, 18% video, 8% other. 72% of 50 GB used.">
+                <span class="progress-seg progress-seg--primary" style="--progress-pct: 46"></span>
+                <span class="progress-seg progress-seg--info" style="--progress-pct: 18"></span>
+                <span class="progress-seg progress-seg--warning" style="--progress-pct: 8"></span>
+              </div>
+              <ul class="progress-legend">
+                <li><span class="progress-key progress-key--primary" aria-hidden="true"></span>Photos 23 GB</li>
+                <li><span class="progress-key progress-key--info" aria-hidden="true"></span>Video 9 GB</li>
+                <li><span class="progress-key progress-key--warning" aria-hidden="true"></span>Other 4 GB</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;progress&quot;&gt;
+  &lt;div class=&quot;progress-head&quot;&gt;
+    &lt;span class=&quot;progress-label&quot;&gt;Library&lt;/span&gt;
+    &lt;span class=&quot;progress-value&quot;&gt;36 GB of 50 GB&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;progress-track progress-track--lg progress-track--split&quot; role=&quot;img&quot;
+       aria-label=&quot;Library: 46% photos, 18% video, 8% other. 72% of 50 GB used.&quot;&gt;
+    &lt;span class=&quot;progress-seg progress-seg--primary&quot; style=&quot;--progress-pct: 46&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;progress-seg progress-seg--info&quot; style=&quot;--progress-pct: 18&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;progress-seg progress-seg--warning&quot; style=&quot;--progress-pct: 8&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;ul class=&quot;progress-legend&quot;&gt;
+    &lt;li&gt;&lt;span class=&quot;progress-key progress-key--primary&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Photos 23 GB&lt;/li&gt;
+    &lt;li&gt;&lt;span class=&quot;progress-key progress-key--info&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Video 9 GB&lt;/li&gt;
+    &lt;li&gt;&lt;span class=&quot;progress-key progress-key--warning&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Other 4 GB&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A split bar is not a progressbar, on purpose</p>
+              <p>A progressbar carries exactly one value. A bar split three ways has three, and no single <code>aria-valuenow</code> tells the truth about it. So it is <code>role="img"</code> with a label that states the whole split &mdash; because the bar really is one picture of several numbers &mdash; and the legend beside it carries the same numbers in text. This is a deliberate difference from the bars above, not an oversight.</p>
+            </div>
+          </div>
+        <h2 id="indeterminate">Indeterminate</h2>
+          <p>Work whose end is not known. The bar is a short run crossing the track, so it reads as &ldquo;going on&rdquo; rather than as a particular amount.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="progress-track progress-track--indeterminate" role="progressbar"
+                 aria-label="Loading results">
+              <div class="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;progress-track progress-track--indeterminate&quot; role=&quot;progressbar&quot;
+     aria-label=&quot;Loading results&quot;&gt;
+  &lt;div class=&quot;progress-bar&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">It omits <code>aria-valuenow</code> rather than setting it to 0</p>
+              <p>That is how ARIA spells &ldquo;I don&rsquo;t know&rdquo;. A progressbar with no <code>aria-valuenow</code> is announced as busy; one at 0 is announced as having done nothing. Those are different claims and only one of them is true. <code>set(null)</code> does this for you.</p>
+            </div>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Reduced motion slows it rather than stopping it</p>
+              <p>An indeterminate indicator is information, not decoration &mdash; it is the only thing saying the page is still working. Removing its motion outright would leave a still bar that reads as stalled, so under <code>prefers-reduced-motion</code> it is slowed to a single steady linear pass. The determinate transitions do go: there the bar&rsquo;s position carries the meaning and the animation to it carries none.</p>
+            </div>
+          </div>
+        <h2 id="ring">The ring</h2>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="flex flex-wrap items-center gap-6">
+              <div class="progress-ring progress-ring--sm" role="progressbar" aria-label="Small"
+                   aria-valuenow="35" aria-valuemin="0" aria-valuemax="100" style="--progress-pct: 35">
+                <svg class="progress-ring-svg" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle class="progress-ring-rail" cx="24" cy="24" r="20" pathLength="100"/>
+                  <circle class="progress-ring-bar" cx="24" cy="24" r="20" pathLength="100"/>
+                </svg>
+                <span class="progress-ring-text">35%</span>
+              </div>
+              <div class="progress-ring" role="progressbar" aria-label="Upload"
+                   aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" style="--progress-pct: 72">
+                <svg class="progress-ring-svg" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle class="progress-ring-rail" cx="24" cy="24" r="20" pathLength="100"/>
+                  <circle class="progress-ring-bar" cx="24" cy="24" r="20" pathLength="100"/>
+                </svg>
+                <span class="progress-ring-text">72%</span>
+              </div>
+              <div class="progress-ring progress-ring--lg progress-ring--success" role="progressbar" aria-label="Done"
+                   aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="--progress-pct: 100">
+                <svg class="progress-ring-svg" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle class="progress-ring-rail" cx="24" cy="24" r="20" pathLength="100"/>
+                  <circle class="progress-ring-bar" cx="24" cy="24" r="20" pathLength="100"/>
+                </svg>
+                <span class="progress-ring-text">100%</span>
+              </div>
+              <div class="progress-ring progress-ring--indeterminate progress-ring--info" role="progressbar"
+                   aria-label="Working">
+                <svg class="progress-ring-svg" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle class="progress-ring-rail" cx="24" cy="24" r="20" pathLength="100"/>
+                  <circle class="progress-ring-bar" cx="24" cy="24" r="20" pathLength="100"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;flex flex-wrap items-center gap-6&quot;&gt;
+  &lt;div class=&quot;progress-ring progress-ring--sm&quot; role=&quot;progressbar&quot; aria-label=&quot;Small&quot;
+       aria-valuenow=&quot;35&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; style=&quot;--progress-pct: 35&quot;&gt;
+    &lt;svg class=&quot;progress-ring-svg&quot; viewBox=&quot;0 0 48 48&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;circle class=&quot;progress-ring-rail&quot; cx=&quot;24&quot; cy=&quot;24&quot; r=&quot;20&quot; pathLength=&quot;100&quot;/&gt;
+      &lt;circle class=&quot;progress-ring-bar&quot; cx=&quot;24&quot; cy=&quot;24&quot; r=&quot;20&quot; pathLength=&quot;100&quot;/&gt;
+    &lt;/svg&gt;
+    &lt;span class=&quot;progress-ring-text&quot;&gt;35%&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;progress-ring&quot; role=&quot;progressbar&quot; aria-label=&quot;Upload&quot;
+       aria-valuenow=&quot;72&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; style=&quot;--progress-pct: 72&quot;&gt;
+    &lt;svg class=&quot;progress-ring-svg&quot; viewBox=&quot;0 0 48 48&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;circle class=&quot;progress-ring-rail&quot; cx=&quot;24&quot; cy=&quot;24&quot; r=&quot;20&quot; pathLength=&quot;100&quot;/&gt;
+      &lt;circle class=&quot;progress-ring-bar&quot; cx=&quot;24&quot; cy=&quot;24&quot; r=&quot;20&quot; pathLength=&quot;100&quot;/&gt;
+    &lt;/svg&gt;
+    &lt;span class=&quot;progress-ring-text&quot;&gt;72%&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;progress-ring progress-ring--lg progress-ring--success&quot; role=&quot;progressbar&quot; aria-label=&quot;Done&quot;
+       aria-valuenow=&quot;100&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; style=&quot;--progress-pct: 100&quot;&gt;
+    &lt;svg class=&quot;progress-ring-svg&quot; viewBox=&quot;0 0 48 48&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;circle class=&quot;progress-ring-rail&quot; cx=&quot;24&quot; cy=&quot;24&quot; r=&quot;20&quot; pathLength=&quot;100&quot;/&gt;
+      &lt;circle class=&quot;progress-ring-bar&quot; cx=&quot;24&quot; cy=&quot;24&quot; r=&quot;20&quot; pathLength=&quot;100&quot;/&gt;
+    &lt;/svg&gt;
+    &lt;span class=&quot;progress-ring-text&quot;&gt;100%&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;progress-ring progress-ring--indeterminate progress-ring--info&quot; role=&quot;progressbar&quot;
+       aria-label=&quot;Working&quot;&gt;
+    &lt;svg class=&quot;progress-ring-svg&quot; viewBox=&quot;0 0 48 48&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;circle class=&quot;progress-ring-rail&quot; cx=&quot;24&quot; cy=&quot;24&quot; r=&quot;20&quot; pathLength=&quot;100&quot;/&gt;
+      &lt;circle class=&quot;progress-ring-bar&quot; cx=&quot;24&quot; cy=&quot;24&quot; r=&quot;20&quot; pathLength=&quot;100&quot;/&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title"><code>pathLength="100"</code> is why this needs no maths</p>
+              <p>It tells the browser to treat the circle&rsquo;s length as 100 whatever its radius actually is, so <code>stroke-dasharray</code> can be written in percent &mdash; <code>var(--progress-pct) 100</code> &mdash; and no <code>2&pi;r</code> is computed anywhere. Change the radius or the viewBox and nothing else moves. Without it the dash array has to be recalculated in script every time the size changes, which is the usual reason a ring component needs JavaScript at all. This one does not.</p>
+            </div>
+          </div>
+          <p>The ring is an SVG circle rather than a conic-gradient, for two reasons that both show at small sizes: a stroke takes a round cap and a gradient&rsquo;s hard edge cannot, and a stroke antialiases cleanly on the curve where a conic sweep tends to stair-step.</p>
+        <h2 id="inline">In a table cell</h2>
+          <p><code>progress--inline</code> puts the readout beside the bar instead of above it.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+          <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="progress progress--inline" style="max-width: 20rem">
+              <div class="progress-track progress-track--sm" role="progressbar" aria-label="Rendering"
+                   aria-valuenow="64" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="--progress-pct: 64"></div>
+              </div>
+              <div class="progress-head"><span class="progress-value">64%</span></div>
+            </div>
+          </div>
+
+          <div class="docs-example__panel" data-example-panel="code" hidden>
+            <pre><code class="language-html">&lt;div class=&quot;progress progress--inline&quot; style=&quot;max-width: 20rem&quot;&gt;
+  &lt;div class=&quot;progress-track progress-track--sm&quot; role=&quot;progressbar&quot; aria-label=&quot;Rendering&quot;
+       aria-valuenow=&quot;64&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+    &lt;div class=&quot;progress-bar&quot; style=&quot;--progress-pct: 64&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;progress-head&quot;&gt;&lt;span class=&quot;progress-value&quot;&gt;64%&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+        <h2 id="script">Driving it from script</h2>
+          <p>Put <code>data-progress</code> on the gauge &mdash; the element carrying <code>role="progressbar"</code>, not the wrapper &mdash; and <code>set()</code> writes the width, the readout and the ARIA from one number.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">The API</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { Progress } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.Progress
+
+const gauge = Progress.get(document.querySelector(&#x27;#upload&#x27;));
+
+gauge.set(42);        // bar, readout and aria-valuenow, from one number
+gauge.add(10);        // -&gt; 52
+gauge.set(null);      // indeterminate: drops aria-valuenow, starts the sweep
+gauge.set(100);
+gauge.reset();        // back to the floor</code></pre></div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Attribute</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>value</code></td><td><code>data-progress-value</code></td><td><code>0</code></td><td>The starting value. Falls back to <code>aria-valuenow</code>.</td></tr>
+                <tr><td><code>min</code></td><td><code>data-progress-min</code></td><td><code>0</code></td><td>Falls back to <code>aria-valuemin</code>.</td></tr>
+                <tr><td><code>max</code></td><td><code>data-progress-max</code></td><td><code>100</code></td><td>Falls back to <code>aria-valuemax</code>.</td></tr>
+                <tr><td><code>format</code></td><td><code>data-progress-format</code></td><td><code>'percent'</code></td><td><code>'percent'</code>, <code>'value'</code>, <code>'fraction'</code> for &ldquo;18 of 24&rdquo;, or a function.</td></tr>
+                <tr><td><code>root</code></td><td>&mdash;</td><td><code>document</code></td><td>Where to look for <code>[data-progress]</code>.</td></tr>
+                <tr><td><code>onChange</code></td><td>&mdash;</td><td><code>null</code></td><td>Called with the instance and the same detail as the event.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>There is also <code>data-progress-indeterminate</code>, a bare attribute that opens the gauge with no value.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Call</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>value()</code>, <code>percent()</code></td><td>Read the current value, or null when indeterminate.</td></tr>
+                <tr><td><code>set(n)</code></td><td>One number in, three places written. <code>null</code> means indeterminate.</td></tr>
+                <tr><td><code>add(d)</code></td><td>A step. From indeterminate it starts at the floor rather than at NaN.</td></tr>
+                <tr><td><code>reset()</code></td><td>Back to <code>min</code>.</td></tr>
+                <tr><td><code>destroy()</code></td><td>Forget the instance.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col">Detail</th><th scope="col">When</th></tr></thead>
+              <tbody>
+                <tr><td><code>progress:change</code></td><td><code>{ progress, value, percent, indeterminate }</code></td><td>The value changed. Bubbles from the gauge.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="parts">Parts</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">Element</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>.progress</code></td><td><code>&lt;div&gt;</code></td><td>The wrapper: a label row and a track.</td></tr>
+                <tr><td><code>.progress-head</code></td><td><code>&lt;div&gt;</code></td><td>The label row. Outside the track, deliberately.</td></tr>
+                <tr><td><code>.progress-label</code></td><td><code>&lt;span&gt;</code></td><td>What is being counted. Point <code>aria-labelledby</code> at it.</td></tr>
+                <tr><td><code>.progress-value</code></td><td><code>&lt;span&gt;</code></td><td>The readout. Tabular figures, so it does not shuffle as it counts.</td></tr>
+                <tr><td><code>.progress-track</code></td><td><code>&lt;div&gt;</code></td><td>The gauge. This carries <code>role="progressbar"</code>.</td></tr>
+                <tr><td><code>.progress-bar</code></td><td><code>&lt;div&gt;</code></td><td>The filled part. Width comes from <code>--progress-pct</code>.</td></tr>
+                <tr><td><code>.progress-seg</code></td><td><code>&lt;span&gt;</code></td><td>One band of a split bar.</td></tr>
+                <tr><td><code>.progress-legend</code>, <code>.progress-key</code></td><td><code>&lt;ul&gt;</code>, <code>&lt;span&gt;</code></td><td>The key beside a split bar.</td></tr>
+                <tr><td><code>.progress-ring</code></td><td><code>&lt;div&gt;</code></td><td>The circular gauge. This carries the role.</td></tr>
+                <tr><td><code>.progress-ring-rail</code>, <code>.progress-ring-bar</code></td><td><code>&lt;circle&gt;</code></td><td>The groove and the arc. Both need <code>pathLength="100"</code>.</td></tr>
+                <tr><td><code>.progress-ring-text</code></td><td><code>&lt;span&gt;</code></td><td>The readout in the hole.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="modifiers">Modifiers</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">On</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>--xs</code>, <code>--sm</code>, <code>--lg</code></td><td><code>.progress</code> or <code>.progress-track</code></td><td>4px, 6px and 12px; 8px is the default.</td></tr>
+                <tr><td><code>--info</code>, <code>--success</code>, <code>--warning</code>, <code>--danger</code>, <code>--neutral</code></td><td><code>.progress</code>, <code>.progress-track</code>, <code>.progress-seg</code>, <code>.progress-key</code> or <code>.progress-ring</code></td><td>Sets <code>--progress-accent</code>.</td></tr>
+                <tr><td><code>.progress-track--split</code></td><td><code>.progress-track</code></td><td>Several bands in one track.</td></tr>
+                <tr><td><code>.progress-track--indeterminate</code></td><td><code>.progress-track</code></td><td>A sweeping run instead of a value.</td></tr>
+                <tr><td><code>.progress-ring--indeterminate</code></td><td><code>.progress-ring</code></td><td>A spinning arc instead of a value.</td></tr>
+                <tr><td><code>.progress-ring--sm</code>, <code>.progress-ring--lg</code></td><td><code>.progress-ring</code></td><td>36px and 72px; 48px is the default.</td></tr>
+                <tr><td><code>.progress--inline</code></td><td><code>.progress</code></td><td>Readout beside the bar, for a table cell.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The variables are <code>--progress-h</code>, <code>--progress-gap</code>, <code>--progress-accent</code>, <code>--progress-rail</code>, <code>--progress-ring-size</code> and <code>--progress-ring-w</code>.</p>
+        <h2 id="accessibility">Accessibility</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                <tr><td>The role is on the track</td><td>It is the gauge&rsquo;s full extent &mdash; the thing the value is a fraction of. The wrapper is only a box holding it and a label.</td></tr>
+                <tr><td>The label and readout sit outside the gauge</td><td>A progressbar&rsquo;s name comes from <code>aria-label</code> or <code>aria-labelledby</code>, not from its contents, so anything inside it stops being read as text. The script warns in the console when a gauge has the role and no name.</td></tr>
+                <tr><td><code>aria-valuetext</code> only when the number would mislead</td><td>It <em>replaces</em> the number a screen reader would otherwise work out, so setting it to &ldquo;72%&rdquo; duplicates what is already announced. Leaving it off a gauge counting files, though, has the reader hear &ldquo;72&rdquo; when the truth is &ldquo;18 of 24&rdquo;. The script sets it only for a non-percent format.</td></tr>
+                <tr><td>Indeterminate omits <code>aria-valuenow</code></td><td>A progressbar with no value is announced as busy; one at 0 is announced as having done nothing.</td></tr>
+                <tr><td>A split bar is <code>role="img"</code></td><td>Three numbers cannot be told by one <code>aria-valuenow</code>. The label states the whole split, and the legend repeats it in text.</td></tr>
+                <tr><td>A 1% bar is still visible</td><td>A sliver narrower than the track&rsquo;s own corner radius rounds away to nothing, and an invisible 1% reads as 0%. So the bar carries a minimum width &mdash; dropped again at exactly <code>aria-valuenow="0"</code>, where a stub would read as &ldquo;started&rdquo;. The test is the ARIA value rather than the inline style, because matching on the style attribute&rsquo;s text would be a substring guess.</td></tr>
+                <tr><td>Reduced motion slows the sweep instead of removing it</td><td>A still indeterminate bar reads as stalled, which is a worse lie than the motion was a problem.</td></tr>
+              </tbody>
+            </table>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script type="module">
+  import { Progress } from '../../progress/progress.js';
+
+  Progress();
+</script>
+</body>
+</html>

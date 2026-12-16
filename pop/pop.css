@@ -1,0 +1,261 @@
+/* Popover component — a small panel attached to the thing that opened it
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   Markup:
+     <button class="btn btn-outline" type="button" popovertarget="pop-share">Share</button>
+
+     <div class="pop-panel" id="pop-share" popover data-pop>
+       <header class="pop-head">
+         <h3 class="pop-title">Share this report</h3>
+         <button class="pop-close" type="button" aria-label="Close"
+                 popovertarget="pop-share" popovertargetaction="hide">&times;</button>
+       </header>
+       <div class="pop-body">...</div>
+       <footer class="pop-foot">...</footer>
+       <span class="pop-arrow" aria-hidden="true"></span>
+     </div>
+
+   IT IS BUILT ON THE NATIVE popover ATTRIBUTE, and that is the whole reason
+   this component is short. The browser gives, for no script at all:
+     - the top layer, so the panel is above everything and is clipped by
+       nothing — not by .table-wrap, not by a card, not by any z-index
+     - light dismiss: a click outside closes it
+     - Escape closes it
+     - the focus returns to the button that opened it
+     - only one auto popover open at a time, so two of them cannot fight
+   `popovertarget` on a button opens it; `popovertargetaction="hide"` on the
+   close button closes it. No JavaScript is involved in any of that.
+
+   THERE IS NO WRAPPER ELEMENT, because the browser does not need one: the
+   button and the panel are tied together by popovertarget and id, so the
+   panel can sit at the end of <body> — which is where it belongs, out of the
+   way of whatever the button is inside.
+
+   WHAT THE SCRIPT ADDS is the position, and only the position. Without it the
+   panel opens in the middle of the viewport, which is the UA's own placement:
+   a small centred card. It opens, it closes, it dismisses, it returns focus —
+   it is simply not beside its button. That is this component's trade for the
+   top layer, and it is worth it: an element in the top layer is positioned
+   against the viewport, so nothing in CSS alone can put it next to a trigger
+   that may be anywhere on the page. pop.js also wires aria-expanded and the
+   dialog semantics. See pop.js.
+
+   THE ARROW IS HIDDEN UNTIL IT IS ANCHORED. A centred panel with an arrow on
+   it is pointing at nothing, so the arrow only appears once Anchor has
+   settled a side and set [data-placement].
+
+   WHY A POPOVER AND NOT A TOOLTIP: everything you can click, tab to or read
+   at length. A tooltip cannot be reached by keyboard or by touch, so a link
+   or a button inside one is unreachable. Everything in here is reachable.
+   And why not a modal: a modal takes the page away until it is answered;
+   this leaves the page alive behind it. */
+
+:root {
+  --pop-w: 18rem;
+  --pop-radius: 12px;
+  --pop-arrow: 10px;
+  --pop-pad: 12px 14px;
+}
+
+@layer components {
+
+  /* ---- The panel -------------------------------------------------------- */
+  /* The UA stylesheet gives [popover] a border, padding, a background and
+     `inset: 0; margin: auto`. The first four are replaced here; the last two
+     are left in place on purpose, because they are what centres the panel in
+     the viewport when there is no script to place it. */
+  .pop-panel {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(var(--pop-w), calc(100vw - 24px));
+    height: fit-content;
+    max-height: calc(100vh - 24px);
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--pop-radius);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 12px 32px -8px rgb(0 0 0 / .22), 0 2px 6px rgb(0 0 0 / .06);
+    /* visible, so the arrow can sit outside the edge. The scrolling belongs
+       to .pop-body, the same split the modal makes. */
+    overflow: visible;
+
+    /* Discrete properties — display, and the top layer itself — have to be
+       told to take part, or the panel appears and vanishes with no
+       transition at all. A browser that does not know `allow-discrete`
+       ignores the whole shorthand value and the panel simply appears, which
+       is the right thing to degrade to. */
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity .14s ease,
+      transform .14s ease,
+      overlay .14s allow-discrete,
+      display .14s allow-discrete;
+  }
+
+  .pop-panel:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The state to animate FROM. Without this the panel is already at its open
+     styles the moment it is displayed, and there is nothing to transition. */
+  @starting-style {
+    .pop-panel:popover-open {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  /* Anchor has settled a side, so the centring has to go: `inset` it clears
+     itself, but `margin: auto` would still pull the panel back towards the
+     middle of the viewport. */
+  .pop-panel[data-placement] { margin: 0; }
+
+  /* The trigger has scrolled out of its own clipping ancestor. visibility,
+     not display, so the panel stays measurable for the next update. */
+  .pop-panel[data-anchor-hidden] { visibility: hidden; }
+
+  /* A browser with no popover support ignores the attribute altogether, which
+     would leave this panel sitting in the page as a card centred over the
+     content, with nothing to close it — and the opacity above would make it
+     an invisible one still swallowing clicks. Both are worse than absent, so
+     it is taken out. The feature is in Chrome 114, Safari 17 and Firefox 125
+     and later; the kit already asks for :has(), color-mix() and oklch(), all
+     of the same vintage. */
+  @supports not selector(:popover-open) {
+    .pop-panel { display: none; }
+  }
+
+  /* ---- Head ------------------------------------------------------------- */
+  .pop-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: var(--pop-pad);
+    padding-bottom: 8px;
+  }
+
+  .pop-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  /* Closing is already on Escape and on a click outside, so this is the third
+     way and the only visible one. It is a real button with
+     popovertargetaction="hide", so it needs no handler. */
+  .pop-close {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    /* 28px rather than the 24px floor, because it sits in a corner where a
+       near miss closes nothing and is easy to blame on the panel. */
+    width: 28px;
+    height: 28px;
+    margin: -4px -4px 0 0;
+    padding: 0;
+    appearance: none;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color .12s ease, color .12s ease;
+  }
+  .pop-close:hover { background: var(--soft); color: var(--ink); }
+
+  /* ---- Body ------------------------------------------------------------- */
+  /* The scrolling part, so a long popover stays inside the viewport while the
+     arrow keeps sticking out of the panel's own edge. */
+  .pop-body {
+    max-height: 60vh;
+    padding: var(--pop-pad);
+    overflow-y: auto;
+    overscroll-behavior: contain;          /* no scroll chaining to the page */
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  /* A head above it has already paid the top padding. */
+  .pop-head + .pop-body { padding-top: 0; }
+
+  .pop-body :where(p) { margin: 0 0 8px; }
+  .pop-body :where(p:last-child) { margin-bottom: 0; }
+
+  /* ---- Foot ------------------------------------------------------------- */
+  .pop-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: var(--pop-pad);
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  /* A divider directly under the head would be drawing a line under nothing. */
+  .pop-head + .pop-foot { border-top: 0; }
+
+  /* ---- The arrow -------------------------------------------------------- */
+  /* A rotated square with two of its borders showing, so it reads as a
+     continuation of the panel's own edge rather than a triangle stuck to it.
+     Hidden until Anchor has chosen a side — see the note at the top. */
+  .pop-arrow {
+    display: none;
+    position: absolute;
+    width: var(--pop-arrow);
+    height: var(--pop-arrow);
+    rotate: 45deg;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .pop-panel[data-placement] .pop-arrow { display: block; }
+
+  /* Two of the four borders are inside the panel and would be drawn across
+     its background, so each placement hides the pair facing the panel. The
+     attribute starts with the side, which is why these are ^= selectors:
+     "top" also covers "top-start" and "top-end". */
+  .pop-panel[data-placement^="top"] .pop-arrow { border-top: 0; border-inline-start: 0; }
+  .pop-panel[data-placement^="bottom"] .pop-arrow { border-bottom: 0; border-inline-end: 0; }
+  .pop-panel[data-placement^="left"] .pop-arrow { border-bottom: 0; border-inline-start: 0; }
+  .pop-panel[data-placement^="right"] .pop-arrow { border-top: 0; border-inline-end: 0; }
+
+  /* ---- Widths ----------------------------------------------------------- */
+  .pop--sm { --pop-w: 14rem; }
+  .pop--wide { --pop-w: 24rem; }
+
+  /* A plain panel with one block of text and no head, foot or arrow. */
+  .pop--plain .pop-body { padding: 10px 12px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pop-panel { transition: none; transform: none; }
+    @starting-style {
+      .pop-panel:popover-open { transform: none; }
+    }
+  }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  /* On the close button, and on the panel itself — pop.js puts focus on the
+     panel when it opens, so that the title and the body are read before the
+     controls, and a focused element with no ring is a focus nobody can find. */
+  .pop-close:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+  .pop-panel:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}

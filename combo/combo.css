@@ -1,0 +1,556 @@
+/* Select — a native <select> wearing a listbox it can afford
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   Markup the AUTHOR writes — a select and nothing else:
+     <div class="field">
+       <label class="field-label" for="country">Country</label>
+       <select class="select" id="country" name="country"
+               data-combo data-combo-placeholder="Choose a country">
+         <option value=""></option>
+         <optgroup label="Europe">
+           <option value="de" data-icon="data:image/svg+xml,..."
+                   data-description="Berlin">Germany</option>
+         </optgroup>
+       </select>
+     </div>
+
+   Markup combo.js BUILDS around it:
+     <div class="combo">
+       <select class="combo-native" aria-hidden="true" tabindex="-1"> ... </select>
+       <button type="button" class="combo-toggle" aria-haspopup="listbox"
+               aria-expanded="false" aria-controls="combo-list-1">
+         <span class="combo-value">
+           <img class="combo-media" src="..." alt=""><span>Germany</span>
+         </span>
+       </button>
+       <button type="button" class="combo-clear" aria-label="Clear">...</button>
+       <div class="combo-menu" hidden>
+         <div class="combo-search">
+           <input type="text" class="input combo-search__input">
+         </div>
+         <div class="combo-list" id="combo-list-1" role="listbox">
+           <div class="combo-group" role="group" aria-label="Europe">
+             <span class="combo-group__head" aria-hidden="true">Europe</span>
+             <div class="combo-option" role="option" aria-selected="false">...</div>
+           </div>
+         </div>
+         <div class="combo-empty" hidden>No matches</div>
+       </div>
+     </div>
+
+   WHY THE PREFIX IS `combo` AND THE COMPONENT IS CALLED SELECT: .select,
+   .select-wrap and .select--sm|lg|soft|line|error already belong to
+   field.css, where they style the native control this one is built on. Two
+   meanings for one class is how a kit ends up with a stylesheet nobody can
+   delete, so the custom control took the other name the pattern has —
+   role="combobox" — and the page, the file and the nav entry still say
+   Select, because that is the thing an author is looking for.
+
+   THE NATIVE SELECT IS STILL THE CONTROL. It keeps its name and value, so a
+   plain form post carries the selection with no hidden inputs; the <label>
+   still points at something real; validate.js and :invalid still work; and a
+   page whose JavaScript has not arrived yet shows a working select rather
+   than an inert <div>. The script takes the .select class OFF it and puts
+   .combo-native ON — one class each way, so neither stylesheet has to outrank
+   the other — and leaves it in the layout box, transparent and
+   pointer-events: none, instead of display: none. A display: none control
+   still submits, but the browser cannot put a validation bubble on it
+   ("An invalid form control is not focusable"), and that bubble is the whole
+   reason the native select was kept.
+
+   OPTION EXTRAS ARE DATA, NEVER MARKUP. data-icon is a URL set with
+   setAttribute on an <img>, not an HTML string written into innerHTML: an
+   author who builds options from a database cannot accidentally hand this
+   component a script tag. Flags, avatars and glyphs are all one attribute
+   because they are all one thing to the layout — a small square ahead of the
+   label — and the kit ships no binary assets, so in practice the URL is an
+   inline SVG data URI, the same trick --field-caret uses.
+
+   THE MENU IS A LISTBOX, SO THE OPTIONS ARE NOT BUTTONS. One tab stop, the
+   arrow keys move inside it, and aria-activedescendant says which row the
+   keyboard is on — which is why .is-active is styled here and :focus is not.
+   A search box changes where the keystrokes land but not that rule: the input
+   is a plain textbox that filters the list and forwards its arrows, not a
+   second combobox. See the note at the top of combo.js. */
+
+:root {
+  /* Aliased to the field tokens, with the field's own values as fallbacks, so
+     a toggle and a real .select on the same row cannot drift apart — and a
+     page that loads combo.css without field.css still gets a 36px control
+     rather than one collapsed to auto height. */
+  --combo-h: var(--field-h, 36px);
+  --combo-px: var(--field-px, 12px);
+  --combo-radius: var(--field-radius, 8px);
+  --combo-size: var(--field-size, 14px);
+  --combo-bg: var(--field-bg, var(--surface));
+  --combo-fg: var(--field-fg, var(--ink));
+  --combo-line: var(--field-line, color-mix(in oklab, var(--muted) 75%, var(--line)));
+
+  --combo-menu-h: 264px;
+  --combo-menu-radius: 12px;
+  --combo-row-h: 34px;
+  --combo-icon: 20px;
+  --combo-accent: var(--primary);
+}
+
+@layer components {
+
+  /* ---- The frame ---------------------------------------------------------- */
+  /* Positioned, because the clear button sits over the toggle and an
+     unanchored menu hangs off the bottom of this box. */
+  .combo {
+    /* Where the clear button sits, measured from the control's inline end:
+       past the caret, which keeps a native select's position. Both the button
+       and the padding that keeps the value clear of it read this one number.
+       Declared here and not in :root because a custom property is substituted
+       where it is declared, and in :root --combo-px is still the default one —
+       so .combo--sm would inherit a number worked out from the wrong padding. */
+    --combo-clear-end: calc(var(--combo-px) + 20px);
+    position: relative;
+    display: block;
+    min-width: 0;
+    font-size: var(--combo-size);
+    color: var(--combo-fg);
+  }
+
+  /* The wrapper takes the place of the select inside a .field, so it has to
+     claim the same full-width row field.css gives a control. Declared here
+     rather than added to field.css's list, because field.css should not have
+     to know what else might stand in for a select. */
+  .field > .combo { grid-column: 1 / -1; }
+
+  /* ---- The real control --------------------------------------------------- */
+  /* Transparent and out of the way, not display: none — see the note above.
+     Size and position are the toggle's, so a validation bubble points at the
+     control the user can actually see. */
+  .combo-native {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    appearance: none;
+    pointer-events: none;
+  }
+
+  /* ---- The toggle --------------------------------------------------------- */
+  /* Deliberately a copy of .select's box: same height, padding, radius, edge
+     and caret, drawn from the same tokens. The point is that an author can put
+     one of these next to a native select and not be able to tell which is
+     which until it opens. */
+  .combo-toggle {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    height: var(--combo-h);
+    padding: 0 var(--combo-px);
+    padding-inline-end: calc(var(--combo-px) + 18px);
+    border: 1px solid var(--combo-line);
+    border-radius: var(--combo-radius);
+    background: var(--combo-bg);
+    background-image: var(--combo-caret);
+    background-repeat: no-repeat;
+    background-position: right var(--combo-px) center;
+    background-size: 14px 14px;
+    font: inherit;
+    font-size: var(--combo-size);
+    text-align: left;
+    color: var(--combo-fg);
+    cursor: pointer;
+    transition: border-color .12s ease, background-color .12s ease;
+  }
+  .combo-toggle:hover:not(:disabled) { border-color: var(--ink); }
+  .combo-toggle:disabled { opacity: var(--field-disabled, .55); cursor: not-allowed; }
+
+  /* Open is a state of the control, not of the menu alone: the edge lights up
+     the way a focused field's does, so the pair reads as one thing. */
+  .combo.is-open > .combo-toggle { border-color: var(--field-line-focus, var(--primary)); }
+
+  /* Room for the clear button, but only while there is one to make room for —
+     an empty control would otherwise carry a 22px hole on its right. The
+     measurement is one token shared with the button itself, so a variant that
+     moves the caret moves both halves of this with one line. */
+  .combo:has(> .combo-clear:not([hidden])) > .combo-toggle {
+    padding-inline-end: calc(var(--combo-clear-end) + 24px);
+  }
+
+  /* A toggle holding chips grows with them. Height becomes a floor and the
+     block padding takes over, which is the only place this control stops
+     looking like a native select — because a native select cannot do it. */
+  .combo-toggle:has(.combo-tag) {
+    height: auto;
+    min-height: var(--combo-h);
+    padding-block: 4px;
+  }
+
+  /* ---- What the toggle says ----------------------------------------------- */
+  .combo-value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .combo-value > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Written by the script into the same element the value uses, so an empty
+     control is one node lighter than a styled-away one. */
+  .combo-placeholder { color: var(--field-placeholder, var(--muted)); }
+
+  /* "3 selected". Tabular figures so the width does not twitch as rows are
+     ticked under the pointer. */
+  .combo-count {
+    flex: 0 0 auto;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--combo-accent) 14%, transparent);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  /* ---- Tags --------------------------------------------------------------- */
+  .combo-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .combo-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 14rem;
+    min-height: 24px;
+    padding: 0 2px 0 7px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--soft);
+    font-size: 12.5px;
+    line-height: 1.2;
+  }
+  .combo-tag__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Its own button inside the toggle's button is impossible, so the chip's
+     cross is a span the script handles on pointerdown and the toggle's own
+     click never sees. The hit area is 20px square even though the glyph is
+     10px, because this is the smallest thing on the control. */
+  .combo-tag__remove {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .combo-tag__remove:hover { background: var(--surface); color: var(--ink); }
+  .combo-tag__remove > :where(svg) { width: 11px; height: 11px; }
+
+  /* ---- Clear -------------------------------------------------------------- */
+  /* Over the toggle rather than in it: a button cannot hold a button, and the
+     toggle has to stay a button so Enter and Space open the menu without a
+     keydown handler of ours. Left of the caret, which stays where a native
+     select's is. */
+  .combo-clear {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    inset-inline-end: var(--combo-clear-end);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    translate: 0 -50%;
+    border-radius: 6px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color .12s ease, color .12s ease;
+  }
+  .combo-clear:hover { background: var(--soft); color: var(--ink); }
+  .combo-clear[hidden] { display: none; }
+  .combo-clear > :where(svg) { width: 13px; height: 13px; }
+
+  /* ---- A small square ahead of the label ---------------------------------- */
+  /* `contain`, not `cover`: a flag is 4:3 and a cropped flag is a different
+     flag. An avatar wants the crop instead, which is what .combo--avatars is
+     for. */
+  .combo-media {
+    flex: 0 0 auto;
+    width: var(--combo-icon);
+    height: var(--combo-icon);
+    border-radius: 3px;
+    object-fit: contain;
+  }
+  .combo-tag .combo-media { width: 16px; height: 16px; }
+
+  .combo--avatars .combo-media {
+    border-radius: 999px;
+    object-fit: cover;
+  }
+
+  /* ---- The menu ----------------------------------------------------------- */
+  /* Same layer as a dropdown menu, because it is the same kind of thing: a
+     panel the page's own content must not cross. Anchor lifts it out of any
+     clipping ancestor when the page loads it; the absolute placement below is
+     what a page without Anchor gets, and it resolves against .combo. */
+  .combo-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 70;
+    width: max-content;
+    /* Set in pixels by the script, from the toggle's own width. A percentage
+       cannot stand in for it: once Anchor switches the menu to position:
+       fixed, 100% means the viewport. */
+    min-width: var(--combo-menu-w, 100%);
+    max-width: min(30rem, calc(100vw - 24px));
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: var(--combo-menu-radius);
+    background: var(--surface);
+    box-shadow: 0 12px 32px -8px rgb(0 0 0 / .18), 0 2px 6px rgb(0 0 0 / .05);
+    transform-origin: top left;
+    animation: combo-in .14s ease-out;
+  }
+  .combo-menu[hidden] { display: none; }
+
+  .combo-menu[data-placement^="top"] { transform-origin: bottom left; }
+  .combo-menu[data-placement$="-end"] { transform-origin: top right; }
+  .combo-menu[data-placement="top-end"] { transform-origin: bottom right; }
+
+  /* The toggle has been scrolled out of its own clipping ancestor, so there is
+     nothing on screen for the menu to belong to. Hidden with visibility, not
+     display, because Anchor has to keep measuring it. */
+  .combo-menu[data-anchor-hidden] { visibility: hidden; }
+
+  /* ---- Search ------------------------------------------------------------- */
+  .combo-search {
+    padding: 2px 2px 8px;
+  }
+  .combo-search__input {
+    height: 32px;
+    line-height: 30px;
+    font-size: 13px;
+  }
+
+  /* ---- The list ----------------------------------------------------------- */
+  /* max-height, not height: a select with four options should be four options
+     tall, unlike a transfer list where both panels have to agree on a height. */
+  .combo-list {
+    max-height: var(--combo-menu-h);
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .combo-list:focus { outline: none; }
+
+  .combo-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: var(--combo-row-h);
+    padding: 5px 9px;
+    border-radius: 8px;
+    line-height: 1.3;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .12s ease, color .12s ease;
+  }
+
+  /* Hover and keyboard land on the same paint, and .is-active is the keyboard
+     one because aria-activedescendant moves without focus — there is no
+     :focus on these rows to hang it off. */
+  .combo-option:hover,
+  .combo-option.is-active {
+    background: var(--soft);
+    color: var(--ink);
+  }
+
+  .combo-option[aria-selected="true"] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .combo-option[aria-disabled="true"] {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+  .combo-option[aria-disabled="true"]:hover { background: none; }
+
+  .combo-option__body {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .combo-option__label {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* A second line, so the row grows rather than the label shrinking. Normal
+     weight even on the selected row: bolding two lines makes a paragraph. */
+  .combo-option__desc {
+    display: block;
+    margin-top: 1px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  /* visibility, not display: the tick holds its column open on every row, so
+     ticking one does not shove the labels sideways. */
+  .combo-option__check {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    width: 16px;
+    height: 16px;
+    color: var(--combo-accent);
+    visibility: hidden;
+  }
+  .combo-option[aria-selected="true"] .combo-option__check { visibility: visible; }
+
+  /* ---- Groups ------------------------------------------------------------- */
+  /* An <optgroup> becomes a role="group" with a label, never a bare line of
+     text: text between options is announced as an option's name or not at all.
+     The visible line is aria-hidden because the group already carries the same
+     words as its accessible name. */
+  .combo-group + .combo-group { margin-top: 2px; }
+
+  .combo-group__head {
+    /* Sticky against the scrollport, which is the list's own box — the list
+       carries no padding of its own for exactly this reason. */
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: block;
+    padding: 6px 9px 3px;
+    background: var(--surface);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---- Nothing matched --------------------------------------------------- */
+  /* A div rather than a paragraph, so a surrounding stylesheet with an opinion
+     about <p> margins cannot leave a blank line under a one-line menu. */
+  .combo-empty {
+    margin: 0;
+    padding: 14px 10px;
+    text-align: center;
+    text-wrap: balance;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .combo-empty[hidden] { display: none; }
+
+  /* ---- Sizes -------------------------------------------------------------- */
+  /* The same three numbers .select--sm and .select--lg use, so the two
+     controls stay the same height at every size. */
+  .combo--sm {
+    --combo-h: 30px;
+    --combo-px: 10px;
+    --combo-size: 13px;
+    --combo-row-h: 30px;
+    --combo-icon: 18px;
+  }
+  .combo--lg {
+    --combo-h: 44px;
+    --combo-px: 14px;
+    --combo-size: 15px;
+    --combo-row-h: 38px;
+    --combo-icon: 22px;
+  }
+
+  /* ---- Style variants ----------------------------------------------------- */
+  /* Matched to .select--soft, .select--line and .select--error, one for one. */
+  .combo--soft > .combo-toggle {
+    border-color: transparent;
+    background-color: var(--soft);
+  }
+  .combo--soft > .combo-toggle:hover:not(:disabled) { border-color: var(--line); }
+
+  /* The caret moves to the very edge with the padding, so the clear button
+     follows it in rather than leaving a gap the width of the padding. */
+  .combo--line {
+    --combo-clear-end: 20px;
+  }
+  .combo--line > .combo-toggle {
+    border-radius: 0;
+    border-width: 0 0 1px;
+    background-color: transparent;
+    padding-inline: 0;
+    background-position: right 0 center;
+  }
+
+  .combo--error > .combo-toggle,
+  .field--error .combo > .combo-toggle {
+    border-color: var(--danger);
+  }
+
+  /* ---- Right to left ------------------------------------------------------ */
+  /* background-position has no logical form, so the caret is the one thing
+     here that has to be moved by hand; the padding is already logical. */
+  [dir="rtl"] .combo-toggle { background-position: left var(--combo-px) center; }
+  [dir="rtl"] .combo--line > .combo-toggle { background-position: left 0 center; }
+  [dir="rtl"] .combo-menu { transform-origin: top right; }
+
+  /* ---- Focus rings -------------------------------------------------------- */
+  /* Inside the box on the search field, which sits against the menu's 6px
+     padding and would otherwise ring over the border. */
+  .combo-search__input:focus-visible { outline-offset: -1px; }
+}
+
+/* The caret, outside @layer so the dark override is a plain cascade step
+   rather than a layered one — and aliased to field.css's own, so a page with
+   both loaded draws one chevron, not two that nearly match. */
+:root {
+  --combo-caret: var(--field-caret, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a6f7a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"));
+}
+.dark {
+  --combo-caret: var(--field-caret, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa0aa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"));
+}
+
+@keyframes combo-in {
+  from { opacity: 0; transform: translateY(-4px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .combo-toggle,
+  .combo-option,
+  .combo-clear { transition: none; }
+  .combo-menu { animation: none; }
+}

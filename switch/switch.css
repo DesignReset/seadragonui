@@ -1,0 +1,302 @@
+/* Switch component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   TWO CONTROLS, NOT ONE. A switch is either a form field or a button, and
+   which one it is depends on when the change takes effect:
+
+     A field, inside a form that is submitted later:
+       <label class="switch">
+         <input class="switch-input" type="checkbox" role="switch">
+         <span class="switch-track" aria-hidden="true"></span>
+         <span class="switch-text">
+           <span class="switch-label">Weekly digest</span>
+           <span class="switch-desc">A summary every Monday.</span>
+         </span>
+       </label>
+
+     A button, for a setting that applies the moment it is pressed:
+       <button class="switch switch--button" type="button" aria-pressed="false">
+         <span class="switch-track" aria-hidden="true"></span>
+         <span class="switch-text">
+           <span class="switch-label">Dark mode</span>
+         </span>
+       </button>
+
+   Reach for the field when the value travels with a form: it submits, it
+   autofills, it resets, and `required` and the label association all work
+   with no script. Reach for the button when there is nothing to submit
+   because the press itself did the work. Dressing a button as a form field
+   means the form has no value for it; dressing a field as a button means a
+   value is sitting in a form nobody submits. Both read as "a switch" on
+   screen, so the mistake is invisible until something is missing.
+
+   `role="switch"` is what makes a screen reader say "on"/"off" rather than
+   "checked"/"not checked". It is only correct on a two-state control: a
+   checkbox that can also be indeterminate is a checkbox, not a switch.
+
+   The track is one element. The knob is its ::after, so there is no icon
+   file and nothing to go missing, and both scale with --switch-h.
+
+   NO SCRIPT. The field form needs none at all. The button form needs one
+   line to flip its own state, which belongs to the page because the press
+   is the page's action:
+
+     btn.addEventListener('click', function () {
+       var on = btn.getAttribute('aria-pressed') === 'true';
+       btn.setAttribute('aria-pressed', String(!on));
+       // ...and whatever the setting actually does.
+     });
+
+   `_base/_mode-toggle/mode.js` is a working example of exactly that. */
+
+:root {
+  --switch-w: 38px;
+  --switch-h: 22px;
+  --switch-pad: 3px;
+  --switch-accent: var(--primary);
+  /* The off track is the whole of what says an untouched switch is there, so
+     it has to clear 3:1 against whatever is behind it. --line does not: at
+     #e4dfd5 on white it is 1.33:1, right for dividing a card from a page and
+     far too quiet for a control.
+
+     Three quarters of the way to --muted, which is exactly the mix the
+     checkbox and the radio use for their edges — so a switch, a checkbox and
+     a radio in one form are all drawn in the same grey. Measured: 3.46:1 on
+     --surface and 3.26:1 on --page in light, 4.33 and 4.70 in dark. Two
+     thirds was tried first and came to 2.83:1 on --page, which is the
+     background these pages actually use. */
+  --switch-off: color-mix(in oklab, var(--muted) 75%, var(--line));
+}
+
+@layer components {
+
+  /* ---- The row ---------------------------------------------------------- */
+  /* One rule for both forms: the <label> and the <button> lay out the same.
+     `align-items: flex-start` so a two-line description does not drag the
+     track down to the middle of the text block. */
+  .switch {
+    position: relative;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ---- The input -------------------------------------------------------- */
+  /* Transparent and laid over the track, rather than hidden: a control that
+     is display:none or visibility:hidden is not focusable and is skipped by
+     some assistive technology. */
+  .switch-input {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    width: var(--switch-w);
+    height: var(--switch-h);
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  /* ---- The track and its knob ------------------------------------------- */
+  .switch-track {
+    position: relative;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: var(--switch-w);
+    height: var(--switch-h);
+    margin-top: 1px;                       /* optical, against a 13px label */
+    border-radius: 999px;
+    background: var(--switch-off);
+    transition: background-color .16s ease;
+  }
+
+  .switch-track::after {
+    content: "";
+    position: absolute;
+    top: var(--switch-pad);
+    inset-inline-start: var(--switch-pad);
+    width: calc(var(--switch-h) - var(--switch-pad) * 2);
+    height: calc(var(--switch-h) - var(--switch-pad) * 2);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / .28);
+    transition: translate .16s ease, background-color .16s ease;
+  }
+
+  /* ---- On --------------------------------------------------------------- */
+  /* The state lives in two different places for the two forms — :checked on
+     the input, aria-pressed on the button — so each gets its own selector and
+     they set the same two things. aria-pressed is read rather than mirrored
+     into a class: the attribute assistive technology announces and the
+     attribute that draws the knob are then the same one, and cannot drift. */
+  .switch-input:checked + .switch-track,
+  .switch--button[aria-pressed="true"] .switch-track {
+    background: var(--switch-accent);
+  }
+
+  /* Position, not colour, is what tells on from off. The travel is the
+     track's width less its height, which is exactly the room the knob has
+     between the two insets. */
+  .switch-input:checked + .switch-track::after,
+  .switch--button[aria-pressed="true"] .switch-track::after {
+    translate: calc(var(--switch-w) - var(--switch-h)) 0;
+  }
+
+  /* `translate` is a physical transform and knows nothing about writing
+     direction, so right-to-left needs the sign flipped. Everything else here
+     is already logical. */
+  [dir="rtl"] .switch-input:checked + .switch-track::after,
+  [dir="rtl"] .switch--button[aria-pressed="true"] .switch-track::after {
+    translate: calc(-1 * (var(--switch-w) - var(--switch-h))) 0;
+  }
+
+  /* In dark mode the accent is a light step of the scale, so a white knob on
+     it all but disappears. The knob goes dark instead — the same flip
+     .btn-primary and the checkbox's tick already make. It only flips when
+     the switch is on: on the grey off track a dark knob would be the thing
+     that vanishes. */
+  .dark .switch-input:checked + .switch-track::after,
+  .dark .switch--button[aria-pressed="true"] .switch-track::after {
+    background: var(--page);
+  }
+
+  .switch-input:hover:not(:disabled) + .switch-track,
+  .switch--button:hover:not(:disabled) .switch-track {
+    background: color-mix(in oklab, var(--switch-off) 80%, var(--ink));
+  }
+  .switch-input:checked:hover:not(:disabled) + .switch-track,
+  .switch--button[aria-pressed="true"]:hover:not(:disabled) .switch-track {
+    background: color-mix(in oklab, var(--switch-accent) 88%, var(--ink));
+  }
+
+  /* ---- Text ------------------------------------------------------------- */
+  .switch-text {
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .switch-label {
+    display: block;
+    color: var(--ink);
+  }
+
+  .switch-desc {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+  }
+
+  /* ---- The button form -------------------------------------------------- */
+  /* A <button> brings its own appearance, alignment and font, all of which
+     have to be unset before it lays out like the label does. */
+  .switch--button {
+    appearance: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+  }
+
+  /* ---- Disabled --------------------------------------------------------- */
+  /* The whole row dims, not just the track: a bright label beside a grey
+     control reads as a label you can still use. */
+  .switch:has(.switch-input:disabled),
+  .switch--button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+  }
+  .switch-input:disabled:checked + .switch-track,
+  .switch--button:disabled[aria-pressed="true"] .switch-track {
+    background: var(--muted);
+  }
+
+  /* ---- Sizes ------------------------------------------------------------ */
+  /* Only the three track variables change; the knob, the travel and the
+     radius are all derived, so nothing else has to be restated. */
+  .switch--sm {
+    --switch-w: 32px;
+    --switch-h: 18px;
+    --switch-pad: 2.5px;
+  }
+  .switch--sm .switch-text { font-size: 12.5px; }
+
+  .switch--lg {
+    --switch-w: 46px;
+    --switch-h: 26px;
+    --switch-pad: 3.5px;
+  }
+  .switch--lg .switch-text { font-size: 14px; }
+
+  /* ---- Layout variants -------------------------------------------------- */
+  /* Text first, track last. Order only — the DOM keeps the input before the
+     track, which is what the sibling selectors above depend on. */
+  .switch--reverse { flex-direction: row-reverse; }
+
+  /* The settings-row shape: full width, label at one end, track at the
+     other. Reversed as well, so the track is on the trailing side. */
+  .switch--row {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 16px;
+  }
+
+  /* ---- Group ------------------------------------------------------------ */
+  /* A <fieldset> in the markup; this only lays it out. The group's own
+     heading goes in the <legend>, which is why there is no title class. */
+  .switch-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .switch-group__legend {
+    padding: 0;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Divided rows, for a settings panel: the rule between two rows, never
+     above the first or below the last. */
+  .switch-group--divided { gap: 0; }
+  .switch-group--divided .switch {
+    padding-block: 12px;
+  }
+  .switch-group--divided .switch + .switch {
+    border-top: 1px solid var(--line);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .switch-track,
+    .switch-track::after { transition: none; }
+  }
+
+  /* ---- Focus rings ------------------------------------------------------ */
+  /* Drawn on the track in both forms, so the ring sits in the same place
+     whichever control is underneath. For the field it follows
+     :focus-visible on the input, whose own ring is suppressed — it is a
+     transparent box over the track, so leaving it would draw the ring twice.
+     For the button the ring is placed on the track rather than the button to
+     match, which also keeps it off a full-width .switch--row. */
+  .switch-input:focus-visible { outline: none; }
+  .switch--button:focus-visible { outline: none; }
+  .switch-input:focus-visible + .switch-track,
+  .switch--button:focus-visible .switch-track {
+    outline: 2px solid var(--switch-accent);
+    outline-offset: 2px;
+  }
+}

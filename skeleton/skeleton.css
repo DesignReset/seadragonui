@@ -1,0 +1,229 @@
+/* Skeleton component — the shape of content that has not arrived
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, w-1/2, md:block, ...) on the same elements still win.
+
+   Markup — a paragraph that is still loading:
+     <div class="skeleton-group" role="status" aria-busy="true">
+       <span class="sr-only">Loading the last 30 days&hellip;</span>
+       <p class="skeleton-lines">
+         <span class="skeleton skeleton--text"></span>
+         <span class="skeleton skeleton--text"></span>
+         <span class="skeleton skeleton--text"></span>
+       </p>
+     </div>
+
+   Markup — one block, on its own:
+     <span class="skeleton skeleton--circle" style="--skeleton-size: 48px"></span>
+     <span class="skeleton skeleton--text" style="width: 40%"></span>
+
+   A SKELETON IS A PICTURE OF THE CONTENT, which is the whole difference
+   between it and a loader. A spinner says "something is happening"; a
+   skeleton says "a heading, an avatar and three lines of text are
+   happening", and it says it in the space they will occupy. That is worth
+   having only when the shape is actually known in advance — a list of
+   cards, a profile, a table. Where it is not, a loader in a .loader-box is
+   the honest answer, and a skeleton guessing at a layout it gets wrong is
+   worse than no skeleton at all.
+
+   WIDTH IS THE CALLER'S, always. Every other dimension here has a sensible
+   default, but how wide a line of text is depends entirely on what it is
+   standing in for, and a named set of widths would be seven arbitrary
+   numbers. Use a utility (w-full, w-1/2) or style="width: 40%".
+
+   THE LINE MATHS IS THE POINT OF .skeleton-lines. Three skeleton lines
+   occupy EXACTLY the height three real lines will, so nothing moves when
+   the text lands. The bar is 0.62em and the leading is whatever is left of
+   the line box, half of it above the first bar and half below the last:
+     total = (1lh - h) + n*h + (n-1)*(1lh - h) = n * 1lh
+   for any n and any line-height. Writing it by hand with a fixed gap is
+   right for one value of n and wrong for every other, which is why a
+   skeleton paragraph nearly always jumps by a few pixels when it resolves.
+
+   AND THE LAST LINE IS SHORT, because the last line of a real paragraph is.
+   That rule lives here rather than in the markup so nobody has to remember
+   it, and so a paragraph that gains a line does not need its widths redone.
+
+   ONE ANIMATION PER GROUP, NOT ONE PER BLOCK. A lone .skeleton sweeps: a
+   band of light crossing it, the same sweep .image runs over a frame whose
+   picture has not arrived, so the two read as one system. Put several
+   together and that falls apart — the band travels the width of each block
+   in the same time, so a narrow one is crossed quickly and a wide one
+   slowly, and six of them side by side look like static. .skeleton-group
+   takes the sweep off its children and pulses the whole thing as one
+   instead, which is the only way a group stays in step.
+
+   THE SHEEN FLIPS WITH THE THEME and cannot be one colour. The band has to
+   be lighter than the bar; in light that is --surface, and in dark
+   --surface is DARKER than the bar, so the same declaration would sweep a
+   shadow across instead of a light. Two tokens, one per theme, set the same
+   way the kit sets its own. .image does the same thing for the shimmer over
+   a frame with no picture yet — the same sweep, the same direction, the
+   same 1.4s — though its base is --soft rather than --line, because a 16:9
+   area of --line is a grey slab where a 16px bar is a bar.
+
+   FOR TEXT THAT IS PRESENT BUT STILL SETTLING — a message being streamed,
+   a figure being recalculated — this is the wrong component. The text is
+   there; it does not need a grey bar standing in for it. That is
+   .loader-shimmer, in the loader component.
+
+   There is no script. A skeleton is markup you render instead of the
+   content and remove when the content arrives; nothing about it needs to
+   know when that was. */
+
+:root {
+  /* The bar itself, and --line rather than --soft. A bar is a small area and
+     has to hold its own on BOTH backgrounds: --soft against --page is about
+     four points of lightness, which is right for a large reserved area like
+     an .image frame and too quiet for a 16px bar. --line is twice that, and
+     it is the one token in the kit that steps away from --soft in the same
+     direction in both themes — darker in light, lighter in dark. */
+  --skeleton-bg: var(--line);
+  /* The band that crosses the bar, which has to be LIGHTER than --skeleton-bg
+     and so cannot be one value: in light that is --surface, and in dark
+     --surface is darker than the bar, so the same declaration would sweep a
+     shadow across instead of a light. See the .dark block below. */
+  --skeleton-sheen: color-mix(in oklab, var(--surface) 50%, transparent);
+  --skeleton-radius: 6px;
+  --skeleton-speed: 1.4s;
+  /* The default block. A line of text and a circle override it. */
+  --skeleton-h: 16px;
+  /* The circle, and anything else square. */
+  --skeleton-size: 40px;
+  /* The height of one text bar, in em so it tracks the font it stands in
+     for. The rest of the line box is leading. */
+  --skeleton-text-h: 0.62em;
+}
+
+/* Nothing darker than the bar will do, and in dark the bar is already
+   --line, so the band is a step toward --muted instead. Unlayered and after
+   :root, exactly as ui-main.css pairs its own two token blocks. */
+.dark {
+  --skeleton-sheen: color-mix(in oklab, var(--muted) 22%, transparent);
+}
+
+@layer components {
+
+  /* ---- The bar ---------------------------------------------------------- */
+  .skeleton {
+    display: block;
+    /* No intrinsic width: see the note at the top. A skeleton with no width
+       set fills whatever it is in, which is right far more often than any
+       default would be. */
+    width: 100%;
+    height: var(--skeleton-h);
+    border-radius: var(--skeleton-radius);
+    background-color: var(--skeleton-bg);
+    /* The band is wider than the element and slid across it. Sized as a
+       percentage so it scales with the block; see .skeleton-group for what
+       that costs once there is more than one. */
+    background-image: linear-gradient(90deg,
+        transparent 0%,
+        var(--skeleton-sheen) 50%,
+        transparent 100%);
+    background-size: 220% 100%;
+    background-repeat: no-repeat;
+    animation: skeleton-sweep var(--skeleton-speed) linear infinite;
+  }
+
+  /* ---- Shapes ----------------------------------------------------------- */
+  /* One line of text. Fully rounded and sized in em, so it sits in a
+     sentence at the height of the words it replaces. */
+  .skeleton--text {
+    height: var(--skeleton-text-h);
+    border-radius: 999px;
+  }
+
+  /* A heading line: taller, and squarer, because a heading is a block of
+     ink rather than a thin run of it. */
+  .skeleton--heading {
+    height: 1.1em;
+    border-radius: 4px;
+  }
+
+  /* An avatar, a status dot, an icon. */
+  .skeleton--circle {
+    flex: 0 0 auto;
+    width: var(--skeleton-size);
+    height: var(--skeleton-size);
+    border-radius: 999px;
+  }
+
+  /* Exactly the .btn's 36px and 8px, so a toolbar does not resize when the
+     real buttons arrive. Width still has to be given — a button is as wide
+     as its label. */
+  .skeleton--button {
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  /* A chip, a badge, a tag. */
+  .skeleton--pill {
+    height: 24px;
+    border-radius: 999px;
+  }
+
+  /* ---- A paragraph ------------------------------------------------------ */
+  /* See the long note at the top for why the padding and the gap are what
+     they are: n bars occupy exactly n line boxes, for any n. */
+  .skeleton-lines {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding-block: calc((1lh - var(--skeleton-text-h)) / 2);
+    gap: calc(1lh - var(--skeleton-text-h));
+  }
+
+  .skeleton-lines > .skeleton {
+    height: var(--skeleton-text-h);
+    border-radius: 999px;
+  }
+
+  /* The last line of a real paragraph does not reach the margin. */
+  .skeleton-lines > .skeleton:last-child {
+    width: var(--skeleton-last, 62%);
+  }
+
+  /* One line is not a paragraph, and a single short bar reads as a label
+     that has been cut off rather than as text. */
+  .skeleton-lines > .skeleton:only-child {
+    width: 100%;
+  }
+
+  /* ---- A group ---------------------------------------------------------- */
+  /* The wrapper for a whole skeleton layout, and the element that carries
+     role="status" and aria-busy. It takes the sweep off its children and
+     pulses as one instead — see the note at the top on why six independent
+     sweeps look like static. */
+  .skeleton-group {
+    animation: skeleton-pulse calc(var(--skeleton-speed) * 1.15) ease-in-out infinite;
+  }
+
+  .skeleton-group .skeleton {
+    background-image: none;
+    animation: none;
+  }
+}
+
+@keyframes skeleton-sweep {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .55; }
+}
+
+/* THE ANIMATION COMES OFF ENTIRELY HERE, and that is the opposite of what
+   the loader does. A loader's motion IS its message: stop a spinner and it
+   reads as stalled, so it is slowed rather than stopped. A skeleton's
+   message is its SHAPE — a still grey paragraph in the space a paragraph
+   will occupy says everything the moving one said. The sweep is decoration
+   on top of that, so it goes. */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .skeleton-group {
+    background-image: none;
+    animation: none;
+  }
+}

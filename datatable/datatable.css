@@ -1,0 +1,420 @@
+/*!
+ * DataTable: the furniture around a <table>
+ *
+ * This file styles the parts a plain table has no element for — the toolbar
+ * over it, the filter field, the column menu, the detail row a narrow screen
+ * folds columns into, the veil while a request is out. The table itself is
+ * still the kit's own <table class="table">, sorted and selected by table.js
+ * and paged by pagination.js, so none of those rules are repeated here.
+ *
+ * IT IS A COORDINATOR, NOT A SECOND TABLE. Everything a DataTable shows was
+ * already in the kit: .table for the grid, .pager-foot for the footer and its
+ * rows-per-page select, .dropdown for the column menu, .checkbox for the
+ * boxes in it, .btn for the export buttons, .loader for the spinner,
+ * .table-empty for "nothing matched". What is new is a dozen small pieces of
+ * furniture and the script that keeps them in step. A component that reaches
+ * this far across a kit earns its keep by adding as little as possible.
+ *
+ * WHY THE PREFIX IS .dt AND NOT .table. table.css owns .table, .table-wrap,
+ * .table-sort, .table-check, .table-num, .table-clip, .table-actions and
+ * .table-empty, and a DataTable sits inside all of them. Every class here is
+ * new furniture, so it takes a prefix of its own rather than crowding a
+ * namespace that is already full and already shipped.
+ *
+ * HIDDEN COLUMNS ARE AN ATTRIBUTE, NOT A CLASS. [data-dt-hidden] on a <th>
+ * and the <td>s under it is what the column menu and the responsive fold both
+ * set, because the two have to be able to disagree: a column the reader
+ * switched off stays off when the window grows, and a column the width folded
+ * away comes back when there is room. One attribute, two writers, and
+ * table.js counts cells rather than trusting an index, so a hidden column
+ * never shifts the sort onto the wrong one.
+ *
+ * ZEBRA STRIPES ARE REDRAWN HERE. .table--zebra paints tbody tr:nth-child
+ * (even), and a paged, filtered table has rows between the visible ones that
+ * the reader cannot see. Counting them stripes two neighbours the same and
+ * skips the next, which looks like a rendering fault rather than a choice. So
+ * the nth-child stripe is switched off inside a .datatable and the script
+ * marks every other VISIBLE row with [data-dt-stripe] instead. The rule below
+ * carries the same colour as table.css, deliberately: these are one design in
+ * two places, and the comment is the only thing keeping them honest.
+ */
+
+:root {
+  --dt-gap: 12px;
+  --dt-bar-gap: 8px;
+  --dt-radius: var(--table-radius, 12px);
+  --dt-line: var(--table-line, var(--line));
+  --dt-accent: var(--primary);
+
+  /* The detail row and the veil both sit over the table rather than beside
+     it, so both are mixed from --surface: a flat grey would read as a
+     different surface rather than as the same one, shaded. */
+  --dt-detail-bg: color-mix(in oklab, var(--soft) 60%, var(--surface));
+  --dt-veil: color-mix(in oklab, var(--surface) 72%, transparent);
+}
+
+@layer components {
+
+  .datatable {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dt-gap);
+  }
+
+  /* ---- The toolbar -------------------------------------------------------- */
+
+  /* One row on a wide screen, two on a narrow one, and the filter field is
+     what grows: the buttons have a size they want and the search box does
+     not. */
+  .dt-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--dt-bar-gap);
+  }
+
+  .dt-bar__start {
+    display: flex;
+    flex: 1 1 220px;
+    align-items: center;
+    gap: var(--dt-bar-gap);
+    min-width: 0;
+  }
+
+  .dt-bar__end {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--dt-bar-gap);
+    margin-inline-start: auto;
+  }
+
+  /* ---- The filter field --------------------------------------------------- */
+
+  /* A plain .input with room made for an icon at one end and the clear button
+     at the other. It is not a Searchbox: there is no panel, no anchoring and
+     no index — the results are the table, which is already on the screen. */
+  .dt-search {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 320px;
+  }
+
+  .dt-search > .input {
+    width: 100%;
+    padding-inline-start: 34px;
+    padding-inline-end: 30px;
+  }
+
+  .dt-search__icon {
+    position: absolute;
+    inset-inline-start: 10px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
+  .dt-search__clear {
+    position: absolute;
+    inset-inline-end: 6px;
+    top: 50%;
+    display: grid;
+    width: 20px;
+    height: 20px;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    transform: translateY(-50%);
+  }
+
+  .dt-search__clear:hover { color: var(--ink); }
+
+  .dt-search__clear::before,
+  .dt-search__clear::after {
+    position: absolute;
+    width: 10px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    content: "";
+  }
+
+  .dt-search__clear::before { transform: rotate(45deg); }
+  .dt-search__clear::after { transform: rotate(-45deg); }
+
+  /* ---- The column menu ---------------------------------------------------- */
+
+  /* A .dropdown-item that holds a checkbox rather than running a command.
+     The box is the control and the whole row is its label, so the hit area is
+     the row and not the 16px square. */
+  .dt-col-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    cursor: pointer;
+  }
+
+  .dt-col-item[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: .55;
+  }
+
+  /* A menuitemcheckbox has no <input> beside its mark, so the checked look
+     that checkbox.css draws from :checked is drawn here from aria-checked.
+     The values are checkbox.css's own, through its own custom property: the
+     box is the same box, told to look checked by a different fact. */
+  .dt-col-item[aria-checked="true"] .checkbox-mark {
+    border-color: var(--checkbox-accent, var(--primary));
+    background: var(--checkbox-accent, var(--primary));
+  }
+
+  .dt-col-item[aria-checked="true"] .checkbox-mark::after {
+    opacity: 1;
+    transform: translate(-50%, -58%) rotate(45deg) scale(1);
+  }
+
+  .dark .dt-col-item[aria-checked="true"] .checkbox-mark::after {
+    border-color: var(--page);
+  }
+
+  /* ---- Export ------------------------------------------------------------- */
+  .dt-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ---- Selection count ---------------------------------------------------- */
+
+  /* It appears only when something is selected, so it must not reserve space
+     while it is empty or the toolbar jumps the first time a box is ticked. */
+  .dt-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--dt-accent) 12%, var(--surface));
+    color: color-mix(in oklab, var(--dt-accent) 72%, var(--ink));
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .dt-count[hidden] { display: none; }
+
+  /* ---- Hidden columns ----------------------------------------------------- */
+  .datatable [data-dt-hidden] { display: none; }
+
+  /* ---- Zebra, counted over the visible rows ------------------------------- */
+  .datatable .table--zebra tbody tr:nth-child(even) > th,
+  .datatable .table--zebra tbody tr:nth-child(even) > td {
+    background: none;
+  }
+
+  .datatable .table--zebra tbody tr[data-dt-stripe] > th,
+  .datatable .table--zebra tbody tr[data-dt-stripe] > td {
+    background: color-mix(in oklab, var(--soft) 55%, var(--surface));
+  }
+
+  /* Selection still wins, as it does in table.css: a stripe is decoration and
+     a selected row is state. Repeated here because the rule above would
+     otherwise paint over it on every other row. */
+  .datatable .table tbody tr:has(.table-check input:checked) > th,
+  .datatable .table tbody tr:has(.table-check input:checked) > td {
+    background: color-mix(in oklab, var(--primary) 9%, var(--surface));
+  }
+
+  .dark .datatable .table tbody tr:has(.table-check input:checked) > th,
+  .dark .datatable .table tbody tr:has(.table-check input:checked) > td {
+    background: color-mix(in oklab, var(--primary) 16%, var(--surface));
+  }
+
+  /* ---- The responsive fold ------------------------------------------------ */
+
+  /* The control is a <button> in the row's first cell, not the row itself: a
+     row that expands on click cannot also hold a link, a checkbox and a menu
+     without every one of them becoming a guess about what was meant. */
+  .dt-toggle {
+    position: relative;
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--dt-line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color .15s ease, color .15s ease;
+  }
+
+  .dt-toggle:hover {
+    border-color: color-mix(in oklab, var(--dt-accent) 45%, var(--dt-line));
+    color: var(--ink);
+  }
+
+  .dt-toggle::before,
+  .dt-toggle::after {
+    position: absolute;
+    border-radius: 2px;
+    background: currentColor;
+    content: "";
+  }
+
+  .dt-toggle::before { width: 9px; height: 1.5px; }
+  .dt-toggle::after {
+    width: 1.5px;
+    height: 9px;
+    transition: transform .15s ease, opacity .15s ease;
+  }
+
+  /* The plus loses its upright stroke rather than gaining a second element,
+     so the two states are one shape and the change is a rotation. */
+  .dt-toggle[aria-expanded="true"]::after {
+    opacity: 0;
+    transform: rotate(90deg);
+  }
+
+  .dt-toggle-cell {
+    position: relative;
+    width: 1%;
+    padding-inline-end: 0;
+    white-space: nowrap;
+  }
+
+  .dt-detail > td {
+    padding: 0;
+    background: var(--dt-detail-bg);
+  }
+
+  .dt-detail__list {
+    display: grid;
+    grid-template-columns: minmax(96px, max-content) 1fr;
+    gap: 6px 16px;
+    margin: 0;
+    padding: var(--table-pad-y, 12px) var(--table-pad-x, 14px);
+    font-size: 13px;
+  }
+
+  .dt-detail__term {
+    margin: 0;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .dt-detail__value {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  /* ---- Loading ------------------------------------------------------------ */
+
+  /* The veil covers the table and not the toolbar, so the filter stays usable
+     while a request is out — which is the whole point of aborting the last
+     one when the next keystroke lands. */
+  .dt-stage {
+    position: relative;
+  }
+
+  .dt-overlay {
+    position: absolute;
+    display: grid;
+    inset: 0;
+    place-items: center;
+    border-radius: var(--dt-radius);
+    background: var(--dt-veil);
+    z-index: 2;
+  }
+
+  .dt-overlay[hidden] { display: none; }
+
+  /* ---- The live region ---------------------------------------------------- */
+
+  /* Everything a sighted reader learns from the table redrawing itself, a
+     screen reader has to be told. .pager-range already announces the page, so
+     this one carries what the filter did and nothing else. */
+  .dt-live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ---- Focus rings -------------------------------------------------------- */
+  .dt-toggle:focus-visible,
+  .dt-search__clear:focus-visible {
+    outline: 2px solid var(--dt-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ---- Printing --------------------------------------------------------------
+   Export to print builds a clean copy of the table at the end of <body> and
+   marks <html>. Everything else is then hidden for the print run only, which
+   is why this is not a popup: a new window is what a popup blocker stops, and
+   a button that silently does nothing is worse than one that prints too much.
+
+   Outside @layer components on purpose. These rules have to beat whatever a
+   page lays its own chrome out with, and an unlayered rule beats a layered
+   one whatever the selectors say — the same ordering that is written up in
+   the docs under Tailwind layering. */
+.dt-print { display: none; }
+
+@media print {
+  html[data-dt-printing] body > *:not(.dt-print) { display: none; }
+
+  html[data-dt-printing] .dt-print {
+    display: block;
+    padding: 0;
+    color: #000;
+    background: #fff;
+  }
+
+  .dt-print__title {
+    margin: 0 0 12px;
+    font-size: 16pt;
+    font-weight: 700;
+  }
+
+  /* Printed rules have to be real ink: --line is a screen value and comes out
+     as nothing on paper. */
+  .dt-print .table th,
+  .dt-print .table td {
+    border-bottom: 1px solid #999;
+    font-size: 10pt;
+  }
+
+  .dt-print .table thead th {
+    border-bottom: 1.5px solid #000;
+    background: none;
+  }
+
+  /* A table that runs over a page break keeps its heading on the next one. */
+  .dt-print .table thead { display: table-header-group; }
+  .dt-print .table tr { break-inside: avoid; }
+}
+
+/* The fold is a layout change, not an animation: a row that slides open while
+   the table reflows under it reads as two separate things moving. Only the
+   toggle's own mark is animated, and that goes under reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .dt-toggle,
+  .dt-toggle::after {
+    transition: none;
+  }
+}

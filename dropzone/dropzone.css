@@ -1,0 +1,472 @@
+/* Dropzone component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:flex, ...) on the same elements still win.
+
+   Markup:
+     <div class="dropzone" data-dropzone data-dropzone-url="/api/upload">
+       <div class="dropzone-zone" data-dropzone-zone>
+         <span class="dropzone-icon" aria-hidden="true"><svg>…</svg></span>
+         <span class="dropzone-copy">
+           <span class="dropzone-title">Drop files here, or <span class="dropzone-browse">browse</span></span>
+           <span class="dropzone-hint">PNG or JPG, up to 5 MB each</span>
+         </span>
+       </div>
+
+       <ul class="dropzone-list" data-dropzone-previews></ul>
+     </div>
+
+   THE OTHER FILE UPLOAD. `upload/` is the kit's own: a real <input type=file>
+   in a <label>, which collects files, validates them and writes the survivors
+   back into the input so an ordinary form submit sends exactly what the list
+   shows. It never opens a connection. This one is the opposite half — it owns
+   the request. Reach for Upload when the page posts a form; reach for this
+   when files go to an endpoint of their own, with per-file progress, a queue,
+   cancel and retry, and optionally chunking for files too big to send whole.
+   Neither replaces the other and they can sit on the same page.
+
+   WHY THERE IS NO VENDOR STYLESHEET TO FIGHT. Dropzone ships two: a 4.6 KB
+   `dropzone.css` that paints its own look — 20px radii, black pill progress
+   bars, a blur-on-hover thumbnail, a #b10606 error bubble — and a 769-byte
+   `basic.css` of bare structure. Neither is vendored. Every rule in the first
+   would have to be beaten, and the second is smaller than the comment block
+   explaining why it is there. The same call the kit made on
+   MarkerCluster.Default.css and monthSelect/style.css.
+
+   That decision is what lets this whole file sit INSIDE @layer components,
+   which no other third-party component here manages. The layer loses to
+   unlayered CSS, so lightbox.css and maps.css have to keep their vendor
+   overrides outside it; with no vendor stylesheet loaded there is nothing
+   unlayered to lose to, so the `.dz-` rules below are ordinary kit rules and
+   a Tailwind utility on the same element still beats them. If you ever add
+   dropzone.css to a page, that stops being true and these rules start losing.
+   Don't; style from the variables instead.
+
+   WHAT THE `.dz-` CLASSES ARE. Dropzone writes state onto the element and
+   onto each preview, and those names are hand-written and stable, not build
+   artefacts. The preview's inner markup is not Dropzone's at all — the
+   component supplies its own `previewTemplate`, built from the kit's class
+   names, keeping only the `data-dz-*` hooks the library writes into. So the
+   classes below divide cleanly: `.dropzone-*` is shape, `.dz-*` is state. */
+
+:root {
+  --dropzone-radius: 12px;
+  --dropzone-accent: var(--primary);
+
+  /* The dashed edge is the whole affordance — it is what says "put something
+     here" before anything is dropped — so it has to clear 3:1 against the
+     surface. --line does not: at #e4dfd5 on white it is 1.33:1, which is
+     right for dividing a card from a page and far too quiet for a target.
+     Same value and same reasoning as the Upload component's zone, because
+     the two are the same affordance and must not drift apart. */
+  --dropzone-line: color-mix(in oklab, var(--muted) 80%, var(--line));
+
+  --dropzone-zone-pad: 26px 20px;
+  --dropzone-gap: 8px;
+  --dropzone-thumb: 40px;
+  --dropzone-thumb-radius: 8px;
+  --dropzone-bar-height: 4px;
+  --dropzone-grid-min: 112px;
+}
+
+@layer components {
+
+  /* Not a drag and drop zone: dragdrop.css has a .dropzone of its own. */
+  .dropzone:where(:not([data-droppable])) {
+    min-width: 0;
+    color: var(--ink);
+    font-size: 13.5px;
+    line-height: 1.45;
+    /* Dropzone parks its hidden <input type="file"> in <body> by default and
+       positions it at 0,0; nothing here depends on the root being a
+       containing block, but a preview's absolutely-positioned bits do. */
+    position: relative;
+  }
+
+  /* ---- The zone ----------------------------------------------------------
+     dropzone.js also puts `dz-message` on this element. That is not
+     decoration: Dropzone injects a default English "Drop files here to
+     upload" button into any `.dropzone` that has no `.dz-message`, and
+     marking the zone is what tells it one is already there. */
+
+  .dropzone-zone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: var(--dropzone-zone-pad);
+    border: 1px dashed var(--dropzone-line);
+    border-radius: var(--dropzone-radius);
+    background: var(--surface);
+    text-align: left;
+    transition: border-color .15s ease, background-color .15s ease;
+  }
+
+  .dropzone-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--soft);
+    color: var(--muted);
+    transition: background-color .15s ease, color .15s ease;
+  }
+
+  .dropzone-icon > svg { width: 20px; height: 20px; }
+
+  .dropzone-copy { min-width: 0; }
+
+  .dropzone-title {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .dropzone-browse {
+    color: var(--dropzone-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .dropzone-hint {
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* ---- Zone states -------------------------------------------------------
+     `dz-clickable` is Dropzone's, added to whatever it was told to make
+     clickable; it is the honest place to put the cursor, because a zone that
+     was built with `clickable: false` must not pretend. */
+
+  .dropzone-zone.dz-clickable { cursor: pointer; }
+
+  @media (hover: hover) {
+    .dropzone-zone.dz-clickable:hover {
+      border-color: var(--dropzone-accent);
+      background: color-mix(in oklab, var(--primary) 4%, var(--surface));
+    }
+
+    .dropzone-zone.dz-clickable:hover .dropzone-icon {
+      background: color-mix(in oklab, var(--primary) 12%, var(--soft));
+      color: var(--dropzone-accent);
+    }
+  }
+
+  /* dz-drag-hover goes on the ROOT, not the zone — Dropzone listens on the
+     element it was constructed with. */
+  .dropzone.dz-drag-hover .dropzone-zone {
+    border-color: var(--dropzone-accent);
+    border-style: solid;
+    background: color-mix(in oklab, var(--primary) 7%, var(--surface));
+  }
+
+  .dropzone.dz-drag-hover .dropzone-icon {
+    background: color-mix(in oklab, var(--primary) 16%, var(--soft));
+    color: var(--dropzone-accent);
+  }
+
+  .dropzone--disabled .dropzone-zone,
+  .dropzone--full .dropzone-zone {
+    opacity: .6;
+    cursor: not-allowed;
+    border-style: dashed;
+    border-color: var(--line);
+    background: var(--soft);
+  }
+
+  .dropzone--invalid .dropzone-zone { border-color: var(--danger); }
+
+  /* ---- The list ---------------------------------------------------------- */
+
+  .dropzone-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dropzone-gap);
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dropzone-list:empty { display: none; }
+
+  .dropzone-file {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    min-width: 0;
+  }
+
+  .dropzone-thumb {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--dropzone-thumb);
+    height: var(--dropzone-thumb);
+    border-radius: var(--dropzone-thumb-radius);
+    background: var(--soft);
+    color: var(--muted);
+    overflow: hidden;
+  }
+
+  .dropzone-thumb > img {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Dropzone swaps dz-file-preview for dz-image-preview once a thumbnail has
+     actually been generated, so the extension label is the state before the
+     picture exists and for everything that will never have one. */
+  .dz-image-preview .dropzone-thumb > img { display: block; }
+  .dz-image-preview .dropzone-thumb__ext { display: none; }
+
+  .dropzone-thumb__ext {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .dropzone-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .dropzone-name {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dropzone-size {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Dropzone writes the size as "<strong>4.2</strong> MB". The <strong> is
+     the number, and in a line that is already quiet it should not shout. */
+  .dropzone-size strong { font-weight: 600; }
+
+  /* ---- Progress ----------------------------------------------------------
+     The track is hidden until there is something to report. A bar sitting at
+     zero under every row of a queue that has not been sent reads as a stalled
+     upload, which is the one thing it must not say. */
+
+  .dropzone-progress {
+    display: none;
+    height: var(--dropzone-bar-height);
+    margin-top: 4px;
+    border-radius: 999px;
+    background: var(--soft);
+    overflow: hidden;
+  }
+
+  .dz-processing .dropzone-progress { display: block; }
+
+  .dropzone-bar {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--dropzone-accent);
+    transition: width .2s linear;
+  }
+
+  .dz-success .dropzone-bar { background: var(--success); }
+  .dz-error .dropzone-bar { background: var(--danger); }
+
+  /* dz-complete arrives for success and failure alike, so the bar is kept
+     only where it still says something: a finished green bar is a receipt,
+     a finished red one is where it stopped. */
+  .dz-complete .dropzone-progress { display: block; }
+
+  .dropzone-note {
+    display: none;
+    font-size: 12px;
+    color: var(--danger);
+  }
+
+  .dz-error .dropzone-note { display: block; }
+  .dz-error.dropzone-file { border-color: var(--danger); }
+
+  /* ---- The state mark ----------------------------------------------------
+     One slot, three states, no layout shift: it is always 18px wide. */
+
+  .dropzone-mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    color: var(--muted);
+  }
+
+  .dropzone-mark > svg { display: none; width: 16px; height: 16px; }
+  .dz-success .dropzone-mark { color: var(--success); }
+  .dz-error .dropzone-mark { color: var(--danger); }
+  .dz-success .dropzone-mark .dropzone-mark__ok,
+  .dz-error .dropzone-mark .dropzone-mark__bad { display: block; }
+
+  /* ---- Remove ------------------------------------------------------------ */
+
+  .dropzone-remove {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+  }
+
+  .dropzone-remove > svg { width: 15px; height: 15px; }
+
+  .dropzone-remove:hover {
+    background: var(--soft);
+    color: var(--ink);
+  }
+
+  /* ---- The toolbar ------------------------------------------------------- */
+
+  .dropzone-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .dropzone-actions[hidden] { display: none; }
+
+  .dropzone-total {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: var(--dropzone-bar-height);
+    border-radius: 999px;
+    background: var(--soft);
+    overflow: hidden;
+  }
+
+  .dropzone-total__bar {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--dropzone-accent);
+    transition: width .2s linear;
+  }
+
+  .dropzone-count {
+    flex: none;
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- Layout modifiers --------------------------------------------------- */
+
+  .dropzone--compact .dropzone-zone { padding: 14px 16px; }
+  .dropzone--compact .dropzone-icon { width: 28px; height: 28px; border-radius: 8px; }
+  .dropzone--compact .dropzone-icon > svg { width: 16px; height: 16px; }
+  .dropzone--compact .dropzone-hint { display: none; }
+
+  /* Tiles rather than rows, for galleries of images. The name is still there
+     and still the first thing a screen reader reaches; it is the size and the
+     thumbnail that change places. */
+  .dropzone--grid .dropzone-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--dropzone-grid-min), 1fr));
+  }
+
+  .dropzone--grid .dropzone-file {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    text-align: center;
+    position: relative;
+  }
+
+  .dropzone--grid .dropzone-thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .dropzone--grid .dropzone-name { white-space: normal; word-break: break-word; }
+
+  .dropzone--grid .dropzone-remove {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: color-mix(in oklab, var(--surface) 80%, transparent);
+  }
+
+  .dropzone--grid .dropzone-mark {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+  }
+
+  /* ---- Focus -------------------------------------------------------------
+     Dropzone's own hidden input is tabindex="-1" and visibility:hidden, so it
+     is not the thing that takes focus. dropzone.js makes the zone a real
+     button; this is its ring. */
+
+  .dropzone-zone:focus-visible,
+  .dropzone-remove:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* ---- Print ----------------------------------------------------------------
+   A drop target is an instruction to do something, and paper cannot take a
+   file. What survives is the list: what was attached, and how it ended. */
+
+@media print {
+  .dropzone-zone,
+  .dropzone-actions,
+  .dropzone-remove { display: none !important; }
+
+  .dropzone-list { display: block !important; }
+
+  .dropzone-file {
+    break-inside: avoid;
+    border-color: #999 !important;
+  }
+}
+
+/* ---- Reduced motion -------------------------------------------------------
+   Only transitions here, and no callback hangs off any of them, so switching
+   them off is safe. (The Lightbox is the cautionary tale: GLightbox hangs
+   afterSlideChange on an animation's end event, so suppressing that one from
+   CSS stops the component reporting. Nothing in Dropzone works that way —
+   the progress bar is driven from XHR events, not from the bar's own
+   transition.) */
+
+@media (prefers-reduced-motion: reduce) {
+  .dropzone-zone,
+  .dropzone-icon,
+  .dropzone-bar,
+  .dropzone-total__bar,
+  .dropzone-remove { transition: none; }
+}

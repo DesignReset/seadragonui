@@ -1,0 +1,599 @@
+/* Searchbox — a search field with results under it, or a command palette
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   Markup, in the page, as a form:
+     <form class="search" data-search action="/search" method="get">
+       <div class="search-field">
+         <svg class="search-icon" aria-hidden="true">...</svg>
+         <input type="search" name="q" class="search-input" placeholder="Search">
+         <button type="button" class="search-clear" hidden>...</button>
+         <kbd class="kbd search-hint">Ctrl K</kbd>
+       </div>
+
+       <div class="search-panel" hidden data-state="idle">
+         <div class="search-tabs" role="group" aria-label="Filter results">
+           <button type="button" class="search-tab" data-search-tab="">All</button>
+         </div>
+
+         <div class="search-scroll">            <!-- this is the listbox -->
+           <div class="search-idle">
+             <div class="search-group search-recent" data-search-recent hidden>
+               <span class="search-group__head">Recent
+                 <button type="button" class="search-group__action"
+                         data-search-recent-clear>Clear</button></span>
+               <div class="search-recent__list"></div>
+             </div>
+             <div class="search-group"> ...somewhere to jump to... </div>
+           </div>
+
+           <div class="search-results">
+             <div class="search-group">
+               <span class="search-group__head">Pages</span>
+               <a class="search-result" href="/billing"> ... </a>
+             </div>
+           </div>
+         </div>
+
+         <div class="search-status"></div>
+         <div class="search-foot"> ...hints, and a link to the full results... </div>
+       </div>
+     </form>
+
+   role="combobox", role="listbox", role="group", role="option",
+   aria-expanded, aria-activedescendant and the rows' ids are all written by
+   search.js — see the note at the top of that file.
+
+   THE SCROLLER IS THE LISTBOX, not the results region, because the rows an
+   empty box shows have to be reachable with the arrow keys too and
+   aria-activedescendant may only point inside the element aria-controls
+   names. So .search-idle and .search-results are both inside it and both
+   marked presentation, and the status line sits outside it — a listbox holds
+   groups and options, not messages.
+
+   IT IS A FORM, AND THAT IS THE WHOLE PROGRESSIVE-ENHANCEMENT STORY. A panel
+   of results under an input is a JavaScript feature; there is no CSS-only
+   version of it and pretending otherwise would mean shipping a dead box. So
+   the component is a form with an `action`, which means that before the
+   script runs — and after it fails — the control is a working search that
+   posts to the server. The same `action` is where "see all results" goes.
+
+   THE BORDER IS ON THE FIELD, NOT ON THE INPUT. There is an icon on one side
+   and a clear button and a shortcut hint on the other, and three things
+   inside one input is either a background-image trick or a flex row. It is a
+   flex row: .search-field carries the box, .search-input carries only the
+   text. That is why an author writes class="search-input" and not
+   class="input search-input" — the two would fight over the same edge.
+
+   THE PANEL HAS FIVE STATES, and data-state on it says which: idle (nothing
+   typed yet), loading, results, empty, error. Each region is display: none
+   until its state asks for it, so there is one place to look when the wrong
+   thing is on screen. The spinner is separate — .is-loading on the root —
+   because a request in flight while older results are still worth reading
+   should dim them, not replace them with the word "Searching".
+
+   A GROUP HEADING IS A LABELLED role="group", never a bare line of text:
+   text sitting between options is announced as an option's name or not at
+   all. The visible line is aria-hidden because the group already carries the
+   same words as its accessible name. Same rule as Transfer and Select.
+
+   THE PALETTE IS THE SAME COMPONENT IN A MODAL. .search--palette drops the
+   panel's own border, shadow and absolute placement, because the dialog
+   around it already has all three — see modal.css, .modal--top. */
+
+:root {
+  /* Aliased to the field tokens with field.css's own values as fallbacks, so
+     a search field and a text input on the same row cannot drift apart — and
+     a page that loads search.css without field.css still gets a 36px box. */
+  --search-h: var(--field-h, 36px);
+  --search-px: var(--field-px, 12px);
+  --search-radius: var(--field-radius, 8px);
+  --search-size: var(--field-size, 14px);
+  --search-bg: var(--field-bg, var(--surface));
+  --search-fg: var(--field-fg, var(--ink));
+  --search-line: var(--field-line, color-mix(in oklab, var(--muted) 75%, var(--line)));
+
+  --search-panel-h: 320px;
+  --search-panel-radius: 12px;
+  --search-row-h: 40px;
+  --search-icon: 18px;
+  --search-accent: var(--primary);
+  /* Behind the matched run of text. A wash rather than the full accent: it
+     marks several words on a row at once, and a solid fill at that density
+     reads as the row being selected. */
+  --search-mark: color-mix(in oklab, var(--primary) 26%, transparent);
+}
+
+@layer components {
+
+  /* ---- The frame ---------------------------------------------------------- */
+  .search {
+    position: relative;
+    display: block;
+    min-width: 0;
+    font-size: var(--search-size);
+    color: var(--search-fg);
+  }
+
+  /* ---- The field ---------------------------------------------------------- */
+  .search-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    height: var(--search-h);
+    padding: 0 var(--search-px);
+    border: 1px solid var(--search-line);
+    border-radius: var(--search-radius);
+    background: var(--search-bg);
+    transition: border-color .12s ease, background-color .12s ease;
+  }
+  .search-field:hover { border-color: var(--ink); }
+  .search:focus-within > .search-field { border-color: var(--field-line-focus, var(--primary)); }
+
+  /* The ring belongs to the field, because the input inside it has no edge of
+     its own to draw one around. :has, not :focus-within, so it follows the
+     same keyboard-only rule as every other focus ring in the kit. */
+  .search-field:has(.search-input:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+
+  .search-icon {
+    flex: 0 0 auto;
+    width: var(--search-icon);
+    height: var(--search-icon);
+    color: var(--muted);
+  }
+
+  .search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--search-size);
+    color: var(--search-fg);
+    appearance: none;
+  }
+  .search-input:focus { outline: none; }
+  .search-input::placeholder { color: var(--field-placeholder, var(--muted)); opacity: 1; }
+  /* The engines draw their own cancel button inside a type=search, at a size
+     and colour that belong to no theme here. This component has its own. */
+  .search-input::-webkit-search-decoration,
+  .search-input::-webkit-search-cancel-button { appearance: none; }
+
+  .search-clear {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color .12s ease, color .12s ease;
+  }
+  .search-clear:hover { background: var(--soft); color: var(--ink); }
+  .search-clear[hidden] { display: none; }
+  .search-clear > :where(svg) { width: 13px; height: 13px; }
+
+  /* The shortcut hint. Hidden once the box has focus: it is an invitation to
+     press the key, and it has already been taken. */
+  .search-hint {
+    flex: 0 0 auto;
+    pointer-events: none;
+  }
+  .search:focus-within > .search-field > .search-hint { display: none; }
+
+  /* ---- The spinner -------------------------------------------------------- */
+  /* In the field rather than in the list, so a slow source shows progress in
+     the one place the eye already is. */
+  .search-spinner {
+    display: none;
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    border: 2px solid color-mix(in oklab, var(--muted) 35%, transparent);
+    border-top-color: var(--search-accent);
+    border-radius: 50%;
+    animation: search-spin .6s linear infinite;
+  }
+  .search.is-loading .search-spinner { display: block; }
+  /* Older rows stay readable while a new request is out. */
+  .search.is-loading .search-results { opacity: .55; }
+
+  /* ---- The panel ---------------------------------------------------------- */
+  /* Same layer as a dropdown menu, because it is the same kind of thing: a
+     panel the page's own content must not cross. Anchor lifts it out of any
+     clipping ancestor when the page loads it; the absolute placement here is
+     what a page without Anchor gets, and it resolves against .search. */
+  .search-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: var(--search-panel-w, 100%);
+    max-width: calc(100vw - 24px);
+    border: 1px solid var(--line);
+    border-radius: var(--search-panel-radius);
+    background: var(--surface);
+    box-shadow: 0 12px 32px -8px rgb(0 0 0 / .18), 0 2px 6px rgb(0 0 0 / .05);
+    transform-origin: top left;
+    animation: search-in .14s ease-out;
+    overflow: hidden;
+  }
+  .search-panel[hidden] { display: none; }
+  .search-panel[data-placement^="top"] { transform-origin: bottom left; }
+
+  /* The field has been scrolled out of its own clipping ancestor, so there is
+     nothing on screen for the panel to belong to. Hidden with visibility, not
+     display, because Anchor has to keep measuring it. */
+  .search-panel[data-anchor-hidden] { visibility: hidden; }
+
+  .search-scroll {
+    max-height: var(--search-panel-h);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 6px;
+  }
+
+  /* ---- States ------------------------------------------------------------- */
+  /* One switch for the whole panel. Every region is off until its state asks
+     for it, so when the wrong thing is on screen there is one attribute to
+     read rather than four hidden attributes to chase. */
+  .search-idle,
+  .search-results,
+  .search-status { display: none; }
+
+  .search-panel[data-state="idle"] .search-idle,
+  .search-panel[data-state="results"] .search-results,
+  .search-panel[data-state="loading"] .search-status,
+  .search-panel[data-state="empty"] .search-status,
+  .search-panel[data-state="error"] .search-status { display: block; }
+
+  /* A source that is still answering while older rows are worth reading keeps
+     them: the state stays "results" and .is-loading dims them. */
+  .search-panel[data-state="loading"] .search-results { display: block; }
+
+  .search-status {
+    padding: 22px 14px;
+    text-align: center;
+    text-wrap: balance;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .search-panel[data-state="error"] .search-status { color: var(--danger); }
+  .search-status__term {
+    font-weight: 600;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  /* ---- Tab filters -------------------------------------------------------- */
+  /* Buttons in a labelled group, not a tablist: they narrow one list rather
+     than swapping between panels, and the arrow keys inside this popup
+     already belong to the results. Only one is pressed at a time. */
+  .search-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 8px 8px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .search-tabs::-webkit-scrollbar { display: none; }
+  .search-tabs:empty { display: none; }
+
+  .search-tab {
+    flex: 0 0 auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color .12s ease, color .12s ease;
+  }
+  .search-tab:hover { background: var(--soft); color: var(--ink); }
+  .search-tab[aria-pressed="true"] {
+    background: color-mix(in oklab, var(--search-accent) 14%, transparent);
+    color: var(--ink);
+  }
+  .search-tab__count {
+    margin-inline-start: 5px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    opacity: .75;
+  }
+
+  /* ---- A result ----------------------------------------------------------- */
+  .search-result {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--search-row-h);
+    padding: 6px 9px;
+    border-radius: 8px;
+    line-height: 1.3;
+    color: var(--muted);
+    text-decoration: none;
+    cursor: pointer;
+    scroll-margin: 6px;
+    transition: background-color .12s ease, color .12s ease;
+  }
+
+  /* Hover and keyboard land on the same paint, and .is-active is the keyboard
+     one because aria-activedescendant moves without focus — there is no
+     :focus on these rows to hang it off. */
+  .search-result:hover,
+  .search-result.is-active {
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .search-result[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+  .search-result[aria-disabled="true"]:hover { background: none; }
+
+  .search-result__icon {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--soft);
+    color: var(--muted);
+    overflow: hidden;
+  }
+  .search-result.is-active .search-result__icon,
+  .search-result:hover .search-result__icon { background: var(--surface); }
+  .search-result__icon > :where(svg) { width: 15px; height: 15px; }
+  .search-result__icon > :where(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  .search-result__body {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .search-result__label {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* A second line, so the row grows rather than the label shrinking. */
+  .search-result__desc {
+    display: block;
+    margin-top: 1px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .search-result__meta {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    padding-inline-start: 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  /* The arrow that says Enter goes here. Only on the row the keyboard is on,
+     so it reads as part of the highlight rather than as decoration on forty
+     rows at once. */
+  .search-result__go {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    color: var(--muted);
+    opacity: 0;
+  }
+  .search-result.is-active .search-result__go { opacity: 1; }
+
+  /* ---- The matched run of text -------------------------------------------- */
+  /* Built from text nodes, never from innerHTML — see the note in search.js.
+     Unset `background` and `color` so the UA's yellow-on-black never shows. */
+  .search-mark {
+    border-radius: 3px;
+    padding: 0 1px;
+    background: var(--search-mark);
+    color: inherit;
+    font-weight: 700;
+  }
+
+  /* ---- Groups ------------------------------------------------------------- */
+  /* Every heading inside the panel is a group's, because the scroller is the
+     listbox and a listbox holds groups and options and nothing else. Recent
+     searches are a group like any other. */
+  .search-group + .search-group { margin-top: 2px; }
+
+  .search-group__head {
+    /* Sticky against the scrollport, which is .search-scroll's padding box —
+       so top: -6px puts the heading flush with the top edge rather than 6px
+       down, and the rows slide under it rather than past it. */
+    position: sticky;
+    top: -6px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 9px 4px;
+    background: var(--surface);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* "Clear" at the end of the Recent heading. Not uppercase and not bold: it
+     is a control sitting in a label, and matching the label would make it
+     read as more of the label. */
+  .search-group__action {
+    margin-inline-start: auto;
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .search-group__action:hover { background: var(--soft); color: var(--ink); }
+  .search-group__action:focus-visible { outline: 2px solid var(--primary); outline-offset: -1px; }
+
+  /* ---- The footer --------------------------------------------------------- */
+  .search-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-top: 1px solid var(--line);
+    background: var(--soft);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .search-foot:empty { display: none; }
+  .search-foot__hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .search-foot__hint + .search-foot__hint { margin-inline-start: 4px; }
+  .search-foot__all {
+    margin-inline-start: auto;
+    font-weight: 600;
+    color: var(--search-accent);
+    cursor: pointer;
+  }
+  .search-foot__all:hover { text-decoration: underline; }
+
+  /* Below about 30rem the hints are the first thing to go: they explain keys
+     that a phone does not have. */
+  @media (max-width: 30rem) {
+    .search-foot__hint { display: none; }
+    .search-foot__all { margin-inline-start: 0; }
+  }
+
+  /* ---- Sizes -------------------------------------------------------------- */
+  .search--sm {
+    --search-h: 30px;
+    --search-px: 10px;
+    --search-size: 13px;
+    --search-row-h: 34px;
+    --search-icon: 16px;
+  }
+  .search--lg {
+    --search-h: 44px;
+    --search-px: 14px;
+    --search-size: 15px;
+    --search-row-h: 44px;
+    --search-icon: 20px;
+  }
+
+  /* ---- Style variants ----------------------------------------------------- */
+  /* Matched to .input--soft and .input--line, one for one. */
+  .search--soft > .search-field {
+    border-color: transparent;
+    background: var(--soft);
+  }
+  .search--soft > .search-field:hover { border-color: var(--line); }
+
+  .search--line > .search-field {
+    border-radius: 0;
+    border-width: 0 0 1px;
+    background: transparent;
+    padding-inline: 0;
+  }
+
+  /* A pill, for a search box sitting in a page header. */
+  .search--round > .search-field { border-radius: 999px; }
+
+  /* ---- The palette -------------------------------------------------------- */
+  /* The same component inside a .modal. The dialog already carries the border,
+     the radius, the shadow and the placement, so the panel gives all four up
+     and becomes the lower half of the dialog instead of a popup. */
+  .search--palette {
+    --search-h: 52px;
+    --search-size: 15px;
+    --search-panel-h: min(56vh, 420px);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .search--palette > .search-field {
+    border-width: 0 0 1px;
+    border-radius: 0;
+    background: none;
+    padding-inline: 16px;
+  }
+  .search--palette > .search-field:hover { border-color: var(--line); }
+  .search--palette:focus-within > .search-field { border-color: var(--line); }
+  /* No ring: the dialog is the focused thing on the screen, and a ring around
+     its top half is noise. The caret says where the keystrokes go. */
+  .search--palette > .search-field:has(.search-input:focus-visible) { outline: none; }
+  .search--palette > .search-panel {
+    position: static;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
+    animation: none;
+    min-height: 0;
+  }
+  /* The hint has nothing to invite in a palette: the key has been pressed. */
+  .search--palette .search-hint { display: none; }
+
+  /* The dialog is a column with one scrolling part, so it never grows past
+     the viewport however many results come back. */
+  .search-dialog {
+    display: flex;
+    flex-direction: column;
+    max-width: 38rem;
+    overflow: hidden;
+  }
+
+  /* ---- Focus rings -------------------------------------------------------- */
+  /* Inside the row: a result is full width, and a ring outside it would be
+     clipped by the panel's own overflow. The rows are options and take focus
+     only when a pointer gives it to them, but a link can still be reached
+     with the browser's own find-and-focus. */
+  .search-result:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+  .search-tab:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+}
+
+@keyframes search-in {
+  from { opacity: 0; transform: translateY(-4px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes search-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-field,
+  .search-result,
+  .search-tab,
+  .search-clear { transition: none; }
+  .search-panel { animation: none; }
+  /* The spinner is the only thing on screen saying a request is still out, so
+     it keeps turning — slowly, and in steps, which carries the meaning
+     without the smooth rotation that triggers the preference. */
+  .search-spinner { animation: search-spin 1.2s steps(8) infinite; }
+}

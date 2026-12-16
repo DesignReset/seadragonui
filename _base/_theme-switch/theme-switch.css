@@ -1,0 +1,81 @@
+/* ThemeSwitch: color themes
+   Each theme replaces the primary color scale (50 -> 950).
+   Light / dark mode keep working on top: --primary still points at step 700
+   in light mode and step 300 in dark mode (see seadragonui/ui-main.css).
+   "pine" is the default and uses the scale defined in main.css. */
+
+/* Ocean */
+:root[data-theme="ocean"] {
+  --color-primary-50: oklch(94.072% 0.023 240);
+  --color-primary-100: oklch(87.774% 0.061 240);
+  --color-primary-200: oklch(81.476% 0.099 240);
+  --color-primary-300: oklch(75.177% 0.136 240);
+  --color-primary-400: oklch(68.403% 0.128 240);
+  --color-primary-500: oklch(61.628% 0.12 240);
+  --color-primary-600: oklch(54.854% 0.113 240);
+  --color-primary-700: oklch(48.079% 0.104 240);
+  --color-primary-800: oklch(40.239% 0.078 240);
+  --color-primary-900: oklch(32.399% 0.052 240);
+  --color-primary-950: oklch(23.402% 0.039 240);
+}
+
+/* Grape */
+:root[data-theme="grape"] {
+  --color-primary-50: oklch(94.072% 0.026 298);
+  --color-primary-100: oklch(87.774% 0.067 298);
+  --color-primary-200: oklch(81.476% 0.109 298);
+  --color-primary-300: oklch(75.177% 0.15 298);
+  --color-primary-400: oklch(68.403% 0.141 298);
+  --color-primary-500: oklch(61.628% 0.133 298);
+  --color-primary-600: oklch(54.854% 0.125 298);
+  --color-primary-700: oklch(48.079% 0.115 298);
+  --color-primary-800: oklch(40.239% 0.086 298);
+  --color-primary-900: oklch(32.399% 0.058 298);
+  --color-primary-950: oklch(23.402% 0.043 298);
+}
+
+/* Sunset */
+:root[data-theme="sunset"] {
+  --color-primary-50: oklch(94.072% 0.025 50);
+  --color-primary-100: oklch(87.774% 0.065 50);
+  --color-primary-200: oklch(81.476% 0.105 50);
+  --color-primary-300: oklch(75.177% 0.146 50);
+  --color-primary-400: oklch(68.403% 0.136 50);
+  --color-primary-500: oklch(61.628% 0.129 50);
+  --color-primary-600: oklch(54.854% 0.121 50);
+  --color-primary-700: oklch(48.079% 0.112 50);
+  --color-primary-800: oklch(40.239% 0.084 50);
+  --color-primary-900: oklch(32.399% 0.056 50);
+  --color-primary-950: oklch(23.402% 0.042 50);
+}
+
+/* Slate */
+:root[data-theme="slate"] {
+  --color-primary-50: oklch(94.072% 0.007 257);
+  --color-primary-100: oklch(87.774% 0.019 257);
+  --color-primary-200: oklch(81.476% 0.031 257);
+  --color-primary-300: oklch(75.177% 0.042 257);
+  --color-primary-400: oklch(68.403% 0.04 257);
+  --color-primary-500: oklch(61.628% 0.037 257);
+  --color-primary-600: oklch(54.854% 0.035 257);
+  --color-primary-700: oklch(48.079% 0.032 257);
+  --color-primary-800: oklch(40.239% 0.024 257);
+  --color-primary-900: oklch(32.399% 0.016 257);
+  --color-primary-950: oklch(23.402% 0.012 257);
+}
+
+/* Color dot shown next to each option in the theme menu */
+@layer components {
+  .theme-dot {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12);
+  }
+  [data-theme-value="pine"]   .theme-dot { background: oklch(54.854% 0.078 170.593); }
+  [data-theme-value="ocean"]  .theme-dot { background: oklch(54.854% 0.113 240); }
+  [data-theme-value="grape"]  .theme-dot { background: oklch(54.854% 0.125 298); }
+  [data-theme-value="sunset"] .theme-dot { background: oklch(54.854% 0.121 50); }
+  [data-theme-value="slate"]  .theme-dot { background: oklch(54.854% 0.035 257); }
+}

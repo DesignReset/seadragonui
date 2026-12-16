@@ -1,0 +1,1809 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DataTable | Cork Admin Docs</title>
+  <meta name="description" content="Filter, sort, select, page, show and hide columns, fold away what does not fit and export the rest - around the kit&#8217;s own table. Rows come from the markup, from an array or from an endpoint, and all three end up as one table.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaina+2:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="../../seadragonui.css">
+  <link rel="stylesheet" href="../../field/field.css">
+  <link rel="stylesheet" href="../../checkbox/checkbox.css">
+  <link rel="stylesheet" href="../../badge/badge.css">
+  <link rel="stylesheet" href="../../table/table.css">
+  <link rel="stylesheet" href="../../pagination/pagination.css">
+  <link rel="stylesheet" href="../../dropdown/dropdown.css">
+  <link rel="stylesheet" href="../../loader/loader.css">
+  <link rel="stylesheet" href="../../datatable/datatable.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <link rel="stylesheet" href="../../highlight/highlight.css">
+  <script src="../../dist/seadragonui.head.global.js"></script>
+  <script>window.docsMode = SeadragonUI.ModeToggle();</script>
+  <script>window.docsDir = SeadragonUI.Direction();</script>
+  <link rel="stylesheet" href="../../_base/_theme-switch/theme-switch.css">
+  <script>window.docsTheme = SeadragonUI.ThemeSwitch();</script>
+</head>
+
+<body class="docs" data-docs-base="../" data-docs-page="components/datatable.html">
+<a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- ============ TOP BAR (below lg only) ============ -->
+<header class="docs-topbar">
+  <a class="docs-brand" href="../getting-started/introduction.html" style="height:auto;padding:0">
+    <span class="docs-brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+    </span>
+    <span class="docs-brand__name">Cork Admin</span>
+  </a>
+  <span class="docs-topbar__spacer"></span>
+  <button type="button" class="docs-iconlink" id="docsSearchBtn" aria-label="Search documentation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  </button>
+  <button type="button" class="docs-iconlink" id="docsMenuBtn" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docsSidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+</header>
+
+<div id="docsScrim" class="docs-scrim" hidden></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation">
+  <div class="docs-sidebar__head">
+    <a class="docs-brand" href="../getting-started/introduction.html">
+      <span class="docs-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h6M13 6v12M17 8l2 4-2 4"/></svg>
+      </span>
+      <span>
+        <span class="docs-brand__name">Cork Admin</span>
+        <span class="docs-brand__meta">Documentation</span>
+      </span>
+    </a>
+    <button type="button" id="docsDrawerClose" class="docs-iconlink docs-mobile-only" aria-label="Close documentation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="docs-search">
+    <label class="docs-search__field">
+      <span class="sr-only">Search documentation</span>
+      <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docsSearch" class="docs-search__input" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <kbd class="docs-kbd" data-docs-kbd>Ctrl K</kbd>
+    </label>
+  </div>
+
+  <!-- Rendered from assets/docs-nav.js -->
+  <nav id="docsNav" class="docs-nav" aria-label="Documentation sections"></nav>
+
+  <div class="docs-sidebar__foot">
+    <div class="docs-sidebar__row">
+      <a class="docs-iconlink" data-docs-repo href="#" target="_blank" rel="noreferrer noopener" aria-label="Cork Admin on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <div class="docs-sidebar__switches">
+        <div class="docs-seg docs-seg--text" role="group" aria-label="Text direction">
+          <button type="button" class="docs-seg__btn" data-docs-dir="ltr" aria-pressed="true" aria-label="Left-to-right layout">LTR</button>
+          <button type="button" class="docs-seg__btn" data-docs-dir="rtl" aria-pressed="false" aria-label="Right-to-left layout">RTL</button>
+        </div>
+        <div class="docs-seg" role="group" aria-label="Colour mode">
+          <button type="button" class="docs-seg__btn" data-docs-theme="system" aria-pressed="false" aria-label="Match the system theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="light" aria-pressed="false" aria-label="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button type="button" class="docs-seg__btn" data-docs-theme="dark" aria-pressed="false" aria-label="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-swatches" role="radiogroup" aria-label="Colour theme">
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="pine" aria-checked="false" aria-label="Pine theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="ocean" aria-checked="false" aria-label="Ocean theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="grape" aria-checked="false" aria-label="Grape theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="sunset" aria-checked="false" aria-label="Sunset theme"><span class="theme-dot" aria-hidden="true"></span></button>
+      <button type="button" class="docs-swatch" role="radio" data-theme-value="slate" aria-checked="false" aria-label="Slate theme"><span class="theme-dot" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="docs-main">
+  <div class="docs-grid">
+    <main id="content" class="docs-article">
+
+      <header class="docs-pagehead">
+        <div class="docs-pagehead__row">
+          <h1>DataTable</h1>
+          <a class="docs-edit" data-docs-edit href="#" target="_blank" rel="noreferrer noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit on GitHub
+          </a>
+        </div>
+        <p class="docs-lead">Filter, sort, select, page, show and hide columns, fold away what does not fit and export the rest &mdash; around the kit&#8217;s own <a href="table.html">table</a>. Rows come from the markup, from an array or from an endpoint, and all three end up as one table.</p>
+      </header>
+
+            <article class="docs-prose">
+        <!-- =====================================================================
+             DATATABLE
+             A coordinator. Sorting and selection are table.js's, the footer is
+             pagination.js's, the column menu is a .dropdown and the spinner is a
+             .loader. What this component adds is the filter, which rows are on
+             screen, the fold, the export, and the state that keeps all of it in
+             agreement. The production markup is in html/components/datatable.html.
+             ================================================================== -->
+        <h2 id="anatomy">Anatomy</h2>
+          <p>A wrapper, a toolbar, the table you would have written anyway, and a footer. Every piece but the table is optional: leave out the column menu and there is no column menu.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">What you write</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;datatable&quot; data-datatable data-datatable-per-page=&quot;10&quot;&gt;
+  &lt;div class=&quot;dt-bar&quot;&gt;
+    &lt;div class=&quot;dt-bar__start&quot;&gt;
+      &lt;div class=&quot;dt-search&quot;&gt;
+        &lt;svg class=&quot;dt-search__icon&quot; aria-hidden=&quot;true&quot;&gt;...&lt;/svg&gt;
+        &lt;input type=&quot;search&quot; class=&quot;input input--sm&quot; data-datatable-search
+               placeholder=&quot;Filter rows&quot; aria-label=&quot;Filter rows&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;dt-search__clear&quot; hidden
+                aria-label=&quot;Clear the filter&quot;&gt;&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;span class=&quot;dt-count&quot; data-datatable-count hidden&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dt-bar__end&quot;&gt;
+      &lt;div class=&quot;dropdown&quot; data-dropdown data-datatable-columns&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn btn-outline btn-sm&quot; data-dropdown-toggle&gt;Columns&lt;/button&gt;
+        &lt;div class=&quot;dropdown-menu&quot; data-dropdown-menu role=&quot;menu&quot; hidden&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;dt-tools&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn btn-outline btn-sm&quot; data-datatable-export=&quot;csv&quot;&gt;CSV&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;dt-stage&quot;&gt;
+    &lt;div class=&quot;table-wrap&quot;&gt;
+      &lt;table class=&quot;table table--hover table--zebra&quot; data-table&gt;
+        &lt;caption class=&quot;sr-only&quot;&gt;Invoices&lt;/caption&gt;
+        &lt;thead&gt; ... &lt;/thead&gt;
+        &lt;tbody&gt; ... &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;pager-foot&quot;&gt;
+    &lt;label class=&quot;pager-rows&quot;&gt;
+      &lt;span&gt;Rows per page&lt;/span&gt;
+      &lt;select class=&quot;pager-select&quot; aria-label=&quot;Rows per page&quot;&gt;&lt;/select&gt;
+    &lt;/label&gt;
+    &lt;p class=&quot;pager-range&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+    &lt;nav class=&quot;pagination&quot; aria-label=&quot;Invoice pages&quot; data-pager&gt;
+      &lt;ul class=&quot;pager pager--sm&quot;&gt;&lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+        </div>
+          <p>The empty <code>&lt;select&gt;</code>, the empty <code>&lt;ul&gt;</code> and the empty <code>.dropdown-menu</code> are filled in at load. That is the same bargain <a href="pagination.html">Pagination</a> already makes: you write where something goes and the script writes what goes in it.</p>
+        <h2 id="made-of">What it is made of</h2>
+          <p>This component does very little by itself, which is the point. Almost everything on the screen belongs to a part of the kit that was already shipped and already documented:</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Piece</th><th scope="col">Owned by</th><th scope="col">What DataTable does with it</th></tr></thead>
+              <tbody>
+                <tr><td>Sorting, <code>aria-sort</code>, the arrows</td><td><a href="table.html">table.js</a></td><td>Listens for <code>table:sort</code> and re-pages afterwards.</td></tr>
+                <tr><td>Row selection and the header checkbox</td><td><a href="table.html">table.js</a></td><td>Narrows &#8220;select all&#8221; to the rows on screen, and counts them.</td></tr>
+                <tr><td>The pager, the range line, the rows-per-page select</td><td><a href="pagination.html">pagination.js</a></td><td>Sets the total when the filter changes and listens for <code>pagination:change</code>.</td></tr>
+                <tr><td>The column menu</td><td><a href="dropdown.html">dropdown.js</a></td><td>Fills the empty menu with one checkbox per column.</td></tr>
+                <tr><td>The boxes in that menu</td><td><a href="checkbox.html">checkbox.css</a></td><td>Draws the checked state from <code>aria-checked</code> instead of <code>:checked</code>.</td></tr>
+                <tr><td>The spinner</td><td><a href="loader.html">loader.css</a></td><td>Shows it under a veil while a request is out.</td></tr>
+                <tr><td>&#8220;Nothing matched&#8221;</td><td><a href="table.html">table.css</a></td><td>Writes a <code>.table-empty</code> row with the right <code>colspan</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Which means you load all of them</p>
+              <p>seadragonui.css, field.css, checkbox.css, table.css, pagination.css, dropdown.css, loader.css and datatable.css; then floating-ui, which places the column menu, and the seadragonui script, which carries Table, Pagination, Dropdown and DataTable together. It is a long list because the component is wide, not because it is heavy &#8212; you were going to load most of it for the table anyway.</p>
+            </div>
+          </div>
+        <h2 id="basic">A table you wrote</h2>
+          <p>The rows in the markup are the data. datatable.js reads each one once &#8212; every cell&#8217;s text, its <code>data-sort-value</code> and its <code>data-keywords</code>-style extras &#8212; and from then on it shows and hides them. Nothing is templated, which is why a badge, an avatar or a link inside a cell survives a filter without being configured.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="datatable" data-datatable data-datatable-per-page="5"
+                 data-datatable-page-sizes="5,10" data-datatable-filename="invoices">
+              <div class="dt-bar">
+                <div class="dt-bar__start">
+                  <div class="dt-search">
+                    <svg class="dt-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+                    <input type="search" class="input input--sm" data-datatable-search
+                           placeholder="Filter invoices" aria-label="Filter invoices">
+                    <button type="button" class="dt-search__clear" hidden
+                            aria-label="Clear the filter"></button>
+                  </div>
+                  <span class="dt-count" data-datatable-count hidden></span>
+                </div>
+                <div class="dt-bar__end">
+                  <div class="dropdown" data-dropdown data-datatable-columns>
+                    <button type="button" class="btn btn-outline btn-sm" data-dropdown-toggle>
+                      Columns
+                      <svg class="dropdown-caret size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                    </button>
+                    <div class="dropdown-menu" data-dropdown-menu role="menu"
+                         aria-label="Show or hide columns" hidden></div>
+                  </div>
+                  <div class="dt-tools">
+                    <button type="button" class="btn btn-outline btn-sm" data-datatable-export="csv">CSV</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-datatable-export="copy">Copy</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-datatable-export="print">Print</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dt-stage">
+                <div class="table-wrap">
+                  <table class="table table--hover table--zebra" data-table>
+                    <caption class="sr-only">Invoices</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" class="table-check">
+                          <label class="checkbox">
+                            <input class="checkbox-input" type="checkbox" data-table-all>
+                            <span class="checkbox-mark" aria-hidden="true"></span>
+                            <span class="sr-only">Select all rows on this page</span>
+                          </label>
+                        </th>
+                        <th scope="col" data-sort="invoice" aria-sort="none" data-dt-fixed>
+                          <button type="button" class="table-sort">
+                            Invoice <span class="table-sort__arrow" aria-hidden="true"></span>
+                          </button>
+                        </th>
+                        <th scope="col" data-sort="client" aria-sort="none">
+                          <button type="button" class="table-sort">
+                            Client <span class="table-sort__arrow" aria-hidden="true"></span>
+                          </button>
+                        </th>
+                        <th scope="col" data-sort="plan" aria-sort="none" data-dt-priority="3">
+                          <button type="button" class="table-sort">
+                            Plan <span class="table-sort__arrow" aria-hidden="true"></span>
+                          </button>
+                        </th>
+                        <th scope="col" data-sort="issued" aria-sort="none" data-sort-type="date" data-dt-priority="2">
+                          <button type="button" class="table-sort">
+                            Issued <span class="table-sort__arrow" aria-hidden="true"></span>
+                          </button>
+                        </th>
+                        <th scope="col" data-sort="amount" aria-sort="none" data-sort-type="number" class="table-num">
+                          <button type="button" class="table-sort">
+                            Amount <span class="table-sort__arrow" aria-hidden="true"></span>
+                          </button>
+                        </th>
+                        <th scope="col" data-sort="status" aria-sort="none" data-dt-priority="1">
+                          <button type="button" class="table-sort">
+                            Status <span class="table-sort__arrow" aria-hidden="true"></span>
+                          </button>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="table-check">
+                          <label class="checkbox">
+                            <input class="checkbox-input" type="checkbox" value="INV-1024">
+                            <span class="checkbox-mark" aria-hidden="true"></span>
+                            <span class="sr-only">Select INV-1024</span>
+                          </label>
+                        </td>
+                        <th scope="row">INV-1024</th>
+                        <td>Northwind Traders</td>
+                        <td>Scale</td>
+                        <td data-sort-value="2026-02-03">3 Feb 2026</td>
+                        <td class="table-num" data-sort-value="1280.00" data-dt-export="1280.00">1,280.00</td>
+                        <td data-dt-export="Paid"><span class="badge badge--success">Paid</span></td>
+                      </tr>
+                      <tr>
+                        <td class="table-check">
+                          <label class="checkbox">
+                            <input class="checkbox-input" type="checkbox" value="INV-1025">
+                            <span class="checkbox-mark" aria-hidden="true"></span>
+                            <span class="sr-only">Select INV-1025</span>
+                          </label>
+                        </td>
+                        <th scope="row">INV-1025</th>
+                        <td>Contoso</td>
+                        <td>Team</td>
+                        <td data-sort-value="2026-02-05">5 Feb 2026</td>
+                        <td class="table-num" data-sort-value="420.00" data-dt-export="420.00">420.00</td>
+                        <td data-dt-export="Paid"><span class="badge badge--success">Paid</span></td>
+                      </tr>
+                      <tr>
+                        <td class="table-check">
+                          <label class="checkbox">
+                            <input class="checkbox-input" type="checkbox" value="INV-1026">
+                            <span class="checkbox-mark" aria-hidden="true"></span>
+                            <span class="sr-only">Select INV-1026</span>
+                          </label>
+                        </td>
+                        <th scope="row">INV-1026</th>
+                        <td>Fabrikam</td>
+                        <td>Starter</td>
+                        <td data-sort-value="2026-02-06">6 Feb 2026</td>
+                        <td class="table-num" data-sort-value="89.00" data-dt-export="89.00">89.00</td>
+                        <td data-dt-export="Overdue"><span class="badge badge--danger">Overdue</span></td>
+                      </tr>
+                      <tr>
+                        <td class="table-check">
+                          <label class="checkbox">
+                            <input class="checkbox-input" type="checkbox" value="INV-1027">
+                            <span class="checkbox-mark" aria-hidden="true"></span>
+                            <span class="sr-only">Select INV-1027</span>
+                          </label>
+                        </td>
+                        <th scope="row">INV-1027</th>
+                        <td>Adventure Works</td>
+                        <td>Scale</td>
+                        <td data-sort-value="2026-02-09">9 Feb 2026</td>
+                        <td class="table-num" data-sort-value="1280.00" data-dt-export="1280.00">1,280.00</td>
+                        <td data-dt-export="Pending"><span class="badge badge--warning">Pending</span></td>
+                      </tr>
+                      <tr>
+                        <td class="table-check">
+                          <label class="checkbox">
+                            <input class="checkbox-input" type="checkbox" value="INV-1028">
+                            <span class="checkbox-mark" aria-hidden="true"></span>
+                            <span class="sr-only">Select INV-1028</span>
+                          </label>
+                        </td>
+                        <th scope="row">INV-1028</th>
+                        <td>Tailspin Toys</td>
+                        <td>Team</td>
+                        <td data-sort-value="2026-02-11">11 Feb 2026</td>
+                        <td class="table-num" data-sort-value="420.00" data-dt-export="420.00">420.00</td>
+                        <td data-dt-export="Paid"><span class="badge badge--success">Paid</span></td>
+                      </tr>
+                      <tr>
+                        <td class="table-check">
+                          <label class="checkbox">
+                            <input class="checkbox-input" type="checkbox" value="INV-1029">
+                            <span class="checkbox-mark" aria-hidden="true"></span>
+                            <span class="sr-only">Select INV-1029</span>
+                          </label>
+                        </td>
+                        <th scope="row">INV-1029</th>
+                        <td>Wide World</td>
+                        <td>Enterprise</td>
+                        <td data-sort-value="2026-02-12">12 Feb 2026</td>
+                        <td class="table-num" data-sort-value="4150.00" data-dt-export="4150.00">4,150.00</td>
+                        <td data-dt-export="Paid"><span class="badge badge--success">Paid</span></td>
+                      </tr>
+                      <tr>
+                        <td class="table-check">
+                          <label class="checkbox">
+                            <input class="checkbox-input" type="checkbox" value="INV-1030">
+                            <span class="checkbox-mark" aria-hidden="true"></span>
+                            <span class="sr-only">Select INV-1030</span>
+                          </label>
+                        </td>
+                        <th scope="row">INV-1030</th>
+                        <td>Proseware</td>
+                        <td>Starter</td>
+                        <td data-sort-value="2026-02-14">14 Feb 2026</td>
+                        <td class="table-num" data-sort-value="89.00" data-dt-export="89.00">89.00</td>
+                        <td data-dt-export="Paid"><span class="badge badge--success">Paid</span></td>
+                      </tr>
+                      <tr>
+                        <td class="table-check">
+                          <label class="checkbox">
+                            <input class="checkbox-input" type="checkbox" value="INV-1031">
+                            <span class="checkbox-mark" aria-hidden="true"></span>
+                            <span class="sr-only">Select INV-1031</span>
+                          </label>
+                        </td>
+                        <th scope="row">INV-1031</th>
+                        <td>Lucerne Publishing</td>
+                        <td>Team</td>
+                        <td data-sort-value="2026-02-17">17 Feb 2026</td>
+                        <td class="table-num" data-sort-value="420.00" data-dt-export="420.00">420.00</td>
+                        <td data-dt-export="Overdue"><span class="badge badge--danger">Overdue</span></td>
+                      </tr>
+                      <tr>
+                        <td class="table-check">
+                          <label class="checkbox">
+                            <input class="checkbox-input" type="checkbox" value="INV-1032">
+                            <span class="checkbox-mark" aria-hidden="true"></span>
+                            <span class="sr-only">Select INV-1032</span>
+                          </label>
+                        </td>
+                        <th scope="row">INV-1032</th>
+                        <td>Litware</td>
+                        <td>Scale</td>
+                        <td data-sort-value="2026-02-18">18 Feb 2026</td>
+                        <td class="table-num" data-sort-value="1280.00" data-dt-export="1280.00">1,280.00</td>
+                        <td data-dt-export="Pending"><span class="badge badge--warning">Pending</span></td>
+                      </tr>
+                      <tr>
+                        <td class="table-check">
+                          <label class="checkbox">
+                            <input class="checkbox-input" type="checkbox" value="INV-1033">
+                            <span class="checkbox-mark" aria-hidden="true"></span>
+                            <span class="sr-only">Select INV-1033</span>
+                          </label>
+                        </td>
+                        <th scope="row">INV-1033</th>
+                        <td>Fourth Coffee</td>
+                        <td>Starter</td>
+                        <td data-sort-value="2026-02-20">20 Feb 2026</td>
+                        <td class="table-num" data-sort-value="89.00" data-dt-export="89.00">89.00</td>
+                        <td data-dt-export="Paid"><span class="badge badge--success">Paid</span></td>
+                      </tr>
+                      <tr>
+                        <td class="table-check">
+                          <label class="checkbox">
+                            <input class="checkbox-input" type="checkbox" value="INV-1034">
+                            <span class="checkbox-mark" aria-hidden="true"></span>
+                            <span class="sr-only">Select INV-1034</span>
+                          </label>
+                        </td>
+                        <th scope="row">INV-1034</th>
+                        <td>Graphic Design</td>
+                        <td>Team</td>
+                        <td data-sort-value="2026-02-21">21 Feb 2026</td>
+                        <td class="table-num" data-sort-value="420.00" data-dt-export="420.00">420.00</td>
+                        <td data-dt-export="Paid"><span class="badge badge--success">Paid</span></td>
+                      </tr>
+                      <tr>
+                        <td class="table-check">
+                          <label class="checkbox">
+                            <input class="checkbox-input" type="checkbox" value="INV-1035">
+                            <span class="checkbox-mark" aria-hidden="true"></span>
+                            <span class="sr-only">Select INV-1035</span>
+                          </label>
+                        </td>
+                        <th scope="row">INV-1035</th>
+                        <td>Humongous</td>
+                        <td>Enterprise</td>
+                        <td data-sort-value="2026-02-24">24 Feb 2026</td>
+                        <td class="table-num" data-sort-value="4150.00" data-dt-export="4150.00">4,150.00</td>
+                        <td data-dt-export="Pending"><span class="badge badge--warning">Pending</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="pager-foot">
+                <label class="pager-rows">
+                  <span>Rows per page</span>
+                  <select class="pager-select" aria-label="Rows per page"></select>
+                </label>
+                <p class="pager-range" aria-live="polite"></p>
+                <nav class="pagination" aria-label="Invoice pages" data-pager>
+                  <ul class="pager pager--sm"></ul>
+                </nav>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;datatable&quot; data-datatable data-datatable-per-page=&quot;5&quot;
+     data-datatable-page-sizes=&quot;5,10&quot; data-datatable-filename=&quot;invoices&quot;&gt;
+  &lt;div class=&quot;dt-bar&quot;&gt;
+    &lt;div class=&quot;dt-bar__start&quot;&gt;
+      &lt;div class=&quot;dt-search&quot;&gt;
+        &lt;svg class=&quot;dt-search__icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;11&quot; cy=&quot;11&quot; r=&quot;7&quot;/&gt;&lt;path d=&quot;m20 20-3.2-3.2&quot;/&gt;&lt;/svg&gt;
+        &lt;input type=&quot;search&quot; class=&quot;input input--sm&quot; data-datatable-search
+               placeholder=&quot;Filter invoices&quot; aria-label=&quot;Filter invoices&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;dt-search__clear&quot; hidden
+                aria-label=&quot;Clear the filter&quot;&gt;&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;span class=&quot;dt-count&quot; data-datatable-count hidden&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dt-bar__end&quot;&gt;
+      &lt;div class=&quot;dropdown&quot; data-dropdown data-datatable-columns&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn btn-outline btn-sm&quot; data-dropdown-toggle&gt;
+          Columns
+          &lt;svg class=&quot;dropdown-caret size-3.5&quot; viewBox=&quot;0 0 20 20&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z&quot;/&gt;&lt;/svg&gt;
+        &lt;/button&gt;
+        &lt;div class=&quot;dropdown-menu&quot; data-dropdown-menu role=&quot;menu&quot;
+             aria-label=&quot;Show or hide columns&quot; hidden&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;dt-tools&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn btn-outline btn-sm&quot; data-datatable-export=&quot;csv&quot;&gt;CSV&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn btn-outline btn-sm&quot; data-datatable-export=&quot;copy&quot;&gt;Copy&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn btn-outline btn-sm&quot; data-datatable-export=&quot;print&quot;&gt;Print&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;dt-stage&quot;&gt;
+    &lt;div class=&quot;table-wrap&quot;&gt;
+      &lt;table class=&quot;table table--hover table--zebra&quot; data-table&gt;
+        &lt;caption class=&quot;sr-only&quot;&gt;Invoices&lt;/caption&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th scope=&quot;col&quot; class=&quot;table-check&quot;&gt;
+              &lt;label class=&quot;checkbox&quot;&gt;
+                &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; data-table-all&gt;
+                &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;span class=&quot;sr-only&quot;&gt;Select all rows on this page&lt;/span&gt;
+              &lt;/label&gt;
+            &lt;/th&gt;
+            &lt;th scope=&quot;col&quot; data-sort=&quot;invoice&quot; aria-sort=&quot;none&quot; data-dt-fixed&gt;
+              &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                Invoice &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+              &lt;/button&gt;
+            &lt;/th&gt;
+            &lt;th scope=&quot;col&quot; data-sort=&quot;client&quot; aria-sort=&quot;none&quot;&gt;
+              &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                Client &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+              &lt;/button&gt;
+            &lt;/th&gt;
+            &lt;th scope=&quot;col&quot; data-sort=&quot;plan&quot; aria-sort=&quot;none&quot; data-dt-priority=&quot;3&quot;&gt;
+              &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                Plan &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+              &lt;/button&gt;
+            &lt;/th&gt;
+            &lt;th scope=&quot;col&quot; data-sort=&quot;issued&quot; aria-sort=&quot;none&quot; data-sort-type=&quot;date&quot; data-dt-priority=&quot;2&quot;&gt;
+              &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                Issued &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+              &lt;/button&gt;
+            &lt;/th&gt;
+            &lt;th scope=&quot;col&quot; data-sort=&quot;amount&quot; aria-sort=&quot;none&quot; data-sort-type=&quot;number&quot; class=&quot;table-num&quot;&gt;
+              &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                Amount &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+              &lt;/button&gt;
+            &lt;/th&gt;
+            &lt;th scope=&quot;col&quot; data-sort=&quot;status&quot; aria-sort=&quot;none&quot; data-dt-priority=&quot;1&quot;&gt;
+              &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                Status &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+              &lt;/button&gt;
+            &lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;
+            &lt;td class=&quot;table-check&quot;&gt;
+              &lt;label class=&quot;checkbox&quot;&gt;
+                &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; value=&quot;INV-1024&quot;&gt;
+                &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;span class=&quot;sr-only&quot;&gt;Select INV-1024&lt;/span&gt;
+              &lt;/label&gt;
+            &lt;/td&gt;
+            &lt;th scope=&quot;row&quot;&gt;INV-1024&lt;/th&gt;
+            &lt;td&gt;Northwind Traders&lt;/td&gt;
+            &lt;td&gt;Scale&lt;/td&gt;
+            &lt;td data-sort-value=&quot;2026-02-03&quot;&gt;3 Feb 2026&lt;/td&gt;
+            &lt;td class=&quot;table-num&quot; data-sort-value=&quot;1280.00&quot; data-dt-export=&quot;1280.00&quot;&gt;1,280.00&lt;/td&gt;
+            &lt;td data-dt-export=&quot;Paid&quot;&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Paid&lt;/span&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class=&quot;table-check&quot;&gt;
+              &lt;label class=&quot;checkbox&quot;&gt;
+                &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; value=&quot;INV-1025&quot;&gt;
+                &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;span class=&quot;sr-only&quot;&gt;Select INV-1025&lt;/span&gt;
+              &lt;/label&gt;
+            &lt;/td&gt;
+            &lt;th scope=&quot;row&quot;&gt;INV-1025&lt;/th&gt;
+            &lt;td&gt;Contoso&lt;/td&gt;
+            &lt;td&gt;Team&lt;/td&gt;
+            &lt;td data-sort-value=&quot;2026-02-05&quot;&gt;5 Feb 2026&lt;/td&gt;
+            &lt;td class=&quot;table-num&quot; data-sort-value=&quot;420.00&quot; data-dt-export=&quot;420.00&quot;&gt;420.00&lt;/td&gt;
+            &lt;td data-dt-export=&quot;Paid&quot;&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Paid&lt;/span&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class=&quot;table-check&quot;&gt;
+              &lt;label class=&quot;checkbox&quot;&gt;
+                &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; value=&quot;INV-1026&quot;&gt;
+                &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;span class=&quot;sr-only&quot;&gt;Select INV-1026&lt;/span&gt;
+              &lt;/label&gt;
+            &lt;/td&gt;
+            &lt;th scope=&quot;row&quot;&gt;INV-1026&lt;/th&gt;
+            &lt;td&gt;Fabrikam&lt;/td&gt;
+            &lt;td&gt;Starter&lt;/td&gt;
+            &lt;td data-sort-value=&quot;2026-02-06&quot;&gt;6 Feb 2026&lt;/td&gt;
+            &lt;td class=&quot;table-num&quot; data-sort-value=&quot;89.00&quot; data-dt-export=&quot;89.00&quot;&gt;89.00&lt;/td&gt;
+            &lt;td data-dt-export=&quot;Overdue&quot;&gt;&lt;span class=&quot;badge badge--danger&quot;&gt;Overdue&lt;/span&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class=&quot;table-check&quot;&gt;
+              &lt;label class=&quot;checkbox&quot;&gt;
+                &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; value=&quot;INV-1027&quot;&gt;
+                &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;span class=&quot;sr-only&quot;&gt;Select INV-1027&lt;/span&gt;
+              &lt;/label&gt;
+            &lt;/td&gt;
+            &lt;th scope=&quot;row&quot;&gt;INV-1027&lt;/th&gt;
+            &lt;td&gt;Adventure Works&lt;/td&gt;
+            &lt;td&gt;Scale&lt;/td&gt;
+            &lt;td data-sort-value=&quot;2026-02-09&quot;&gt;9 Feb 2026&lt;/td&gt;
+            &lt;td class=&quot;table-num&quot; data-sort-value=&quot;1280.00&quot; data-dt-export=&quot;1280.00&quot;&gt;1,280.00&lt;/td&gt;
+            &lt;td data-dt-export=&quot;Pending&quot;&gt;&lt;span class=&quot;badge badge--warning&quot;&gt;Pending&lt;/span&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class=&quot;table-check&quot;&gt;
+              &lt;label class=&quot;checkbox&quot;&gt;
+                &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; value=&quot;INV-1028&quot;&gt;
+                &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;span class=&quot;sr-only&quot;&gt;Select INV-1028&lt;/span&gt;
+              &lt;/label&gt;
+            &lt;/td&gt;
+            &lt;th scope=&quot;row&quot;&gt;INV-1028&lt;/th&gt;
+            &lt;td&gt;Tailspin Toys&lt;/td&gt;
+            &lt;td&gt;Team&lt;/td&gt;
+            &lt;td data-sort-value=&quot;2026-02-11&quot;&gt;11 Feb 2026&lt;/td&gt;
+            &lt;td class=&quot;table-num&quot; data-sort-value=&quot;420.00&quot; data-dt-export=&quot;420.00&quot;&gt;420.00&lt;/td&gt;
+            &lt;td data-dt-export=&quot;Paid&quot;&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Paid&lt;/span&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class=&quot;table-check&quot;&gt;
+              &lt;label class=&quot;checkbox&quot;&gt;
+                &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; value=&quot;INV-1029&quot;&gt;
+                &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;span class=&quot;sr-only&quot;&gt;Select INV-1029&lt;/span&gt;
+              &lt;/label&gt;
+            &lt;/td&gt;
+            &lt;th scope=&quot;row&quot;&gt;INV-1029&lt;/th&gt;
+            &lt;td&gt;Wide World&lt;/td&gt;
+            &lt;td&gt;Enterprise&lt;/td&gt;
+            &lt;td data-sort-value=&quot;2026-02-12&quot;&gt;12 Feb 2026&lt;/td&gt;
+            &lt;td class=&quot;table-num&quot; data-sort-value=&quot;4150.00&quot; data-dt-export=&quot;4150.00&quot;&gt;4,150.00&lt;/td&gt;
+            &lt;td data-dt-export=&quot;Paid&quot;&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Paid&lt;/span&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class=&quot;table-check&quot;&gt;
+              &lt;label class=&quot;checkbox&quot;&gt;
+                &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; value=&quot;INV-1030&quot;&gt;
+                &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;span class=&quot;sr-only&quot;&gt;Select INV-1030&lt;/span&gt;
+              &lt;/label&gt;
+            &lt;/td&gt;
+            &lt;th scope=&quot;row&quot;&gt;INV-1030&lt;/th&gt;
+            &lt;td&gt;Proseware&lt;/td&gt;
+            &lt;td&gt;Starter&lt;/td&gt;
+            &lt;td data-sort-value=&quot;2026-02-14&quot;&gt;14 Feb 2026&lt;/td&gt;
+            &lt;td class=&quot;table-num&quot; data-sort-value=&quot;89.00&quot; data-dt-export=&quot;89.00&quot;&gt;89.00&lt;/td&gt;
+            &lt;td data-dt-export=&quot;Paid&quot;&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Paid&lt;/span&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class=&quot;table-check&quot;&gt;
+              &lt;label class=&quot;checkbox&quot;&gt;
+                &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; value=&quot;INV-1031&quot;&gt;
+                &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;span class=&quot;sr-only&quot;&gt;Select INV-1031&lt;/span&gt;
+              &lt;/label&gt;
+            &lt;/td&gt;
+            &lt;th scope=&quot;row&quot;&gt;INV-1031&lt;/th&gt;
+            &lt;td&gt;Lucerne Publishing&lt;/td&gt;
+            &lt;td&gt;Team&lt;/td&gt;
+            &lt;td data-sort-value=&quot;2026-02-17&quot;&gt;17 Feb 2026&lt;/td&gt;
+            &lt;td class=&quot;table-num&quot; data-sort-value=&quot;420.00&quot; data-dt-export=&quot;420.00&quot;&gt;420.00&lt;/td&gt;
+            &lt;td data-dt-export=&quot;Overdue&quot;&gt;&lt;span class=&quot;badge badge--danger&quot;&gt;Overdue&lt;/span&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class=&quot;table-check&quot;&gt;
+              &lt;label class=&quot;checkbox&quot;&gt;
+                &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; value=&quot;INV-1032&quot;&gt;
+                &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;span class=&quot;sr-only&quot;&gt;Select INV-1032&lt;/span&gt;
+              &lt;/label&gt;
+            &lt;/td&gt;
+            &lt;th scope=&quot;row&quot;&gt;INV-1032&lt;/th&gt;
+            &lt;td&gt;Litware&lt;/td&gt;
+            &lt;td&gt;Scale&lt;/td&gt;
+            &lt;td data-sort-value=&quot;2026-02-18&quot;&gt;18 Feb 2026&lt;/td&gt;
+            &lt;td class=&quot;table-num&quot; data-sort-value=&quot;1280.00&quot; data-dt-export=&quot;1280.00&quot;&gt;1,280.00&lt;/td&gt;
+            &lt;td data-dt-export=&quot;Pending&quot;&gt;&lt;span class=&quot;badge badge--warning&quot;&gt;Pending&lt;/span&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class=&quot;table-check&quot;&gt;
+              &lt;label class=&quot;checkbox&quot;&gt;
+                &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; value=&quot;INV-1033&quot;&gt;
+                &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;span class=&quot;sr-only&quot;&gt;Select INV-1033&lt;/span&gt;
+              &lt;/label&gt;
+            &lt;/td&gt;
+            &lt;th scope=&quot;row&quot;&gt;INV-1033&lt;/th&gt;
+            &lt;td&gt;Fourth Coffee&lt;/td&gt;
+            &lt;td&gt;Starter&lt;/td&gt;
+            &lt;td data-sort-value=&quot;2026-02-20&quot;&gt;20 Feb 2026&lt;/td&gt;
+            &lt;td class=&quot;table-num&quot; data-sort-value=&quot;89.00&quot; data-dt-export=&quot;89.00&quot;&gt;89.00&lt;/td&gt;
+            &lt;td data-dt-export=&quot;Paid&quot;&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Paid&lt;/span&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class=&quot;table-check&quot;&gt;
+              &lt;label class=&quot;checkbox&quot;&gt;
+                &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; value=&quot;INV-1034&quot;&gt;
+                &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;span class=&quot;sr-only&quot;&gt;Select INV-1034&lt;/span&gt;
+              &lt;/label&gt;
+            &lt;/td&gt;
+            &lt;th scope=&quot;row&quot;&gt;INV-1034&lt;/th&gt;
+            &lt;td&gt;Graphic Design&lt;/td&gt;
+            &lt;td&gt;Team&lt;/td&gt;
+            &lt;td data-sort-value=&quot;2026-02-21&quot;&gt;21 Feb 2026&lt;/td&gt;
+            &lt;td class=&quot;table-num&quot; data-sort-value=&quot;420.00&quot; data-dt-export=&quot;420.00&quot;&gt;420.00&lt;/td&gt;
+            &lt;td data-dt-export=&quot;Paid&quot;&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Paid&lt;/span&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr&gt;
+            &lt;td class=&quot;table-check&quot;&gt;
+              &lt;label class=&quot;checkbox&quot;&gt;
+                &lt;input class=&quot;checkbox-input&quot; type=&quot;checkbox&quot; value=&quot;INV-1035&quot;&gt;
+                &lt;span class=&quot;checkbox-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;span class=&quot;sr-only&quot;&gt;Select INV-1035&lt;/span&gt;
+              &lt;/label&gt;
+            &lt;/td&gt;
+            &lt;th scope=&quot;row&quot;&gt;INV-1035&lt;/th&gt;
+            &lt;td&gt;Humongous&lt;/td&gt;
+            &lt;td&gt;Enterprise&lt;/td&gt;
+            &lt;td data-sort-value=&quot;2026-02-24&quot;&gt;24 Feb 2026&lt;/td&gt;
+            &lt;td class=&quot;table-num&quot; data-sort-value=&quot;4150.00&quot; data-dt-export=&quot;4150.00&quot;&gt;4,150.00&lt;/td&gt;
+            &lt;td data-dt-export=&quot;Pending&quot;&gt;&lt;span class=&quot;badge badge--warning&quot;&gt;Pending&lt;/span&gt;&lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;pager-foot&quot;&gt;
+    &lt;label class=&quot;pager-rows&quot;&gt;
+      &lt;span&gt;Rows per page&lt;/span&gt;
+      &lt;select class=&quot;pager-select&quot; aria-label=&quot;Rows per page&quot;&gt;&lt;/select&gt;
+    &lt;/label&gt;
+    &lt;p class=&quot;pager-range&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+    &lt;nav class=&quot;pagination&quot; aria-label=&quot;Invoice pages&quot; data-pager&gt;
+      &lt;ul class=&quot;pager pager--sm&quot;&gt;&lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>Try it: type <code>overdue</code>, sort by Amount, tick two rows, hide the Plan column, then clear the filter. The selection survives all of it, because a selected row is a ticked checkbox and not a class this component owns.</p>
+        <h2 id="filter">Filtering</h2>
+          <p>One input, <code>data-datatable-search</code>. Every word has to appear somewhere in the row, in any cell and in any order, so <code>fabrikam overdue</code> finds the row that is both.</p>
+          <p>A cell contributes two pieces of text to that index: what it <em>reads</em>, and what it <em>means</em>. That matters more than it sounds.</p>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A date is indexed twice on purpose</p>
+              <p>A date cell holds <code>data-sort-value="2026-02-03"</code> so it sorts correctly and so a spreadsheet can parse it, and it reads &#8220;3 Feb 2026&#8221;. The reader types what they can see. Index only the sortable value and <code>Feb</code> finds nothing; index only the text and <code>2026-02</code> finds nothing. Both go in.</p>
+            </div>
+          </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">On</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-dt-filter</code></td><td>a <code>&lt;td&gt;</code></td><td>Extra text the filter matches on and nobody sees &#8212; where the synonyms go.</td></tr>
+                <tr><td><code>data-dt-export</code></td><td>a <code>&lt;td&gt;</code></td><td>The value exported and indexed when the readable text is not it.</td></tr>
+                <tr><td><code>data-sort-value</code></td><td>a <code>&lt;td&gt;</code></td><td>table.js&#8217;s own attribute. Used for the index too, when there is no <code>data-dt-export</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>data-datatable-search-delay</code> is the quiet before a query runs, 220ms by default. <kbd>Esc</kbd> in the field clears it.</p>
+        <h2 id="sorting">Sorting</h2>
+          <p>Not this component&#8217;s. A <code>&lt;th&gt;</code> with <code>data-sort</code> is sortable because <a href="table.html">table.js</a> says so, with its collator, its blanks-last rule, its stable ties and its <code>aria-sort</code>. DataTable listens for the <code>table:sort</code> that follows and re-reads the row order, because paging slices that order and the slice has to be the new one.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Which is why a sort sends you back to page one</p>
+              <p>Staying on page three of an order that no longer exists shows a reader rows they did not ask for and cannot explain. Sorting is a new question, so it gets a first page.</p>
+            </div>
+          </div>
+        <h2 id="selection">Selection</h2>
+          <p>Also table.js&#8217;s: a <code>.table-check</code> column with a <code>data-table-all</code> box in the header. DataTable adds one thing, and it is a correction.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Select all means the rows you can see</p>
+              <p>table.js ticks every row box in the table, which is right for a table and wrong for one filtered to three rows out of two hundred: a reader who searched, ticked the header box and pressed Delete would be acting on rows they never saw. So the header box&#8217;s click is intercepted here, the visible boxes are set directly, and exactly one change event is dispatched &#8212; table.js recomputes the whole selection from the DOM and announces it once. table.js itself is not modified.</p>
+            </div>
+          </div>
+          <p>With a filter on, the header box then shows <em>indeterminate</em> rather than checked: some of the table is selected, not all of it, and that is the honest answer. Put <code>data-datatable-count</code> on an element and the number is written into it in words, so nobody has to deduce it from a tri-state box.</p>
+          <p>A selection survives filtering and paging. It is a ticked checkbox in the DOM, not a list this component keeps, so there is no way for the two to disagree.</p>
+        <h2 id="paging">Paging</h2>
+          <p><code>data-datatable-per-page</code> and the <code>.pager-foot</code> in the markup. The pager, the &#8220;1&#8211;10 of 24&#8221; line and the rows-per-page select all belong to <a href="pagination.html">Pagination</a>; DataTable tells it the total whenever the filter changes and listens for the page it comes back with.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Page sizes</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-html">&lt;div class=&quot;datatable&quot; data-datatable
+     data-datatable-per-page=&quot;25&quot;
+     data-datatable-page-sizes=&quot;25,50,100&quot;&gt;</code></pre></div>
+        </div>
+          <p>A <code>per-page</code> that is not in <code>page-sizes</code> is added to the list rather than left out of it: a select whose value matches none of its options renders blank, which reads as a broken control.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Paging hides rows, it does not detach them</p>
+              <p>Every row stays in the <code>&lt;tbody&gt;</code> and the ones not on this page carry <code>hidden</code>. Detaching would be faster on fifty thousand rows, and it would also take those rows out from under table.js, which sorts the <code>&lt;tbody&gt;</code> it can see &#8212; a sort would then order the current page and nothing else. A table big enough for that cost is a table that wants an endpoint.</p>
+            </div>
+          </div>
+        <h2 id="columns">Showing and hiding columns</h2>
+          <p>Put <code>data-datatable-columns</code> on a <code>.dropdown</code> with an empty menu and it is filled with one checkbox per column, named from the <code>&lt;th&gt;</code>. The menu stays open while you work: switching three columns off should cost three clicks, not three clicks and three reopenings.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">On a <code>&lt;th&gt;</code></th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-dt-fixed</code></td><td>any column</td><td>Listed in the menu, greyed, and cannot be switched off.</td></tr>
+                <tr><td><code>data-dt-label</code></td><td>any column</td><td>The name used in the menu and in a detail row, when the heading text is not it.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A <code>.table-check</code> or <code>.table-actions</code> column is left out of the menu altogether. Its heading is &#8220;Select all rows&#8221;, which is not the name of a column, and hiding it would take the selection away without saying so.</p>
+          <p>Hidden is an attribute, <code>data-dt-hidden</code>, on the <code>&lt;th&gt;</code> and the cells under it &#8212; not a class &#8212; because two things write it and they have to be able to disagree. A column the reader switched off stays off when the window grows; a column the width folded away comes back when there is room.</p>
+        <h2 id="fold">The responsive fold</h2>
+          <p>Give a <code>&lt;th&gt;</code> a <code>data-dt-priority</code> and it can be taken away when there is not room for it &#8212; highest number first &#8212; and what was taken is listed under the row instead. A column with no priority is never folded.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="max-w-md">
+              <div class="datatable" data-datatable data-datatable-per-page="4">
+                <div class="dt-bar">
+                  <div class="dt-bar__start">
+                    <div class="dt-search">
+                      <svg class="dt-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+                      <input type="search" class="input input--sm" data-datatable-search
+                             placeholder="Filter" aria-label="Filter">
+                      <button type="button" class="dt-search__clear" hidden
+                              aria-label="Clear the filter"></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dt-stage">
+                  <div class="table-wrap">
+                    <table class="table table--hover table--zebra" data-table>
+                      <caption class="sr-only">Invoices, narrow</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col" data-sort="invoice" aria-sort="none" data-dt-fixed>
+                            <button type="button" class="table-sort">
+                              Invoice <span class="table-sort__arrow" aria-hidden="true"></span>
+                            </button>
+                          </th>
+                          <th scope="col" data-sort="client" aria-sort="none">
+                            <button type="button" class="table-sort">
+                              Client <span class="table-sort__arrow" aria-hidden="true"></span>
+                            </button>
+                          </th>
+                          <th scope="col" data-sort="plan" aria-sort="none" data-dt-priority="3">
+                            <button type="button" class="table-sort">
+                              Plan <span class="table-sort__arrow" aria-hidden="true"></span>
+                            </button>
+                          </th>
+                          <th scope="col" data-sort="issued" aria-sort="none" data-sort-type="date" data-dt-priority="2">
+                            <button type="button" class="table-sort">
+                              Issued <span class="table-sort__arrow" aria-hidden="true"></span>
+                            </button>
+                          </th>
+                          <th scope="col" data-sort="amount" aria-sort="none" data-sort-type="number" class="table-num">
+                            <button type="button" class="table-sort">
+                              Amount <span class="table-sort__arrow" aria-hidden="true"></span>
+                            </button>
+                          </th>
+                          <th scope="col" data-sort="status" aria-sort="none" data-dt-priority="1">
+                            <button type="button" class="table-sort">
+                              Status <span class="table-sort__arrow" aria-hidden="true"></span>
+                            </button>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">INV-1024</th>
+                          <td>Northwind Traders</td>
+                          <td>Scale</td>
+                          <td data-sort-value="2026-02-03">3 Feb 2026</td>
+                          <td class="table-num" data-sort-value="1280.00" data-dt-export="1280.00">1,280.00</td>
+                          <td data-dt-export="Paid"><span class="badge badge--success">Paid</span></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">INV-1025</th>
+                          <td>Contoso</td>
+                          <td>Team</td>
+                          <td data-sort-value="2026-02-05">5 Feb 2026</td>
+                          <td class="table-num" data-sort-value="420.00" data-dt-export="420.00">420.00</td>
+                          <td data-dt-export="Paid"><span class="badge badge--success">Paid</span></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">INV-1026</th>
+                          <td>Fabrikam</td>
+                          <td>Starter</td>
+                          <td data-sort-value="2026-02-06">6 Feb 2026</td>
+                          <td class="table-num" data-sort-value="89.00" data-dt-export="89.00">89.00</td>
+                          <td data-dt-export="Overdue"><span class="badge badge--danger">Overdue</span></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">INV-1027</th>
+                          <td>Adventure Works</td>
+                          <td>Scale</td>
+                          <td data-sort-value="2026-02-09">9 Feb 2026</td>
+                          <td class="table-num" data-sort-value="1280.00" data-dt-export="1280.00">1,280.00</td>
+                          <td data-dt-export="Pending"><span class="badge badge--warning">Pending</span></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">INV-1028</th>
+                          <td>Tailspin Toys</td>
+                          <td>Team</td>
+                          <td data-sort-value="2026-02-11">11 Feb 2026</td>
+                          <td class="table-num" data-sort-value="420.00" data-dt-export="420.00">420.00</td>
+                          <td data-dt-export="Paid"><span class="badge badge--success">Paid</span></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">INV-1029</th>
+                          <td>Wide World</td>
+                          <td>Enterprise</td>
+                          <td data-sort-value="2026-02-12">12 Feb 2026</td>
+                          <td class="table-num" data-sort-value="4150.00" data-dt-export="4150.00">4,150.00</td>
+                          <td data-dt-export="Paid"><span class="badge badge--success">Paid</span></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">INV-1030</th>
+                          <td>Proseware</td>
+                          <td>Starter</td>
+                          <td data-sort-value="2026-02-14">14 Feb 2026</td>
+                          <td class="table-num" data-sort-value="89.00" data-dt-export="89.00">89.00</td>
+                          <td data-dt-export="Paid"><span class="badge badge--success">Paid</span></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">INV-1031</th>
+                          <td>Lucerne Publishing</td>
+                          <td>Team</td>
+                          <td data-sort-value="2026-02-17">17 Feb 2026</td>
+                          <td class="table-num" data-sort-value="420.00" data-dt-export="420.00">420.00</td>
+                          <td data-dt-export="Overdue"><span class="badge badge--danger">Overdue</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="pager-foot">
+                  <label class="pager-rows">
+                    <span>Rows per page</span>
+                    <select class="pager-select" aria-label="Rows per page"></select>
+                  </label>
+                  <p class="pager-range" aria-live="polite"></p>
+                  <nav class="pagination" aria-label="Narrow table pages" data-pager>
+                    <ul class="pager pager--sm"></ul>
+                  </nav>
+                </div>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;max-w-md&quot;&gt;
+  &lt;div class=&quot;datatable&quot; data-datatable data-datatable-per-page=&quot;4&quot;&gt;
+    &lt;div class=&quot;dt-bar&quot;&gt;
+      &lt;div class=&quot;dt-bar__start&quot;&gt;
+        &lt;div class=&quot;dt-search&quot;&gt;
+          &lt;svg class=&quot;dt-search__icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;11&quot; cy=&quot;11&quot; r=&quot;7&quot;/&gt;&lt;path d=&quot;m20 20-3.2-3.2&quot;/&gt;&lt;/svg&gt;
+          &lt;input type=&quot;search&quot; class=&quot;input input--sm&quot; data-datatable-search
+                 placeholder=&quot;Filter&quot; aria-label=&quot;Filter&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;dt-search__clear&quot; hidden
+                  aria-label=&quot;Clear the filter&quot;&gt;&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;dt-stage&quot;&gt;
+      &lt;div class=&quot;table-wrap&quot;&gt;
+        &lt;table class=&quot;table table--hover table--zebra&quot; data-table&gt;
+          &lt;caption class=&quot;sr-only&quot;&gt;Invoices, narrow&lt;/caption&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;col&quot; data-sort=&quot;invoice&quot; aria-sort=&quot;none&quot; data-dt-fixed&gt;
+                &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                  Invoice &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;/button&gt;
+              &lt;/th&gt;
+              &lt;th scope=&quot;col&quot; data-sort=&quot;client&quot; aria-sort=&quot;none&quot;&gt;
+                &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                  Client &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;/button&gt;
+              &lt;/th&gt;
+              &lt;th scope=&quot;col&quot; data-sort=&quot;plan&quot; aria-sort=&quot;none&quot; data-dt-priority=&quot;3&quot;&gt;
+                &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                  Plan &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;/button&gt;
+              &lt;/th&gt;
+              &lt;th scope=&quot;col&quot; data-sort=&quot;issued&quot; aria-sort=&quot;none&quot; data-sort-type=&quot;date&quot; data-dt-priority=&quot;2&quot;&gt;
+                &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                  Issued &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;/button&gt;
+              &lt;/th&gt;
+              &lt;th scope=&quot;col&quot; data-sort=&quot;amount&quot; aria-sort=&quot;none&quot; data-sort-type=&quot;number&quot; class=&quot;table-num&quot;&gt;
+                &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                  Amount &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;/button&gt;
+              &lt;/th&gt;
+              &lt;th scope=&quot;col&quot; data-sort=&quot;status&quot; aria-sort=&quot;none&quot; data-dt-priority=&quot;1&quot;&gt;
+                &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                  Status &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+                &lt;/button&gt;
+              &lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;row&quot;&gt;INV-1024&lt;/th&gt;
+              &lt;td&gt;Northwind Traders&lt;/td&gt;
+              &lt;td&gt;Scale&lt;/td&gt;
+              &lt;td data-sort-value=&quot;2026-02-03&quot;&gt;3 Feb 2026&lt;/td&gt;
+              &lt;td class=&quot;table-num&quot; data-sort-value=&quot;1280.00&quot; data-dt-export=&quot;1280.00&quot;&gt;1,280.00&lt;/td&gt;
+              &lt;td data-dt-export=&quot;Paid&quot;&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Paid&lt;/span&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;row&quot;&gt;INV-1025&lt;/th&gt;
+              &lt;td&gt;Contoso&lt;/td&gt;
+              &lt;td&gt;Team&lt;/td&gt;
+              &lt;td data-sort-value=&quot;2026-02-05&quot;&gt;5 Feb 2026&lt;/td&gt;
+              &lt;td class=&quot;table-num&quot; data-sort-value=&quot;420.00&quot; data-dt-export=&quot;420.00&quot;&gt;420.00&lt;/td&gt;
+              &lt;td data-dt-export=&quot;Paid&quot;&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Paid&lt;/span&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;row&quot;&gt;INV-1026&lt;/th&gt;
+              &lt;td&gt;Fabrikam&lt;/td&gt;
+              &lt;td&gt;Starter&lt;/td&gt;
+              &lt;td data-sort-value=&quot;2026-02-06&quot;&gt;6 Feb 2026&lt;/td&gt;
+              &lt;td class=&quot;table-num&quot; data-sort-value=&quot;89.00&quot; data-dt-export=&quot;89.00&quot;&gt;89.00&lt;/td&gt;
+              &lt;td data-dt-export=&quot;Overdue&quot;&gt;&lt;span class=&quot;badge badge--danger&quot;&gt;Overdue&lt;/span&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;row&quot;&gt;INV-1027&lt;/th&gt;
+              &lt;td&gt;Adventure Works&lt;/td&gt;
+              &lt;td&gt;Scale&lt;/td&gt;
+              &lt;td data-sort-value=&quot;2026-02-09&quot;&gt;9 Feb 2026&lt;/td&gt;
+              &lt;td class=&quot;table-num&quot; data-sort-value=&quot;1280.00&quot; data-dt-export=&quot;1280.00&quot;&gt;1,280.00&lt;/td&gt;
+              &lt;td data-dt-export=&quot;Pending&quot;&gt;&lt;span class=&quot;badge badge--warning&quot;&gt;Pending&lt;/span&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;row&quot;&gt;INV-1028&lt;/th&gt;
+              &lt;td&gt;Tailspin Toys&lt;/td&gt;
+              &lt;td&gt;Team&lt;/td&gt;
+              &lt;td data-sort-value=&quot;2026-02-11&quot;&gt;11 Feb 2026&lt;/td&gt;
+              &lt;td class=&quot;table-num&quot; data-sort-value=&quot;420.00&quot; data-dt-export=&quot;420.00&quot;&gt;420.00&lt;/td&gt;
+              &lt;td data-dt-export=&quot;Paid&quot;&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Paid&lt;/span&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;row&quot;&gt;INV-1029&lt;/th&gt;
+              &lt;td&gt;Wide World&lt;/td&gt;
+              &lt;td&gt;Enterprise&lt;/td&gt;
+              &lt;td data-sort-value=&quot;2026-02-12&quot;&gt;12 Feb 2026&lt;/td&gt;
+              &lt;td class=&quot;table-num&quot; data-sort-value=&quot;4150.00&quot; data-dt-export=&quot;4150.00&quot;&gt;4,150.00&lt;/td&gt;
+              &lt;td data-dt-export=&quot;Paid&quot;&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Paid&lt;/span&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;row&quot;&gt;INV-1030&lt;/th&gt;
+              &lt;td&gt;Proseware&lt;/td&gt;
+              &lt;td&gt;Starter&lt;/td&gt;
+              &lt;td data-sort-value=&quot;2026-02-14&quot;&gt;14 Feb 2026&lt;/td&gt;
+              &lt;td class=&quot;table-num&quot; data-sort-value=&quot;89.00&quot; data-dt-export=&quot;89.00&quot;&gt;89.00&lt;/td&gt;
+              &lt;td data-dt-export=&quot;Paid&quot;&gt;&lt;span class=&quot;badge badge--success&quot;&gt;Paid&lt;/span&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;row&quot;&gt;INV-1031&lt;/th&gt;
+              &lt;td&gt;Lucerne Publishing&lt;/td&gt;
+              &lt;td&gt;Team&lt;/td&gt;
+              &lt;td data-sort-value=&quot;2026-02-17&quot;&gt;17 Feb 2026&lt;/td&gt;
+              &lt;td class=&quot;table-num&quot; data-sort-value=&quot;420.00&quot; data-dt-export=&quot;420.00&quot;&gt;420.00&lt;/td&gt;
+              &lt;td data-dt-export=&quot;Overdue&quot;&gt;&lt;span class=&quot;badge badge--danger&quot;&gt;Overdue&lt;/span&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;pager-foot&quot;&gt;
+      &lt;label class=&quot;pager-rows&quot;&gt;
+        &lt;span&gt;Rows per page&lt;/span&gt;
+        &lt;select class=&quot;pager-select&quot; aria-label=&quot;Rows per page&quot;&gt;&lt;/select&gt;
+      &lt;/label&gt;
+      &lt;p class=&quot;pager-range&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+      &lt;nav class=&quot;pagination&quot; aria-label=&quot;Narrow table pages&quot; data-pager&gt;
+        &lt;ul class=&quot;pager pager--sm&quot;&gt;&lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <p>The example is held inside a narrow box so the fold is visible on a desktop. In a real layout you would let the table have the page and the fold would happen on a phone.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">It measures, it does not guess</p>
+              <p>The width that decides is the wrapper&#8217;s, read with a <code>ResizeObserver</code>. A breakpoint would be wrong the moment a sidebar opened, because that changes the room a table has without the window moving at all. Columns are put back as soon as they fit, so growing the window is not a one-way trip.</p>
+            </div>
+          </div>
+          <p>The control is a <code>&lt;button&gt;</code> in a cell of its own, not the row. A row that expands when clicked cannot also hold a link, a checkbox and a menu without every one of them becoming a guess about what was meant.</p>
+        <h2 id="export">Export</h2>
+          <p>Put <code>data-datatable-export</code> on a button with a value of <code>csv</code>, <code>copy</code> or <code>print</code>. All three work on the <em>filtered</em> set and on the <em>visible</em> columns: a reader who searched for &#8220;overdue&#8221; and pressed CSV expects the overdue rows, not the first ten of them, and not the column they just switched off.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Kind</th><th scope="col">What happens</th></tr></thead>
+              <tbody>
+                <tr><td><code>csv</code></td><td>A file is downloaded, named from <code>data-datatable-filename</code>. UTF-8 with a byte-order mark, so a spreadsheet does not open it as the local codepage and break every accented name in it.</td></tr>
+                <tr><td><code>copy</code></td><td>Tab-separated text goes to the clipboard, which is the format that pastes into a spreadsheet as cells rather than as one long string.</td></tr>
+                <tr><td><code>print</code></td><td>A clean copy of the table is built in the page and a print stylesheet hides everything else.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A leading =, +, - or @ is quoted</p>
+              <p>A spreadsheet treats a cell starting with one of those as a formula, so a value a visitor typed can become code the moment somebody opens the export. Each one is given a leading apostrophe, which stops it being a formula and does not show in the cell. This is CSV injection, and it is the reason an export is not just <code>join(&#8217;,&#8217;)</code>.</p>
+            </div>
+          </div>
+          <p><code>datatable:export</code> fires first and is cancelable, so your own handler can take the rows and do something else with them:</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Exporting somewhere else</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">table.addEventListener(&#x27;datatable:export&#x27;, (e) =&gt; {
+  if (e.detail.kind !== &#x27;csv&#x27;) return;
+  e.preventDefault();
+  upload(DataTable.get(e.target).csv());
+});</code></pre></div>
+        </div>
+          <p><code>instance.csv()</code> and <code>instance.tsv()</code> return the strings without downloading anything, which is also how you test an export.</p>
+        <h2 id="printing">Printing</h2>
+          <p>The print export appends a <code>.dt-print</code> copy of the table to the page, marks <code>&lt;html&gt;</code> with <code>data-dt-printing</code>, calls <code>window.print()</code> and takes both away again on <code>afterprint</code>. The stylesheet hides every other child of <code>&lt;body&gt;</code> for the print run, draws the rules in real ink &#8212; <code>--line</code> is a screen value and comes out as nothing on paper &#8212; and repeats the heading on every page.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">Why not a new window</p>
+              <p>Opening one and writing the table into it is what most export plugins do, and it is also the thing a popup blocker stops. A blocked popup turns a button into one that silently does nothing, which is worse than a page that prints a little more than you wanted.</p>
+            </div>
+          </div>
+          <p>Those rules sit outside <code>@layer components</code> deliberately. They have to beat whatever a page lays its own chrome out with, and an unlayered rule beats a layered one whatever the selectors say.</p>
+        <h2 id="array">From an array</h2>
+          <p>Give it <code>columns</code> and <code>rows</code> and it writes the <code>&lt;thead&gt;</code> and the <code>&lt;tbody&gt;</code> once. From that moment it is doing exactly what it does for markup, which is why there is one filtering path in this file and not three.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="datatable" id="d-array">
+              <div class="dt-bar">
+                <div class="dt-bar__start">
+                  <div class="dt-search">
+                    <svg class="dt-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+                    <input type="search" class="input input--sm" data-datatable-search
+                           placeholder="Filter" aria-label="Filter">
+                    <button type="button" class="dt-search__clear" hidden
+                            aria-label="Clear the filter"></button>
+                  </div>
+                </div>
+                <div class="dt-bar__end">
+                  <div class="dropdown" data-dropdown data-datatable-columns>
+                    <button type="button" class="btn btn-outline btn-sm" data-dropdown-toggle>
+                      Columns
+                      <svg class="dropdown-caret size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"/></svg>
+                    </button>
+                    <div class="dropdown-menu" data-dropdown-menu role="menu"
+                         aria-label="Show or hide columns" hidden></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dt-stage">
+                <div class="table-wrap">
+                  <table class="table table--hover" data-table>
+                    <caption class="sr-only">Invoices, built from an array</caption>
+                  </table>
+                </div>
+              </div>
+
+              <div class="pager-foot">
+                <label class="pager-rows">
+                  <span>Rows per page</span>
+                  <select class="pager-select" aria-label="Rows per page"></select>
+                </label>
+                <p class="pager-range" aria-live="polite"></p>
+                <nav class="pagination" aria-label="Array table pages" data-pager>
+                  <ul class="pager pager--sm"></ul>
+                </nav>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;datatable&quot; id=&quot;d-array&quot;&gt;
+  &lt;div class=&quot;dt-bar&quot;&gt;
+    &lt;div class=&quot;dt-bar__start&quot;&gt;
+      &lt;div class=&quot;dt-search&quot;&gt;
+        &lt;svg class=&quot;dt-search__icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;11&quot; cy=&quot;11&quot; r=&quot;7&quot;/&gt;&lt;path d=&quot;m20 20-3.2-3.2&quot;/&gt;&lt;/svg&gt;
+        &lt;input type=&quot;search&quot; class=&quot;input input--sm&quot; data-datatable-search
+               placeholder=&quot;Filter&quot; aria-label=&quot;Filter&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;dt-search__clear&quot; hidden
+                aria-label=&quot;Clear the filter&quot;&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dt-bar__end&quot;&gt;
+      &lt;div class=&quot;dropdown&quot; data-dropdown data-datatable-columns&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn btn-outline btn-sm&quot; data-dropdown-toggle&gt;
+          Columns
+          &lt;svg class=&quot;dropdown-caret size-3.5&quot; viewBox=&quot;0 0 20 20&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z&quot;/&gt;&lt;/svg&gt;
+        &lt;/button&gt;
+        &lt;div class=&quot;dropdown-menu&quot; data-dropdown-menu role=&quot;menu&quot;
+             aria-label=&quot;Show or hide columns&quot; hidden&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;dt-stage&quot;&gt;
+    &lt;div class=&quot;table-wrap&quot;&gt;
+      &lt;table class=&quot;table table--hover&quot; data-table&gt;
+        &lt;caption class=&quot;sr-only&quot;&gt;Invoices, built from an array&lt;/caption&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;pager-foot&quot;&gt;
+    &lt;label class=&quot;pager-rows&quot;&gt;
+      &lt;span&gt;Rows per page&lt;/span&gt;
+      &lt;select class=&quot;pager-select&quot; aria-label=&quot;Rows per page&quot;&gt;&lt;/select&gt;
+    &lt;/label&gt;
+    &lt;p class=&quot;pager-range&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+    &lt;nav class=&quot;pagination&quot; aria-label=&quot;Array table pages&quot; data-pager&gt;
+      &lt;ul class=&quot;pager pager--sm&quot;&gt;&lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">The call</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">DataTable.create(document.getElementById(&#x27;invoices&#x27;), {
+  perPage: 6,
+  columns: [
+    { key: &#x27;invoice&#x27;, label: &#x27;Invoice&#x27;, fixed: true },
+    { key: &#x27;client&#x27;,  label: &#x27;Client&#x27; },
+    { key: &#x27;plan&#x27;,    label: &#x27;Plan&#x27;, priority: 2 },
+    { key: &#x27;issued&#x27;,  label: &#x27;Issued&#x27;, type: &#x27;date&#x27;, priority: 1 },
+    { key: &#x27;amount&#x27;,  label: &#x27;Amount&#x27;, type: &#x27;number&#x27;,
+      render: (value, row, cell) =&gt; {
+        /* The column reads the way a person expects and exports the way a
+           spreadsheet wants: data-dt-export is what the CSV and the clipboard
+           take, so the separator never reaches them. */
+        cell.setAttribute('data-dt-export', value.toFixed(2));
+        return value.toLocaleString('en-US', { minimumFractionDigits: 2,
+                                               maximumFractionDigits: 2 });
+      } },
+    { key: &#x27;status&#x27;,  label: &#x27;Status&#x27;, sortable: false }
+  ],
+  rows: [
+    { invoice: &#x27;INV-1024&#x27;, client: &#x27;Northwind Traders&#x27;, plan: &#x27;Scale&#x27;,
+      issued: &#x27;3 Feb 2026&#x27;, issued_sort: &#x27;2026-02-03&#x27;,
+      amount: 1280, status: &#x27;Paid&#x27; }
+  ]
+});</code></pre></div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Key</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>key</code></td><td>The property read from each row, and the <code>data-sort</code> written on the heading.</td></tr>
+                <tr><td><code>label</code></td><td>The heading, and the name in the column menu.</td></tr>
+                <tr><td><code>type</code></td><td><code>'number'</code> or <code>'date'</code>, passed to table.js as <code>data-sort-type</code>.</td></tr>
+                <tr><td><code>align</code></td><td><code>'end'</code> adds <code>.table-num</code>. A number column gets it anyway.</td></tr>
+                <tr><td><code>sortable</code></td><td><code>false</code> writes a plain heading with no sort button.</td></tr>
+                <tr><td><code>priority</code></td><td>What the fold takes away first.</td></tr>
+                <tr><td><code>fixed</code></td><td>Cannot be hidden from the column menu.</td></tr>
+                <tr><td><code>render</code></td><td><code>(value, row, cell) =&gt; {}</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A row may also carry <code>&lt;key&gt;_sort</code> &#8212; <code>issued_sort</code> above &#8212; which becomes that cell&#8217;s <code>data-sort-value</code>. That is how a date reads one way and sorts another without a render function.</p>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">render may not return markup</p>
+              <p>It can paint the cell it is handed, return a string, which is text, or return a node. It cannot return HTML, because there is no <code>innerHTML</code> in this file: a row is other people&#8217;s data however it arrived, and a cell built from a string is the shortest route from a name in a database to script running on your page.</p>
+            </div>
+          </div>
+          <div class="docs-callout docs-callout--warning">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 3.5h.01"/><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A table configured from JavaScript has no data-datatable</p>
+              <p>Leave the attribute off, or <code>DataTable()</code> reaches it first and <code>create()</code> hands you back that instance with your options ignored. Either drop the attribute and call <code>DataTable.create()</code> yourself, or keep it and pass your options to <code>DataTable()</code>.</p>
+            </div>
+          </div>
+        <h2 id="endpoint">From an endpoint</h2>
+          <p><code>data-datatable-url</code> is fetched with the whole state in the query string. Nothing is filtered, sorted or paged in the browser: the server was told all three, and whatever it sent back is the answer.</p>
+        <div class="docs-example">
+          <div class="docs-example__bar">
+            <div class="docs-code__tabs" role="tablist" aria-label="Example view">
+              <button type="button" class="docs-tab" role="tab" data-example-tab="preview" aria-selected="true" tabindex="0">Preview</button>
+              <button type="button" class="docs-tab" role="tab" data-example-tab="code" aria-selected="false" tabindex="-1">Code</button>
+            </div>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+
+            <div class="docs-example__panel docs-example__preview" data-example-panel="preview">
+            <div class="datatable" data-datatable
+                 data-datatable-url="../../../html/components/datatable-rows.json"
+                 data-datatable-per-page="8">
+              <div class="dt-bar">
+                <div class="dt-bar__start">
+                  <div class="dt-search">
+                    <svg class="dt-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+                    <input type="search" class="input input--sm" data-datatable-search
+                           placeholder="Ask the endpoint" aria-label="Ask the endpoint">
+                    <button type="button" class="dt-search__clear" hidden
+                            aria-label="Clear the filter"></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dt-stage">
+                <div class="table-wrap">
+                  <table class="table table--hover" data-table>
+                    <caption class="sr-only">Invoices from an endpoint</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" data-sort="invoice" aria-sort="none" data-dt-fixed>
+                          <button type="button" class="table-sort">
+                            Invoice <span class="table-sort__arrow" aria-hidden="true"></span>
+                          </button>
+                        </th>
+                        <th scope="col" data-sort="client" aria-sort="none">
+                          <button type="button" class="table-sort">
+                            Client <span class="table-sort__arrow" aria-hidden="true"></span>
+                          </button>
+                        </th>
+                        <th scope="col" data-sort="plan" aria-sort="none">
+                          <button type="button" class="table-sort">
+                            Plan <span class="table-sort__arrow" aria-hidden="true"></span>
+                          </button>
+                        </th>
+                        <th scope="col" data-sort="issued" aria-sort="none" data-sort-type="date">
+                          <button type="button" class="table-sort">
+                            Issued <span class="table-sort__arrow" aria-hidden="true"></span>
+                          </button>
+                        </th>
+                        <th scope="col" data-sort="amount" aria-sort="none" data-sort-type="number" class="table-num">
+                          <button type="button" class="table-sort">
+                            Amount <span class="table-sort__arrow" aria-hidden="true"></span>
+                          </button>
+                        </th>
+                        <th scope="col" data-sort="status" aria-sort="none">
+                          <button type="button" class="table-sort">
+                            Status <span class="table-sort__arrow" aria-hidden="true"></span>
+                          </button>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="dt-overlay" hidden>
+                  <span class="loader loader--primary" role="presentation"></span>
+                </div>
+              </div>
+
+              <div class="pager-foot">
+                <label class="pager-rows">
+                  <span>Rows per page</span>
+                  <select class="pager-select" aria-label="Rows per page"></select>
+                </label>
+                <p class="pager-range" aria-live="polite"></p>
+                <nav class="pagination" aria-label="Endpoint table pages" data-pager>
+                  <ul class="pager pager--sm"></ul>
+                </nav>
+              </div>
+            </div>
+            </div>
+
+            <div class="docs-example__panel" data-example-panel="code" hidden>
+              <pre><code class="language-html">&lt;div class=&quot;datatable&quot; data-datatable
+     data-datatable-url=&quot;../../../html/components/datatable-rows.json&quot;
+     data-datatable-per-page=&quot;8&quot;&gt;
+  &lt;div class=&quot;dt-bar&quot;&gt;
+    &lt;div class=&quot;dt-bar__start&quot;&gt;
+      &lt;div class=&quot;dt-search&quot;&gt;
+        &lt;svg class=&quot;dt-search__icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;11&quot; cy=&quot;11&quot; r=&quot;7&quot;/&gt;&lt;path d=&quot;m20 20-3.2-3.2&quot;/&gt;&lt;/svg&gt;
+        &lt;input type=&quot;search&quot; class=&quot;input input--sm&quot; data-datatable-search
+               placeholder=&quot;Ask the endpoint&quot; aria-label=&quot;Ask the endpoint&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;dt-search__clear&quot; hidden
+                aria-label=&quot;Clear the filter&quot;&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;dt-stage&quot;&gt;
+    &lt;div class=&quot;table-wrap&quot;&gt;
+      &lt;table class=&quot;table table--hover&quot; data-table&gt;
+        &lt;caption class=&quot;sr-only&quot;&gt;Invoices from an endpoint&lt;/caption&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th scope=&quot;col&quot; data-sort=&quot;invoice&quot; aria-sort=&quot;none&quot; data-dt-fixed&gt;
+              &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                Invoice &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+              &lt;/button&gt;
+            &lt;/th&gt;
+            &lt;th scope=&quot;col&quot; data-sort=&quot;client&quot; aria-sort=&quot;none&quot;&gt;
+              &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                Client &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+              &lt;/button&gt;
+            &lt;/th&gt;
+            &lt;th scope=&quot;col&quot; data-sort=&quot;plan&quot; aria-sort=&quot;none&quot;&gt;
+              &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                Plan &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+              &lt;/button&gt;
+            &lt;/th&gt;
+            &lt;th scope=&quot;col&quot; data-sort=&quot;issued&quot; aria-sort=&quot;none&quot; data-sort-type=&quot;date&quot;&gt;
+              &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                Issued &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+              &lt;/button&gt;
+            &lt;/th&gt;
+            &lt;th scope=&quot;col&quot; data-sort=&quot;amount&quot; aria-sort=&quot;none&quot; data-sort-type=&quot;number&quot; class=&quot;table-num&quot;&gt;
+              &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                Amount &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+              &lt;/button&gt;
+            &lt;/th&gt;
+            &lt;th scope=&quot;col&quot; data-sort=&quot;status&quot; aria-sort=&quot;none&quot;&gt;
+              &lt;button type=&quot;button&quot; class=&quot;table-sort&quot;&gt;
+                Status &lt;span class=&quot;table-sort__arrow&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+              &lt;/button&gt;
+            &lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;&lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dt-overlay&quot; hidden&gt;
+      &lt;span class=&quot;loader loader--primary&quot; role=&quot;presentation&quot;&gt;&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;pager-foot&quot;&gt;
+    &lt;label class=&quot;pager-rows&quot;&gt;
+      &lt;span&gt;Rows per page&lt;/span&gt;
+      &lt;select class=&quot;pager-select&quot; aria-label=&quot;Rows per page&quot;&gt;&lt;/select&gt;
+    &lt;/label&gt;
+    &lt;p class=&quot;pager-range&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+    &lt;nav class=&quot;pagination&quot; aria-label=&quot;Endpoint table pages&quot; data-pager&gt;
+      &lt;ul class=&quot;pager pager--sm&quot;&gt;&lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Parameter</th><th scope="col">What it carries</th></tr></thead>
+              <tbody>
+                <tr><td><code>page</code></td><td>The page, counting from 1.</td></tr>
+                <tr><td><code>size</code></td><td>Rows per page.</td></tr>
+                <tr><td><code>search</code></td><td>The filter, omitted when empty.</td></tr>
+                <tr><td><code>sort</code></td><td>The column's <code>data-sort</code>, omitted when none.</td></tr>
+                <tr><td><code>direction</code></td><td><code>ascending</code> or <code>descending</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Pass a <code>params</code> function to add your own: it is given the state and whatever it returns is merged in.</p>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">The reply</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-json">{
+  &quot;rows&quot;: [
+    { &quot;invoice&quot;: &quot;INV-1024&quot;, &quot;client&quot;: &quot;Northwind Traders&quot;,
+      &quot;plan&quot;: &quot;Scale&quot;, &quot;issued&quot;: &quot;3 Feb 2026&quot;, &quot;issued_sort&quot;: &quot;2026-02-03&quot;,
+      &quot;amount&quot;: &quot;1,280.00&quot;, &quot;status&quot;: &quot;Paid&quot; }
+  ],
+  &quot;total&quot;: 240
+}</code></pre></div>
+        </div>
+          <p><code>data</code> is accepted for <code>rows</code>, and <code>recordsFiltered</code> or <code>recordsTotal</code> for <code>total</code>, so an endpoint written for DataTables.net can be pointed at this without being rewritten. The columns come from your <code>&lt;thead&gt;</code> when you did not pass any: the sort key is the row key, which is what lets a table that was markup a moment ago be given an endpoint.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">This example points at a static file</p>
+              <p>The kit ships no server. It returns the same eight rows whatever you ask, which is why the pager says one page and typing does not narrow it. The spinner, the veil, <code>aria-busy</code>, the abort and the error state are all the real path.</p>
+            </div>
+          </div>
+          <div class="docs-callout docs-callout--success">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 12.5 2.5 2.5L16 9"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">A sort click is stopped before table.js sees it</p>
+              <p>In server mode table.js would reorder the ten rows on screen and then be contradicted by the answer a moment later. So the click is taken in the capture phase, this file paints <code>aria-sort</code> itself and asks the server &#8212; and the reader never watches ten rows reorder themselves on the way to the right ones.</p>
+            </div>
+          </div>
+        <h2 id="states">Loading, empty and error</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">State</th><th scope="col">What is on screen</th></tr></thead>
+              <tbody>
+                <tr><td>Loading</td><td>A <code>.dt-overlay</code> veils the table and the toolbar stays usable; the table carries <code>aria-busy="true"</code>. A request still out when the next keystroke lands is aborted.</td></tr>
+                <tr><td>Nothing matched</td><td>One <code>.table-empty</code> row with the right <code>colspan</code>, and the count announced in the live region.</td></tr>
+                <tr><td>Failed</td><td>The same row carrying <code>errorText</code>, and a <code>datatable:error</code> event with the real error on it.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The veil covers the table and not the toolbar, which is the whole point of aborting the last request when the next keystroke lands: a reader who mistyped can fix it without waiting for the answer to a query they no longer want.</p>
+        <h2 id="no-js">Before the script arrives</h2>
+          <p>A markup table is a table. Every row is in the page, sorted however the server rendered it, and readable with no JavaScript at all &#8212; which is the reason the rows are written rather than fetched for the common case. What the script adds is the ability to narrow and page what is already there.</p>
+          <ul><li>No <code>hidden</code> is written until datatable.js runs, so the whole table shows rather than ten rows of it.</li><li>The pager, the range and the column menu are empty elements until they are filled, so a failure leaves blanks rather than broken controls.</li><li>The filter is a plain <code>&lt;input type="search"&gt;</code>. It does nothing without the script, and it does nothing harmful either.</li></ul>
+        <h2 id="options">Options</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>root</code></td><td><code>document</code></td><td>Where <code>DataTable()</code> looks for <code>[data-datatable]</code>.</td></tr>
+                <tr><td><code>columns</code></td><td><code>null</code></td><td>The column list, for an array or a url source. Derived from the <code>&lt;thead&gt;</code> when a url source gives none.</td></tr>
+                <tr><td><code>rows</code></td><td><code>null</code></td><td>The data, for an array source.</td></tr>
+                <tr><td><code>url</code></td><td><code>null</code></td><td>Endpoint to fetch.</td></tr>
+                <tr><td><code>perPage</code></td><td><code>10</code></td><td>Rows per page.</td></tr>
+                <tr><td><code>page</code></td><td><code>1</code></td><td>The page to start on.</td></tr>
+                <tr><td><code>pageSizes</code></td><td><code>[10, 25, 50, 100]</code></td><td>The rows-per-page select. <code>perPage</code> is added if it is missing.</td></tr>
+                <tr><td><code>searchDelay</code></td><td><code>220</code></td><td>Milliseconds of quiet before the filter runs.</td></tr>
+                <tr><td><code>responsive</code></td><td><code>true</code></td><td>The fold. Off unless some column has a priority anyway.</td></tr>
+                <tr><td><code>filename</code></td><td><code>'table'</code></td><td>Stem for an exported file.</td></tr>
+                <tr><td><code>params</code></td><td><code>null</code></td><td><code>(state) =&gt; {}</code> returning extra query parameters.</td></tr>
+                <tr><td><code>emptyText</code> / <code>emptyHint</code></td><td><code>'No rows match your filter.'</code></td><td>The empty state.</td></tr>
+                <tr><td><code>errorText</code></td><td><code>'Could not load the rows. Try again.'</code></td><td>The failed state.</td></tr>
+                <tr><td><code>onSearch</code> / <code>onPage</code> / <code>onLoad</code></td><td><code>null</code></td><td>Callbacks beside the events.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="attributes">Attributes</h2>
+          <p>On the wrapper. Each wins over the option of the same meaning, because it sits on the markup the option is about.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-datatable</code></td><td>Initialise this one.</td></tr>
+                <tr><td><code>data-datatable-per-page</code></td><td>Rows per page.</td></tr>
+                <tr><td><code>data-datatable-page-sizes</code></td><td><code>"10,25,50"</code>.</td></tr>
+                <tr><td><code>data-datatable-url</code></td><td>Endpoint to fetch.</td></tr>
+                <tr><td><code>data-datatable-search-delay</code></td><td>Milliseconds.</td></tr>
+                <tr><td><code>data-datatable-responsive</code></td><td><code>"false"</code> switches the fold off.</td></tr>
+                <tr><td><code>data-datatable-filename</code></td><td>Stem for an exported file.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Inside it:</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">On</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>data-datatable-search</code></td><td>an input</td><td>The filter.</td></tr>
+                <tr><td><code>data-datatable-count</code></td><td>any element</td><td>Where &#8220;n rows selected&#8221; is written.</td></tr>
+                <tr><td><code>data-datatable-columns</code></td><td>a <code>.dropdown</code></td><td>Its menu is filled with one checkbox per column.</td></tr>
+                <tr><td><code>data-datatable-export</code></td><td>a button</td><td><code>csv</code>, <code>copy</code> or <code>print</code>.</td></tr>
+                <tr><td><code>data-dt-priority</code></td><td>a <code>&lt;th&gt;</code></td><td>Folds away first, highest number first.</td></tr>
+                <tr><td><code>data-dt-fixed</code></td><td>a <code>&lt;th&gt;</code></td><td>Never hidden from the menu.</td></tr>
+                <tr><td><code>data-dt-label</code></td><td>a <code>&lt;th&gt;</code></td><td>The name used in the menu and a detail row.</td></tr>
+                <tr><td><code>data-dt-export</code></td><td>a <code>&lt;td&gt;</code></td><td>The exported and indexed value.</td></tr>
+                <tr><td><code>data-dt-filter</code></td><td>a <code>&lt;td&gt;</code></td><td>Extra text the filter matches on.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="methods">Methods</h2>
+        <div class="docs-code">
+          <div class="docs-code__bar docs-code__bar--plain">
+            <span class="docs-code__label">Getting hold of a table</span>
+            <button type="button" class="docs-copy" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="docs-copy__idle">Copy</span><span class="docs-copy__done">Copied</span></button>
+          </div>
+          <div class="docs-code__body"><pre><code class="language-js">import { DataTable } from &#x27;seadragonui&#x27;;   // from a script tag: SeadragonUI.DataTable
+
+DataTable();                                 // every [data-datatable] on the page
+DataTable({ perPage: 25 });                  // ... with options
+
+const dt = DataTable.create(el, { url: &#x27;/api/invoices&#x27; });
+const same = DataTable.get(&#x27;#invoices&#x27;);       // an element, or one inside it</code></pre></div>
+        </div>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Method</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td><code>search(q)</code></td><td>Set the filter, or read it with no argument.</td></tr>
+                <tr><td><code>page(n)</code> / <code>pages()</code> / <code>total()</code></td><td>Where you are and how far it goes.</td></tr>
+                <tr><td><code>perPage(n)</code></td><td>Read or set the page size.</td></tr>
+                <tr><td><code>rows()</code></td><td>The row elements that pass the filter, every page of them.</td></tr>
+                <tr><td><code>visible()</code></td><td>The row elements on this page.</td></tr>
+                <tr><td><code>column(key, on)</code> / <code>columns()</code></td><td>Show or hide a column; read the list with its hidden, folded and fixed state.</td></tr>
+                <tr><td><code>state()</code></td><td><code>{ query, page, perPage, total, sort }</code>.</td></tr>
+                <tr><td><code>csv()</code> / <code>tsv()</code></td><td>The export as a string. Nothing is downloaded.</td></tr>
+                <tr><td><code>export(kind)</code></td><td>Do an export as though the button were pressed.</td></tr>
+                <tr><td><code>reload()</code></td><td>Refetch, for a url source.</td></tr>
+                <tr><td><code>refresh()</code></td><td>Re-read the rows, after the page added or removed some.</td></tr>
+                <tr><td><code>table()</code> / <code>pager()</code></td><td>The table.js and pagination.js instances, for anything this API does not cover.</td></tr>
+                <tr><td><code>destroy()</code></td><td>Unbind, unhide every row, take the fold column back out and leave the markup as it was.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="events">Events</h2>
+          <p>All on the wrapper, all bubbling. <code>detail.instance</code> is always the table. The <code>table:sort</code>, <code>table:select</code> and <code>pagination:change</code> events still fire from their own elements, so a page already listening for those does not have to change.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Event</th><th scope="col"><code>detail</code></th><th scope="col">When</th></tr></thead>
+              <tbody>
+                <tr><td><code>datatable:search</code></td><td><code>{ query, count, shown }</code></td><td>The filter ran.</td></tr>
+                <tr><td><code>datatable:page</code></td><td><code>{ page, pages }</code></td><td>The page changed from the pager.</td></tr>
+                <tr><td><code>datatable:column</code></td><td><code>{ key, hidden }</code></td><td>A column was shown or hidden.</td></tr>
+                <tr><td><code>datatable:load</code></td><td><code>{ rows, total, page }</code></td><td>An endpoint answered.</td></tr>
+                <tr><td><code>datatable:error</code></td><td><code>{ error }</code></td><td>An endpoint did not.</td></tr>
+                <tr><td><code>datatable:export</code></td><td><code>{ kind, rows }</code></td><td>Before an export. Cancelable.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="keyboard">Keyboard</h2>
+          <p>Almost all of it is somebody else&#8217;s, which is the point: every control here is a real one.</p>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Where</th><th scope="col">What</th><th scope="col">Owned by</th></tr></thead>
+              <tbody>
+                <tr><td>The filter</td><td>Types. <kbd>Esc</kbd> clears it.</td><td>This component</td></tr>
+                <tr><td>A column heading</td><td><kbd>Enter</kbd> or <kbd>Space</kbd> sorts &#8212; it is a <code>&lt;button&gt;</code>.</td><td>table.js</td></tr>
+                <tr><td>A row checkbox</td><td><kbd>Space</kbd> &#8212; it is a real <code>&lt;input&gt;</code>.</td><td>the browser</td></tr>
+                <tr><td>The column menu</td><td>Arrows, <kbd>Home</kbd>, <kbd>End</kbd>, <kbd>Esc</kbd>.</td><td>dropdown.js</td></tr>
+                <tr><td>The pager</td><td>Tab and <kbd>Enter</kbd>; focus survives the rebuild.</td><td>pagination.js</td></tr>
+                <tr><td>A fold toggle</td><td><kbd>Enter</kbd> or <kbd>Space</kbd>.</td><td>the browser</td></tr>
+                <tr><td>An overflowing table</td><td>A tab stop on the scroller, while there is something to scroll.</td><td>table.js</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <h2 id="accessibility">Accessibility</h2>
+          <ul><li>The table stays a table. No <code>role="grid"</code>, no roving <code>tabindex</code>, no cells taken out of the accessibility tree &#8212; what a screen reader reads is a <code>&lt;table&gt;</code> with a <code>&lt;caption&gt;</code>, headers and rows.</li><li>A hidden column is <code>display: none</code>, so it is gone for everyone rather than gone for the eye and present for the reader.</li><li><code>aria-sort</code> on the heading is the sort state, and the arrow is drawn from it, so what is announced and what is seen come from one value.</li><li>The filter writes its result into a <code>role="status"</code> live region, because &#8220;three rows now&#8221; is something only a sighted reader gets from the table redrawing itself.</li><li><code>.pager-range</code> is a live region too, and it announces the page. The two say different things on purpose.</li><li>The table carries <code>aria-busy</code> while a request is out.</li><li>A fold toggle is a button with <code>aria-expanded</code> and a label that says what it will do, not a chevron with a <code>title</code>.</li><li>Give the table a <code>&lt;caption&gt;</code>. <code>.sr-only</code> is fine; without one an overflowing table becomes a focusable box with no name, which table.js deliberately refuses to call a region.</li></ul>
+        <h2 id="zebra">Zebra stripes and hidden columns</h2>
+          <p><code>.table--zebra</code> paints <code>tbody tr:nth-child(even)</code>, and a paged, filtered table has rows between the visible ones that the reader cannot see. Counting them stripes two neighbours the same and skips the next, which looks like a rendering fault rather than a choice.</p>
+          <p>So inside a <code>.datatable</code> the <code>nth-child</code> stripe is switched off and the script marks every other <em>visible</em> row with <code>data-dt-stripe</code> instead. The colour in datatable.css is the same mix table.css uses, written out again: these are one design in two places, and the comment above the rule is the only thing keeping them honest.</p>
+          <div class="docs-callout docs-callout--info">
+            <span class="docs-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v-5m0-3.5h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div class="docs-callout__body">
+              <p class="docs-callout__title">The same applies to anything you write yourself</p>
+              <p>A selector that counts rows will count the hidden ones. Style from <code>[data-dt-stripe]</code>, or from <code>:not([hidden])</code>, and not from <code>:nth-child</code>.</p>
+            </div>
+          </div>
+        <h2 id="reduced-motion">Reduced motion</h2>
+          <p>There is almost nothing to reduce. The fold is a layout change rather than an animation, because a row that slides open while the table reflows under it reads as two separate things moving. The only transition is the toggle&#8217;s own plus-to-minus, and that is switched off under <code>prefers-reduced-motion: reduce</code>.</p>
+        <h2 id="custom-properties">Custom properties</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">What it sets</th></tr></thead>
+              <tbody>
+                <tr><td><code>--dt-gap</code></td><td><code>12px</code></td><td>Between the toolbar, the table and the footer.</td></tr>
+                <tr><td><code>--dt-bar-gap</code></td><td><code>8px</code></td><td>Between the things in the toolbar.</td></tr>
+                <tr><td><code>--dt-radius</code></td><td><code>var(--table-radius, 12px)</code></td><td>The veil&#8217;s corners.</td></tr>
+                <tr><td><code>--dt-line</code></td><td><code>var(--table-line, var(--line))</code></td><td>The fold toggle&#8217;s edge.</td></tr>
+                <tr><td><code>--dt-accent</code></td><td><code>var(--primary)</code></td><td>Focus rings and the selection count.</td></tr>
+                <tr><td><code>--dt-detail-bg</code></td><td><code>color-mix(&#8230; --soft 60% &#8230;)</code></td><td>The detail row.</td></tr>
+                <tr><td><code>--dt-veil</code></td><td><code>color-mix(&#8230; --surface 72% &#8230;)</code></td><td>The loading veil.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The table&#8217;s own look is <a href="table.html">table.css</a>&#8217;s: <code>--table-pad-x</code>, <code>--table-pad-y</code>, <code>--table-radius</code>, <code>--table-line</code> and <code>--table-head-line</code> all still apply, and so do <code>.table--dense</code>, <code>.table--roomy</code>, <code>.table--bordered</code> and <code>.table--sticky</code>.</p>
+        <h2 id="classes">Classes</h2>
+          <div class="docs-tablewrap">
+            <table class="docs-table">
+              <thead><tr><th scope="col">Class</th><th scope="col">What it is</th></tr></thead>
+              <tbody>
+                <tr><td><code>.datatable</code></td><td>The wrapper. Everything else is inside it.</td></tr>
+                <tr><td><code>.dt-bar</code> / <code>__start</code> / <code>__end</code></td><td>The toolbar and its two clusters.</td></tr>
+                <tr><td><code>.dt-search</code> / <code>__icon</code> / <code>__clear</code></td><td>The filter field.</td></tr>
+                <tr><td><code>.dt-tools</code></td><td>A row of buttons, usually the exports.</td></tr>
+                <tr><td><code>.dt-count</code></td><td>The selection count. Hidden while nothing is selected.</td></tr>
+                <tr><td><code>.dt-col-item</code></td><td>A checkbox row in the column menu.</td></tr>
+                <tr><td><code>.dt-stage</code></td><td>The table and its veil. Only needed for a loading state.</td></tr>
+                <tr><td><code>.dt-overlay</code></td><td>The veil.</td></tr>
+                <tr><td><code>.dt-toggle</code> / <code>.dt-toggle-cell</code></td><td>The fold control and the column it lives in.</td></tr>
+                <tr><td><code>.dt-detail</code> / <code>__list</code> / <code>__term</code> / <code>__value</code></td><td>The row under a folded row.</td></tr>
+                <tr><td><code>.dt-live</code></td><td>The visually hidden live region. Written if it is missing.</td></tr>
+                <tr><td><code>.dt-print</code></td><td>The clean copy built for printing.</td></tr>
+                <tr><td><code>.is-busy</code></td><td>On the wrapper while a request is out.</td></tr>
+                <tr><td><code>[data-dt-hidden]</code></td><td>On a cell in a hidden or folded column.</td></tr>
+                <tr><td><code>[data-dt-stripe]</code></td><td>On every other visible row.</td></tr>
+              </tbody>
+            </table>
+          </div>
+      </article>
+
+      <!-- Rendered from assets/docs-nav.js -->
+      <nav id="docsPrevNext" class="docs-prevnext" aria-label="Documentation pages"></nav>
+    </main>
+
+    <!-- Rendered from the headings in .docs-prose -->
+    <aside id="docsToc" class="docs-toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<script src="../assets/docs-nav.js"></script>
+<script src="../assets/docs.js"></script>
+<script type="module">
+  import { Highlight } from '../../highlight/highlight.js';
+
+  Highlight();
+</script>
+<script src="../../vendor/floating-ui/floating-ui.core.umd.min.js"></script>
+<script src="../../vendor/floating-ui/floating-ui.dom.umd.min.js"></script>
+<script type="module">
+  import { Dropdown } from '../../dropdown/dropdown.js';
+  import { Table } from '../../table/table.js';
+  import { Pagination } from '../../pagination/pagination.js';
+  import { DataTable } from '../../datatable/datatable.js';
+
+  Table();
+  Pagination();
+  Dropdown();
+  DataTable();
+
+  /* Not part of the component: the array the "From an array" example is
+     given. A real page would have fetched it, or rendered it into the
+     markup, or had it in a store. */
+  DataTable.create(document.getElementById('d-array'), {
+    perPage: 6,
+    columns: [
+      { key: 'invoice', label: 'Invoice', fixed: true },
+      { key: 'client',  label: 'Client' },
+      { key: 'plan',    label: 'Plan', priority: 2 },
+      { key: 'issued',  label: 'Issued', type: 'date', priority: 1 },
+      { key: 'amount',  label: 'Amount', type: 'number',
+        render: function (value, row, cell) {
+          /* The column reads the way a person expects and exports the way a
+             spreadsheet wants: data-dt-export is what the CSV and the clipboard
+             take, so the separator never reaches them. */
+          cell.setAttribute('data-dt-export', value.toFixed(2));
+          return value.toLocaleString('en-US', { minimumFractionDigits: 2,
+                                                 maximumFractionDigits: 2 });
+        } },
+      { key: 'status',  label: 'Status' }
+    ],
+    rows: [
+            { invoice: 'INV-1024', client: 'Northwind Traders', plan: 'Scale', issued: '3 Feb 2026', issued_sort: '2026-02-03', amount: 1280.00, status: 'Paid' },
+            { invoice: 'INV-1025', client: 'Contoso', plan: 'Team', issued: '5 Feb 2026', issued_sort: '2026-02-05', amount: 420.00, status: 'Paid' },
+            { invoice: 'INV-1026', client: 'Fabrikam', plan: 'Starter', issued: '6 Feb 2026', issued_sort: '2026-02-06', amount: 89.00, status: 'Overdue' },
+            { invoice: 'INV-1027', client: 'Adventure Works', plan: 'Scale', issued: '9 Feb 2026', issued_sort: '2026-02-09', amount: 1280.00, status: 'Pending' },
+            { invoice: 'INV-1028', client: 'Tailspin Toys', plan: 'Team', issued: '11 Feb 2026', issued_sort: '2026-02-11', amount: 420.00, status: 'Paid' },
+            { invoice: 'INV-1029', client: 'Wide World', plan: 'Enterprise', issued: '12 Feb 2026', issued_sort: '2026-02-12', amount: 4150.00, status: 'Paid' },
+            { invoice: 'INV-1030', client: 'Proseware', plan: 'Starter', issued: '14 Feb 2026', issued_sort: '2026-02-14', amount: 89.00, status: 'Paid' },
+            { invoice: 'INV-1031', client: 'Lucerne Publishing', plan: 'Team', issued: '17 Feb 2026', issued_sort: '2026-02-17', amount: 420.00, status: 'Overdue' },
+            { invoice: 'INV-1032', client: 'Litware', plan: 'Scale', issued: '18 Feb 2026', issued_sort: '2026-02-18', amount: 1280.00, status: 'Pending' },
+            { invoice: 'INV-1033', client: 'Fourth Coffee', plan: 'Starter', issued: '20 Feb 2026', issued_sort: '2026-02-20', amount: 89.00, status: 'Paid' },
+            { invoice: 'INV-1034', client: 'Graphic Design', plan: 'Team', issued: '21 Feb 2026', issued_sort: '2026-02-21', amount: 420.00, status: 'Paid' },
+            { invoice: 'INV-1035', client: 'Humongous', plan: 'Enterprise', issued: '24 Feb 2026', issued_sort: '2026-02-24', amount: 4150.00, status: 'Pending' }
+    ]
+  });
+</script>
+</body>
+</html>

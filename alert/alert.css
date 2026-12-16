@@ -1,0 +1,221 @@
+/* Alert component
+   Plain CSS, placed in Tailwind's `components` layer so utilities
+   (hidden, md:block, ...) on the same elements still win.
+
+   An alert is written into the page, unlike a toast, which is built by
+   script. So the markup below is markup an author copies, and the plugin
+   only adds dismissing on top of it — an alert with no script still reads
+   and looks right, it just cannot be closed.
+
+   Two treatments, both carrying the same five variants:
+     .alert              soft  — the variant colour tinted into the surface
+     .alert--outline     outline — the surface itself, with a coloured edge
+
+   Colour is mixed from the kit's own semantic tokens rather than written in,
+   so both treatments flip with .dark without a second set of values to keep
+   in step. --alert-accent is the one thing a variant changes; everything
+   else is derived from it. */
+
+:root {
+  --alert-accent: var(--muted);
+  --alert-radius: 12px;
+
+  /* The kit's --muted is 5.04:1 on a plain surface, which is fine for a toast
+     but not here: the soft tint darkens the background under it and takes it
+     to 4.18 in light mode. Pulling it a fifth of the way towards --ink puts
+     every muted part back above 4.5 against every variant's tint, in both
+     themes, and still leaves it clearly lighter than the title. */
+  --alert-muted: color-mix(in oklab, var(--muted) 80%, var(--ink));
+}
+
+@layer components {
+
+  .alert {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: 12px 12px 12px 14px;
+    border: 1px solid color-mix(in oklab, var(--alert-accent) 28%, var(--surface));
+    border-radius: var(--alert-radius);
+    background: color-mix(in oklab, var(--alert-accent) 12%, var(--surface));
+  }
+
+  /* The accent edge is the one piece of colour both treatments share, and it
+     is what ties an alert to the toast of the same variant. */
+  .alert::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 3px;
+    background: var(--alert-accent);
+  }
+
+  /* ---- Outline ---------------------------------------------------------- */
+  /* For a page that already carries a lot of colour. The edge goes further
+     towards the accent to make up for the tint it loses. */
+  .alert--outline {
+    background: var(--surface);
+    border-color: color-mix(in oklab, var(--alert-accent) 45%, var(--surface));
+  }
+
+  /* ---- Parts ------------------------------------------------------------ */
+  .alert-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    color: var(--alert-accent);
+  }
+  .alert-icon svg { width: 18px; height: 18px; }
+
+  .alert-body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* margin:0 rather than leaning on Tailwind's preflight — this component has
+     to behave the same on a page that only loads alert.css. */
+  .alert-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .alert-text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--alert-muted);
+    overflow-wrap: anywhere;
+  }
+  /* With a title above it the message is the second line, so it needs air. */
+  .alert-title + .alert-text { margin-top: 2px; }
+  /* On its own the message carries the alert, so it reads as the main text. */
+  .alert-body > .alert-text:only-child { color: var(--ink); }
+
+  /* Body text is prose, so it can hold links and lists. Both are left close
+     to the kit's defaults and only given the spacing an alert needs. */
+  .alert-text a {
+    color: var(--alert-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .alert-text + .alert-text { margin-top: 6px; }
+
+  .alert-body ul,
+  .alert-body ol {
+    margin: 6px 0 0;
+    padding-inline-start: 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--alert-muted);
+  }
+  .alert-body li + li { margin-top: 2px; }
+
+  /* ---- Actions ---------------------------------------------------------- */
+  /* A row rather than a single button: an alert that asks for something
+     usually offers a way out of it as well. It wraps, because two buttons
+     and a long label do not fit a sidebar column. */
+  .alert-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .alert-action {
+    padding: 5px 10px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid color-mix(in oklab, var(--alert-accent) 40%, var(--surface));
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color .12s ease, border-color .12s ease;
+  }
+  .alert-action:hover {
+    background: color-mix(in oklab, var(--alert-accent) 10%, var(--surface));
+    border-color: color-mix(in oklab, var(--alert-accent) 60%, var(--surface));
+  }
+
+  /* The quiet one, for the action that declines rather than agrees. */
+  .alert-action--quiet {
+    color: var(--alert-muted);
+    background: none;
+    border-color: transparent;
+  }
+  .alert-action--quiet:hover {
+    color: var(--ink);
+    background: color-mix(in oklab, var(--alert-accent) 10%, var(--surface));
+    border-color: transparent;
+  }
+
+  .alert-close {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    margin: -2px -2px 0 0;
+    color: var(--alert-muted);
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color .12s ease, color .12s ease;
+  }
+  .alert-close:hover {
+    color: var(--ink);
+    background: color-mix(in oklab, var(--alert-accent) 14%, var(--surface));
+  }
+  .alert-close svg { width: 14px; height: 14px; }
+
+  /* ---- Variants --------------------------------------------------------- */
+  /* Neutral takes the corrected muted rather than the raw one: it is the one
+     variant whose accent is also text — a link in a neutral alert. */
+  .alert--neutral { --alert-accent: var(--alert-muted); }
+  .alert--info { --alert-accent: var(--info); }
+  .alert--success { --alert-accent: var(--success); }
+  .alert--warning { --alert-accent: var(--warning); }
+  .alert--danger { --alert-accent: var(--danger); }
+
+  /* ---- Leaving ---------------------------------------------------------- */
+  /* alert.js adds this, waits for the transition and then takes the element
+     out. Everything below an alert moves up when it goes, so the height
+     collapses as well as the opacity — a row that simply vanishes makes the
+     rest of the page jump.
+
+     Everything here is a transition rather than an animation because the
+     height it starts from is only knowable at the moment it is measured.
+     alert.js writes that starting height and the duration inline, the way
+     the accordion's panels are handled. */
+  .alert.is-leaving {
+    overflow: hidden;
+    opacity: 0;
+    padding-block: 0;
+    margin-block: 0;
+    border-block-width: 0;
+    transition-property: height, opacity, padding, margin, border-width;
+    transition-duration: 180ms;
+    transition-timing-function: ease;
+  }
+}
+
+/* The collapse is what stops the page jumping, so it is kept; only its
+   duration goes. alert.js reads the same preference and shortens its own
+   timer to match, so the element is still taken out at the right moment. */
+@media (prefers-reduced-motion: reduce) {
+  .alert.is-leaving { transition-duration: .01ms; }
+}

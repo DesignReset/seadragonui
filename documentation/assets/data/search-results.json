@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "label": "Rate limits",
+      "description": "What 429 means and how to back off",
+      "href": "/docs/rate-limits",
+      "group": "Documentation",
+      "meta": "6 min"
+    },
+    {
+      "label": "Scheduled exports",
+      "description": "CSV and Parquet drops to your bucket",
+      "href": "/exports",
+      "group": "Reports",
+      "meta": "Reports"
+    },
+    {
+      "label": "API keys",
+      "description": "Create, rotate and revoke keys",
+      "href": "/api-keys",
+      "group": "Settings",
+      "meta": "Settings"
+    },
+    {
+      "label": "Grace Hopper",
+      "description": "Compilers · Remote",
+      "href": "/people/grace",
+      "group": "People",
+      "meta": "Away"
+    }
+  ]
+}

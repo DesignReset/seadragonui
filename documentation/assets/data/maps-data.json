@@ -1,0 +1,25 @@
+{
+  "markers": [
+    { "id": "ldn", "lat": 51.5074, "lng": -0.1278, "tone": 1,
+      "title": "London", "text": "Hub · 142 staff" },
+    { "id": "bhm", "lat": 52.4862, "lng": -1.8904, "tone": 1,
+      "title": "Birmingham", "text": "Hub · 98 staff" },
+    { "id": "man", "lat": 53.4808, "lng": -2.2426, "tone": 2,
+      "title": "Manchester", "text": "Spoke · 61 staff" },
+    { "id": "lds", "lat": 53.8008, "lng": -1.5491, "tone": 2,
+      "title": "Leeds", "text": "Spoke · 44 staff" },
+    { "id": "new", "lat": 54.9783, "lng": -1.6178, "tone": 2,
+      "title": "Newcastle", "text": "Spoke · 31 staff" },
+    { "id": "gla", "lat": 55.8642, "lng": -4.2518, "tone": 3,
+      "title": "Glasgow", "text": "Spoke · 37 staff" },
+    { "id": "bel", "lat": 54.5973, "lng": -5.9301, "tone": 3,
+      "title": "Belfast", "text": "Spoke · 22 staff" },
+    { "id": "cdf", "lat": 51.4816, "lng": -3.1791, "tone": 3,
+      "title": "Cardiff", "text": "Spoke · 26 staff" }
+  ],
+  "shapes": [
+    { "type": "line", "tone": 1, "title": "Overnight trunk",
+      "points": [[51.5074, -0.1278], [52.4862, -1.8904], [53.4808, -2.2426],
+                 [54.9783, -1.6178], [55.8642, -4.2518]] }
+  ]
+}

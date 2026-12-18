@@ -1,0 +1,77 @@
+{
+  "rows": [
+    {
+      "invoice": "INV-1024",
+      "client": "Northwind Traders",
+      "plan": "Scale",
+      "issued": "3 Feb 2026",
+      "issued_sort": "2026-02-03",
+      "amount": "1,280.00",
+      "status": "Paid"
+    },
+    {
+      "invoice": "INV-1025",
+      "client": "Contoso",
+      "plan": "Team",
+      "issued": "5 Feb 2026",
+      "issued_sort": "2026-02-05",
+      "amount": "420.00",
+      "status": "Paid"
+    },
+    {
+      "invoice": "INV-1026",
+      "client": "Fabrikam",
+      "plan": "Starter",
+      "issued": "6 Feb 2026",
+      "issued_sort": "2026-02-06",
+      "amount": "89.00",
+      "status": "Overdue"
+    },
+    {
+      "invoice": "INV-1027",
+      "client": "Adventure Works",
+      "plan": "Scale",
+      "issued": "9 Feb 2026",
+      "issued_sort": "2026-02-09",
+      "amount": "1,280.00",
+      "status": "Pending"
+    },
+    {
+      "invoice": "INV-1028",
+      "client": "Tailspin Toys",
+      "plan": "Team",
+      "issued": "11 Feb 2026",
+      "issued_sort": "2026-02-11",
+      "amount": "420.00",
+      "status": "Paid"
+    },
+    {
+      "invoice": "INV-1029",
+      "client": "Wide World",
+      "plan": "Enterprise",
+      "issued": "12 Feb 2026",
+      "issued_sort": "2026-02-12",
+      "amount": "4,150.00",
+      "status": "Paid"
+    },
+    {
+      "invoice": "INV-1030",
+      "client": "Proseware",
+      "plan": "Starter",
+      "issued": "14 Feb 2026",
+      "issued_sort": "2026-02-14",
+      "amount": "89.00",
+      "status": "Paid"
+    },
+    {
+      "invoice": "INV-1031",
+      "client": "Lucerne Publishing",
+      "plan": "Team",
+      "issued": "17 Feb 2026",
+      "issued_sort": "2026-02-17",
+      "amount": "420.00",
+      "status": "Overdue"
+    }
+  ],
+  "total": 8
+}
